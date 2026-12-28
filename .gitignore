@@ -1,0 +1,4 @@
+/build/
+/edition27/browser/node_modules/
+__pycache__/
+.DS_Store

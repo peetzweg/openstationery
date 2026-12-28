@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peetzweg Stationery — 2027 Wall Calendars</title>
+<meta name="description" content="Browse 2027 wall planners, choose your print ink and paper size, and download a vector PDF or SVG.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23073fce' d='M1 1h30v30H1z'/%3E%3Cpath stroke='white' stroke-width='3' d='M6 9h20M6 16h13M6 23h6'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Inter;src:url(data:font/ttf;base64,@sans@)}
+@font-face{font-family:Inter;font-weight:bold;src:url(data:font/ttf;base64,@bold@)}
+@font-face{font-family:Cooper;src:url(data:font/ttf;base64,@cooper-i@)}
+@font-face{font-family:Plex;src:url(data:font/ttf;base64,@mono@)}
+*{box-sizing:border-box}
+:root{--ink:#131414;--blue:#073fce;--stock:#fbfbfa;--line:#cfd0ce;--muted:#656665;--pad:clamp(16px,2.7vw,80px)}
+body{margin:0;color:var(--ink);background:var(--stock);font:14px Inter,Arial,sans-serif;letter-spacing:-.026em}
+button,input,select,a{font:inherit;letter-spacing:inherit;background:transparent;color:inherit;border:0;padding:0;cursor:pointer}
+a{display:inline-block;text-underline-offset:3px}button:hover,a:hover,.on{color:var(--blue)}
+button:focus-visible,select:focus-visible,a:focus-visible,#studio:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+h1,h2,p{margin:0}
+header{margin:0 var(--pad);padding:38px 0 34px;display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:2vw}
+h1{font-size:clamp(68px,10.5vw,166px);letter-spacing:-.092em;line-height:.83;margin-left:-.043em;display:flex;align-items:center;gap:2.6vw}
+#coil{width:18vw;max-width:290px;height:auto;overflow:visible;color:var(--blue)}
+h2{font-size:32px;letter-spacing:-.057em;line-height:1.04;font-weight:400}
+header h2{font-size:clamp(29px,3.55vw,62px)}
+.mono,small,.count,label,.code{font:11px/1.45 Plex,monospace;text-transform:uppercase;letter-spacing:.025em}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.sub{display:flex;justify-content:space-between;margin-top:12px;gap:8px}
+.side{font-size:13px;min-width:135px}.side>a{display:block;margin:0 0 6px}.side .sub{margin-top:7px;gap:7px}
+.sticky{position:sticky;top:0;z-index:2;background:var(--stock);margin:0 var(--pad)}
+nav,#options{display:flex;align-items:center;gap:23px;padding:8px 0;border-block:1px solid;flex-wrap:wrap}
+nav button,nav a{min-height:36px;display:inline-flex;align-items:center;gap:6px;position:relative}
+nav [data-view].on:after{content:'';position:absolute;bottom:-9px;width:100%;height:2px;background:var(--blue)}
+#filters{margin-left:auto}nav .count{color:var(--muted)}
+#options{border-top:0;border-bottom:1px solid var(--line);padding:16px 0;gap:12px;align-items:flex-end}
+select,input{font:14px Inter,sans-serif;letter-spacing:-.024em;max-width:100%;min-height:36px;padding:5px 8px;border:1px solid var(--line);border-radius:0;text-transform:none}
+input{cursor:text;width:151px}input::placeholder{color:var(--muted)}
+label{display:block;flex:1;min-width:0}label select{display:block;width:100%;margin-top:5px}
+#options label{min-width:130px}#options input{display:block;width:100%;margin-top:5px}
+#options button{min-height:36px;padding-inline:5px}
+#grid{position:relative;margin:22px var(--pad) 0}
+article{position:absolute;top:0;left:0;min-width:0}
+.sheet{display:grid;place-items:center;position:relative;width:100%;background:#efefed}
+.paper{position:relative;display:block;width:86%;aspect-ratio:1000/1414;background:white;box-shadow:0 1px 3px #0001,0 6px 12px -4px #0003;transition:transform .18s ease-out}
+.wide .paper{aspect-ratio:1414/1000}
+.paper img,#art img{object-fit:contain;position:absolute;inset:0;width:100%;height:100%;display:block}
+.sheet:hover .paper{transform:translateY(-3px)}.code{color:#62635e;letter-spacing:.04em}
+.caption,.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.caption{padding-top:7px;justify-content:start;gap:9px}.caption .save{margin-left:auto}
+.title{text-align:left;font-size:16px;letter-spacing:-.04em;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.save{font:22px/1 Inter;min-width:32px;min-height:32px}
+.tags{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+[hidden]{display:none!important}
+#none,footer{text-align:center;padding:35px var(--pad) 60px}footer{color:var(--muted)}footer button{margin-left:20px}
+dialog{border:none;margin:0;width:100%;height:100%;max-width:none;max-height:none;padding:0;overflow:auto;color:inherit;background:var(--stock)}
+dialog[open]{display:grid;grid-template-columns:minmax(0,1fr) 352px}
+body:has(dialog[open]){overflow:hidden}
+#studio{background:#e5e5e2;align-self:start;position:sticky;top:0;height:100dvh;overflow:auto;display:grid;place-items:center;cursor:zoom-in}
+#art{position:relative;width:min(92%,calc(92dvh * var(--ratio)));aspect-ratio:var(--ratio);background:white;box-shadow:0 3px 17px #0002}
+#studio.big{display:block;cursor:zoom-out}#studio.big #art{width:max(175%,1670px)}
+aside{padding:21px 24px;display:flex;flex-direction:column;gap:16px}
+#desc{font-size:14px;line-height:1.45;margin-top:9px;color:#4e4e49;letter-spacing:-.015em}
+.block{border-top:1px solid var(--line);padding-top:10px}#switch{gap:7px}
+.row button{padding:4px 6px;min-height:32px}.navkey{font-size:22px;width:36px}
+#downloads a{display:block;text-align:center;padding:10px;border:1px solid var(--line);margin-bottom:7px;text-decoration:none}
+#downloads a:hover{border-color:currentColor}#downloads a:first-child{background:var(--ink);border-color:var(--ink);color:white}
+#downloads a:first-child:hover{background:var(--blue);border-color:var(--blue)}
+#downloads #digital{color:var(--blue)}
+#sizes,.help{font-size:12px;color:#595b5a;line-height:1.45;letter-spacing:-.01em}
+#sizes{margin-top:8px}#months,.modes{display:grid;grid-template-columns:repeat(6,1fr);margin-top:7px}
+#months button,.modes button{min-height:34px;font:12px Plex}
+#months .on,.modes .on{background:var(--ink);color:white}
+.modes{grid-template-columns:repeat(3,1fr);border:1px solid var(--line);margin:7px 0}
+#pick-list{padding:16px var(--pad) 0;display:flex;gap:20px}
+#pick-list .modes{margin:0;width:300px}#pick-list .help{align-self:center}
+@media(max-width:1020px){nav{gap:15px}.side{font-size:12px;min-width:120px}.tags{font-size:11px}}
+@media(max-width:850px){
+ header{grid-template-columns:1fr 1fr;gap:18px;padding:24px 0}
+ .side{grid-column:span 2;display:flex;gap:13px;align-items:center}.side .sub,.side>a{margin:0}
+ #coil{width:16vw}.head{display:contents}header h2{font-size:4.7vw}
+ .sticky{position:static}nav{gap:12px}nav [data-view].on:after{display:none}
+ dialog[open]{display:block}#studio{height:48dvh;position:relative}#art{width:min(92%,calc(44dvh * var(--ratio)))}
+ aside{max-width:600px;margin:auto}.title{font-size:14px}.caption{gap:6px}.tags{font-size:11px}
+ .code{display:none}#pick-list{flex-wrap:wrap;gap:9px}#options{display:grid;grid-template-columns:1fr 1fr}
+}
+@media(max-width:590px){
+ header{gap:14px 6px}h1{font-size:13.9vw;gap:3vw}#coil{width:14vw}
+ header h2{font-size:6.25vw}.mono{font-size:10px}.sub{margin-top:7px}
+ #counts{font-size:9px;white-space:nowrap}.side{justify-content:space-between;gap:8px}.side .sub{gap:6px}
+ .side .sub{display:none}nav{gap:0;justify-content:space-between;font-size:13px}
+ #filters{margin-left:0}#total{display:none}.save{font-size:21px;min-width:28px;min-height:35px}
+ .caption{padding:2px 0 0}.title{font-size:14px}#grid{margin-top:13px}
+ select,input{font-size:16px}.sheet:hover .paper{transform:none}
+}
+@media(max-width:370px){#counts{font-size:8px}nav{font-size:12px}.side{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#masthead{font-family:Cooper,serif;line-height:.86;letter-spacing:-.043em;font-size:clamp(34px,3.8vw,62px)}
+#pressInks{margin-top:-2px}
+#swatches{display:flex;align-items:center;justify-content:space-between;margin:9px 0 2px;gap:4px}
+#swatches button{width:26px;height:26px;border-radius:50%;background:var(--ink-chip);border:2px solid var(--stock);position:relative}
+#swatches button[aria-pressed=true]{box-shadow:0 0 0 1px var(--ink-chip)}
+#swatches button:hover{outline:1px solid var(--ink-chip)}
+#colourWell{width:26px;min-width:26px;height:26px;flex:none;display:block;position:relative;cursor:pointer;background:conic-gradient(#db2817,#f3b300,#158557,#1054cb,#9742b4,#db2817);border:2px solid var(--stock);border-radius:100%}
+#colourWell:after{content:'+';font:14px/16px Inter;position:absolute;inset:3px;text-align:center;background:var(--stock);border-radius:50%;pointer-events:none}
+#colourWell:focus-within{outline:2px solid var(--blue)}
+#custom{position:absolute;inset:0;cursor:pointer;width:100%;height:100%;opacity:0;min-height:0}
+#codeRow{margin-top:9px;display:flex;align-items:center;gap:10px}
+#hex{width:93px;font:13px Plex;min-height:32px;text-transform:uppercase}
+#inkName{font:11px Plex;text-transform:uppercase;color:var(--muted)}
+#colorHint{margin-top:6px;color:#97431a}#pressMessage{margin-bottom:7px}
+#downloads a[aria-busy=true]{cursor:progress;background:#e8edff;color:var(--blue)}
+#editionLinks{display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:10px}
+#copyLink{font-size:12px;color:var(--blue)}
+@media(max-width:850px){#masthead{font-size:6.5vw}header{align-items:center}}
+@media(max-width:590px){#masthead{font-size:7vw}#hex{font-size:16px}#counts{font-size:8.5px}#swatches button,#colourWell{width:29px;height:29px}#colourWell:after{line-height:19px}}
+</style>
+</head>
+<body>
+<header>
+<h1>2027<svg id="coil" aria-hidden="true" viewBox="0 0 222 100" fill="none" stroke="currentColor" stroke-width=".84"></svg></h1>
+<div class="head"><div><h2 id="masthead">Peetzweg<br>Stationery</h2><div class="sub mono"><span id="counts"></span></div></div>
+<div class="side"><a id="specimens" href="2027-specimens.pdf" target="_blank">Specimen book ↗</a><a id="library" href="archive.html">Typst archive ↗</a><a id="uses" href="in-use.pdf" target="_blank">Writing tests ↗</a>
+<div class="sub mono"><span>1:1 proof</span><a target="_blank" href="proof-a4.pdf">A4</a><a target="_blank" href="proof-letter.pdf">Letter</a></div></div></div>
+</header>
+<div class="sticky">
+<nav aria-label="Collection">
+<button data-view="all" class="on">All</button><button data-view="year">Annual</button><button data-view="month">Monthly</button>
+<button data-view="write">Write-in</button><button data-view="week" id="weekly" hidden>Weekly</button><span class="count" id="total" aria-live="polite"></span>
+<button id="filters" aria-expanded="false" aria-controls="options">Filters +</button>
+<button id="saved" data-view="saved"></button>
+</nav>
+<div id="options" hidden>
+<label>Search<input type="search" aria-label="Search calendars" id="search" placeholder="Find a design"></label>
+<label>Series<select id="series"><option value="">All series</option></select></label>
+<label>Layout<select id="orientation"><option value="">Both directions</option><option>Portrait</option><option>Landscape</option></select></label>
+<label>Week start<select id="flex"><option value="">All designs</option><option value="yes">Mon / Sun</option></select></label>
+<label>Ink<select id="colour"><option value="original">Original inks</option><option value="carbon">Carbon · B/W</option><option value="iris">Iris · Colour</option></select></label>
+<label>Paper<select id="paper"><option value="">Wall size</option></select></label>
+<label>Designer<select id="origin"><option value="">All designers</option><option>Astra</option><option>Neon</option><option>Helium</option><option>Studio</option></select></label>
+<button id="reset">Reset</button>
+</div></div>
+<div id="pick-list" hidden><button id="exportList" hidden>Download shortlist ↓</button><div class="modes" id="sampleGroup" hidden></div><p class="help" id="sampleInfo" hidden>Downloads start blank. Test your pen at actual size on <a href="writing-a4.pdf" target="_blank">A4</a> or <a href="writing-letter.pdf" target="_blank">Letter</a>.</p></div>
+<main id="grid"></main>
+<p id="none" hidden>No matches. <button id="clear">Show the full collection</button></p>
+<footer><span id="ending" class="mono"></span><button id="top">Back to top ↑</button>　 <a href="fonts.txt">Type credits</a>　 <a href="credits.txt">Software credits</a></footer>
+<dialog id="detail" aria-labelledby="name">
+<div id="studio" role="button" aria-label="Toggle magnification" tabindex="0"><div id="art"><img id="large" alt=""><img id="layer" hidden alt=""></div></div>
+<aside>
+<div class="row"><button id="prev" class="navkey" aria-label="Previous design">←</button><span class="mono" id="position"></span><button id="next" class="navkey" aria-label="Next design">→</button><button id="close">Close ×</button></div>
+<div><div class="row"><h2 id="name"></h2><button class="save" id="keep"></button></div><p id="desc"></p></div>
+<div class="block" id="examples"><small>Writing preview</small><div class="modes" id="sample"></div><p class="help">Sample notes stay out of your downloads.</p></div>
+<div class="block" id="monthly"><small>Sheet</small><div id="months"></div></div>
+<div id="weekNav" hidden><label>Week<select id="weekPage"></select></label></div>
+<div class="row block" id="switch"><label>Ink<select id="ink"></select></label><label id="weekLabel">First day<select id="start"><option value="">Monday</option><option value="-sun">Sunday</option></select></label></div>
+<div id="pressInks"><div class="row"><small>Single ink</small><span id="inkName"></span></div>
+<div id="swatches"><label id="colourWell" title="Custom ink"><input type="color" aria-label="Custom ink" id="custom" value="#073fce"></label></div>
+<div id="codeRow" hidden><label for="hex">Ink hex</label><input id="hex" maxlength="7" pattern="#?[0-9a-fA-F]{6}" spellcheck="false" autocomplete="off" value="#073FCE"><button id="resetInk">Original inks</button></div>
+<div class="help" style="margin-top:7px">Print an ink proof　<a href="inks-a4.pdf" target="_blank">A4</a>　<a href="inks-letter.pdf" target="_blank">Letter</a></div>
+<p class="help" id="colorHint" hidden>This ink may print faintly on white paper. Try a darker shade for small dates.</p></div>
+<label id="weekendLabel" style="flex:none">Weekends<select id="weekend"><option value="">Hatching</option><option value="-tint">Tint</option><option value="-dot">Dot</option></select></label>
+<div class="block"><label>Paper<select id="size"></select></label><p id="sizes"></p></div>
+<div><p role="status" id="pressMessage" class="help" hidden></p><div id="downloads"><a id="pdf" download></a><a id="digital" download></a><a id="single" download></a><a id="pack" download>All twelve SVGs ↓</a><a id="press" download></a></div><div id="editionLinks"><button id="copyLink">Copy link to this edition</button></div></div>
+<p class="help">Click the sheet to zoom. Use ← → to change designs. <span id="formatHelp">PDF and SVG fit your selected paper. For color, proof the ink on your stock.</span> Print at actual size.</p>
+</aside>
+</dialog>
+<script src="press.js"></script>
+<script>
+const {items,inkList,papers,series,months,archive,hasArchive}=/*CATALOG*/;
+const $=id=>document.getElementById(id);
+const nn=n=>String(n).padStart(2,'0');
+items.forEach((v,i)=>v.no=nn(i+1));
+const storageKey=archive?'wall27-archive':'wall27';
+$('library').hidden=!hasArchive;
+if(archive){
+ document.title='Peetzweg Stationery — 2027 Archive';$('masthead').textContent='Typst archive';
+ $('library').textContent='Wall calendars ↗';$('library').href='index.html';
+ $('specimens').href='archive-specimens.pdf';$('weekly').hidden=false;
+ $('uses').hidden=$('switch').hidden=$('pressInks').hidden=true;
+ $('formatHelp').textContent='The archive keeps native SVG dimensions. Print PDFs fit the selected paper.';
+ document.querySelector('[data-view="write"]').hidden=true;
+ for(const id of ['origin','flex','colour'])$(id).parentNode.hidden=true;
+ $('paper').options[0].text='Native size';
+ for(let i=0;i<53;i++){
+  const first=new Date(Date.UTC(2026,11,28+i*7));
+  const last=new Date(first.getTime()+6*86400000);
+  const pretty=d=>months[d.getUTCMonth()].slice(0,3)+' '+d.getUTCDate();
+  $('weekPage').add(new Option(pretty(first)+' – '+pretty(last),i+1));
+ }
+ $('weekPage').onchange=()=>{month=Number($('weekPage').value);update()};
+}
+let view='all',subset=items,it,month=1,selected=new Set(),shown=0,mode='',overview='pen';
+try{selected=new Set(JSON.parse(localStorage.getItem(storageKey)||'[]').filter(id=>items.some(v=>v.id===id)))}catch{}
+const labels={native:'Native','arch-c':'Arch C','arch-d':'Arch D',letter:'Letter',tabloid:'Tabloid',legal:'Legal',panorama:'Panorama'};
+const paperName=s=>labels[s]||s.toUpperCase();
+const options=(node,map)=>Object.entries(map).forEach(([key,value])=>node.add(new Option(value,key)));
+options($('series'),series);
+for(const key of Object.keys(papers))if(!archive||key!=='panorama')$('paper').add(new Option(paperName(key),key));
+$('ink').innerHTML=$('colour').innerHTML;
+$('counts').textContent=(archive?'Archive':'Wall calendars')+' / '+items.length+' designs';
+const press=window.Stationery;
+let ticket,previewId=0,url='',printing=false;
+$('ink').add(new Option('Single ink','mono'));
+function useInk(value){
+ $('custom').value=value;$('hex').value=value.toUpperCase();$('ink').value='mono';update()
+}
+for(const [name,hex] of inkList){
+ const b=document.createElement('button');b.title=name;b.setAttribute('aria-label',name);
+ b.dataset.hex=hex;b.style.setProperty('--ink-chip',hex);b.onclick=()=>useInk(hex);
+ $('swatches').insertBefore(b,$('colourWell'))
+}
+$('resetInk').onclick=()=>{$('ink').value='original';update()};
+$('custom').oninput=e=>useInk(e.target.value);
+$('hex').oninput=e=>{
+ const value=e.target.value.replace(/^#/,'');
+ if(/^[0-9a-f]{6}$/i.test(value))useInk('#'+value);
+};
+$('hex').onblur=()=>{$('hex').value=$('custom').value.toUpperCase()};
+function inkPanel(){
+ const mono=$('ink').value==='mono',key=$('custom').value;
+ const current=inkList.find(pair=>pair[1]===key);
+ for(const b of $('swatches').querySelectorAll('button'))b.setAttribute('aria-pressed',mono&&b.dataset.hex===key);
+ $('inkName').textContent=mono?(current?current[0]:'Custom'):'';
+ $('codeRow').hidden=!mono;$('colorHint').hidden=!mono||press.contrast(key)>=4.5;
+ return mono?key:$('ink').value
+}
+function message(text=''){$('pressMessage').hidden=!text;$('pressMessage').textContent=text}
+async function renderSheet(job){
+ const version=++previewId;
+ try{
+  const svg=await press.preview(job);
+  if(version!==previewId)return;
+  const previous=url;
+  url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));
+  $('large').src=url;
+  if(previous)URL.revokeObjectURL(previous);
+ }catch(e){if(version===previewId){$('large').removeAttribute('src');message('Unable to load artwork. Reopen this sheet to retry.');console.error(e)}}
+}
+async function exportFile(e){
+ if(archive)return;
+ e.preventDefault();
+ if(printing)return;
+ const link=e.currentTarget,job=ticket;
+ printing=true;link.setAttribute('aria-busy','true');
+ try{
+  const [filename,file]=await press.download(job,link.id,(i,n)=>message('Preparing '+job.title+' · '+i+' / '+n));
+  const a=document.createElement('a');
+  a.download=filename;a.href=URL.createObjectURL(file);document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),60000);message();
+ }catch(e){console.error(e);message('Could not create this download. Please retry.')}
+ finally{printing=false;link.removeAttribute('aria-busy')}
+}
+for(const link of document.querySelectorAll('#downloads a'))link.addEventListener('click',exportFile);
+function setLink(){
+ if(!it)return;
+ const attrs=new URLSearchParams({design:it.id});
+ if(it.kind!=='year')attrs.set('sheet',month);
+ if(!archive&&ticket.ink!=='original')attrs.set('ink',ticket.ink);
+ if(it.flex&&$('start').value)attrs.set('week','sun');
+ if(it.group==='forms'&&$('weekend').value)attrs.set('mark',$('weekend').value.slice(1));
+ if($('size').value!==it.wall)attrs.set('size',$('size').value);
+ const hash='#'+attrs.toString();
+ try{history.replaceState(null,'',hash)}catch{}
+ $('copyLink').textContent='Copy link to this edition'
+}
+$('copyLink').onclick=async()=>{
+ try{await navigator.clipboard.writeText(location.href);$('copyLink').textContent='Copied'}
+ catch{window.prompt('Copy this link',location.href)}
+};
+for(let j=0;j<53;j++){
+ const t=j/52,angle=Math.PI*(t*1.35-.13),x=26+170*t;
+ const r=28+17*Math.sin(Math.PI*t);
+ $('coil').insertAdjacentHTML('beforeend','<ellipse cx="'+x+'" cy="50" rx="14" ry="'+r+'" transform="rotate('+(angle*180/Math.PI)+' '+x+' 50)"/>');
+}
+function star(btn,v){
+ const saved=selected.has(v.id);
+ btn.setAttribute('aria-label',(saved?'Remove ':'Save ')+v.title);
+ btn.setAttribute('aria-pressed',String(saved));
+ btn.classList.toggle('on',saved);btn.textContent=saved?'★':'☆';
+ btn.onclick=()=>{if(saved)selected.delete(v.id);else selected.add(v.id);
+ try{localStorage.setItem(storageKey,JSON.stringify([...selected]))}catch{}
+ updateStars();if(view==='saved'&&!$('detail').open)grid(true)};
+}
+function updateStars(){
+ $('saved').textContent='★ Saved '+selected.size;
+ if(it)star($('keep'),it);
+ document.querySelectorAll('article').forEach((a,i)=>star(a.querySelector('.save'),subset[i]));
+}
+function sampleButtons(id,value,change){
+ $(id).replaceChildren(...['','pen','typed'].map((key,i)=>{
+   const b=document.createElement('button');b.textContent=['Blank','Pen','Typed'][i];b.dataset.mode=key;
+   b.setAttribute('aria-pressed',key===value);b.classList.toggle('on',key===value);
+   b.onclick=()=>change(key);return b;
+ }));
+}
+function arrange(){
+ const W=$('grid').clientWidth,cols=W<345?1:W<735?2:W<1050?3:W<1610?4:W<2050?5:6;
+ const gap=innerWidth<590?12:Math.round(innerWidth*.015),width=(W-gap*(cols-1))/cols;
+ const heights=Array(cols).fill(0);
+ Array.from($('grid').children).forEach((article,i)=>{
+  const col=heights.indexOf(Math.min(...heights)),v=subset[i];
+  const ratio=v.native?v.native[0]/v.native[1]:v.landscape?1.414:1/1.414;
+  const height=Math.round(width*(.14+.86/ratio));
+  article.querySelector('.paper').style.aspectRatio=String(ratio);
+  article.style.width=width+'px';article.style.left=col*(width+gap)+'px';
+  article.style.top=heights[col]+'px';article.firstChild.style.height=height+'px';
+  heights[col]+=height+(innerWidth<590?76:88);
+ });
+ $('grid').style.height=Math.max(...heights)+'px';
+ $('ending').textContent=shown<subset.length?'Loading…':shown+' designs';
+}
+function appendBatch(minimum=20){
+ const end=Math.min(subset.length,shown+minimum);
+ const frag=document.createDocumentFragment();
+ for(;shown<end;shown++){
+  const v=subset[shown],article=document.createElement('article');
+  article.innerHTML='<button class="sheet"><span class="paper"><img loading="lazy"></span></button><div class="caption"><span class="code"></span><button class="title"></button><button class="save"></button></div><div class="tags"></div>';
+  if(v.landscape)article.classList.add('wide');
+  const im=article.querySelector('img');if(shown<10)im.loading='eager';im.src=v.id+'/'+$('colour').value+'/cover.webp';im.alt=v.title;
+  if(view==='write'&&overview){const layer=new Image();layer.alt='';layer.src=v.id+'/notes'+(v.kind==='month'?'-01':'')+'-'+overview+'.svg';im.after(layer)}
+  article.querySelector('.code').textContent=v.no;
+  article.querySelector('.title').textContent=v.title;
+  article.querySelector('.tags').textContent=(v.kind==='year'?'Annual':v.kind==='week'?'53 weeks':'12 months')+'  ·  '+v.series+(v.write?'  ·  Fillable':'');
+  article.querySelectorAll('.sheet,.title').forEach(n=>n.onclick=()=>openItem(v,true));
+  star(article.querySelector('.save'),v);frag.append(article);
+ }
+ $('grid').append(frag);arrange();
+}
+new IntersectionObserver(es=>{if(es[0].isIntersecting&&shown<subset.length)appendBatch()},{rootMargin:'1100px'}).observe($('ending'));
+new ResizeObserver(arrange).observe(document.body);
+const controls=['colour','series','origin','search','orientation','flex','paper'];
+function grid(keep=false){
+ const q=$('search').value.toLowerCase().trim();
+ $('pick-list').hidden=view!=='write'&&(view!=='saved'||!selected.size);
+ $('exportList').hidden=view!=='saved';$('sampleGroup').hidden=$('sampleInfo').hidden=view!=='write';
+ sampleButtons('sampleGroup',overview,k=>{overview=k;grid(true)});
+ subset=items.filter(v=>(view==='all'||v.kind===view||(view==='write'&&v.write)||(view==='saved'&&selected.has(v.id)))&&
+ (!$('series').value||$('series').value===v.group)&&(!$('origin').value||$('origin').value===v.origin)&&
+ (!$('flex').value||v.flex)&&($('paper').value!=='panorama'||v.id==='relay')&&
+ (!$('orientation').value||$('orientation').value===(v.landscape?'Landscape':'Portrait'))&&
+ [v.title,v.no,v.info,v.series,v.id,v.landscape?'landscape':'portrait'].join(' ').toLowerCase().includes(q));
+ document.querySelectorAll('[data-view]').forEach(n=>{n.classList.toggle('on',n.dataset.view===view);n.setAttribute('aria-pressed',n.dataset.view===view)});
+ $('total').textContent=nn(subset.length)+' / '+items.length;$('none').hidden=!!subset.length;
+ $('grid').replaceChildren();const n=shown;shown=0;appendBatch(keep?Math.max(n,20):20);updateStars();filterTitle();
+ if(!keep&&scrollY>$('grid').offsetTop)window.scrollTo(0,$('grid').offsetTop-$('options').parentElement.offsetHeight);
+}
+function filterTitle(){
+ const n=controls.filter(id=>$(id).value&&$(id).value!=='original').length;
+ $('filters').textContent='Filters'+(n?' ('+n+')':'')+($('options').hidden?' +':' −');
+}
+$('filters').onclick=()=>{$('options').hidden=!$('options').hidden;$('filters').setAttribute('aria-expanded',!$('options').hidden);filterTitle()};
+function unzoom(){$('studio').classList.remove('big');$('studio').scrollTo(0,0)}
+function openItem(v,fresh=false){
+ const prior=$('size').value;
+ it=v;if(fresh){$('ink').value=$('colour').value;month=1;$('start').value='';$('weekend').value='';mode=view==='write'?overview:''}
+ $('position').textContent=it.no+'  /  '+it.origin;
+ $('name').textContent=it.title;$('desc').textContent=it.info;
+ $('weekLabel').hidden=!v.flex;$('weekendLabel').hidden=v.group!=='forms';
+ $('monthly').hidden=v.kind!=='month';$('weekNav').hidden=v.kind!=='week';if(v.kind==='month'&&month>12)month=1;$('examples').hidden=!v.write;
+ $('size').replaceChildren();
+ if(v.native)$('size').add(new Option('Native / '+v.native.join(' × ')+' mm','native'));
+ for(const [key,dims] of Object.entries(papers)){
+   if(key==='panorama'&&v.id!=='relay')continue;
+   $('size').add(new Option(paperName(key)+'   /   '+(v.landscape?[...dims].reverse():dims).join(' × ')+' mm',key));
+ }
+ $('size').value=(!fresh&&$('paper').value?prior:$('paper').value)||v.wall;
+ star($('keep'),v);unzoom();update();
+ if(!$('detail').open)$('detail').showModal();$('detail').scrollTo(0,0)
+}
+function update(){
+ const s=$('size').value,roll=s==='panorama',set=it.kind!=='year',week=it.kind==='week';
+ const start=it.flex?$('start').value:'',key=set?'-'+nn(month):roll?'-panorama':'';
+ const ink=$('ink').value+start+(it.group==='forms'?$('weekend').value:'');
+ const base=it.id+'/'+ink+'/'+(it.slug||it.id)+'-2027-'+ink;
+ const svg=base+key+'.svg',stock=roll?s:it.wall;
+ const dims=s==='native'?it.native:it.landscape?[...papers[s]].reverse():papers[s];
+ $('art').style.setProperty('--ratio',dims[0]/dims[1]);
+ $('art').style.backgroundColor='white';
+ if(week)$('weekPage').value=month;
+ const pageName=week?$('weekPage').selectedOptions[0].text:months[month-1];
+ if(archive)$('large').src=svg;
+ else{
+  ticket={slug:it.id,title:it.title,dims,size:s,set,roll,page:month,extra:start+(it.group==='forms'?$('weekend').value:''),ink:inkPanel()};
+  if(!printing)message();
+  renderSheet(ticket);
+ }
+ setLink();$('large').alt=it.title+(set?' / '+pageName:'')+' 2027';
+ $('layer').hidden=!it.write||!mode;
+ if(!$('layer').hidden)$('layer').src=it.id+'/notes'+start+key+'-'+mode+'.svg';
+ sampleButtons('sample',mode,k=>{mode=k;update()});
+ $('months').replaceChildren(...months.map((m,i)=>{
+   const b=document.createElement('button');b.textContent=m.slice(0,3);b.classList.toggle('on',month===i+1);
+   b.setAttribute('aria-pressed',month===i+1);b.onclick=()=>{month=i+1;update()};return b}));
+ $('pdf').href=base+'-'+s+'.pdf';$('pdf').textContent=paperName(s)+' PDF  ·  '+(week?'53 pages':set?'12 pages':'1 sheet')+' ↓';
+ $('digital').hidden=!it.write;
+ if(it.write){$('digital').href=base+'-'+stock+'-fillable.pdf';$('digital').textContent='Fillable PDF  ·  '+paperName(stock)+' ↓'}
+ $('single').href=svg;$('single').textContent=(set?pageName+' ':'')+'SVG ↓';
+ $('pack').hidden=!set;$('pack').textContent=week?'All 53 SVGs ↓':'All twelve SVGs ↓';$('pack').href=base+'-svg.zip';
+ $('press').hidden=roll||archive;$('press').href=base+'-'+it.wall+'-bleed.pdf';$('press').textContent=paperName(it.wall)+' PDF  ·  3 mm bleed ↓';
+ if(!archive){
+  for(const node of document.querySelectorAll('#downloads a'))node.href='#download-'+node.id;
+  $('digital').textContent='Fillable PDF  ·  '+paperName(s)+' ↓';
+  $('single').textContent=(set?pageName+' · ':'')+paperName(s)+' SVG ↓';
+  $('press').textContent=paperName(s)+' PDF  ·  3 mm bleed ↓';
+ }
+ $('sizes').textContent=(!set&&s!=='native'&&Math.min(...dims)<594?'Fine print. '+(it.write?'Use A1 or larger for handwriting. ':'Check at actual size. '):set&&s!=='native'&&Math.min(...dims)<297?'Small format. Check at actual size. ':'')+
+ (roll?'Reflowed to four weeks across. ':'')+'Vector artwork. No fonts needed.';
+}
+function turn(delta){openItem(subset[(subset.indexOf(it)+delta+subset.length)%subset.length])}
+$('prev').onclick=()=>turn(-1);$('next').onclick=()=>turn(1);
+$('close').onclick=()=>$('detail').close();$('detail').onclose=()=>{
+ try{history.replaceState(null,'',location.pathname+location.search)}catch{}
+ if(view==='saved')grid(true)
+};
+$('detail').onkeydown=e=>{if(['SELECT','INPUT'].includes(e.target.tagName))return;if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();turn(e.key==='ArrowRight'?1:-1)}};
+$('studio').onclick=e=>{
+ const frame=$('studio'),im=$('large'),r=im.getBoundingClientRect();
+ const x=e.detail?(e.clientX-r.left)/r.width:.5,y=e.detail?(e.clientY-r.top)/r.height:.5;
+ if(frame.classList.contains('big'))return unzoom();
+ frame.classList.add('big');frame.scrollTo(im.offsetWidth*x-frame.clientWidth/2,im.offsetHeight*y-frame.clientHeight/2)
+};
+$('studio').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('studio').click()}};
+for(const id of ['ink','size','start','weekend'])$(id).onchange=update;
+for(const id of controls)$(id).oninput=()=>grid();
+document.querySelectorAll('[data-view]').forEach(n=>n.onclick=()=>{view=n.dataset.view;grid()});
+$('reset').onclick=()=>{for(const id of controls)$(id).value=id==='colour'?'original':'';grid()};
+$('clear').onclick=()=>{view='all';$('reset').click()};
+$('top').onclick=()=>window.scrollTo(0,0);
+$('exportList').onclick=()=>{
+ const link=document.createElement('a');
+ link.href=URL.createObjectURL(new Blob([items.filter(v=>selected.has(v.id)).map(v=>v.no+'  '+v.title+'  /  '+v.id).join('\n')],{type:'text/plain'}));
+ link.download='wall-2027-shortlist.txt';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),4000)
+};
+grid();
+function restore(){
+ const params=new URLSearchParams(location.hash.slice(1));
+ const target=items.find(v=>v.id===params.get('design'));
+ if(!target)return;
+ openItem(target,true);
+ const page=Number(params.get('sheet'));
+ if(Number.isInteger(page)&&page>=1&&page<=(it.kind==='week'?53:12))month=page;
+ const ink=params.get('ink')||'';
+ if(!archive&&/^#[a-f0-9]{6}$/i.test(ink)){$('custom').value=ink;$('hex').value=ink.toUpperCase();$('ink').value='mono'}
+ else if(!archive&&['iris','original','carbon'].includes(ink))$('ink').value=ink;
+ if(it.flex&&params.get('week')==='sun')$('start').value='-sun';
+ if(it.group==='forms'&&['dot','tint'].includes(params.get('mark')))$('weekend').value='-'+params.get('mark');
+ if(Array.from($('size').options).some(o=>o.value===params.get('size')))$('size').value=params.get('size');
+ update()
+}
+restore();
+</script>
+</body></html>
