@@ -272,7 +272,7 @@ function filterTitle(){
  $('filters').textContent='Filters'+(n?' ('+n+')':'')+($('options').hidden?' +':' −');
 }
 $('filters').onclick=()=>{$('options').hidden=!$('options').hidden;$('filters').setAttribute('aria-expanded',!$('options').hidden);filterTitle()};
-function unzoom(){$('studio').classList.remove('big');$('studio').scrollTo(0,0)}
+
 function openItem(v,fresh=false){
  const prior=$('size').value;
  it=v;if(fresh){$('ink').value=$('colour').value;month=1;$('start').value='';$('weekend').value='';mode=view==='write'?overview:''}
@@ -296,7 +296,7 @@ function openItem(v,fresh=false){
  $('size').value=(!fresh&&$('paper').value?prior:$('paper').value)||v.wall;
  if(!$('size').value)$('size').value=v.wall;
  photoDesk.open(v);relatedShelf(v);
- star($('keep'),v);unzoom();update();
+ star($('keep'),v);sheetView.open(v);update();
  if(!$('detail').open)$('detail').showModal();$('detail').scrollTo(0,0)
 }
 function update(){
@@ -306,7 +306,7 @@ function update(){
  const base=it.id+'/'+ink+'/'+(it.slug||it.id)+'-2027-'+ink;
  const svg=base+key+'.svg',stock=roll?s:it.wall;
  const dims=s==='native'?it.native:it.landscape?[...papers[s]].reverse():papers[s];
- $('art').style.setProperty('--ratio',dims[0]/dims[1]);
+ sheetView.layout(dims);
  $('art').style.backgroundColor='white';
  if(week)$('weekPage').value=month;
  const pageName=week?$('weekPage').selectedOptions[0].text:months[month-1];
@@ -350,15 +350,8 @@ function turn(delta){
 }
 $('prev').onclick=()=>turn(-1);$('next').onclick=()=>turn(1);
 $('close').onclick=()=>$('detail').close()
-$('detail').onclose=()=>closeDesign()
+$('detail').onclose=()=>{sheetView.close();closeDesign()}
 $('detail').onkeydown=e=>{if(['SELECT','INPUT'].includes(e.target.tagName))return;if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();turn(e.key==='ArrowRight'?1:-1)}};
-$('studio').onclick=e=>{
- const frame=$('studio'),im=$('large'),r=im.getBoundingClientRect();
- const x=e.detail?(e.clientX-r.left)/r.width:.5,y=e.detail?(e.clientY-r.top)/r.height:.5;
- if(frame.classList.contains('big'))return unzoom();
- frame.classList.add('big');frame.scrollTo(im.offsetWidth*x-frame.clientWidth/2,im.offsetHeight*y-frame.clientHeight/2)
-};
-$('studio').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('studio').click()}};
 for(const id of ['ink','size','start','weekend'])$(id).onchange=update;
 for(const id of controls)$(id).oninput=()=>{if(view==='pick')view='all';grid()};
 document.querySelectorAll('[data-view]').forEach(n=>n.onclick=()=>{view=n.dataset.view;grid()});

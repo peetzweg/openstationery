@@ -63,7 +63,7 @@ function transform(t) {
   return commands.join('\n')
 }
 
-function artwork(svg,w,h,pad) {
+function artwork(svg,w,h,pad,photo) {
   const doc=new DOMParser().parseFromString(svg,'image/svg+xml')
   if(doc.querySelector('parsererror'))throw Error('Invalid SVG')
   const root=doc.documentElement,clip=root.querySelector('clipPath rect')
@@ -78,7 +78,10 @@ function artwork(svg,w,h,pad) {
     if(n.localName==='g'){
       out.push('q',transform(n.getAttribute('transform')||''))
       if(fill)out.push(color(fill))
-      for(const child of n.children)draw(child)
+      const index=n.getAttribute('data-window')
+      const resource=index===null?null:photo(index,width,height)
+      if(resource)out.push(resource+' Do')
+      else for(const child of n.children)draw(child)
       out.push('Q')
     }else if(n.localName==='use'){
       const d=defs.get(n.getAttribute('xlink:href'))
@@ -102,14 +105,32 @@ export class PrintDocument {
   objects=[null,null,null]
   pages=[]
   fields=[]
+  photoForms=new Map()
   add(...chunks){
     this.objects.push(chunks)
     return (this.objects.length-1)+' 0 R'
   }
-  sheet(svg,dims,bleed,fields) {
+  sheet(svg,dims,bleed,fields,photos) {
     const pad=bleed*72/25.4
     const [w,h]=dims.map(mm=>mm*72/25.4+2*pad)
-    const stream=artwork(svg,w,h,pad)
+    // A repeated plate inherits the ink and transform of each frame. Cache
+    // by the immutable path array, never by a filename or the original pixels.
+    const resources=[]
+    const stream=artwork(svg,w,h,pad,(index,width,height)=>{
+      const rows=photos?.[index]
+      if(!rows)return null
+      if(!this.photoForms.has(rows)){
+        const marks=rows.map(d=>path(d)+' f').join('\n')
+        const bytes=zlibSync(strToU8(marks),{level:5})
+        const form=this.add('<< /Type /XObject /Subtype /Form /BBox [0 0 '+nums([width,height])+'] /Resources << >> /Length '+
+          bytes.length+' /Filter /FlateDecode >>\nstream\n',bytes,'\nendstream')
+        this.photoForms.set(rows,form)
+      }
+      const name='/Plate'+index
+      resources.push(name+' '+this.photoForms.get(rows))
+      return name
+    })
+    const resourceDict=resources.length?'/XObject << '+resources.join(' ')+' >>':''
     const content=this.add('<< /Length '+stream.length+' /Filter /FlateDecode >>\nstream\n',stream,'\nendstream')
     const ref=this.add()
     this.pages.push(ref)
@@ -128,7 +149,7 @@ export class PrintDocument {
       }
     }
     const media='[0 0 '+nums([w,h])+']'
-    this.objects[parseInt(ref,10)]=['<< /Type /Page /Parent 2 0 R /Resources << >> /MediaBox '+media+
+    this.objects[parseInt(ref,10)]=['<< /Type /Page /Parent 2 0 R /Resources << '+resourceDict+' >> /MediaBox '+media+
       ' /TrimBox ['+nums([pad,pad,w-pad,h-pad])+'] /BleedBox '+media+' /Contents '+content+
       (widgets.length?' /Annots ['+widgets.join(' ')+']':'')+' >>']
   }

@@ -75,6 +75,8 @@ function id(job,page){
 function finished(plate,job){
   const svg=recolor(plate,job.ink)
   if(!job.photos?.some(Boolean))return svg
+  job.paperColor=svg.match(/<\/defs><rect [^>]+? fill="(#[0-9a-f]{6})"/i)?.[1]
+  job.photoColor=svg.match(/<g data-window="0" fill="(#[0-9a-f]{6})"/i)?.[1]
   return svg.replace(/<g data-window="(\d+)" fill="(#[0-9a-f]{6})">[\s\S]*?<\/g>/gi,(original,id,color)=>{
     const rows=job.photos[id]
     return rows ? rows.map(d=>'<path d="'+d+'" fill="'+color+'"/>').join('') : original
@@ -94,13 +96,13 @@ async function download(job,kind,progress=()=>{}){
     progress(i,count)
     await new Promise(resolve=>setTimeout(resolve,0))
     const plate=await load(id(job,n))
-    const text=finished(plate,job)
     if(svg||pack){
+      const text=finished(plate,job)
       const file=name+(job.set?'-'+String(n).padStart(2,'0'):'')+'.svg'
       const data=strToU8(paper(text,job.dims))
       if(svg)return [file,new Blob([data],{type:'image/svg+xml'})]
       pages[file]=data
-    }else doc.sheet(text,job.dims,kind==='press'?3:0,kind==='digital'?plate.fields:null)
+    }else doc.sheet(recolor(plate,job.ink),job.dims,kind==='press'?3:0,kind==='digital'?plate.fields:null,job.photos)
   }
   if(pack)return [name+'-svg.zip',new Blob([zipSync(pages,{level:5})],{type:'application/zip'})]
   return [name+(kind==='press'?'-bleed':kind==='digital'?'-fillable':'')+'.pdf',doc.save()]

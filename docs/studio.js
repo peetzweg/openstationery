@@ -119,7 +119,7 @@ $('dismiss').onclick=()=>{
 }
 function afterDownload(design,size,page,ink,start,mark,format){
   try{if(localStorage.getItem('hide-kofi')!=='yes')$('thanks').hidden=false}catch{}
-  if(!$('share').checked)return
+  if(design.frames||!$('share').checked)return
   window.printRoom.record({
     design:design.id,size,ink,week:design.flex&&start?'sun':'mon',
     mark:design.group==='forms'?mark.slice(1)||'hatch':'',format,

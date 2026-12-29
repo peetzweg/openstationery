@@ -72,6 +72,8 @@ try{
     const pdf=(await save('pdf')).toString('latin1')
     assert.equal(pdf.match(/\/Type \/Page /g)?.length,count===3?12:1)
     assert(!pdf.includes('/Image'))
+    assert.equal(pdf.match(/\/Subtype \/Form /g)?.length,count)
+    assert.equal(pdf.match(/\/Plate\d \d+ 0 R/g)?.length,count*(count===3?12:1))
     await tap('#keep')
     const settings=await p.evaluate(()=>JSON.parse(localStorage.getItem(editionsKey))[it.id])
     assert(settings.includes('crop=dots%2C50%2C50%2C140')&&settings.length<250)

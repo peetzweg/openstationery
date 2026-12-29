@@ -5,13 +5,21 @@
 A collection of 58 annual calendars and 60 monthly sets. Choose a paper size, pick an ink, or enter your own hex color. The browser generates the PDF or SVG on your device.
 
 - **Picks** opens the reviewed selection. All shows the entire catalogue. Filter by style, author or series.
-- **Photos** turns your images into vector dots, tiles or lines on this device. Try [Silverprint](https://openstationery.pages.dev/calendars/silverprint/) or [Contact strip](https://openstationery.pages.dev/calendars/contact-strip/).
+- **Photos** turns your images into one of ten vector print treatments on this device. Try [Silverprint](https://openstationery.pages.dev/calendars/silverprint/) or [Contact strip](https://openstationery.pages.dev/calendars/contact-strip/).
 - **Terminal** uses IBM Plex Mono, character shading and weekend strips. Start with [Linefeed](https://openstationery.pages.dev/calendars/linefeed/).
 - **Write-in** shows 31 planners with handwriting and typed examples. Download the blank editable PDF to enter your own dates.
 - **[A5 notebooks](https://openstationery.pages.dev/#notebooks)** includes Longhand, Sidenote and Rest days. Each month has a separate notes field. Choose a month and paper size to see the smallest day box and the notes area in millimetres.
 - **Off duty** explores wide weekends, month flags, folded weekly rows and playful display lettering.
 - **Single ink** includes eight presets with [A4](docs/inks-a4.pdf) and [Letter](docs/inks-letter.pdf) print proofs.
 - **Archive** includes an additional 118 earlier Typst templates and studies at their native sizes and on standard paper.
+
+## Position and print photos
+
+Drag the photograph directly on the sheet. Use the wheel, pinch with two fingers or adjust Photo zoom. At 100% one edge already fits the frame. Zoom in to move in both directions. **Close-up** enlarges the selected frame for fine positioning. **Sheet** lets you pan and zoom the calendar without changing the crop. Double-tap to magnify and use Fit to reset. The preview also supports +, −, 0 and the arrow keys.
+
+Use **Compare all 10 filters** to see your own crop in the selected ink. Try engraving for a portrait, crosshatch for architectural lines or error diffusion for gradients. Use coarse detail on small sheets and check fine marks on a physical proof. The filter, detail and negative settings apply to all frames. Each frame has its own rotation, density and crop.
+
+The browser decodes photos in memory and generates opaque vector paths. Exported files contain the visible print, with no embedded source photo, filename or camera metadata. Photo templates never report to the live feed. The site still fetches static calendar artwork as you browse and export. Use a local copy of the site for fully offline access.
 
 ## Explore
 
@@ -21,7 +29,7 @@ Star an open design to keep the current sheet, paper, ink, week and photo adjust
 
 The [Print room](https://openstationery.pages.dev/#live) shows the latest 16 shared downloads, the all-time design ranking and the ten most popular configurations. Select a row to reopen a design. The gallery bar also shows recent prints on wide screens after your first visit to the Print room.
 
-The public setting next to the download buttons starts checked on the published sites. Uncheck it to keep your selections private. The choice persists locally. Global Privacy Control and Do Not Track turn sharing off. An event records only the design, ink, paper, week start, weekend treatment, file type and individual sheet when relevant. The Worker timestamps shared downloads. Favourites, form contents and files stay on the device. Counts measure initiated downloads and may include repeats.
+For other templates, the public setting next to the download buttons starts checked on the published sites. Uncheck it to keep your selections private. The choice persists locally. Global Privacy Control and Do Not Track turn sharing off. An event records only the design, ink, paper, week start, weekend treatment, file type and individual sheet when relevant. The Worker timestamps shared downloads. Favourites, form contents and files stay on the device. Counts measure initiated downloads and may include repeats.
 
 [Collection film](docs/stationery-2027.mp4) · [Social cover](docs/stationery-2027.png) · [Support the project on Ko-fi](https://ko-fi.com/peetzweg)
 

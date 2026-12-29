@@ -48,23 +48,46 @@
 </dialog>
 <footer><a href="https://github.com/peetzweg/openstationery/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contribute a template ↗</a>　<a href="stationery-2027.mp4" id="playFilm">Collection film ↗</a>　 <span id="ending" class="mono"></span><button id="top">Back to top ↑</button>　 <a href="fonts.txt">Type credits</a>　 <a href="credits.txt">Software credits</a></footer>
 <dialog id="detail" aria-labelledby="name">
-<div id="easel"><div id="studio" role="button" aria-label="Toggle magnification" tabindex="0"><div id="art"><img id="large" alt=""><img id="layer" hidden alt=""></div></div>
+<div id="easel">
+<section id="workbench" aria-label="Print preview">
+<div id="studio" role="region" aria-label="Interactive sheet" aria-describedby="gestureHelp" tabindex="0">
+<div id="fitFrame"><div id="art"><img id="large" draggable="false" alt=""><img id="layer" hidden draggable="false" alt=""><div id="guides"></div></div></div>
+</div>
+<div id="tools">
+<div id="targets" role="group" aria-label="Move and zoom" hidden><button id="sheetMode" aria-pressed="true">Sheet</button><button id="photoMode" aria-pressed="false">Photo</button></div>
+<div class="magnify"><button id="smaller" aria-label="Zoom out">−</button><output id="zoomLevel" aria-label="Zoom level">100%</output><button id="larger" aria-label="Zoom in">+</button></div>
+<button id="fit" title="Reset sheet view">Fit</button>
+<button id="expand" aria-label="Expand preview" aria-pressed="false" title="Expand preview"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 7V1H7 M11 1H17V7 M17 11V17H11 M7 17H1V11"/></svg></button>
+</div>
+</section>
 <section id="shelf"><div class="row"><small>More like this</small><button id="backDesign" hidden>← Back</button></div><div id="relations"></div></section>
 </div>
 <aside>
 <div class="row"><button id="prev" class="navkey" aria-label="Previous design">←</button><span class="mono" id="position"></span><button id="next" class="navkey" aria-label="Next design">→</button><button id="close">Close ×</button></div>
 <div><div class="row"><h2 id="name" tabindex="-1" autofocus></h2><button class="save" id="keep"></button></div><p id="desc"></p><div id="byline" class="help"></div></div>
 <div class="block" id="photoDesk" hidden>
-<div class="row"><small>Your photos</small><button id="choose">Add photo</button></div>
+<div class="row"><small>Your photos</small><button id="focusCrop" aria-pressed="false" hidden>Close-up</button><button id="choose">Add photo</button></div>
 <div class="modes" id="frames"></div>
 <input id="pickPhoto" type="file" accept="image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif" hidden>
 <div id="adjust" hidden>
-<label>Print filter · all frames<select id="screen"><option value="dots">Pointillism</option><option value="lines">Scan lines</option><option value="tiles">Mosaic</option></select></label>
-<div class="crop"><canvas id="crop" role="img" aria-label="Crop and density preview in black ink"></canvas><div class="sliders"><label>Zoom<input id="scalePhoto" type="range" min="100" max="350"></label><label>Ink density<input id="tone" type="range" min="35" max="180"></label>
-<label>Horizontal<input id="offsetX" type="range"></label><label>Vertical<input id="offsetY" type="range"></label></div></div>
-<button id="removePhoto">Remove this photo</button></div>
+<p class="help">Drag the photo on the sheet. Pinch or scroll to zoom in and move in both directions. Select Sheet to inspect the print.</p>
+<div class="sliders">
+<label>Photo zoom <output id="scaleLabel"></output><input id="scalePhoto" type="range" min="100" max="600" step="1"></label>
+<label>Ink density <output id="toneLabel"></output><input id="tone" type="range" min="35" max="180"></label>
+</div>
+<div class="row photoActions"><button id="rotatePhoto">↻ Rotate</button><button id="swapPhoto">Swap next</button><button id="resetPhoto">Reset crop</button></div>
+<button id="comparePrints" aria-haspopup="dialog">Compare all 10 filters ↗</button>
+<div class="printOptions">
+<label>Print filter · all frames<select id="screen">
+<option value="dots">Pointillism</option><option value="lines">Scan lines</option><option value="tiles">Mosaic</option>
+<option value="etch">Engraving</option><option value="hatch">Crosshatch</option><option value="stipple">Mezzotint</option>
+<option value="diffuse">Error diffusion</option><option value="diamond">Newsprint</option><option value="stencil">Stencil</option><option value="ascii">ASCII</option>
+</select></label>
+<label>Detail<select id="detailLevel"><option value="coarse">Coarse</option><option value="normal" selected>Medium</option><option value="fine">Fine</option></select></label></div>
+<div class="row photoActions"><label><input id="negative" type="checkbox"> Negative</label><button id="removePhoto">Remove photo</button></div>
+</div>
 <p role="status" id="photoStatus"></p>
-<p class="help">Photos stay in this tab. Files include the printed marks. Shared links open the original design.</p></div>
+<p class="help">Processed in this tab. Photos are never uploaded. Photo downloads stay out of the live feed. Saved settings exclude the images.</p></div>
 <div class="block" id="examples"><small>Writing preview</small><div class="modes" id="sample"></div><p class="help">Sample notes stay out of your downloads.</p></div>
 <div class="block" id="monthly"><small>Sheet</small><div id="months"></div></div>
 <div id="weekNav" hidden><label>Week<select id="weekPage"></select></label></div>
@@ -78,9 +101,13 @@
 <div class="block"><label>Paper<select id="size"></select></label><p id="sizes"></p></div>
 <div><label id="shareChoice" class="help" hidden><input type="checkbox" id="share">Show my download settings in the public live feed</label>
 <p role="status" id="pressMessage" class="help" hidden></p><div id="downloads"><a id="pdf" download></a><a id="digital" download></a><a id="single" download></a><a id="pack" download>All twelve SVGs ↓</a><a id="press" download></a></div><div id="thanks" hidden><div>Enjoy your calendar. <a target="_blank" rel="noopener noreferrer" href="https://ko-fi.com/peetzweg">Support the project on Ko-fi ↗</a></div><button id="dismiss" aria-label="Dismiss support hint">×</button></div><div id="editionLinks"><button id="resave" hidden>Update saved settings</button><button id="copyLink">Copy link to this edition</button></div></div>
-<p class="help">Click the sheet to zoom. Use ← → to change designs. <span id="formatHelp">PDF and SVG fit your selected paper. For color, proof the ink on your stock.</span> Print at actual size.</p>
+<p class="help"><span id="gestureHelp">Drag to pan. Pinch, scroll or double-tap to zoom. Use + and − or the arrow keys in the preview. Press 0 to reset.</span> <span id="formatHelp">PDF and SVG fit your selected paper. For color, proof the ink on your stock.</span> Print at actual size.</p>
 </aside>
 </dialog>
+<dialog id="printProof" aria-labelledby="proofHeading">
+<div class="row"><h2 id="proofHeading">Compare filters</h2><button id="endProof" autofocus>Close ×</button></div>
+<p class="help">Choose a print treatment for all frames. Your photos stay in this tab.</p>
+<div id="proofs"></div></dialog>
 <dialog id="film" aria-label="2027 collection film"><button id="stopFilm">Close ×</button>
 <video id="reel" muted playsinline controls loop preload="none" poster="stationery-2027.png" src="stationery-2027.mp4" aria-label="A silent twelve-second loop of calendars from the collection"></video></dialog>
 <dialog id="room" aria-labelledby="roomHeading">
@@ -99,8 +126,9 @@
 <script>
 const {items,inkList,papers,series,months,archive,hasArchive}=/*CATALOG*/;
 </script>
-<script src="photos.js"></script>
+<script src="screens.js"></script><script src="photos.js"></script>
 <script src="viewer.js"></script>
+<script src="preview.js"></script>
 <script src="studio.js"></script>
 <script src="activity.js"></script>
 <script>

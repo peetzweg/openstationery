@@ -27,6 +27,7 @@ test: edition27/browser/node_modules/.ready
 	node edition27/browser/related.test.mjs
 	node edition27/browser/community.test.mjs
 	node edition27/browser/photo.test.mjs
+	node edition27/browser/preview.test.mjs
 	node edition27/browser/notebook.test.mjs
 	node edition27/browser/metadata.test.mjs
 

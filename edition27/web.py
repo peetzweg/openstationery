@@ -129,7 +129,7 @@ def web(site):
     if previous.exists():
         write_pages(site,json.loads(previous.read_text()),GROUPS,True)
         generate(site)
-    for name in ['viewer.js','photos.js','related.js','activity.js','studio.js']:
+    for name in ['viewer.js','preview.js','screens.js','photos.js','related.js','activity.js','studio.js']:
         shutil.copyfile(HERE/'browser'/name,site/name)
     (site/'studio.css').write_text(stylesheet())
     urls = [HOST]+([HOST+'archive'] if previous.exists() else [])+[HOST+'calendars/'+v['id']+'/' for v in items]

@@ -47,9 +47,9 @@ article{position:absolute;top:0;left:0;min-width:0}
 dialog{border:none;margin:0;width:100%;height:100%;max-width:none;max-height:none;padding:0;overflow:auto;color:inherit;background:var(--stock)}
 dialog[open]{display:grid;grid-template-columns:minmax(0,1fr) 352px}
 body:has(dialog[open]){overflow:hidden}
-#studio{background:#e5e5e2;align-self:start;position:sticky;top:0;height:100dvh;overflow:auto;display:grid;place-items:center;cursor:zoom-in}
-#art{position:relative;width:min(92%,calc(92dvh * var(--ratio)));aspect-ratio:var(--ratio);background:white;box-shadow:0 3px 17px #0002}
-#studio.big{display:block;cursor:zoom-out}#studio.big #art{width:max(175%,1670px)}
+#studio{background:#e5e5e2;position:relative;overflow:clip;display:grid;place-items:center;touch-action:none;user-select:none;-webkit-user-select:none;container-type:size}
+#art{position:absolute;inset:50% auto auto 50%;background:white;box-shadow:0 3px 17px #0002}
+
 aside{padding:21px 24px;display:flex;flex-direction:column;gap:16px}
 #desc{font-size:14px;line-height:1.45;margin-top:9px;color:#4e4e49;letter-spacing:-.015em}
 .block{border-top:1px solid var(--line);padding-top:10px}#switch{gap:7px}
@@ -71,7 +71,7 @@ aside{padding:21px 24px;display:flex;flex-direction:column;gap:16px}
  .side{grid-column:span 2;display:flex;gap:13px;align-items:center}.side .sub,.side>a{margin:0}
  #coil{width:16vw}.head{display:contents}header h2{font-size:4.7vw}
  .sticky{position:static}nav{gap:12px}nav [data-view].on:after{display:none}
- dialog[open]{display:block}#studio{height:48dvh;position:relative}#art{width:min(92%,calc(44dvh * var(--ratio)))}
+ dialog[open]{display:block}
  aside{max-width:600px;margin:auto}.title{font-size:14px}.caption{gap:6px}.tags{font-size:11px}
  .code{display:none}#pick-list{flex-wrap:wrap;gap:9px}#options{display:grid;grid-template-columns:1fr 1fr}
 }
@@ -113,8 +113,7 @@ aside{padding:21px 24px;display:flex;flex-direction:column;gap:16px}
 #shortlist{display:flex;align-items:center;gap:15px;flex-wrap:wrap}
 #shortlist button{color:var(--blue)}
 #easel{align-self:start;position:sticky;top:0;min-width:0;--related:clamp(132px,19dvh,186px)}
-#studio{position:relative;height:calc(100dvh - var(--related))}
-#art{width:min(92%,calc((92dvh - var(--related)) * var(--ratio)))}
+
 #shelf{padding:0 20px;width:100%;height:var(--related);background:#f1f1ef}
 #shelf .row{height:34px}
 #backDesign{font-size:13px;color:var(--blue)}
@@ -162,7 +161,7 @@ h3{margin:0;font:normal 23px/56px Inter;letter-spacing:-.045em}
 #reel{width:min(94vw,calc((100dvh - 110px)*1.90476))}
 @media(max-width:850px){
  #easel{position:relative;--related:126px}
- #studio{height:44dvh}#art{width:min(92%,calc(40dvh * var(--ratio)))}
+
  #shelf{padding:0 16px}
  #relations{display:flex;overflow:auto;gap:12px;scrollbar-width:none}
  #relations a{min-width:100px;max-width:118px;flex:1}
@@ -210,8 +209,7 @@ h3{margin:0;font:normal 23px/56px Inter;letter-spacing:-.045em}
   #options label{min-width:0}
   #easel{--related:127px}
   #shelf .row button{min-height:32px}
-  #studio{height:39dvh}
-  #art{width:min(92%,calc(35dvh * var(--ratio)))}
+
   #downloads a{padding:13px 10px}
   #shareChoice{min-height:40px}
 }
@@ -226,11 +224,6 @@ h3{margin:0;font:normal 23px/56px Inter;letter-spacing:-.045em}
   header{padding:16px 0}
 }
 @media(max-width:370px){nav{font-size:11.5px;gap:0 3px}}
-.crop{display:grid;grid-template-columns:30% 1fr;gap:14px;align-items:center;margin-top:8px}
-.crop canvas{display:block;width:100%;background:#fff;box-shadow:0 1px 5px #0002}
-.crop .sliders{margin-top:0;gap:7px}
-.crop label{font-size:10px;letter-spacing:0}
-@media(max-width:370px){.crop{gap:9px}.crop label{font-size:9px}}
 @media(max-width:670px){
  nav{grid-template-columns:repeat(6,minmax(0,1fr))}
  #activity[hidden]~button{grid-column:span 3}
@@ -246,3 +239,82 @@ h3{margin:0;font:normal 23px/56px Inter;letter-spacing:-.045em}
 #editionLinks{flex-wrap:wrap}
 #spelling{margin:36px var(--pad);max-width:60ch;line-height:1.55}
 #spelling h2{font-size:20px;margin-bottom:8px}
+
+/* The sheet and its photo coordinates share one aspect-correct viewport. */
+#workbench{--tools:48px;background:#e5e5e2}
+#studio{height:max(150px,calc(100dvh - var(--related) - var(--tools)));cursor:zoom-in;overscroll-behavior:contain}
+#studio:focus-visible{outline-offset:-3px}
+#studio.movable,.frame.filled{cursor:grab}
+#studio.dragging,#studio.dragging *{cursor:grabbing}
+#fitFrame{position:relative;aspect-ratio:var(--ratio);width:min(94cqw,calc(94cqh * var(--ratio)))}
+#art img{pointer-events:none}
+#guides{position:absolute;inset:0;pointer-events:none}
+.frame{position:absolute;cursor:copy;pointer-events:auto}
+.frame.active{outline:2px solid var(--blue);outline-offset:2px;box-shadow:0 0 0 2px white}
+.frame canvas{display:block;width:100%;height:100%;pointer-events:none}
+#tools,#targets,.magnify{display:flex;align-items:center}
+#tools{height:var(--tools);justify-content:center;gap:14px;border-bottom:1px solid var(--line);font-size:13px;background:#f1f1ef}
+#tools button,#zoomLevel{display:grid;place-items:center;min-height:44px;min-width:44px}
+#tools button:disabled{color:#929290;cursor:default}
+#tools button:focus-visible{outline-offset:-2px}
+.magnify button{font-size:22px}
+#zoomLevel{font:12px Plex;width:50px}
+#targets button{padding:0 9px;position:relative}
+#targets [aria-pressed=true]{color:var(--blue)}
+#targets [aria-pressed=true]:after{content:'';position:absolute;inset:auto 8px 3px;border-bottom:2px solid}
+#tools #expand{font-size:13px}
+#expand[aria-pressed=true] svg{display:none}
+#expand[aria-pressed=true]:after{content:'Done';color:var(--blue)}
+#frames button[aria-pressed=true]{color:white}
+#photoDesk .sliders output{float:right;color:var(--blue);font:11px Plex}
+#photoDesk .sliders input{height:32px}
+.photoActions button,.photoActions label{min-height:44px;display:flex;align-items:center;font-size:13px;gap:6px}
+.photoActions label{font:inherit;text-transform:none;letter-spacing:inherit;cursor:pointer}
+#negative{accent-color:var(--blue);width:16px;height:16px}
+.printOptions{display:grid;grid-template-columns:1.55fr 1fr;gap:12px;border-top:1px solid var(--line);padding-top:12px}
+.printOptions select{width:100%;min-height:40px}
+#detail:has(#photoDesk:not([hidden])) #shareChoice{display:none}
+@media(max-width:850px){
+  #detail[open]{display:flex;flex-direction:column}
+  #detail aside{width:100%;margin:0 auto}
+  #easel{display:contents}
+  #workbench{position:sticky;top:0;z-index:3;--tools:46px}
+  #studio{height:clamp(125px,39dvh,460px)}
+  #shelf{order:2;height:auto;padding-bottom:18px}
+  #detail :is(aside,#shelf) *{scroll-margin-top:calc(39dvh + 58px)}
+  #tools{gap:4px}
+  .printOptions select{font-size:16px}
+}
+@media(max-width:380px){
+  #tools{gap:0;font-size:12px}
+  #targets button{padding:0 4px}
+  #zoomLevel{width:44px}
+}
+@media(max-height:520px) and (max-width:850px){
+  #workbench{position:relative}
+  #studio{height:60dvh}
+}
+#detail.expanded[open]{display:block;overflow:hidden}
+#detail.expanded :is(aside,#shelf){display:none}
+#detail.expanded #studio{height:calc(100dvh - var(--tools))}
+#focusCrop{color:var(--blue);font-size:13px;min-height:44px}
+#comparePrints{display:block;width:100%;border-block:1px solid var(--line);min-height:44px;text-align:left;color:var(--blue)}
+.printOptions{border:0}
+#printProof[open]{display:block;padding:24px;max-width:min(100%,1020px);max-height:92dvh;height:fit-content;margin:auto}
+#printProof::backdrop{background:#12131399}
+#proofs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:20px}
+#proofs button{font:12px Plex;padding:5px 5px 10px}
+#proofs [aria-pressed=true]{color:white;background:var(--blue)}
+#proofs canvas{width:100%;display:block;background:#e5e5e2;margin-bottom:10px}
+#endProof{min-height:44px}
+@media(max-width:720px){
+ #printProof[open]{padding:14px;max-height:100dvh}
+ #proofs{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 4px}
+ #proofs button{font-size:11px}
+}
+@media(max-width:400px){
+ #proofs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #photoDesk .row{gap:4px}
+ #photoDesk .row button{padding-inline:3px}
+ #photoDesk #choose{padding:10px 7px;font-size:13px}
+}
