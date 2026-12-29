@@ -30,6 +30,9 @@ if(location.hash.startsWith('#design='))location.replace(new URL('index.html'+lo
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <base href="{root}">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 {redirect}
 {meta}
 <link rel="alternate" type="application/json" title="Open Stationery templates" href="templates.json">

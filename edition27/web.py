@@ -50,7 +50,9 @@ def metadata(items, archive, selected, guide=None):
         title = f"{selected['title']} · Printable Stationery | {BRAND}" if sheet else f"{selected['title']} · 2027 {kind} | {BRAND}"
         if selected['group']=='pocket':
             title = f"{selected['title']} · A5 Monthly Planner with Notes for 2027 | {BRAND}"
-        desc = selected['info'] + ' Choose your ink and paper size. Download a vector PDF or SVG.'
+        desc = selected['info'] + ' Choose ink and paper. Download vector PDF or SVG.'
+        if len(desc) > 200:
+            desc = selected['info']
         image, mime = HOST+f'cards/{slug}.jpg', 'image/jpeg'
         alt = f"{selected['title']}, printable stationery by {BRAND}" if sheet else f"{selected['title']}, a 2027 {kind.lower()} by {BRAND}"
         entity = {'@type':'CreativeWork','identifier':slug,'isAccessibleForFree':True,'image':image,'genre':selected['series'],
@@ -63,7 +65,7 @@ def metadata(items, archive, selected, guide=None):
         image, mime, alt = POSTER, 'image/png', ALT
         title = ('2027 Calendar Archive · Weekly, Monthly & Annual' if archive else 'Free Printable 2027 Wall Calendars & Planners')+' | '+BRAND
         desc = (f'Explore {len(items)} Typst calendars, weekly planners and typographic studies for 2027. Download PDF or SVG files at their original size or choose standard paper.'
-                if archive else f'Browse {len(items)} free templates for 2027 calendars and writing paper. Choose annual, monthly or weekly layouts, photo calendars, custom inks and A5 to A0 or US paper. Download vector PDF, fillable PDF and SVG.')
+                if archive else f'Browse {len(items)} free printable 2027 calendars, planners and writing paper. Customise inks, languages and A5–A0 or US paper, then download vector PDF, fillable PDF or SVG.')
         entity = {'@type':'CollectionPage','isPartOf':{'@type':'WebSite','url':HOST,'name':BRAND}}
         if not archive:
             entity['mainEntity']={'@type':'ItemList','numberOfItems':len(items),'itemListElement':[
@@ -80,7 +82,8 @@ def metadata(items, archive, selected, guide=None):
                       'og:video:width':1440,'og:video:height':756})
     names = {'description':desc,'author':BRAND,'theme-color':'#073fce',
              'robots':'index,follow,max-image-preview:large,max-video-preview:-1',
-             'twitter:card':'summary_large_image','twitter:title':title,'twitter:description':desc,
+             'twitter:card':'summary_large_image','twitter:domain':'openstationery.com','twitter:url':url,
+             'twitter:title':title,'twitter:description':desc,
              'twitter:image':image,'twitter:image:alt':alt}
     tags = ['<title>'+escape(title)+'</title>',f'<link rel="canonical" href="{url}">']
     for attr, rows in [('name',names), ('property',props)]:
@@ -168,7 +171,7 @@ const id=window.reissues[params.get('design')]
 if(typeof id==='string')params.set('design',id)
 location.replace('index.html'+(typeof id==='string'?'#'+params:''))
 </script>""")
-    for name in ['mockup.js','desk-letter.webp','desk-landscape.webp','desk-portrait.webp','viewer.js','preview.js','screens.js','photos.js','related.js','activity.js','studio.js','metrics.html','metrics.js','pages.css']:
+    for name in ['favicon.svg','favicon.ico','apple-touch-icon.png','mockup.js','desk-letter.webp','desk-landscape.webp','desk-portrait.webp','viewer.js','preview.js','screens.js','photos.js','related.js','activity.js','studio.js','metrics.html','metrics.js','pages.css']:
         shutil.copyfile(HERE/'browser'/name,site/name)
     (site/'studio.css').write_text(stylesheet())
     urls = [HOST]+[HOST+k+'/' for k in pages.PAGES]+[HOST+'calendars/'+v['id']+'/' for v in items]
