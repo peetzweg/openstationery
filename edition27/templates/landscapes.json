@@ -1,0 +1,44 @@
+{
+  "series": "Landscapes",
+  "author": {
+    "name": "Open Stationery"
+  },
+  "designs": {
+    "shin-hanga-vista": {
+      "styles": [
+        "illustration"
+      ],
+      "sunday": true
+    },
+    "woodcut-timberline": {
+      "styles": [
+        "illustration"
+      ],
+      "sunday": true
+    },
+    "pelagic-nocturne": {
+      "styles": [
+        "illustration"
+      ],
+      "sunday": true
+    },
+    "dusk-archway": {
+      "styles": [
+        "illustration"
+      ],
+      "sunday": true
+    },
+    "ridge-panorama": {
+      "styles": [
+        "illustration"
+      ],
+      "sunday": false
+    },
+    "four-seasons-frieze": {
+      "styles": [
+        "illustration"
+      ],
+      "sunday": true
+    }
+  }
+}

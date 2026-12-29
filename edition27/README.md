@@ -1,6 +1,6 @@
 # Edition 27
 
-Open [the gallery](../docs/index.html) in a browser. The 110 designs comprise 56 single-sheet years and 54 twelve-page monthly sets. The [specimen book](../docs/2027-specimens.pdf) has one bookmarked page per design, using January for monthly sets. The gallery shows every month at full vector resolution.
+Open [the gallery](../docs/index.html) in a browser. The 115 designs comprise 58 single-sheet years and 57 twelve-page monthly sets. The [specimen book](../docs/2027-specimens.pdf) has one bookmarked page per design, using January for monthly sets. The gallery shows every month at full vector resolution.
 
 The [Typst archive](../docs/archive.html) holds 118 earlier layouts and studies compiled for 2027. It includes the 80 editorial variations, eight linear studies, experimental grids and 53 sheets of the weekly planner. These are separate from the count of new designs. It retains the original fonts, calendar conventions and native sizes, including the two twelve-up sheets. Other sizes are uniform reductions or enlargements.
 

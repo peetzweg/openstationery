@@ -1,0 +1,47 @@
+{
+  "series": "Year prints",
+  "author": {
+    "name": "Open Stationery"
+  },
+  "designs": {
+    "fault": {
+      "styles": [
+        "generative"
+      ],
+      "sunday": false
+    },
+    "epicycle": {
+      "styles": [
+        "generative"
+      ],
+      "sunday": false
+    },
+    "register": {
+      "styles": [
+        "generative",
+        "linear",
+        "planner"
+      ],
+      "sunday": false
+    },
+    "advection": {
+      "styles": [
+        "generative"
+      ],
+      "sunday": true
+    },
+    "interval": {
+      "styles": [
+        "generative",
+        "terminal"
+      ],
+      "sunday": false
+    },
+    "twelve-faces": {
+      "styles": [
+        "generative"
+      ],
+      "sunday": true
+    }
+  }
+}

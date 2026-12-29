@@ -11,19 +11,12 @@ from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
 
 import pikepdf as pdf
+from manifest import GROUPS, require
 from engine import Canvas, ROOT, OUT, HERE, rgb, hexcolor, num
 
 EDITIONS = ('original','carbon','iris')
 PAPERS = ('a5','a4','a3','a2','a1','a0','letter','legal','tabloid','arch-c','arch-d')
-FAMILIES = {
-    'weekend':'Off duty',
-    'cobalt':'Clockwork', 'plotter':'Blue ink',
-    'instrument':'Instruments', 'imprint':'Type in relief', 'volume':'Optical volumes', 'sculpt':'Sculptural type',
-    'material':'Material studies', 'forms':'Technical grids', 'flow':'Continuous years', 'posters':'Year prints',
-    'drafting':'Exploded views', 'signal':'Signal',
-    'optics':'Optical studies', 'architecture':'Built forms', 'garden':'Paper garden',
-    'editorial':'Type studies', 'landscapes':'Landscapes', 'planners':'Annual planners'
-}
+FAMILIES = {k:v['series'] for k,v in GROUPS.items()}
 
 
 @lru_cache(None)
@@ -36,7 +29,11 @@ def papers():
 def catalog(modules=None):
     seen = set()
     for module in modules or FAMILIES:
-        for i,spec in enumerate(import_module('series.'+module).DESIGNS):
+        designs=import_module('series.'+module).DESIGNS
+        require(set(GROUPS[module]['designs'])=={s[0] for s in designs},module+' metadata and renderer slugs disagree')
+        for i,spec in enumerate(designs):
+            require(spec[2] in ('year','month') and spec[3] in ('P','L') and spec[1].strip()
+                    and spec[5].strip(),'Incomplete template '+spec[0])
             assert spec[0] not in seen and re.fullmatch('[a-z0-9-]+',spec[0])
             seen.add(spec[0])
             yield module,i,spec
@@ -125,9 +122,7 @@ def sheet_name(slug,month,edition):
 
 
 def flexible(module,slug):
-    if module in ('drafting','architecture','optics','editorial','landscapes','garden'):
-        return slug not in ('domino-pavilion','axon-metropolis','mono-kinetik','vermilion-broadsheet','chronicle-31','ridge-panorama')
-    return module in ('forms','volume','sculpt','cobalt','plotter','weekend') or slug in ('day-drum','impeller','concertina','overcrank','silica','glasshouse','afterimage','membrane') or slug in ('relay','typecase','folio','staves','new-wave','railway','advection','twelve-faces')
+    return GROUPS[module]['designs'][slug]['sunday']
 
 
 def variants(module,slug):

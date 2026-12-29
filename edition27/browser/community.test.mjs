@@ -4,7 +4,7 @@ import {chromium} from 'playwright-core'
 import {mkdir} from 'node:fs/promises'
 import path from 'node:path'
 
-const domain='https://peetzweg-stationery.pages.dev'
+const domain='https://openstationery.pages.dev'
 const browser=await chromium.launch(process.env.CHROME?{executablePath:process.env.CHROME}:{channel:'chrome'})
 const log=[],issues=[]
 try {
@@ -77,10 +77,9 @@ try {
   assert.equal(log[0].sheet,0)
   assert(!await page.isVisible('#thanks'))
   await click('close')
-  send()
+  await click('activity')
   await page.waitForSelector('#lastPrint span')
   assert.match(await page.textContent('#lastPrint'),/Blueprint 21/)
-  await click('activity')
   await page.waitForSelector('#feed .event')
   assert.match(await page.textContent('#feed'),/Letter/)
   const addition={design:'long-weekend',ink:'iris',format:'single',size:'a1',mark:'',week:'sun',sheet:5}

@@ -1,0 +1,64 @@
+{
+  "series": "Built forms",
+  "author": {
+    "name": "Open Stationery"
+  },
+  "designs": {
+    "monolith-axon": {
+      "styles": [
+        "illustration",
+        "technical"
+      ],
+      "sunday": true
+    },
+    "la-muralla": {
+      "styles": [
+        "illustration",
+        "technical"
+      ],
+      "sunday": true
+    },
+    "penrose-foundry": {
+      "styles": [
+        "illustration",
+        "technical"
+      ],
+      "sunday": true
+    },
+    "domino-pavilion": {
+      "styles": [
+        "illustration",
+        "technical"
+      ],
+      "sunday": false
+    },
+    "nocturne-blueprint": {
+      "styles": [
+        "illustration",
+        "technical"
+      ],
+      "sunday": true
+    },
+    "twelve-towers": {
+      "styles": [
+        "illustration",
+        "technical"
+      ],
+      "sunday": true
+    },
+    "escher-year": {
+      "styles": [
+        "illustration",
+        "technical"
+      ],
+      "sunday": true
+    },
+    "axon-metropolis": {
+      "styles": [
+        "illustration",
+        "technical"
+      ],
+      "sunday": false
+    }
+  }
+}

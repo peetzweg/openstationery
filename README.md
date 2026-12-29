@@ -1,9 +1,12 @@
-# Peetzweg Stationery
+# Open Stationery
 
-[Browse the 2027 calendar collection](https://peetzweg-stationery.pages.dev/) · [Open the specimen book](docs/2027-specimens.pdf) · [See the writing tests](docs/in-use.pdf)
+[Browse the 2027 calendar collection](https://openstationery.pages.dev/) · [Open the specimen book](docs/2027-specimens.pdf) · [See the writing tests](docs/in-use.pdf)
 
-A collection of 56 annual calendars and 54 monthly sets. Choose a paper size, pick an ink, or enter your own hex color. The browser generates the PDF or SVG on your device.
+A collection of 58 annual calendars and 57 monthly sets. Choose a paper size, pick an ink, or enter your own hex color. The browser generates the PDF or SVG on your device.
 
+- **Picks** opens the reviewed selection. All shows the entire catalogue. Filter by style, author or series.
+- **Photos** turns your images into vector dots, tiles or lines on this device. Try [Silverprint](https://openstationery.pages.dev/calendars/silverprint/) or [Contact strip](https://openstationery.pages.dev/calendars/contact-strip/).
+- **Terminal** uses IBM Plex Mono, character shading and weekend strips. Start with [Linefeed](https://openstationery.pages.dev/calendars/linefeed/).
 - **Write-in** shows 28 planners with handwriting and typed examples. Download the blank editable PDF to enter your own dates.
 - **Off duty** explores wide weekends, month flags, folded weekly rows and playful display lettering.
 - **Single ink** includes eight presets with [A4](docs/inks-a4.pdf) and [Letter](docs/inks-letter.pdf) print proofs.
@@ -11,19 +14,23 @@ A collection of 56 annual calendars and 54 monthly sets. Choose a paper size, pi
 
 ## Explore
 
-Each design has six related calendars selected by layout, use, typography, colour and hand-picked pairings. Try [Blueprint 21](https://peetzweg-stationery.pages.dev/calendars/blueprint-21/) to start. Following a recommendation keeps compatible ink, month, size and week settings. The edition link includes your changes.
+Each design has six related calendars selected by layout, use, typography, colour and hand-picked pairings. Try [Blueprint 21](https://openstationery.pages.dev/calendars/blueprint-21/) to start. Following a recommendation keeps compatible ink, month, size and week settings. The edition link includes your changes.
 
 Stars live in this browser and sync between tabs. Open **Saved** to transfer a shortlist as a text file between devices or domains. The main collection and Typst archive have separate shortlists.
 
-The [Print room](https://peetzweg-stationery.pages.dev/#live) shows the latest 16 shared downloads, the all-time design ranking and the ten most popular configurations. Select a row to reopen a design. The gallery bar also shows recent prints on wide screens.
+The [Print room](https://openstationery.pages.dev/#live) shows the latest 16 shared downloads, the all-time design ranking and the ten most popular configurations. Select a row to reopen a design. The gallery bar also shows recent prints on wide screens after your first visit to the Print room.
 
-The public setting next to the download buttons starts checked on the two published sites. Uncheck it to keep your selections private. The choice persists locally. Global Privacy Control and Do Not Track turn sharing off. An event records only the design, ink, paper, week start, weekend treatment, file type and individual sheet when relevant. The Worker timestamps shared downloads. Favourites, form contents and files stay on the device. Counts measure initiated downloads and may include repeats.
+The public setting next to the download buttons starts checked on the published sites. Uncheck it to keep your selections private. The choice persists locally. Global Privacy Control and Do Not Track turn sharing off. An event records only the design, ink, paper, week start, weekend treatment, file type and individual sheet when relevant. The Worker timestamps shared downloads. Favourites, form contents and files stay on the device. Counts measure initiated downloads and may include repeats.
 
-[Collection film](docs/stationery-2027.mp4) · [Social cover](docs/stationery-2027.png) · [Support Peetzweg on Ko-fi](https://ko-fi.com/peetzweg)
+[Collection film](docs/stationery-2027.mp4) · [Social cover](docs/stationery-2027.png) · [Support the project on Ko-fi](https://ko-fi.com/peetzweg)
 
 ## Run locally
 
 Open `docs/index.html` in a browser. The gallery, sample layers, paper sizes and downloads work without a server. The published files use relative paths for GitHub Pages and custom domains.
+
+## Contributing
+
+[Add a series](CONTRIBUTING.md) or explore the [wishlist](WISHLIST.md). [Launch notes](LAUNCH.md) cover naming, competition and traffic limits.
 
 ## Development
 
@@ -35,7 +42,7 @@ Use Python 3.14, Node with npm, Typst and librsvg. Chrome is needed for the brow
 make test             # exercise the site, recommendations, mock feed and social metadata
 make test-worker      # exercise a local Worker with two WebSocket clients
 make web              # update the gallery, metadata and Worker catalog from the checked-in prints
-make social           # regenerate the PNG, MP4 and 110 individual cards with Chrome and FFmpeg
+make social           # regenerate the PNG, MP4 and individual cards with Chrome and FFmpeg
 make edition27        # rebuild the offline press library and compact site
 make edition27-check  # verify PDF geometry, fields, SVGs and archives
 make site             # refresh docs/ from the press library

@@ -1,0 +1,26 @@
+{
+  "series": "Optical volumes",
+  "author": {
+    "name": "Open Stationery"
+  },
+  "designs": {
+    "helical-torsion": {
+      "styles": [
+        "sculptural"
+      ],
+      "sunday": true
+    },
+    "radial-shutter": {
+      "styles": [
+        "sculptural"
+      ],
+      "sunday": true
+    },
+    "lenticular-fold": {
+      "styles": [
+        "sculptural"
+      ],
+      "sunday": true
+    }
+  }
+}

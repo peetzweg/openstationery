@@ -1,0 +1,9 @@
+{
+  "series": "Terminal",
+  "author": {"name": "Open Stationery"},
+  "designs": {
+    "linefeed": {"styles": ["terminal", "typography", "planner"], "sunday": true},
+    "phosphor": {"styles": ["terminal", "generative", "technical"], "sunday": true},
+    "teletype-27": {"styles": ["terminal", "typography", "technical"], "sunday": true}
+  }
+}

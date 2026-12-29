@@ -1,24 +1,28 @@
 """Offline gallery, print index and vector sample book."""
 import json
 from notes import writable
+from manifest import GROUPS
+from series.darkroom import FRAMES
 
 from engine import FACES, HERE, OUT
 from press import EDITIONS, FAMILIES, catalog, flexible, inks, papers, pdf, sheet_name
 
 # Select by slug, so adding a family never silently changes the opening spread.
-PICKS=['long-weekend','tide-21','field-trip','slipcase','carbon-copy','perforation','register','blueprint-21',
-       'counterfoil','quicksilver','day-drum','playbook','reservoir','concertina','afterimage','index-twelve','soundings',
-       'day-train','section-21','impeller','torsion-sheets','date-wheel','overcrank',
+PICKS=['long-weekend','blueprint-21','silverprint','quicksilver','linefeed','field-trip','register','contact-strip','phosphor','tide-21','slipcase','carbon-copy','perforation',
+       'counterfoil','day-drum','playbook','reservoir','concertina','afterimage','index-twelve','soundings',
+       'day-train','teletype-27','section-21','impeller','torsion-sheets','date-wheel','overcrank',
        'weekend-index','spore','helical-torsion',
        'fluted-refraction','molten-meridian','cantilever-study','advection','fins','relay',
        'optical-section','turntable-draft','daybook','signal-wiretower','epicycle','monolith-axon','parallel','atelier-axon',
        'signal-transit','drift','fault','penrose-foundry','section-a','interval','signal-wavefield',
-       'plan-view','folio','marginalia','signal-scanline','twelve-faces','new-wave','atelier']
+       'plan-view','folio','signal-scanline','twelve-faces','atelier','neon-ribbon-53','obsidian-punch-28',
+       'undula-wave','bauhaus-loom','monolith-31','vertical-tempo','woodcut-timberline','splices','bodoni-folio',
+       'swiss-matrix-37','glasshouse','rationalist-sheet','modular-rack','membrane','color-field','nocturne-blueprint']
 
 
 def origin(name):
     if name in ('instrument','imprint','cobalt'):return 'Astra'
-    if name in ('drafting','optics','architecture','landscapes','sculpt'):return 'Neon'
+    if name in ('terminal','drafting','optics','architecture','landscapes','sculpt'):return 'Neon'
     if name in ('signal','editorial','planners','volume','garden'):return 'Helium'
     return 'Studio'
 
@@ -26,7 +30,8 @@ def origin(name):
 def entries():
     items=[]
     for group,i,(slug,title,period,orientation,colors,note) in catalog():
-        items.append(dict(origin=origin(group),id=slug,title=title,kind=period,group=group,series=FAMILIES[group],
+        items.append(dict(origin=origin(group),author=GROUPS[group]['author'],styles=GROUPS[group]['designs'][slug]['styles'],
+                          frames=FRAMES.get(slug),id=slug,title=title,kind=period,group=group,series=FAMILIES[group],
                           landscape=orientation=='L',info=note,write=writable(group,slug),flex=flexible(group,slug),
                           stocks={e:inks(tuple('#'+k.lstrip('#') for k in colors),e)[0] for e in EDITIONS},
                           wall='a2' if period=='month' else 'a1',pick=slug in PICKS))

@@ -98,7 +98,7 @@ def ink_proof(stock):
     m=13*mm
     black='#151515'
     white='#ffffff'
-    c.text(m-1,m+20,'Peetzweg Stationery',26,black,'cooper-i',tracking=-.68)
+    c.text(m-1,m+20,'Open Stationery',26,black,'cooper-i',tracking=-.68)
     c.text(W-m,m+18,'2027   /   INK PROOF   /   '+stock.upper(),10,black,'mono','right')
     c.text(m,m+43,'Use your chosen stock. Check the fine lines, pale dots and reversed dates at actual size.',9,black)
     pitch=(H-2*m-90)/8
@@ -134,5 +134,5 @@ def ink_proof(stock):
         x=W-m-i*mm
         c.line(x,H-m-4,x,H-m-(14 if i%10==0 else 8),black,.63)
     doc=master(c,'original')
-    doc.docinfo['/Title']='Peetzweg Stationery / Ink Proof'
+    doc.docinfo['/Title']='Open Stationery / Ink Proof'
     doc.save(OUT/f'inks-{stock}.pdf')

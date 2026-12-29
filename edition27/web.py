@@ -16,11 +16,11 @@ from activity_catalog import generate
 from archive import GROUPS
 from gallery import entries
 
-HOST = 'https://peetzweg-stationery.pages.dev/'
-BRAND = 'Peetzweg Stationery'
+HOST = 'https://openstationery.pages.dev/'
+BRAND = 'Open Stationery'
 MOVIE = HOST + 'stationery-2027.mp4'
 POSTER = HOST + 'stationery-2027.png'
-ALT = 'Peetzweg Stationery 2027 wall calendars with the Quicksilver and Overcrank prints on blue'
+ALT = 'Open Stationery 2027 wall calendars with the Quicksilver and Overcrank prints on blue'
 TEMPLATE = (HERE/'gallery.html').read_text()
 CATALOG = '<script>\nconst {items,inkList,papers,series,months,archive,hasArchive}=/*CATALOG*/;\n</script>'
 
@@ -36,13 +36,15 @@ def metadata(items, archive, selected):
         image, mime = HOST+f'cards/{slug}.jpg', 'image/jpeg'
         alt = f"{selected['title']}, a 2027 {kind.lower()} by {BRAND}"
         entity = {'@type':'CreativeWork','image':image,'genre':selected['series'],
-                  'creator':{'@type':'Organization','name':BRAND,'url':HOST},
+                  'creator':({'@type':'Organization','name':BRAND,'url':HOST} if selected['author']['name']==BRAND
+                             else {'@type':'Person',**selected['author']}),
+                  'keywords':selected['styles'],
                   'isPartOf':{'@type':'CollectionPage','url':HOST}}
     else:
         image, mime, alt = POSTER, 'image/png', ALT
         title = ('2027 Calendar Archive · Weekly, Monthly & Annual' if archive else 'Free Printable 2027 Wall Calendars & Planners')+' | '+BRAND
         desc = (f'Explore {len(items)} Typst calendars, weekly planners and typographic studies for 2027. Download PDF or SVG files at their original size or choose standard paper.'
-                if archive else f'Browse {len(items)} free 2027 wall calendars. Choose annual or monthly layouts, custom inks and A5 to A0 or US paper. Download vector PDF, fillable PDF and SVG.')
+                if archive else f'Browse {len(items)} free 2027 wall calendars. Choose annual or monthly layouts, photo calendars, custom inks and A5 to A0 or US paper. Download vector PDF, fillable PDF and SVG.')
         entity = {'@type':'CollectionPage','isPartOf':{'@type':'WebSite','url':HOST,'name':BRAND}}
         if not archive:
             entity['mainEntity']={'@type':'ItemList','numberOfItems':len(items),'itemListElement':[
@@ -115,7 +117,7 @@ def web(site):
     if previous.exists():
         write_pages(site,json.loads(previous.read_text()),GROUPS,True)
         generate(site)
-    for name in ['viewer.js','related.js','activity.js','studio.js']:
+    for name in ['viewer.js','photos.js','related.js','activity.js','studio.js']:
         shutil.copyfile(HERE/'browser'/name,site/name)
     (site/'studio.css').write_text(stylesheet())
     urls = [HOST]+([HOST+'archive'] if previous.exists() else [])+[HOST+'calendars/'+v['id']+'/' for v in items]

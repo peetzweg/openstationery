@@ -1,0 +1,89 @@
+{
+  "series": "Technical grids",
+  "author": {
+    "name": "Open Stationery"
+  },
+  "designs": {
+    "section-21": {
+      "styles": [
+        "linear",
+        "minimal",
+        "planner",
+        "technical"
+      ],
+      "sunday": true
+    },
+    "parallel": {
+      "styles": [
+        "minimal",
+        "planner",
+        "technical"
+      ],
+      "sunday": true
+    },
+    "splices": {
+      "styles": [
+        "minimal",
+        "planner",
+        "technical"
+      ],
+      "sunday": true
+    },
+    "plan-view": {
+      "styles": [
+        "minimal",
+        "planner",
+        "technical"
+      ],
+      "sunday": true
+    },
+    "section-a": {
+      "styles": [
+        "minimal",
+        "planner",
+        "technical"
+      ],
+      "sunday": true
+    },
+    "fins": {
+      "styles": [
+        "minimal",
+        "planner",
+        "technical"
+      ],
+      "sunday": true
+    },
+    "atelier": {
+      "styles": [
+        "minimal",
+        "planner",
+        "technical"
+      ],
+      "sunday": true
+    },
+    "marginalia": {
+      "styles": [
+        "minimal",
+        "planner",
+        "technical"
+      ],
+      "sunday": true
+    },
+    "track": {
+      "styles": [
+        "minimal",
+        "planner",
+        "technical"
+      ],
+      "sunday": true
+    },
+    "drift": {
+      "styles": [
+        "minimal",
+        "planner",
+        "technical"
+      ],
+      "sunday": true
+    }
+  }
+}

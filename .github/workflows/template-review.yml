@@ -1,0 +1,22 @@
+name: Template review
+on:
+  pull_request:
+    paths:
+      - 'edition27/**'
+      - 'assets/fonts/**'
+      - '.github/workflows/template-review.yml'
+permissions:
+  contents: read
+jobs:
+  design-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: Check manifests, date coverage, margins and SVG elements
+        run: make preflight E27_BASE_PYTHON=python

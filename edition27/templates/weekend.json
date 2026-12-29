@@ -1,0 +1,66 @@
+{
+  "series": "Off duty",
+  "author": {
+    "name": "Open Stationery"
+  },
+  "designs": {
+    "tide-21": {
+      "styles": [
+        "graphic",
+        "planner"
+      ],
+      "sunday": true
+    },
+    "counterfoil": {
+      "styles": [
+        "graphic",
+        "planner"
+      ],
+      "sunday": true
+    },
+    "index-twelve": {
+      "styles": [
+        "graphic",
+        "planner"
+      ],
+      "sunday": true
+    },
+    "playbook": {
+      "styles": [
+        "graphic",
+        "planner"
+      ],
+      "sunday": true
+    },
+    "long-weekend": {
+      "styles": [
+        "graphic",
+        "planner",
+        "typography"
+      ],
+      "sunday": true
+    },
+    "slipcase": {
+      "styles": [
+        "graphic",
+        "planner"
+      ],
+      "sunday": true
+    },
+    "field-trip": {
+      "styles": [
+        "graphic",
+        "planner",
+        "typography"
+      ],
+      "sunday": true
+    },
+    "soundings": {
+      "styles": [
+        "graphic",
+        "planner"
+      ],
+      "sunday": true
+    }
+  }
+}

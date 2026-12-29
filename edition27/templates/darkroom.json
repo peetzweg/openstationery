@@ -1,0 +1,22 @@
+{
+  "series": "Photo calendars",
+  "author": {
+    "name": "Open Stationery"
+  },
+  "designs": {
+    "silverprint": {
+      "styles": [
+        "photo",
+        "typography"
+      ],
+      "sunday": true
+    },
+    "contact-strip": {
+      "styles": [
+        "photo",
+        "typography"
+      ],
+      "sunday": true
+    }
+  }
+}

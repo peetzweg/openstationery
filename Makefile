@@ -26,6 +26,7 @@ test: edition27/browser/node_modules/.ready
 	node edition27/browser/test.mjs
 	node edition27/browser/related.test.mjs
 	node edition27/browser/community.test.mjs
+	node edition27/browser/photo.test.mjs
 	node edition27/browser/metadata.test.mjs
 
 site: $(OUT)/e27env/.ready edition27/browser/node_modules/.ready
@@ -48,4 +49,14 @@ test-worker: worker/node_modules/.ready
 	npm --prefix worker test
 
 pages: worker/node_modules/.ready
-	worker/node_modules/.bin/wrangler pages deploy docs --project-name=peetzweg-stationery --branch=main
+	worker/node_modules/.bin/wrangler pages deploy docs --project-name=openstationery --branch=main
+
+.PHONY: preflight proof
+preflight: $(OUT)/e27env/.ready
+	$(E27_PYTHON) edition27/manifest.py
+	$(E27_PYTHON) edition27/test_manifest.py
+	$(E27_PYTHON) edition27/preflight.py $(SERIES)
+
+proof: $(OUT)/e27env/.ready
+	test -n "$(SERIES)"
+	$(E27_PYTHON) edition27/build.py proof $(SERIES)

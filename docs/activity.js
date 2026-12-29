@@ -1,7 +1,7 @@
 /* The press, stars and gallery work independently of the optional public feed. */
 window.printRoom=(()=>{
   const endpoint='https://stationery-activity.phil-czek.workers.dev'
-  const supported=['https://peetzweg-stationery.pages.dev','https://peetzweg.github.io'].includes(location.origin)
+  const supported=['https://openstationery.pages.dev','https://peetzweg-stationery.pages.dev','https://peetzweg.github.io'].includes(location.origin)
   const preference='stationery-share'
   const allowed=()=>supported&&navigator.doNotTrack!=='1'&&!navigator.globalPrivacyControl
   const room=$('room')
@@ -110,7 +110,9 @@ window.printRoom=(()=>{
     $('signal').textContent=s
     $('signal').classList.toggle('connected',live)
   }
-  const visible=()=>supported&&!document.hidden&&(room.open||wide.matches)
+  // Most visitors only browse. Start a socket on demand, then keep the desktop ticker live.
+  let joined=false
+  const visible=()=>supported&&joined&&!document.hidden&&(room.open||wide.matches)
   const wide=matchMedia('(min-width:1100px)')
   function disconnect(){
     clearTimeout(retry)
@@ -132,17 +134,19 @@ window.printRoom=(()=>{
     ws.onclose=()=>{
       if(socket!==ws||!visible())return
       status('Reconnecting…')
-      retry=setTimeout(connect,Math.min(30000,2000*2**attempts++))
+      if(++attempts>4){status('Feed unavailable · reopen to retry');socket=null;return}
+      retry=setTimeout(connect,Math.min(60000,3000*2**attempts)+Math.random()*1800)
       fetch(endpoint+'/snapshot',{referrerPolicy:'no-referrer'}).then(res=>res.json()).then(data=>{
         if(socket===ws&&data.ranks){draw(data);status('Last snapshot')}
       }).catch(()=>{if(socket===ws)status('Offline · retrying')})
     }
   }
   $('activity').onclick=()=>{
+    joined=true
     room.showModal()
     room.scrollTop=0
     if(state)draw(state)
-    if(!socket)connect()
+    if(!socket){attempts=0;connect()}
     try{history.replaceState(null,'',location.pathname+'#live')}catch{}
     timer=setInterval(()=>room.querySelectorAll('time').forEach(t=>t.textContent=age(+t.dataset.ts)),15000)
   }

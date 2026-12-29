@@ -185,3 +185,53 @@ h3{margin:0;font:normal 23px/56px Inter;letter-spacing:-.045em}
 #activity:hover #lastPrint{color:var(--blue)}
 #name:focus{outline:none}
 @media(max-width:1099px){#lastPrint{display:none}}
+#choose{color:white;background:var(--blue);padding:10px 15px}
+#choose:hover{background:var(--ink)}
+#photoStatus{font-size:13px;margin:6px 0;color:#9b391e}
+#removePhoto{min-height:36px;color:var(--blue)}
+.sliders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 15px;margin-top:12px}
+.sliders input{display:block;width:100%;margin:0;padding:0;cursor:pointer;accent-color:var(--blue)}
+#frames button{min-height:42px}
+#frames [aria-pressed=true]{background:var(--ink);color:var(--stock)}
+#byline{margin-top:8px}
+#byline a{color:var(--blue)}
+#options label{flex:1 1 155px}
+@media(min-width:851px) and (max-width:1270px){#lastPrint{display:none}}
+@media(max-width:850px){
+  nav{justify-content:flex-start;gap:6px 16px}
+  nav button{min-height:44px}
+  #activity{margin-left:auto}
+  #total{display:none}
+  .row button,.save,#months button,.modes button,#downloads a{min-height:42px}
+  #detail aside{padding:10px 18px 32px}
+  #swatches{gap:1px}
+  #swatches button,#colourWell{width:clamp(23px,7vw,32px);height:clamp(23px,7vw,32px)}
+  #colourWell:after{display:grid;place-items:center}
+  #options label{min-width:0}
+  #easel{--related:127px}
+  #shelf .row button{min-height:32px}
+  #studio{height:39dvh}
+  #art{width:min(92%,calc(35dvh * var(--ratio)))}
+  #downloads a{padding:13px 10px}
+  #shareChoice{min-height:40px}
+}
+@media(max-width:670px){
+  nav{display:grid;grid-template-columns:repeat(6,1fr);gap:0 6px;font-size:13px;padding-block:2px}
+  nav button{justify-content:center;white-space:nowrap;min-height:42px}
+  nav [data-view=write]{letter-spacing:-.05em}
+  #activity,#filters,#saved{grid-column:span 2;border-top:1px solid var(--line);margin:0}
+  body[data-archive] nav{display:flex;justify-content:space-between}
+  body[data-archive] nav button{border:0!important}
+  #activity{margin-left:0}
+  header{padding:16px 0}
+}
+@media(max-width:370px){nav{font-size:11.5px;gap:0 3px}}
+.crop{display:grid;grid-template-columns:30% 1fr;gap:14px;align-items:center;margin-top:8px}
+.crop canvas{display:block;width:100%;background:#fff;box-shadow:0 1px 5px #0002}
+.crop .sliders{margin-top:0;gap:7px}
+.crop label{font-size:10px;letter-spacing:0}
+@media(max-width:370px){.crop{gap:9px}.crop label{font-size:9px}}
+@media(max-width:670px){
+ nav{grid-template-columns:repeat(6,minmax(0,1fr))}
+ #activity[hidden]~button{grid-column:span 3}
+}

@@ -1,0 +1,66 @@
+{
+  "series": "Continuous years",
+  "author": {
+    "name": "Open Stationery"
+  },
+  "designs": {
+    "relay": {
+      "styles": [
+        "linear",
+        "planner",
+        "technical"
+      ],
+      "sunday": true
+    },
+    "typecase": {
+      "styles": [
+        "linear",
+        "planner"
+      ],
+      "sunday": true
+    },
+    "folio": {
+      "styles": [
+        "linear",
+        "planner"
+      ],
+      "sunday": true
+    },
+    "staves": {
+      "styles": [
+        "linear",
+        "planner"
+      ],
+      "sunday": true
+    },
+    "tabs": {
+      "styles": [
+        "linear",
+        "planner"
+      ],
+      "sunday": false
+    },
+    "new-wave": {
+      "styles": [
+        "graphic",
+        "linear",
+        "planner"
+      ],
+      "sunday": true
+    },
+    "postmark": {
+      "styles": [
+        "linear",
+        "planner"
+      ],
+      "sunday": false
+    },
+    "railway": {
+      "styles": [
+        "linear",
+        "planner"
+      ],
+      "sunday": true
+    }
+  }
+}

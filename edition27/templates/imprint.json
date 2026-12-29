@@ -1,0 +1,22 @@
+{
+  "series": "Type in relief",
+  "author": {
+    "name": "Open Stationery"
+  },
+  "designs": {
+    "overcrank": {
+      "styles": [
+        "sculptural",
+        "typography"
+      ],
+      "sunday": true
+    },
+    "concertina": {
+      "styles": [
+        "sculptural",
+        "typography"
+      ],
+      "sunday": true
+    }
+  }
+}

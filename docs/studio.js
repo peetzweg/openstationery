@@ -8,7 +8,7 @@ function visit(){
 function returnToGrid(){
   const home=location.protocol==='file:'?location.pathname:baseURL.pathname+(archive?'archive.html':'')
   try{history.replaceState(null,'',home)}catch{}
-  document.title=archive?'Peetzweg Stationery — 2027 Archive':'Free Printable 2027 Wall Calendars & Planners | Peetzweg Stationery'
+  document.title=archive?'Open Stationery — 2027 Archive':'Free Printable 2027 Wall Calendars & Planners | Open Stationery'
 }
 function closeDesign(){
   trail.length=0
@@ -36,7 +36,7 @@ function relatedShelf(design){
   const prev=trail.at(-1)
   $('backDesign').hidden=!prev
   if(prev)$('backDesign').textContent='← '+prev.name
-  $('relations').replaceChildren(...window.relatedDesigns(items,design).map(other=>{
+  $('relations').replaceChildren(...window.relatedDesigns(view==='pick'?items.filter(v=>v.pick):items,design).map(other=>{
     const a=document.createElement('a'),img=new Image(),caption=document.createElement('span')
     img.src=other.id+'/original/cover.webp'
     img.alt=''

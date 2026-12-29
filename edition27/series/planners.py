@@ -32,8 +32,8 @@ DESIGNS = [
         'Acid Week Ribbon',
         'year',
         'L',
-        ('f4f5f1', '0e1015', 'a6f200', '00b8ec', 'ff2c82'),
-        'Continuous 53-week Gantt ribbon across seven tall weekday rows with electric month-span bands.',
+        ('f5f4ef', '14161a', 'a9dc00', '3c4654', 'd5d1c8'),
+        'Continuous 53-week grid across seven tall weekday rows with restrained acid month anchors and stepped boundaries.',
     ),
     (
         'noir-ledger-12',
@@ -72,8 +72,8 @@ DESIGNS = [
         'Nightshift Four-Week Wrap',
         'year',
         'P',
-        ('11141a', 'f4f3ee', 'c6ff00', '00d4ff', 'ff5538'),
-        'Full-bleed obsidian frame with crisp writeable cells wrapped four weeks across and an index panel.',
+        ('17191d', 'f3f1ec', 'c6e800', '3e444e', 'dbd8cf'),
+        'Dark technical frame holding 28-column four-week punch cards, ruled writing space, and a quarterly index panel.',
     ),
     (
         'bauhaus-ledger-2x6',
@@ -349,21 +349,21 @@ def _draw_swiss_matrix_37(c):
 
 # ---------------------------------------------------------------------------
 # 1. neon-ribbon-53 (Landscape)
-#    7 weekday rows x 53 ISO-week columns — continuous electric Gantt ribbon
+#    7 weekday rows x 53 ISO-week columns — technical archival week ribbon
 # ---------------------------------------------------------------------------
 
 def _draw_neon_ribbon_53(c):
     W, H = c.w, c.h
-    paper, ink, lime, cyan, magenta = c.colors
+    paper, ink, acid, slate, stone = c.colors
     mix = c.mix
 
-    ml, mr, mt, mb = 32, 32, 30, 30
+    ml, mr, mt, mb = 38, 38, 34, 28
     rail_w = 56
-    header_h = 84
-    month_bar_h = 30
+    header_h = 74
+    month_bar_h = 28
     wk_hdr_h = 18
-    wk_ftr_h = 18
-    note_strip_h = 56
+    wk_ftr_h = 16
+    footer_h = 18
 
     weeks = _week_rows()
     ncols = len(weeks)  # 53
@@ -371,50 +371,61 @@ def _draw_neon_ribbon_53(c):
     gx = ml + rail_w
     gw = W - ml - mr - rail_w
     gy = mt + header_h + month_bar_h + wk_hdr_h
-    gh = H - mt - mb - header_h - month_bar_h - wk_hdr_h - wk_ftr_h - note_strip_h
+    gh = H - mt - mb - header_h - month_bar_h - wk_hdr_h - wk_ftr_h - footer_h
     cw = gw / ncols
     rh = gh / 7.0
 
-    # Derive crisp high-contrast neon tints on light writeable paper
-    m_colors = [lime, cyan, magenta]
-    m_tints = [mix(col, paper, 0.87) for col in m_colors]
-    m_wknd_tints = [mix(col, paper, 0.72) for col in m_colors]
-    hair = mix(ink, paper, 0.82)
-    muted = mix(ink, paper, 0.44)
-    out_year = mix(ink, paper, 0.94)
+    # Calm archival neutrals; neon acid reserved strictly for key registration marks
+    even_month_bg = mix(stone, paper, 0.72)
+    wknd_odd_bg = mix(stone, paper, 0.44)
+    wknd_even_bg = mix(stone, paper, 0.30)
+    hair = mix(ink, paper, 0.84)
+    rule_dot = mix(ink, paper, 0.76)
+    muted = mix(ink, paper, 0.46)
+    out_year_bg = mix(ink, paper, 0.955)
+    out_hatch = mix(ink, paper, 0.87)
+    wk_strip_bg = mix(stone, paper, 0.78)
 
-    # Masthead: sharp electric modernist header
-    c.rect(ml, mt, W - ml - mr, 58, ink)
-    c.rect(ml, mt + 58, W - ml - mr, 4, lime)
-    c.text(ml + 18, mt + 44, '2027', 46, lime, font='black', tracking=-1.4)
-    c.text(ml + 178, mt + 28, 'CONTINUOUS WEEK RIBBON', 17, paper, font='narrow', tracking=1.8)
+    # Open editorial-technical masthead (no heavy dark banner)
+    c.text(ml, mt + 48, '2027', 58, ink, font='black', tracking=-2.0)
+    c.rect(ml, mt + 55, 146, 3.6, acid)
+    c.line(ml + 168, mt + 10, ml + 168, mt + 54, mix(ink, paper, 0.70), 0.75)
+
+    tx = ml + 186
+    c.text(tx, mt + 27, 'ACID WEEK RIBBON', 15.5, ink, font='narrow', tracking=1.8)
     c.text(
-        ml + 178,
+        tx,
         mt + 44,
-        '53 ISO weeks left to right  /  7 weekday lanes  /  Zigzag month contours mark exact day boundaries',
-        8.2,
-        mix(paper, ink, 0.30),
-        font='mono',
+        '53 ISO weeks  ·  Seven weekday lanes  ·  Monday first',
+        8.4,
+        muted,
+        font='sans',
     )
 
-    # Right neon swatch legend
-    lx_base = W - mr - 230
-    c.rect(lx_base, mt + 10, 16, 10, lime)
-    c.text(lx_base + 22, mt + 18.5, 'JAN · APR · JUL · OCT', 6.8, paper, font='mono', maxw=190)
-    c.rect(lx_base, mt + 24, 16, 10, cyan)
-    c.text(lx_base + 22, mt + 32.5, 'FEB · MAY · AUG · NOV', 6.8, paper, font='mono', maxw=190)
-    c.rect(lx_base, mt + 38, 16, 10, magenta)
-    c.text(lx_base + 22, mt + 46.5, 'MAR · JUN · SEP · DEC', 6.8, paper, font='mono', maxw=190)
+    # Restrained minimal legend on masthead right
+    lx = W - mr - 292
+    c.rect(lx, mt + 19, 13, 6.5, acid, stroke=mix(ink, paper, 0.65), sw=0.4)
+    c.text(lx + 19, mt + 25.0, '1ST OF MONTH', 6.6, ink, font='mono', tracking=0.4)
+    c.rect(lx + 132, mt + 19, 13, 6.5, wknd_odd_bg, stroke=hair, sw=0.5)
+    c.text(lx + 151, mt + 25.0, 'SAT / SUN', 6.6, muted, font='mono', tracking=0.4)
+    c.line(lx, mt + 39.5, lx + 13, mt + 39.5, ink, 1.8)
+    c.text(lx + 19, mt + 42.0, 'MONTH BOUNDARY', 6.6, muted, font='mono', tracking=0.4)
+    c.rect(lx + 132, mt + 36.5, 13, 6.5, even_month_bg, stroke=hair, sw=0.5)
+    c.text(lx + 151, mt + 42.0, 'ALT. MONTH', 6.6, muted, font='mono', tracking=0.4)
 
-    # Month span bar above weeks: anchored to the column containing each month's 1st day
+    # Subtle structural rule dividing masthead from calendar table
+    c.line(ml, mt + header_h - 8, W - mr, mt + header_h - 8, ink, 1.15)
+
+    # Month span index bar above ISO weeks (anchored cleanly to each month's 1st-day column)
     mb_y = mt + header_h
-    c.rect(ml, mb_y, rail_w, month_bar_h + wk_hdr_h, mix(ink, paper, 0.90))
-    c.text(ml + rail_w / 2, _base_y(mb_y + month_bar_h / 2, 7.6), 'MONTH', 7.6, ink, font='mono', align='center')
-    c.text(ml + rail_w / 2, _base_y(mb_y + month_bar_h + wk_hdr_h / 2, 7.0), 'WK', 7.0, muted, font='mono', align='center')
+    c.rect(ml, mb_y, rail_w, month_bar_h, paper)
+    c.text(ml + rail_w / 2, _base_y(mb_y + month_bar_h / 2 + 1.0, 6.4), 'MONTH', 6.4, muted, font='mono', align='center', tracking=0.5)
+    c.rect(ml, gy - wk_hdr_h, rail_w, wk_hdr_h, wk_strip_bg)
+    c.text(ml + rail_w / 2, _base_y(gy - wk_hdr_h / 2, 6.2), 'WK', 6.2, muted, font='mono', align='center', tracking=0.4)
 
     month_first_col = {}
     for col_idx, wk in enumerate(weeks):
-        for row_idx, d_obj in enumerate(wk):
+        for d_obj in wk:
             if d_obj.year == YEAR and d_obj.day == 1:
                 month_first_col[d_obj.month] = col_idx
 
@@ -423,130 +434,179 @@ def _draw_neon_ribbon_53(c):
         ec = month_first_col[m + 1] if m < 12 else ncols
         mx = gx + sc * cw
         mw = (ec - sc) * cw
-        mc = m_colors[(m - 1) % 3]
-        txt_col = ink
-        c.rect(mx + 1, mb_y, max(1.0, mw - 2), month_bar_h - 3, mc)
-        c.text(mx + 5.5, _base_y(mb_y + (month_bar_h - 3) / 2, 13.5), f'{m:02d} {MONTHS_SHORT[m - 1]}', 13.5, txt_col, font='narrow', maxw=mw - 9)
-        # Quarter corner micro-tick
-        if m in (1, 4, 7, 10):
-            c.rect(mx + 1, mb_y - 9, 24, 9, ink)
-            c.text(mx + 13, _base_y(mb_y - 4.5, 6.2), f'Q{(m - 1)//3 + 1}', 6.2, paper, font='mono', align='center')
+        is_q_start = m in (1, 4, 7, 10)
+        is_even = (m % 2 == 0)
 
-    # ISO week header and footer bands
+        if is_even:
+            c.rect(mx, mb_y, mw, month_bar_h, even_month_bg)
+
+        # Clean top bar: alternating slate/ink with small acid notch at quarter starts
+        c.rect(mx, mb_y, mw, 2.8, slate if is_even else ink)
+        if is_q_start:
+            c.rect(mx, mb_y, 20, 2.8, acid)
+
+        # Crisp month index numeral + short name (instant wall-distance scanning)
+        num_txt = f'{m:02d}'
+        c.text(mx + 5.5, _base_y(mb_y + month_bar_h / 2 + 1.8, 7.6), num_txt, 7.6, muted, font='mono')
+        num_w = c.width(num_txt, 7.6, font='mono')
+        c.text(
+            mx + 5.5 + num_w + 4.5,
+            _base_y(mb_y + month_bar_h / 2 + 1.4, 12.6),
+            MONTHS_SHORT[m - 1],
+            12.6,
+            ink,
+            font='narrow',
+            tracking=0.6,
+            maxw=max(10.0, mw - num_w - 30),
+        )
+        if is_q_start:
+            c.text(
+                mx + mw - 5.0,
+                _base_y(mb_y + month_bar_h / 2 + 1.8, 6.4),
+                f'Q{(m - 1) // 3 + 1}',
+                6.4,
+                slate,
+                font='mono',
+                align='right',
+            )
+
+        # Vertical tick aligning month bar to grid column start
+        c.line(mx, mb_y, mx, gy, ink if is_q_start else mix(ink, paper, 0.55), 1.0 if is_q_start else 0.7)
+
+    c.line(ml, mb_y + month_bar_h, W - mr, mb_y + month_bar_h, hair, 0.6)
+
+    # ISO week header and footer strips (calm, uniform, no noisy alternating black boxes)
+    c.rect(gx, gy - wk_hdr_h, gw, wk_hdr_h, wk_strip_bg)
+    c.rect(gx, gy + gh, gw, wk_ftr_h, wk_strip_bg)
+    month_start_cols = set(month_first_col.values())
+
     for col_idx, wk in enumerate(weeks):
         wx = gx + col_idx * cw
         wlbl = _week_label(wk[0])
-        is_even = col_idx % 2 == 0
-        c.rect(wx, gy - wk_hdr_h, cw, wk_hdr_h, mix(ink, paper, 0.93) if is_even else paper)
-        c.text(wx + cw / 2, _base_y(gy - wk_hdr_h / 2, 6.6), wlbl, 6.6, ink, font='mono', align='center')
-
-        c.rect(wx, gy + gh, cw, wk_ftr_h, ink if (col_idx % 4 == 0) else mix(ink, paper, 0.92))
+        is_m_col = col_idx in month_start_cols
         c.text(
             wx + cw / 2,
-            _base_y(gy + gh + wk_ftr_h / 2, 6.4),
+            _base_y(gy - wk_hdr_h / 2, 6.5),
             wlbl,
-            6.4,
-            paper if (col_idx % 4 == 0) else muted,
+            6.5,
+            ink if is_m_col else muted,
             font='mono',
             align='center',
         )
+        c.text(
+            wx + cw / 2,
+            _base_y(gy + gh + wk_ftr_h / 2, 6.2),
+            wlbl,
+            6.2,
+            ink if is_m_col else muted,
+            font='mono',
+            align='center',
+        )
+        if col_idx > 0:
+            c.line(wx, gy - wk_hdr_h, wx, gy, hair, 0.45)
+            c.line(wx, gy + gh, wx, gy + gh + wk_ftr_h, hair, 0.45)
 
-    # Left weekday rail
+    # Left weekday rail (calm, quiet weekend tint matching rows)
     for r in range(7):
         ry = gy + r * rh
         is_wknd = r >= 5
-        c.rect(ml, ry, rail_w, rh, ink if is_wknd else mix(ink, paper, 0.94))
+        c.rect(ml, ry, rail_w, rh, wknd_odd_bg if is_wknd else paper)
+        if is_wknd:
+            c.rect(ml, ry, 2.8, rh, slate if r == 5 else ink)
         c.text(
-            ml + rail_w / 2,
-            _base_y(ry + rh / 2, 13.0),
+            ml + rail_w / 2 + (1.2 if is_wknd else 0.0),
+            _base_y(ry + rh / 2, 11.8),
             WEEKDAYS_SHORT[r],
-            13.0,
-            lime if r == 5 else (magenta if r == 6 else ink),
+            11.8,
+            slate if r == 5 else ink,
             font='narrow',
             align='center',
+            tracking=0.6,
         )
 
-    # Draw 365 day cells (tall vertical tickets: ~24 x 104u)
-    contour_segs = []
+    # Draw 365 tall weekday cells + collect closed month-boundary contours
+    contour_set = set()
     for col_idx, wk in enumerate(weeks):
         wx = gx + col_idx * cw
         for r, d_obj in enumerate(wk):
             ry = gy + r * rh
             if d_obj.year != YEAR:
-                c.rect(wx, ry, cw, rh, out_year)
-                _hatch_rect(c, wx + 2, ry + 2, cw - 4, rh - 4, mix(ink, paper, 0.87), step=10, sw=0.45)
+                c.rect(wx, ry, cw, rh, out_year_bg)
+                _hatch_rect(c, wx + 1.5, ry + 1.5, cw - 3.0, rh - 3.0, out_hatch, step=9, sw=0.4)
                 continue
 
             m = d_obj.month
+            is_even = (m % 2 == 0)
             is_wknd = r >= 5
-            mc = m_colors[(m - 1) % 3]
-            bg = m_wknd_tints[(m - 1) % 3] if is_wknd else m_tints[(m - 1) % 3]
+            if is_wknd:
+                bg = wknd_even_bg if is_even else wknd_odd_bg
+            else:
+                bg = even_month_bg if is_even else paper
             c.rect(wx, ry, cw, rh, bg)
 
-            # Subtle ruled writing lines inside each tall ticket
-            for frac in (0.34, 0.56, 0.78):
-                _dotted_hline(c, wx + 2.5, wx + cw - 2.5, ry + rh * frac, mix(ink, paper, 0.85), dash=1.4, gap=2.1, sw=0.4)
+            # Generous ruled writing baselines inside each tall ticket (112u tall)
+            for frac in (0.34, 0.50, 0.66, 0.82):
+                _dotted_hline(c, wx + 2.6, wx + cw - 2.6, ry + rh * frac, rule_dot, dash=1.1, gap=2.4, sw=0.45)
 
             if d_obj.day == 1:
-                # Unmistakable solid neon anchor cap on 1st of month
-                c.rect(wx, ry, cw, 22, ink)
-                c.text(wx + cw / 2, _base_y(ry + 7.5, 6.2), MONTHS_SHORT[m - 1], 6.2, mc, font='mono', align='center', maxw=cw - 2)
-                c.text(wx + cw / 2, _base_y(ry + 16.5, 9.0), '1', 9.0, paper, font='black', align='center')
+                # Surgical acid highlighter cap — crisp dark ink on bright acid (>12:1 contrast)
+                c.rect(wx, ry, cw, 22.0, acid)
+                c.text(wx + cw / 2, _base_y(ry + 7.6, 5.9), MONTHS_SHORT[m - 1], 5.9, ink, font='mono', align='center', maxw=cw - 2.5)
+                c.text(wx + cw / 2, _base_y(ry + 16.4, 9.2), '1', 9.2, ink, font='black', align='center')
             else:
                 c.text(
                     wx + cw / 2,
-                    ry + 12.2,
+                    ry + 13.0,
                     str(d_obj.day),
-                    8.5,
-                    ink,
+                    8.8,
+                    slate if r == 5 else ink,
                     font='bold' if is_wknd else 'sans',
                     align='center',
                 )
-                # Micro month dot strip at bottom corner on Mondays for effortless orientation
-                if r == 0:
-                    c.rect(wx + 2.5, ry + rh - 4.0, cw - 5.0, 2.4, mc)
 
-            # Collect month-boundary contour edges (right & bottom neighbors in different month)
-            prev_day = d_obj - timedelta(days=1)
-            if prev_day.year == YEAR and prev_day.month != m:
-                if r > 0:
-                    contour_segs.append((wx, ry, wx + cw, ry))
-                else:
-                    contour_segs.append((wx, ry, wx, ry + rh))
-            # Check vertical neighbor to the left
+            # Collect exact closed month contours across all 4 neighbor directions
             if col_idx > 0:
-                left_d = weeks[col_idx - 1][r]
-                if left_d.year == YEAR and left_d.month != m:
-                    contour_segs.append((wx, ry, wx, ry + rh))
+                ld = weeks[col_idx - 1][r]
+                if ld.year != YEAR or ld.month != m:
+                    contour_set.add((round(wx, 3), round(ry, 3), round(wx, 3), round(ry + rh, 3)))
+            if col_idx < ncols - 1:
+                rd = weeks[col_idx + 1][r]
+                if rd.year != YEAR or rd.month != m:
+                    contour_set.add((round(wx + cw, 3), round(ry, 3), round(wx + cw, 3), round(ry + rh, 3)))
+            if r > 0:
+                td = weeks[col_idx][r - 1]
+                if td.year != YEAR or td.month != m:
+                    contour_set.add((round(wx, 3), round(ry, 3), round(wx + cw, 3), round(ry, 3)))
+            if r < 6:
+                bd = weeks[col_idx][r + 1]
+                if bd.year != YEAR or bd.month != m:
+                    contour_set.add((round(wx, 3), round(ry + rh, 3), round(wx + cw, 3), round(ry + rh, 3)))
 
             c.day(d_obj, wx + cw / 2, ry + rh / 2)
 
-    # Crisp base grid
+    # Crisp hairline base grid
     for col_idx in range(ncols + 1):
         lx = gx + col_idx * cw
-        c.line(lx, gy, lx, gy + gh, hair, 0.45)
+        c.line(lx, gy, lx, gy + gh, hair, 0.42)
     for r in range(8):
         ly = gy + r * rh
-        c.line(ml, ly, W - mr, ly, ink if r == 5 else hair, 1.3 if r == 5 else 0.5)
+        c.line(ml, ly, W - mr, ly, ink if r == 5 else hair, 1.05 if r == 5 else 0.45)
 
-    # Step contour overlay marking exact month boundaries
-    _stepped_contour_from_segments(c, contour_segs, ink, sw=2.3)
+    # Single razor-clean stepped month contour overlay
+    _stepped_contour_from_segments(c, sorted(contour_set), ink, sw=1.75)
 
-    # Outer border
-    c.rect(ml, gy, W - ml - mr, gh, None, stroke=ink, sw=1.4)
+    # Crisp architectural outer frame
+    c.rect(ml, mb_y, W - ml - mr, month_bar_h + wk_hdr_h + gh + wk_ftr_h, None, stroke=ink, sw=1.1)
+    c.line(gx, mb_y, gx, gy + gh + wk_ftr_h, ink, 0.95)
+    c.line(ml, gy, W - mr, gy, ink, 0.9)
+    c.line(ml, gy + gh, W - mr, gy + gh, ink, 0.8)
+    c.rect(ml, gy + gh, rail_w, wk_ftr_h, wk_strip_bg)
+    c.line(ml + rail_w, gy + gh, ml + rail_w, gy + gh + wk_ftr_h, ink, 0.95)
 
-    # Bottom 12-column month index / key dates writing strip
-    ny = gy + gh + wk_ftr_h + 10
-    nh = note_strip_h - 14
-    col_nw = (W - ml - mr) / 12.0
-    for m in range(1, 13):
-        nx = ml + (m - 1) * col_nw
-        mc = m_colors[(m - 1) % 3]
-        c.rect(nx + 1.5, ny, col_nw - 3.0, nh, paper, stroke=hair, sw=0.55)
-        c.rect(nx + 1.5, ny, col_nw - 3.0, 4.0, mc)
-        c.text(nx + 6, ny + 14.5, f'{m:02d} {MONTHS_SHORT[m - 1]}', 7.2, ink, font='mono', maxw=col_nw - 12)
-        c.line(nx + 6, ny + 26, nx + col_nw - 6, ny + 26, mix(ink, paper, 0.80), 0.45)
-        c.line(nx + 6, ny + 35, nx + col_nw - 6, ny + 35, mix(ink, paper, 0.80), 0.45)
+    # Clean technical colophon footer
+    fy = H - mb + 4
+    c.text(ml, fy, '2027  ·  53-WEEK CONTINUOUS RIBBON  ·  ISO 8601', 6.6, muted, font='mono', tracking=0.5)
+    c.text(W - mr, fy, 'JAN 1 FRI – DEC 31 FRI  ·  365 DAYS', 6.6, muted, font='mono', align='right', tracking=0.4)
 
 
 # ---------------------------------------------------------------------------
@@ -1235,22 +1295,22 @@ def _draw_atelier_blocks_4x3(c):
 
 # ---------------------------------------------------------------------------
 # 6. obsidian-punch-28 (Portrait)
-#    Full-bleed obsidian frame with crisp light 28-col x 14-row punch cards
+#    Dark technical frame holding crisp 28-col x 14-row archival punch cards
 # ---------------------------------------------------------------------------
 
 def _draw_obsidian_punch_28(c):
     W, H = c.w, c.h
-    obsidian, chalk, lime, cyan, coral = c.colors
+    obsidian, chalk, volt, graphite, stone = c.colors
     mix = c.mix
 
-    ml, mr, mt, mb = 30, 30, 32, 28
-    rail_w = 50
-    header_h = 84
+    ml, mr, mt, mb = 32, 32, 34, 28
+    rail_w = 54
+    header_h = 80
     dow_h = 20
-    footer_h = 22
+    footer_h = 20
 
     weeks = _week_rows()  # 53 weeks
-    # Pack 4 weeks per row -> 14 rows (rows 0..12 full 4 wks, row 13 has W52 + generous index panel)
+    # Pack 4 weeks per row -> 14 rows (rows 0..12 hold 4 full weeks, row 13 holds W52 + index panel)
     nrows = 14
     ncols = 28
 
@@ -1258,61 +1318,79 @@ def _draw_obsidian_punch_28(c):
     gw = W - ml - mr - rail_w
     gy = mt + header_h + dow_h
     gh = H - mt - mb - header_h - dow_h - footer_h
-    cw = gw / ncols  # ~31.8u wide
-    rh = gh / nrows  # ~87.7u tall — vertical punch-card daily tickets!
+    cw = gw / ncols  # 31.5u wide (~18.7 mm on A1)
+    rh = gh / nrows  # ~87.9u tall (~52.2 mm on A1)
 
-    m_accents = (lime, cyan, coral)
-    m_cell_bgs = tuple(mix(col, chalk, 0.90) for col in m_accents)
-    m_wknd_bgs = tuple(mix(col, chalk, 0.78) for col in m_accents)
-    muted_light = mix(chalk, obsidian, 0.36)
-    grid_dark = mix(obsidian, chalk, 0.25)
+    # High-contrast calm surface tokens (remain distinct in Original, Carbon & Iris)
+    card_odd = chalk
+    card_even = mix(stone, chalk, 0.56)
+    wknd_odd = mix(chalk, stone, 0.72)
+    wknd_even = mix(stone, obsidian, 0.085)
+    rule_dot = mix(obsidian, chalk, 0.76)
+    muted_light = mix(chalk, obsidian, 0.30)
+    muted_on_card = mix(obsidian, chalk, 0.46)
+    slot_dark = mix(obsidian, chalk, 0.065)
+    rail_dark = mix(obsidian, chalk, 0.09)
+    wknd_hdr_bg = mix(obsidian, chalk, 0.145)
+    frame_rule = mix(graphite, obsidian, 0.35)
 
-    # Masthead on dark obsidian canvas
-    c.text(ml, mt + 52, '2027', 58, lime, font='black', tracking=-1.5)
-    c.text(ml + 186, mt + 25, 'NIGHTSHIFT FOUR-WEEK WRAP', 18, chalk, font='narrow', tracking=1.6)
+    # Masthead: disciplined technical typography on matte obsidian
+    c.text(ml, mt + 50, '2027', 58, chalk, font='black', tracking=-2.0)
+    c.rect(ml, mt + 57, 36, 3.2, volt)
+    c.line(ml + 170, mt + 11, ml + 170, mt + 54, frame_rule, 0.8)
+
+    tx = ml + 188
+    c.text(tx, mt + 27, 'NIGHTSHIFT FOUR-WEEK WRAP', 16.5, chalk, font='narrow', tracking=1.7)
     c.text(
-        ml + 186,
-        mt + 43,
-        '28-day continuous punch-card rows  /  Crisp chalk write-cells  /  Electric month contours',
-        8.6,
+        tx,
+        mt + 44,
+        '53 ISO weeks wrapped four per row  ·  28-day cadence  ·  Monday first',
+        8.2,
         muted_light,
         font='sans',
-        maxw=520,
+        maxw=500,
     )
-    # 12 mini month anchor pills along lower masthead right
-    pill_x0 = ml + 186
-    pill_y = mt + 52
-    pw = (W - mr - pill_x0) / 12.0
-    for m in range(1, 13):
-        px = pill_x0 + (m - 1) * pw
-        mc = m_accents[(m - 1) % 3]
-        c.rect(px + 1, pill_y, pw - 2, 16, mc)
-        c.text(px + pw / 2, _base_y(pill_y + 8.0, 6.8), MONTHS_SHORT[m - 1], 6.8, obsidian, font='mono', align='center')
 
-    # Column headers: 4 repeated Mon..Sun blocks with thick week gaps
-    c.rect(ml, gy - dow_h, rail_w, dow_h, mix(obsidian, chalk, 0.14))
-    c.text(ml + rail_w / 2, _base_y(gy - dow_h / 2, 6.8), 'WEEKS', 6.8, lime, font='mono', align='center')
+    # Minimal 12-month index ruler along lower masthead (no rainbow pills)
+    ruler_y = mt + 62
+    rw = (W - mr - tx) / 12.0
+    for m in range(1, 13):
+        rx = tx + (m - 1) * rw
+        is_q = m in (1, 4, 7, 10)
+        if is_q:
+            c.rect(rx + 2, ruler_y - 10.5, 10, 2.0, volt)
+        c.text(rx + rw / 2, ruler_y, MONTHS_SHORT[m - 1], 6.4, chalk if is_q else muted_light, font='mono', align='center')
+        if m > 1:
+            c.line(rx, ruler_y - 8, rx, ruler_y + 1, graphite if is_q else frame_rule, 0.7 if is_q else 0.4)
+
+    # Crisp divider rule below masthead
+    c.line(ml, mt + header_h - 6, W - mr, mt + header_h - 6, frame_rule, 0.85)
+
+    # Column header strip: 4 repeated Mon..Sun blocks with clean obsidian gaps
+    c.rect(ml, gy - dow_h, rail_w - 2, dow_h, rail_dark)
+    c.text(ml + (rail_w - 2) / 2, _base_y(gy - dow_h / 2, 6.4), 'WEEK', 6.4, muted_light, font='mono', align='center', tracking=0.4)
+
     for col in range(ncols):
         wd = col % 7
         cx = gx + col * cw
+        pad_l = 1.6 if wd == 0 else 0.55
+        pad_r = 1.6 if wd == 6 else 0.55
         is_wknd = wd >= 5
         if is_wknd:
-            c.rect(cx, gy - dow_h, cw, dow_h, mix(obsidian, chalk, 0.22))
+            c.rect(cx + pad_l, gy - dow_h, cw - pad_l - pad_r, dow_h, wknd_hdr_bg)
         c.text(
             cx + cw / 2,
-            _base_y(gy - dow_h / 2, 6.8),
+            _base_y(gy - dow_h / 2, 6.6),
             WEEKDAYS_SHORT[wd][:2],
-            6.8,
-            coral if wd == 6 else (cyan if wd == 5 else chalk),
+            6.6,
+            chalk if is_wknd else muted_light,
             font='mono',
             align='center',
         )
-        if wd == 0 and col > 0:
-            c.line(cx, gy - dow_h, cx, gy + gh - rh, lime, 1.3)
+        if wd == 6:
+            c.rect(cx + cw / 2 - 5, gy - 3.2, 10, 1.8, volt)
 
-    # Draw 14 rows of 4-week punch cards
-    contour_segs = []
-    # Map (row, col) -> date or None for contour checking
+    # Map (row, col) -> date or None for closed contour computation
     grid_dates = [[None] * ncols for _ in range(nrows)]
     for wi, wk in enumerate(weeks):
         r = wi // 4
@@ -1320,6 +1398,8 @@ def _draw_obsidian_punch_28(c):
         for wd, d_obj in enumerate(wk):
             grid_dates[r][blk * 7 + wd] = d_obj
 
+    # Draw 14 rows of 4-week punch cards
+    contour_set = set()
     for r in range(nrows):
         ry = gy + r * rh
         first_wi = r * 4
@@ -1327,104 +1407,136 @@ def _draw_obsidian_punch_28(c):
         w1 = _week_label(weeks[first_wi][0])
         w2 = _week_label(weeks[last_wi][0])
 
-        # Row left rail: week range & months present
-        c.rect(ml, ry + 1, rail_w - 2, rh - 2, mix(obsidian, chalk, 0.11))
-        c.text(ml + (rail_w - 2) / 2, ry + 26, f'W{w1}', 8.2, lime, font='mono', align='center')
+        # Clean left row rail: stacked ISO week range + one-per-line month labels
+        c.rect(ml, ry + 1.3, rail_w - 2, rh - 2.6, rail_dark)
         if last_wi > first_wi:
-            c.text(ml + (rail_w - 2) / 2, ry + 39, f'–W{w2}', 7.2, muted_light, font='mono', align='center')
+            c.text(ml + (rail_w - 2) / 2, ry + 20, f'W{w1}', 7.6, chalk, font='mono', align='center')
+            c.line(ml + 17, ry + 26, ml + rail_w - 19, ry + 26, frame_rule, 0.6)
+            c.text(ml + (rail_w - 2) / 2, ry + 36, f'W{w2}', 7.0, muted_light, font='mono', align='center')
+        else:
+            c.text(ml + (rail_w - 2) / 2, ry + 28, f'W{w1}', 7.6, chalk, font='mono', align='center')
+
         row_months = []
+        row_starts = set()
         for col in range(ncols):
             d_tmp = grid_dates[r][col]
-            if d_tmp and d_tmp.year == YEAR and d_tmp.month not in row_months:
-                row_months.append(d_tmp.month)
-        if row_months:
-            lbl = '/'.join(MONTHS_SHORT[m - 1] for m in row_months)
-            c.text(ml + (rail_w - 2) / 2, ry + rh - 14, lbl, 6.2, chalk, font='mono', align='center', maxw=rail_w - 6)
+            if d_tmp and d_tmp.year == YEAR:
+                if d_tmp.month not in row_months:
+                    row_months.append(d_tmp.month)
+                if d_tmp.day == 1:
+                    row_starts.add(d_tmp.month)
+
+        for idx_m, m_num in enumerate(row_months):
+            my_lbl = ry + rh - 10 - (len(row_months) - 1 - idx_m) * 10.5
+            starts_here = m_num in row_starts
+            if starts_here:
+                c.rect(ml + 7.0, my_lbl - 3.9, 3.0, 3.0, volt)
+            c.text(
+                ml + (rail_w - 2) / 2,
+                my_lbl,
+                MONTHS_SHORT[m_num - 1],
+                6.4,
+                chalk if starts_here else muted_light,
+                font='mono',
+                align='center',
+            )
 
         for col in range(ncols):
             cx = gx + col * cw
             d_obj = grid_dates[r][col]
             if d_obj is None:
-                continue  # handled by index panel below
+                continue  # filled by bottom-right index panel
+
+            wd = col % 7
+            pad_l = 1.6 if wd == 0 else 0.55
+            pad_r = 1.6 if wd == 6 else 0.55
+            card_x = cx + pad_l
+            card_w = cw - pad_l - pad_r
+            card_y = ry + 1.3
+            card_h = rh - 2.6
 
             if d_obj.year != YEAR:
-                c.rect(cx + 0.5, ry + 1.0, cw - 1.0, rh - 2.0, mix(obsidian, chalk, 0.08))
-                _hatch_rect(c, cx + 2.5, ry + 3, cw - 5, rh - 6, mix(obsidian, chalk, 0.18), step=9, sw=0.45)
+                c.rect(card_x, card_y, card_w, card_h, slot_dark)
+                _hatch_rect(c, card_x + 2, card_y + 2, card_w - 4, card_h - 4, mix(obsidian, chalk, 0.16), step=9, sw=0.4)
                 continue
 
             m = d_obj.month
-            wd = col % 7
+            is_even = (m % 2 == 0)
             is_wknd = wd >= 5
-            mc = m_accents[(m - 1) % 3]
-            bg = m_wknd_bgs[(m - 1) % 3] if is_wknd else m_cell_bgs[(m - 1) % 3]
+            if is_wknd:
+                bg = wknd_even if is_even else wknd_odd
+            else:
+                bg = card_even if is_even else card_odd
 
-            # Crisp light writeable card floating on obsidian frame
-            c.rect(cx + 0.6, ry + 1.2, cw - 1.2, rh - 2.4, bg)
+            # Crisp writeable punch card floating on matte obsidian frame
+            c.rect(card_x, card_y, card_w, card_h, bg)
 
-            # Fine horizontal writing ticks inside vertical ticket
-            for frac in (0.34, 0.52, 0.70, 0.86):
-                _dotted_hline(c, cx + 3.0, cx + cw - 3.0, ry + rh * frac, mix(obsidian, chalk, 0.80), dash=1.6, gap=2.4, sw=0.4)
+            # Fine dotted writing baselines with generous line pitch (~14u = 8.3 mm on A1)
+            for frac in (0.40, 0.56, 0.72, 0.88):
+                _dotted_hline(c, card_x + 2.8, card_x + card_w - 2.8, ry + rh * frac, rule_dot, dash=1.1, gap=2.4, sw=0.45)
 
             if d_obj.day == 1:
-                # High-voltage month anchor banner across top of the 1st-of-month ticket
-                c.rect(cx + 0.6, ry + 1.2, cw - 1.2, 22, obsidian)
-                c.rect(cx + 0.6, ry + 1.2, cw - 1.2, 3.5, mc)
-                c.text(cx + cw / 2, _base_y(ry + 10.5, 6.4), MONTHS_SHORT[m - 1], 6.4, mc, font='mono', align='center')
-                c.text(cx + cw / 2, _base_y(ry + 18.8, 9.2), '1', 9.2, chalk, font='black', align='center')
+                # High-contrast inverted obsidian cap with razor volt top registration bar
+                c.rect(card_x, card_y, card_w, 23.0, obsidian)
+                c.rect(card_x, card_y, card_w, 2.8, volt)
+                c.text(card_x + card_w / 2, _base_y(card_y + 10.6, 6.2), MONTHS_SHORT[m - 1], 6.2, volt, font='mono', align='center', maxw=card_w - 3)
+                c.text(card_x + card_w / 2, _base_y(card_y + 18.8, 9.4), '1', 9.4, chalk, font='black', align='center')
             else:
-                c.text(cx + cw / 2, ry + 13.5, str(d_obj.day), 9.2, obsidian, font='bold' if is_wknd else 'sans', align='center')
+                c.text(card_x + card_w / 2, ry + 14.5, str(d_obj.day), 9.4, obsidian, font='bold' if is_wknd else 'sans', align='center')
                 if wd == 0:
-                    c.text(cx + cw / 2, ry + 23.0, f'W{_week_label(d_obj)}', 5.2, mix(obsidian, chalk, 0.42), font='mono', align='center')
+                    c.text(card_x + card_w / 2, ry + 24.0, f'W{_week_label(d_obj)}', 5.4, muted_on_card, font='mono', align='center')
 
-            # Subtle bottom color strip tying the cell unmistakably to its month
-            c.rect(cx + 0.6, ry + rh - 4.0, cw - 1.2, 2.8, mc)
-
-            # Contour borders against left / top neighbors in different month
+            # Collect closed month-boundary contours on all 4 sides
             if col > 0:
                 ld = grid_dates[r][col - 1]
-                if ld and ld.year == YEAR and ld.month != m:
-                    contour_segs.append((cx, ry, cx, ry + rh))
+                if ld is None or ld.year != YEAR or ld.month != m:
+                    contour_set.add((round(cx, 3), round(ry, 3), round(cx, 3), round(ry + rh, 3)))
+            if col < ncols - 1:
+                rd = grid_dates[r][col + 1]
+                if rd is None or rd.year != YEAR or rd.month != m:
+                    contour_set.add((round(cx + cw, 3), round(ry, 3), round(cx + cw, 3), round(ry + rh, 3)))
             if r > 0:
                 td = grid_dates[r - 1][col]
-                if td and td.year == YEAR and td.month != m:
-                    contour_segs.append((cx, ry, cx + cw, ry))
+                if td is None or td.year != YEAR or td.month != m:
+                    contour_set.add((round(cx, 3), round(ry, 3), round(cx + cw, 3), round(ry, 3)))
+            if r < nrows - 1:
+                bd = grid_dates[r + 1][col]
+                if bd is None or bd.year != YEAR or bd.month != m:
+                    contour_set.add((round(cx, 3), round(ry + rh, 3), round(cx + cw, 3), round(ry + rh, 3)))
 
             c.day(d_obj, cx + cw / 2, ry + rh / 2)
 
-        # Crisp week-block vertical separators for rows 0..12
-        if r < 13:
-            for wk_sep in (7, 14, 21):
-                sx = gx + wk_sep * cw
-                c.line(sx, ry, sx, ry + rh, obsidian, 2.4)
-                c.line(sx, ry, sx, ry + rh, mix(chalk, obsidian, 0.45), 0.7)
+    # Clean precision-cut month seam inside obsidian trench
+    contour_segs = sorted(contour_set)
+    _stepped_contour_from_segments(c, contour_segs, obsidian, sw=2.8)
+    _stepped_contour_from_segments(c, contour_segs, volt, sw=0.95)
 
-    # Thick neon stepped contour marking month changes
-    _stepped_contour_from_segments(c, contour_segs, obsidian, sw=3.8)
-    _stepped_contour_from_segments(c, contour_segs, lime, sw=1.4)
-
-    # Repurpose the 21 empty slots on Row 13 into a ruled YEAR INDEX & KEY DATES panel
-    px = gx + 7 * cw + 6
-    py = gy + 13 * rh + 1.2
-    pw_box = 21 * cw - 6
-    ph_box = rh - 2.4
+    # Row 13 right side (cols 7..27): calm quarterly annual index card
+    px = gx + 7 * cw + 1.6
+    py = gy + 13 * rh + 1.3
+    pw_box = 21 * cw - 3.2
+    ph_box = rh - 2.6
     c.rect(px, py, pw_box, ph_box, chalk)
-    c.rect(px, py, pw_box, 16, lime)
-    c.text(px + 10, _base_y(py + 8.0, 7.6), '2027 KEY DATES & PRIORITIES', 7.6, obsidian, font='mono', tracking=0.9)
-    c.text(px + pw_box - 10, _base_y(py + 8.0, 6.8), 'Q1  /  Q2  /  Q3  /  Q4', 6.8, obsidian, font='mono', align='right')
+    c.rect(px, py, pw_box, 2.8, volt)
+    c.text(px + 10, py + 15.2, 'ANNUAL NOTES & INDEX', 6.8, obsidian, font='mono', tracking=0.9)
+    c.text(px + pw_box - 10, py + 15.2, 'Q1  ·  Q2  ·  Q3  ·  Q4', 6.4, muted_on_card, font='mono', align='right')
+    c.line(px + 10, py + 21.5, px + pw_box - 10, py + 21.5, mix(obsidian, chalk, 0.72), 0.65)
+
     sub_w = pw_box / 4.0
+    q_labels = ('Q1 · JAN–MAR', 'Q2 · APR–JUN', 'Q3 · JUL–SEP', 'Q4 · OCT–DEC')
     for q in range(4):
         sx = px + q * sub_w
         if q > 0:
-            c.line(sx, py + 16, sx, py + ph_box, grid_dark, 0.55)
-        c.text(sx + 8, py + 28, f'Q{q + 1}', 8.2, obsidian, font='bold')
+            c.line(sx, py + 24, sx, py + ph_box - 8, mix(obsidian, chalk, 0.78), 0.5)
+        c.text(sx + 10, py + 34, q_labels[q], 6.4, obsidian, font='mono', tracking=0.4)
         for l_idx in range(3):
-            ly = py + 42 + l_idx * 15
-            c.line(sx + 8, ly, sx + sub_w - 8, ly, mix(obsidian, chalk, 0.75), 0.5)
+            ly = py + 48 + l_idx * 13.5
+            _dotted_hline(c, sx + 10, sx + sub_w - 10, ly, rule_dot, dash=1.2, gap=2.4, sw=0.45)
 
-    # Footer
-    fy = H - mb - 3
-    c.text(ml, fy, '2027  /  FOUR-WEEK CONTINUOUS WRAP  /  365 CHALK WRITE CELLS', 6.8, muted_light, font='mono', tracking=0.6)
-    c.text(W - mr, fy, 'MONDAY FIRST  /  ISO 8601', 6.8, muted_light, font='mono', align='right', tracking=0.5)
+    # Subtle colophon footer
+    fy = H - mb + 4
+    c.text(ml, fy, '2027  ·  FOUR-WEEK WRAP  ·  ISO 8601', 6.6, muted_light, font='mono', tracking=0.5)
+    c.text(W - mr, fy, 'JAN 1 FRI – DEC 31 FRI  ·  365 DAYS', 6.6, muted_light, font='mono', align='right', tracking=0.4)
 
 
 # ---------------------------------------------------------------------------

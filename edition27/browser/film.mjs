@@ -36,7 +36,7 @@ try {
       const print=(s,font,x,y,spacing=0)=>{
         c.font=font;c.letterSpacing=spacing+'px';c.fillStyle=stock;c.fillText(s,x,y)
       }
-      print('Peetzweg','95px Cooper',47,120,-4.5)
+      print('Open','95px Cooper',47,120,-4.5)
       print('Stationery','95px Cooper',47,199,-4.5)
       c.save()
       c.translate(60,305)

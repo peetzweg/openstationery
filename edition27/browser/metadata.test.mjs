@@ -2,12 +2,13 @@ import {readFile,readdir,stat} from 'node:fs/promises'
 import assert from 'node:assert/strict'
 import {resolve} from 'node:path'
 
-const domain='https://peetzweg-stationery.pages.dev/'
+const domain='https://openstationery.pages.dev/'
 const xml=await readFile('docs/sitemap.xml','utf8')
 const urls=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1])
 const cards=new Set(),titles=new Set()
 assert((await readFile('docs/robots.txt','utf8')).includes(domain+'sitemap.xml'))
-assert.equal(new Set(urls).size,112)
+assert(urls.length>=112)
+assert.equal(new Set(urls).size,urls.length)
 for(const url of urls){
   assert(url.startsWith(domain))
   const slug=url.slice(domain.length)
@@ -23,7 +24,7 @@ for(const url of urls){
   const image=social['og:image'].slice(domain.length)
   assert((await stat('docs/'+image)).size>5000)
   if(!slug){
-    assert.equal(data.mainEntity.numberOfItems,110)
+    assert.equal(data.mainEntity.numberOfItems,urls.length-2)
     assert.equal(data.video.contentUrl,social['og:video'])
     assert.equal(data.video.thumbnailUrl[0],social['og:image'])
     assert.equal((await readFile('docs/stationery-2027.mp4')).toString('ascii',4,8),'ftyp')
@@ -36,7 +37,7 @@ for(const url of urls){
   titles.add(social['og:title'])
 }
 assert.equal(titles.size,urls.length)
-assert.equal(cards.size,110)
+assert.equal(cards.size,urls.length-2)
 const files=await readdir('docs',{recursive:true,withFileTypes:true})
 assert(files.length<20000)
 for(const f of files)if(f.isFile())assert((await stat(resolve(f.parentPath,f.name))).size<=25*1024**2,f.name)

@@ -1,0 +1,45 @@
+{
+  "series": "Signal",
+  "author": {
+    "name": "Open Stationery"
+  },
+  "designs": {
+    "signal-wiretower": {
+      "styles": [
+        "generative",
+        "technical"
+      ],
+      "sunday": false
+    },
+    "signal-transit": {
+      "styles": [
+        "generative",
+        "technical"
+      ],
+      "sunday": false
+    },
+    "signal-scanline": {
+      "styles": [
+        "generative",
+        "technical",
+        "terminal"
+      ],
+      "sunday": false
+    },
+    "signal-wavefield": {
+      "styles": [
+        "generative",
+        "technical"
+      ],
+      "sunday": false
+    },
+    "signal-circuit": {
+      "styles": [
+        "generative",
+        "technical",
+        "terminal"
+      ],
+      "sunday": false
+    }
+  }
+}

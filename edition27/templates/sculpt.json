@@ -1,0 +1,29 @@
+{
+  "series": "Sculptural type",
+  "author": {
+    "name": "Open Stationery"
+  },
+  "designs": {
+    "torsion-sheets": {
+      "styles": [
+        "sculptural",
+        "typography"
+      ],
+      "sunday": true
+    },
+    "fluted-refraction": {
+      "styles": [
+        "sculptural",
+        "typography"
+      ],
+      "sunday": true
+    },
+    "molten-meridian": {
+      "styles": [
+        "sculptural",
+        "typography"
+      ],
+      "sunday": true
+    }
+  }
+}

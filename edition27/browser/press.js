@@ -72,9 +72,17 @@ function paper(svg,dims) {
 function id(job,page){
   return job.slug+'/art'+job.extra+(job.roll?'-panorama':job.set?'-'+String(page).padStart(2,'0'):'')
 }
+function finished(plate,job){
+  const svg=recolor(plate,job.ink)
+  if(!job.photos?.some(Boolean))return svg
+  return svg.replace(/<g data-window="(\d+)" fill="(#[0-9a-f]{6})">[\s\S]*?<\/g>/gi,(original,id,color)=>{
+    const rows=job.photos[id]
+    return rows ? rows.map(d=>'<path d="'+d+'" fill="'+color+'"/>').join('') : original
+  })
+}
 async function preview(job){
   const plate=await load(id(job,job.page))
-  return paper(recolor(plate,job.ink),job.dims)
+  return paper(finished(plate,job),job.dims)
 }
 async function download(job,kind,progress=()=>{}){
   const pack=kind==='pack',svg=kind==='single'
@@ -86,7 +94,7 @@ async function download(job,kind,progress=()=>{}){
     progress(i,count)
     await new Promise(resolve=>setTimeout(resolve,0))
     const plate=await load(id(job,n))
-    const text=recolor(plate,job.ink)
+    const text=finished(plate,job)
     if(svg||pack){
       const file=name+(job.set?'-'+String(n).padStart(2,'0'):'')+'.svg'
       const data=strToU8(paper(text,job.dims))

@@ -1,0 +1,64 @@
+{
+  "series": "Annual planners",
+  "author": {
+    "name": "Open Stationery"
+  },
+  "designs": {
+    "swiss-matrix-37": {
+      "styles": [
+        "linear",
+        "planner"
+      ],
+      "sunday": false
+    },
+    "neon-ribbon-53": {
+      "styles": [
+        "linear",
+        "planner"
+      ],
+      "sunday": false
+    },
+    "noir-ledger-12": {
+      "styles": [
+        "linear",
+        "planner"
+      ],
+      "sunday": false
+    },
+    "quarter-towers-4": {
+      "styles": [
+        "linear",
+        "planner"
+      ],
+      "sunday": false
+    },
+    "monolith-cascade-53": {
+      "styles": [
+        "linear",
+        "planner"
+      ],
+      "sunday": false
+    },
+    "atelier-blocks-4x3": {
+      "styles": [
+        "linear",
+        "planner"
+      ],
+      "sunday": false
+    },
+    "obsidian-punch-28": {
+      "styles": [
+        "linear",
+        "planner"
+      ],
+      "sunday": false
+    },
+    "bauhaus-ledger-2x6": {
+      "styles": [
+        "linear",
+        "planner"
+      ],
+      "sunday": false
+    }
+  }
+}

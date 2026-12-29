@@ -1,0 +1,57 @@
+{
+  "series": "Type studies",
+  "author": {
+    "name": "Open Stationery"
+  },
+  "designs": {
+    "bodoni-folio": {
+      "styles": [
+        "typography"
+      ],
+      "sunday": true
+    },
+    "monolith-31": {
+      "styles": [
+        "minimal",
+        "typography"
+      ],
+      "sunday": true
+    },
+    "rationalist-sheet": {
+      "styles": [
+        "typography"
+      ],
+      "sunday": true
+    },
+    "chronicle-31": {
+      "styles": [
+        "typography"
+      ],
+      "sunday": false
+    },
+    "vermilion-broadsheet": {
+      "styles": [
+        "typography"
+      ],
+      "sunday": false
+    },
+    "nocturne-arch": {
+      "styles": [
+        "typography"
+      ],
+      "sunday": true
+    },
+    "vertical-tempo": {
+      "styles": [
+        "typography"
+      ],
+      "sunday": true
+    },
+    "color-field": {
+      "styles": [
+        "typography"
+      ],
+      "sunday": true
+    }
+  }
+}

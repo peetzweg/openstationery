@@ -1,6 +1,6 @@
 /**
  * Comprehensive verification suite for edition27/browser/related.js.
- * Tests all 110 main gallery designs (extracted from docs/index.html)
+ * Tests all main gallery designs (extracted from docs/index.html)
  * and all 118 archive items (from docs/archive/catalog.json).
  */
 import assert from 'node:assert/strict';
@@ -27,13 +27,13 @@ new vm.Script(scriptSrc, { filename: 'related.js' }).runInContext(sandbox);
 const relatedDesigns = sandbox.window.relatedDesigns;
 assert.equal(typeof relatedDesigns, 'function', 'window.relatedDesigns must be a function');
 
-// 2. Load real 110 main items from docs/index.html
+// 2. Load main items from docs/index.html
 const indexHtml = await readFile(resolve(repoRoot, 'docs/index.html'), 'utf8');
 const match = indexHtml.match(/const\s+\{[^}]*items[^}]*\}\s*=\s*(\{[\s\S]*?\});/);
 assert(match, 'Could not extract catalog JSON from docs/index.html');
 const mainData = JSON.parse(match[1]);
 const mainItems = mainData.items;
-assert.equal(mainItems.length, 110, 'Expected 110 main items');
+assert(mainItems.length>=110);
 
 // 3. Load real 118 archive items from docs/archive/catalog.json
 const archiveItems = JSON.parse(await readFile(resolve(repoRoot, 'docs/archive/catalog.json'), 'utf8'));
@@ -62,7 +62,7 @@ assert.equal(relatedDesigns(mainItems, mainItems[0], -3).length, 0);
 assert.equal(relatedDesigns([mainItems[0]], mainItems[0], 6).length, 0);
 assert.equal(relatedDesigns(mainItems, mainItems[0], 1).length, 1);
 assert.equal(relatedDesigns(mainItems, mainItems[0], 12).length, 12);
-assert.equal(relatedDesigns(mainItems, mainItems[0], 500).length, 109);
+assert.equal(relatedDesigns(mainItems, mainItems[0], 500).length, mainItems.length-1);
 
 // String slug/id lookup support
 const byObj = [...relatedDesigns(mainItems, mainItems.find(x => x.id === 'blueprint-21'), 6)];
@@ -74,7 +74,7 @@ const beforeSnapshot = JSON.stringify(mainItems);
 relatedDesigns(mainItems, mainItems[0], 6);
 assert.equal(JSON.stringify(mainItems), beforeSnapshot, 'Input items array must not be mutated');
 
-// 5. Exhaustive test over ALL 110 main designs
+// 5. Exhaustive test over ALL main designs
 const mainById = new Map(mainItems.map(it => [it.id, it]));
 const mainShuffled = shuffled(mainItems, 1337);
 const mainFreq = new Map();
@@ -113,11 +113,11 @@ for (const item of mainItems) {
 
 // Verify personalization: every design has a unique recommendation list (no generic static list)
 const uniqueMainLists = new Set([...mainRecSets.values()].map(a => a.join(',')));
-assert.equal(uniqueMainLists.size, 110, `Expected 110 distinct recommendation lists, got ${uniqueMainLists.size}`);
+assert.equal(uniqueMainLists.size, mainItems.length, `Expected distinct recommendation lists, got ${uniqueMainLists.size}`);
 
 // Verify healthy catalog coverage and no extreme popularity collapse
 const maxMainFreq = Math.max(...mainFreq.values());
-assert(mainFreq.size >= 85, `Expected broad catalog coverage (>=85/110 recommended), got ${mainFreq.size}`);
+assert(mainFreq.size >= 85, `Expected broad catalog coverage (>=85 recommended), got ${mainFreq.size}`);
 assert(maxMainFreq <= 24, `No single item should dominate (>24 appearances), got max ${maxMainFreq}`);
 
 // 6. Verify clear close siblings for the 6 named user picks
@@ -183,7 +183,7 @@ const editorialLists = new Set(
 );
 assert(editorialLists.size >= 70, `Expected personalized archive editorial lists (>=70/80 distinct), got ${editorialLists.size}`);
 
-// 8. Combined 228-item test + small filtered subset test
+// 8. Combined catalog test + small filtered subset test
 const combined = [...mainItems, ...archiveItems];
 for (const slug of ['blueprint-21', 'shin-hanga-vista', 'cal01-month-grid-v1', 'prototype-year-editorial-variants-42']) {
   const cur = combined.find(x => x.id === slug || x.slug === slug);
@@ -198,14 +198,14 @@ const formsRecs = relatedDesigns(formsOnly, formsOnly[0], 6);
 assert.equal(formsRecs.length, 6, 'Single-family subset should still return 6 items');
 assert(!formsRecs.includes(formsOnly[0]), 'Single-family subset must exclude current');
 
-// Performance check (all 110 + 118 calls)
+// Performance check (all catalog calls)
 const t0 = performance.now();
 for (const it of mainItems) relatedDesigns(mainItems, it, 6);
 for (const it of archiveItems) relatedDesigns(archiveItems, it, 6);
 const elapsedMs = performance.now() - t0;
 
 console.log('\n--- Summary Metrics ---');
-console.log(`Main catalog (110): 100% 6/6 distinct families, ${uniqueMainLists.size}/110 unique lists, coverage=${mainFreq.size}/110, maxFreq=${maxMainFreq}, avgSameFamily=${(totalSameGroup / 110).toFixed(2)}`);
+console.log(`Main catalog: 100% 6/6 distinct families, ${uniqueMainLists.size} unique lists, coverage=${mainFreq.size}, maxFreq=${maxMainFreq}, avgSameFamily=${(totalSameGroup / mainItems.length).toFixed(2)}`);
 console.log(`Archive catalog (118): 100% <=2/group & >=3 groups, editorialUnique=${editorialLists.size}/80, coverage=${archiveFreq.size}/118`);
-console.log(`Full 228-item benchmark: ${elapsedMs.toFixed(1)} ms`);
+console.log(`Combined benchmark: ${elapsedMs.toFixed(1)} ms`);
 console.log('ALL TESTS PASSED');

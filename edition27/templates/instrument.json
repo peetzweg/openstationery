@@ -1,0 +1,22 @@
+{
+  "series": "Instruments",
+  "author": {
+    "name": "Open Stationery"
+  },
+  "designs": {
+    "day-drum": {
+      "styles": [
+        "sculptural",
+        "technical"
+      ],
+      "sunday": true
+    },
+    "impeller": {
+      "styles": [
+        "sculptural",
+        "technical"
+      ],
+      "sunday": true
+    }
+  }
+}

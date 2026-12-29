@@ -1,0 +1,23 @@
+{
+  "series": "Clockwork",
+  "author": {
+    "name": "Open Stationery"
+  },
+  "designs": {
+    "day-train": {
+      "styles": [
+        "linear",
+        "planner",
+        "technical"
+      ],
+      "sunday": true
+    },
+    "date-wheel": {
+      "styles": [
+        "linear",
+        "technical"
+      ],
+      "sunday": true
+    }
+  }
+}

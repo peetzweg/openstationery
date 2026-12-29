@@ -1,0 +1,64 @@
+{
+  "series": "Optical studies",
+  "author": {
+    "name": "Open Stationery"
+  },
+  "designs": {
+    "undula-wave": {
+      "styles": [
+        "generative",
+        "graphic"
+      ],
+      "sunday": true
+    },
+    "bauhaus-loom": {
+      "styles": [
+        "generative",
+        "graphic"
+      ],
+      "sunday": true
+    },
+    "kinetic-moire": {
+      "styles": [
+        "generative",
+        "graphic"
+      ],
+      "sunday": true
+    },
+    "chroma-vortex": {
+      "styles": [
+        "generative",
+        "graphic"
+      ],
+      "sunday": true
+    },
+    "supergraphic-27": {
+      "styles": [
+        "generative",
+        "graphic"
+      ],
+      "sunday": true
+    },
+    "vasarely-matrix": {
+      "styles": [
+        "generative",
+        "graphic"
+      ],
+      "sunday": true
+    },
+    "mono-kinetik": {
+      "styles": [
+        "generative",
+        "graphic"
+      ],
+      "sunday": false
+    },
+    "psyche-horizon": {
+      "styles": [
+        "generative",
+        "graphic"
+      ],
+      "sunday": true
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "series": "Paper garden",
+  "author": {
+    "name": "Open Stationery"
+  },
+  "designs": {
+    "matisse-cutouts": {
+      "styles": [
+        "illustration"
+      ],
+      "sunday": true
+    },
+    "citrus-orchard": {
+      "styles": [
+        "illustration"
+      ],
+      "sunday": true
+    },
+    "terracotta-herbarium": {
+      "styles": [
+        "illustration"
+      ],
+      "sunday": true
+    },
+    "aegean-botanica": {
+      "styles": [
+        "illustration"
+      ],
+      "sunday": true
+    },
+    "botanical-year-arch": {
+      "styles": [
+        "illustration"
+      ],
+      "sunday": true
+    },
+    "harvest-tapestry": {
+      "styles": [
+        "illustration"
+      ],
+      "sunday": true
+    }
+  }
+}

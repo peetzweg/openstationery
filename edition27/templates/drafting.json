@@ -1,0 +1,43 @@
+{
+  "series": "Exploded views",
+  "author": {
+    "name": "Open Stationery"
+  },
+  "designs": {
+    "cantilever-study": {
+      "styles": [
+        "illustration",
+        "technical"
+      ],
+      "sunday": true
+    },
+    "modular-rack": {
+      "styles": [
+        "illustration",
+        "technical"
+      ],
+      "sunday": true
+    },
+    "optical-section": {
+      "styles": [
+        "illustration",
+        "technical"
+      ],
+      "sunday": true
+    },
+    "atelier-axon": {
+      "styles": [
+        "illustration",
+        "technical"
+      ],
+      "sunday": true
+    },
+    "turntable-draft": {
+      "styles": [
+        "illustration",
+        "technical"
+      ],
+      "sunday": true
+    }
+  }
+}

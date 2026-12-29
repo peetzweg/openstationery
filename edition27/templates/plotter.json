@@ -1,0 +1,59 @@
+{
+  "series": "Blue ink",
+  "author": {
+    "name": "Open Stationery"
+  },
+  "designs": {
+    "blueprint-21": {
+      "styles": [
+        "linear",
+        "minimal",
+        "planner",
+        "technical"
+      ],
+      "sunday": true
+    },
+    "perforation": {
+      "styles": [
+        "linear",
+        "minimal",
+        "planner",
+        "technical"
+      ],
+      "sunday": true
+    },
+    "weekend-index": {
+      "styles": [
+        "minimal",
+        "planner",
+        "technical"
+      ],
+      "sunday": true
+    },
+    "reservoir": {
+      "styles": [
+        "minimal",
+        "planner",
+        "technical",
+        "typography"
+      ],
+      "sunday": true
+    },
+    "carbon-copy": {
+      "styles": [
+        "minimal",
+        "planner",
+        "technical"
+      ],
+      "sunday": true
+    },
+    "daybook": {
+      "styles": [
+        "minimal",
+        "planner",
+        "technical"
+      ],
+      "sunday": true
+    }
+  }
+}

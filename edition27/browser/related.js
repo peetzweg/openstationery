@@ -69,7 +69,7 @@
     },
     'carbon-copy': {
       u: 'pen', l: ['fold', '7col'], s: ['craft', 'draft'], p: ['cobalt'], m: ['rules'],
-      t: ['slipcase', 'fins', 'lenticular-fold', 'atelier', 'field-trip', 'bodoni-folio']
+      t: ['slipcase', 'fins', 'membrane', 'lenticular-fold', 'atelier', 'field-trip', 'bodoni-folio']
     },
     'daybook': {
       u: 'pen', l: ['agenda'], s: ['draft', 'swiss'], p: ['cobalt'], m: ['rules'],
@@ -841,6 +841,11 @@
 
   function scoreCandidate(cur, curSlug, curP, cand, candSlug, candP, sameGroupPenalty) {
     var score = 0;
+    if (cur.styles && cand.styles) {
+      score += .055 * cur.styles.filter(function(tag){return cand.styles.includes(tag)}).length;
+      if (cur.frames && cand.frames) score += 1.4;
+      if (cur.styles.includes('terminal') && cand.styles.includes('terminal')) score += .45;
+    }
 
     // 1. Hand-curated symmetric peer boost
     var dPeer = PEER_DIRECT[curSlug] && PEER_DIRECT[curSlug][candSlug] || 0;

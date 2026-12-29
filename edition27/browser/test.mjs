@@ -17,6 +17,7 @@ try{
   page.on('pageerror',e=>errors.push(String(e)))
   page.on('response',resp=>{if(resp.status()>=400)errors.push(resp.url())})
   await page.goto(base)
+  await page.click('[data-view=all]')
   const count=await page.evaluate(()=>items.length)
   for(;;){
     const visible=await page.locator('article').count()

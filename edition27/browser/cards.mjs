@@ -27,7 +27,7 @@ try{
         c.font=font;c.fillStyle=color;c.letterSpacing=k+'px';c.fillText(s,x,y)
       }
       const col=v.landscape?462:567
-      print('Peetzweg Stationery','37px Cooper',52,80,-1.7)
+      print('Open Stationery','37px Cooper',52,80,-1.7)
       c.fillRect(54,111,col,1.3)
       print((v.kind==='year'?'ANNUAL':'MONTHLY')+(v.write?'    /    FILLABLE PDF':''),'17px Plex',54,149,.4)
       c.save()

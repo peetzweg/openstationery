@@ -72,7 +72,7 @@ def main():
         publish()
     if args.action in ('check','all'):
         from audit import audit
-        audit(args.jobs)
+        audit(args.jobs,args.modules or None)
 
 
 if __name__=='__main__':main()

@@ -7,7 +7,7 @@
   "preview_urls": false,
   "observability": {"enabled": false},
   "vars": {
-    "ORIGINS": "https://peetzweg-stationery.pages.dev https://peetzweg.github.io"
+    "ORIGINS": "https://openstationery.pages.dev https://peetzweg-stationery.pages.dev https://peetzweg.github.io"
   },
   "durable_objects": {
     "bindings": [{"name": "COUNTER", "class_name": "PrintRoom"}]

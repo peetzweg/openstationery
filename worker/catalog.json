@@ -6,14 +6,56 @@
       "write": true,
       "forms": false
     },
-    "tide-21": {
+    "blueprint-21": {
       "kind": "year",
       "flex": true,
       "write": true,
       "forms": false
     },
+    "silverprint": {
+      "kind": "year",
+      "flex": true,
+      "write": false,
+      "forms": false
+    },
+    "quicksilver": {
+      "kind": "month",
+      "flex": false,
+      "write": false,
+      "forms": false
+    },
+    "linefeed": {
+      "kind": "month",
+      "flex": true,
+      "write": false,
+      "forms": false
+    },
     "field-trip": {
       "kind": "month",
+      "flex": true,
+      "write": true,
+      "forms": false
+    },
+    "register": {
+      "kind": "year",
+      "flex": false,
+      "write": true,
+      "forms": false
+    },
+    "contact-strip": {
+      "kind": "month",
+      "flex": true,
+      "write": false,
+      "forms": false
+    },
+    "phosphor": {
+      "kind": "month",
+      "flex": true,
+      "write": false,
+      "forms": false
+    },
+    "tide-21": {
+      "kind": "year",
       "flex": true,
       "write": true,
       "forms": false
@@ -36,28 +78,10 @@
       "write": true,
       "forms": false
     },
-    "register": {
-      "kind": "year",
-      "flex": false,
-      "write": true,
-      "forms": false
-    },
-    "blueprint-21": {
-      "kind": "year",
-      "flex": true,
-      "write": true,
-      "forms": false
-    },
     "counterfoil": {
       "kind": "year",
       "flex": true,
       "write": true,
-      "forms": false
-    },
-    "quicksilver": {
-      "kind": "month",
-      "flex": false,
-      "write": false,
       "forms": false
     },
     "day-drum": {
@@ -106,6 +130,12 @@
       "kind": "year",
       "flex": true,
       "write": true,
+      "forms": false
+    },
+    "teletype-27": {
+      "kind": "year",
+      "flex": true,
+      "write": false,
       "forms": false
     },
     "section-21": {
@@ -294,12 +324,6 @@
       "write": false,
       "forms": false
     },
-    "marginalia": {
-      "kind": "month",
-      "flex": true,
-      "write": true,
-      "forms": true
-    },
     "signal-scanline": {
       "kind": "month",
       "flex": false,
@@ -312,25 +336,85 @@
       "write": false,
       "forms": false
     },
-    "new-wave": {
-      "kind": "year",
-      "flex": true,
-      "write": false,
-      "forms": false
-    },
     "atelier": {
       "kind": "month",
       "flex": true,
       "write": true,
       "forms": true
     },
-    "radial-shutter": {
+    "neon-ribbon-53": {
+      "kind": "year",
+      "flex": false,
+      "write": false,
+      "forms": false
+    },
+    "obsidian-punch-28": {
+      "kind": "year",
+      "flex": false,
+      "write": false,
+      "forms": false
+    },
+    "undula-wave": {
       "kind": "month",
       "flex": true,
       "write": false,
       "forms": false
     },
-    "lenticular-fold": {
+    "bauhaus-loom": {
+      "kind": "month",
+      "flex": true,
+      "write": false,
+      "forms": false
+    },
+    "monolith-31": {
+      "kind": "month",
+      "flex": true,
+      "write": false,
+      "forms": false
+    },
+    "vertical-tempo": {
+      "kind": "month",
+      "flex": true,
+      "write": false,
+      "forms": false
+    },
+    "woodcut-timberline": {
+      "kind": "month",
+      "flex": true,
+      "write": false,
+      "forms": false
+    },
+    "splices": {
+      "kind": "year",
+      "flex": true,
+      "write": true,
+      "forms": true
+    },
+    "bodoni-folio": {
+      "kind": "month",
+      "flex": true,
+      "write": false,
+      "forms": false
+    },
+    "swiss-matrix-37": {
+      "kind": "year",
+      "flex": false,
+      "write": false,
+      "forms": false
+    },
+    "glasshouse": {
+      "kind": "year",
+      "flex": true,
+      "write": false,
+      "forms": false
+    },
+    "rationalist-sheet": {
+      "kind": "month",
+      "flex": true,
+      "write": false,
+      "forms": false
+    },
+    "modular-rack": {
       "kind": "month",
       "flex": true,
       "write": false,
@@ -342,29 +426,65 @@
       "write": false,
       "forms": false
     },
-    "silica": {
-      "kind": "year",
-      "flex": true,
-      "write": false,
-      "forms": false
-    },
-    "glasshouse": {
-      "kind": "year",
-      "flex": true,
-      "write": false,
-      "forms": false
-    },
-    "splices": {
-      "kind": "year",
-      "flex": true,
-      "write": true,
-      "forms": true
-    },
-    "track": {
+    "color-field": {
       "kind": "month",
       "flex": true,
-      "write": true,
-      "forms": true
+      "write": false,
+      "forms": false
+    },
+    "nocturne-blueprint": {
+      "kind": "month",
+      "flex": true,
+      "write": false,
+      "forms": false
+    },
+    "la-muralla": {
+      "kind": "month",
+      "flex": true,
+      "write": false,
+      "forms": false
+    },
+    "domino-pavilion": {
+      "kind": "month",
+      "flex": false,
+      "write": false,
+      "forms": false
+    },
+    "twelve-towers": {
+      "kind": "year",
+      "flex": true,
+      "write": false,
+      "forms": false
+    },
+    "escher-year": {
+      "kind": "year",
+      "flex": true,
+      "write": false,
+      "forms": false
+    },
+    "axon-metropolis": {
+      "kind": "year",
+      "flex": false,
+      "write": false,
+      "forms": false
+    },
+    "chronicle-31": {
+      "kind": "month",
+      "flex": false,
+      "write": false,
+      "forms": false
+    },
+    "vermilion-broadsheet": {
+      "kind": "month",
+      "flex": false,
+      "write": false,
+      "forms": false
+    },
+    "nocturne-arch": {
+      "kind": "month",
+      "flex": true,
+      "write": false,
+      "forms": false
     },
     "typecase": {
       "kind": "year",
@@ -384,6 +504,12 @@
       "write": false,
       "forms": false
     },
+    "new-wave": {
+      "kind": "year",
+      "flex": true,
+      "write": false,
+      "forms": false
+    },
     "postmark": {
       "kind": "year",
       "flex": false,
@@ -396,26 +522,86 @@
       "write": false,
       "forms": false
     },
-    "modular-rack": {
+    "marginalia": {
+      "kind": "month",
+      "flex": true,
+      "write": true,
+      "forms": true
+    },
+    "track": {
+      "kind": "month",
+      "flex": true,
+      "write": true,
+      "forms": true
+    },
+    "matisse-cutouts": {
       "kind": "month",
       "flex": true,
       "write": false,
       "forms": false
     },
-    "signal-circuit": {
+    "citrus-orchard": {
+      "kind": "month",
+      "flex": true,
+      "write": false,
+      "forms": false
+    },
+    "terracotta-herbarium": {
+      "kind": "month",
+      "flex": true,
+      "write": false,
+      "forms": false
+    },
+    "aegean-botanica": {
+      "kind": "month",
+      "flex": true,
+      "write": false,
+      "forms": false
+    },
+    "botanical-year-arch": {
       "kind": "year",
+      "flex": true,
+      "write": false,
+      "forms": false
+    },
+    "harvest-tapestry": {
+      "kind": "year",
+      "flex": true,
+      "write": false,
+      "forms": false
+    },
+    "shin-hanga-vista": {
+      "kind": "month",
+      "flex": true,
+      "write": false,
+      "forms": false
+    },
+    "pelagic-nocturne": {
+      "kind": "month",
+      "flex": true,
+      "write": false,
+      "forms": false
+    },
+    "dusk-archway": {
+      "kind": "month",
+      "flex": true,
+      "write": false,
+      "forms": false
+    },
+    "ridge-panorama": {
+      "kind": "month",
       "flex": false,
       "write": false,
       "forms": false
     },
-    "undula-wave": {
-      "kind": "month",
+    "four-seasons-frieze": {
+      "kind": "year",
       "flex": true,
       "write": false,
       "forms": false
     },
-    "bauhaus-loom": {
-      "kind": "month",
+    "silica": {
+      "kind": "year",
       "flex": true,
       "write": false,
       "forms": false
@@ -456,174 +642,6 @@
       "write": false,
       "forms": false
     },
-    "la-muralla": {
-      "kind": "month",
-      "flex": true,
-      "write": false,
-      "forms": false
-    },
-    "domino-pavilion": {
-      "kind": "month",
-      "flex": false,
-      "write": false,
-      "forms": false
-    },
-    "nocturne-blueprint": {
-      "kind": "month",
-      "flex": true,
-      "write": false,
-      "forms": false
-    },
-    "twelve-towers": {
-      "kind": "year",
-      "flex": true,
-      "write": false,
-      "forms": false
-    },
-    "escher-year": {
-      "kind": "year",
-      "flex": true,
-      "write": false,
-      "forms": false
-    },
-    "axon-metropolis": {
-      "kind": "year",
-      "flex": false,
-      "write": false,
-      "forms": false
-    },
-    "matisse-cutouts": {
-      "kind": "month",
-      "flex": true,
-      "write": false,
-      "forms": false
-    },
-    "citrus-orchard": {
-      "kind": "month",
-      "flex": true,
-      "write": false,
-      "forms": false
-    },
-    "terracotta-herbarium": {
-      "kind": "month",
-      "flex": true,
-      "write": false,
-      "forms": false
-    },
-    "aegean-botanica": {
-      "kind": "month",
-      "flex": true,
-      "write": false,
-      "forms": false
-    },
-    "botanical-year-arch": {
-      "kind": "year",
-      "flex": true,
-      "write": false,
-      "forms": false
-    },
-    "harvest-tapestry": {
-      "kind": "year",
-      "flex": true,
-      "write": false,
-      "forms": false
-    },
-    "bodoni-folio": {
-      "kind": "month",
-      "flex": true,
-      "write": false,
-      "forms": false
-    },
-    "monolith-31": {
-      "kind": "month",
-      "flex": true,
-      "write": false,
-      "forms": false
-    },
-    "rationalist-sheet": {
-      "kind": "month",
-      "flex": true,
-      "write": false,
-      "forms": false
-    },
-    "chronicle-31": {
-      "kind": "month",
-      "flex": false,
-      "write": false,
-      "forms": false
-    },
-    "vermilion-broadsheet": {
-      "kind": "month",
-      "flex": false,
-      "write": false,
-      "forms": false
-    },
-    "nocturne-arch": {
-      "kind": "month",
-      "flex": true,
-      "write": false,
-      "forms": false
-    },
-    "vertical-tempo": {
-      "kind": "month",
-      "flex": true,
-      "write": false,
-      "forms": false
-    },
-    "color-field": {
-      "kind": "month",
-      "flex": true,
-      "write": false,
-      "forms": false
-    },
-    "shin-hanga-vista": {
-      "kind": "month",
-      "flex": true,
-      "write": false,
-      "forms": false
-    },
-    "woodcut-timberline": {
-      "kind": "month",
-      "flex": true,
-      "write": false,
-      "forms": false
-    },
-    "pelagic-nocturne": {
-      "kind": "month",
-      "flex": true,
-      "write": false,
-      "forms": false
-    },
-    "dusk-archway": {
-      "kind": "month",
-      "flex": true,
-      "write": false,
-      "forms": false
-    },
-    "ridge-panorama": {
-      "kind": "month",
-      "flex": false,
-      "write": false,
-      "forms": false
-    },
-    "four-seasons-frieze": {
-      "kind": "year",
-      "flex": true,
-      "write": false,
-      "forms": false
-    },
-    "swiss-matrix-37": {
-      "kind": "year",
-      "flex": false,
-      "write": false,
-      "forms": false
-    },
-    "neon-ribbon-53": {
-      "kind": "year",
-      "flex": false,
-      "write": false,
-      "forms": false
-    },
     "noir-ledger-12": {
       "kind": "year",
       "flex": false,
@@ -648,15 +666,27 @@
       "write": false,
       "forms": false
     },
-    "obsidian-punch-28": {
+    "bauhaus-ledger-2x6": {
       "kind": "year",
       "flex": false,
       "write": false,
       "forms": false
     },
-    "bauhaus-ledger-2x6": {
+    "signal-circuit": {
       "kind": "year",
       "flex": false,
+      "write": false,
+      "forms": false
+    },
+    "radial-shutter": {
+      "kind": "month",
+      "flex": true,
+      "write": false,
+      "forms": false
+    },
+    "lenticular-fold": {
+      "kind": "month",
+      "flex": true,
       "write": false,
       "forms": false
     },

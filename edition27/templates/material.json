@@ -1,0 +1,50 @@
+{
+  "series": "Material studies",
+  "author": {
+    "name": "Open Stationery"
+  },
+  "designs": {
+    "quicksilver": {
+      "styles": [
+        "generative",
+        "sculptural"
+      ],
+      "sunday": false
+    },
+    "afterimage": {
+      "styles": [
+        "generative",
+        "sculptural"
+      ],
+      "sunday": true
+    },
+    "spore": {
+      "styles": [
+        "generative",
+        "sculptural"
+      ],
+      "sunday": false
+    },
+    "membrane": {
+      "styles": [
+        "generative",
+        "sculptural"
+      ],
+      "sunday": true
+    },
+    "silica": {
+      "styles": [
+        "generative",
+        "sculptural"
+      ],
+      "sunday": true
+    },
+    "glasshouse": {
+      "styles": [
+        "generative",
+        "sculptural"
+      ],
+      "sunday": true
+    }
+  }
+}

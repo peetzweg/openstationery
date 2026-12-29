@@ -38,7 +38,7 @@ def check_svg(path,spec,month,size,first,module):
     assert not missing,(path,missing)
     slug=spec[0]
     # Check order against an independent weekday calculation, including six-row months.
-    if (flexible(module,slug) and module in ('drafting','architecture','optics','garden','landscapes','editorial','posters') and slug!='psyche-horizon') or slug in ('concertina','overcrank','silica','glasshouse','afterimage','membrane','section-a','fins','marginalia','drift','track','parallel','reservoir','date-wheel','carbon-copy','long-weekend','field-trip','slipcase','counterfoil','playbook'):
+    if (flexible(module,slug) and module in ('darkroom','drafting','architecture','optics','garden','landscapes','editorial','posters') and slug!='psyche-horizon') or slug in ('concertina','overcrank','silica','glasshouse','afterimage','membrane','section-a','fins','marginalia','drift','track','parallel','reservoir','date-wheel','carbon-copy','long-weekend','field-trip','slipcase','counterfoil','playbook'):
         for m in ([month] if month else range(1,13)):
             slots={d:xy for d,xy in dates.items() if d.month==m}
             xs=sorted(set(x for x,y in slots.values()))
