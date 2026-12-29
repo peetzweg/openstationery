@@ -7,6 +7,9 @@ from gallery import entries,papers
 def generate(site):
     all_items = entries() + json.loads((site/'archive/catalog.json').read_text())
     designs = {v['id']: dict(kind=v['kind'],flex=v['flex'],write=v['write'],forms=v['group']=='forms') for v in all_items}
+    for v in all_items:
+        if v.get('frames'):
+            designs[v['id']]['photo']=True
     retired=json.loads((ROOT/'edition27/retired.json').read_text())
     assert all(k not in designs and v in designs for k,v in retired.items())
     catalog = dict(designs=designs,sizes=list(papers()))

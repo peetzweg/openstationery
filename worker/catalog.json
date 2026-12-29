@@ -58,7 +58,8 @@
       "kind": "year",
       "flex": true,
       "write": false,
-      "forms": false
+      "forms": false,
+      "photo": true
     },
     "fanfold": {
       "kind": "year",
@@ -130,7 +131,8 @@
       "kind": "month",
       "flex": true,
       "write": false,
-      "forms": false
+      "forms": false,
+      "photo": true
     },
     "rest-days": {
       "kind": "month",

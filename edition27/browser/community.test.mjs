@@ -18,8 +18,10 @@ try {
   page.on('pageerror',e=>issues.push(e.toString()))
   page.on('response',r=>{if(r.status()>=400)issues.push([r.status(),r.url()])})
   let send,failNext=false,downloads=128
-  const room={recent:[],editions:[],ranks:[]}
-  await ctx.routeWebSocket('**/live',ws=>{send=()=>ws.send(JSON.stringify(room));send()})
+  const room={recent:[],editions:[],ranks:[],history:[],totalDownloads:128}
+  let connection
+  await ctx.routeWebSocket('**/ticker',ws=>ws.send(JSON.stringify({totalDownloads:downloads,latest:room.history[0]})))
+  await ctx.routeWebSocket('**/live',ws=>{connection=ws;send=()=>ws.send(JSON.stringify(room));send()})
   await ctx.route('**/*',async route=>{
     const url=new URL(route.request().url())
     if(url.origin==='https://analytics.466920160.xyz'){
@@ -30,23 +32,28 @@ try {
       assert.equal(url.origin,'https://api.openstationery.com')
       return route.fulfill({status:200,contentType:'application/json',headers:{'Access-Control-Allow-Origin':domain},body:JSON.stringify({weights:{click:1,download:6},scores,totalDownloads:128})})
     }
+    if(url.pathname==='/snapshot')return route.fulfill({json:room,headers:{'Access-Control-Allow-Origin':domain}})
     if(url.pathname==='/events'){
       assert.equal(url.origin,'https://api.openstationery.com')
       const data=route.request().postDataJSON()
       if(failNext){failNext=false;return route.abort('failed')}
       events.push(data)
-      if(data.kind==='download')downloads++
+      if(data.kind==='download'){
+        room.totalDownloads=++downloads
+        const job=data.settings
+        const row=job?{...job,ts:Date.now(),id:downloads}:{design:data.design,id:downloads}
+        if(job){
+          log.push(job)
+          room.recent.unshift(row)
+          room.editions.push({...job,n:1})
+        }
+        room.history.unshift(row)
+        const rank=room.ranks.find(r=>r.design===row.design)
+        if(rank)rank.n++
+        else room.ranks.push({design:row.design,n:1})
+      }
       scores[data.design]=(scores[data.design]||0)+({click:1,save:3,download:6})[data.kind]
       return route.fulfill({json:{score:scores[data.design],totalDownloads:downloads},headers:{'Access-Control-Allow-Origin':domain}})
-    }
-    if(url.pathname==='/downloads'){
-      assert.equal(url.origin,'https://api.openstationery.com')
-      const data=route.request().postDataJSON()
-      log.push(data)
-      room.recent.unshift({...data,ts:Date.now(),id:log.length})
-      room.editions.push({...data,n:1})
-      room.ranks.push({design:data.design,n:1})
-      return route.fulfill({status:204,headers:{'Access-Control-Allow-Origin':domain}})
     }
     assert.equal(url.origin,domain)
     const file=path.resolve('docs','.'+url.pathname+(url.pathname.endsWith('/')?'index.html':''))
@@ -106,17 +113,28 @@ try {
   assert.equal(log[0].sheet,0)
   assert(!await page.isVisible('#thanks'))
   await click('close')
-  await click('activity')
+  await click('liveStrip')
   await page.waitForSelector('#lastPrint span')
   assert.match(await page.textContent('#lastPrint'),/Blueprint 21/)
   await page.waitForSelector('#feed .event')
   assert.match(await page.textContent('#feed'),/Letter/)
   const addition={design:'long-weekend',ink:'iris',format:'single',size:'a1',mark:'',week:'sun',sheet:5}
-  room.recent.unshift({...addition,ts:Date.now(),id:2})
+  assert.deepEqual(events.find(e=>e.kind==='download'),{kind:'download',design:'blueprint-21'})
+  assert.equal(await page.locator('#feed .event').count(),2)
+  await click('sharedPrints')
+  assert.equal(await page.locator('#feed .event').count(),1)
+  await click('allPrints')
+  room.totalDownloads=++downloads
+  room.recent.unshift({...addition,ts:Date.now(),id:downloads})
+  room.history.unshift(room.recent[0])
   room.editions.unshift({...addition,n:2})
   room.ranks.unshift({design:addition.design,n:2})
   send()
   await page.waitForSelector('#feed .incoming')
+  await connection.close()
+  await page.waitForFunction(()=>document.querySelector('#signal').textContent.includes('snapshot'))
+  await page.waitForSelector('#signal.connected')
+  assert.equal(await page.textContent('#downloadTotal'),'131 downloads')
   await click('rankSettings')
   await proof('live')
   await page.locator('#ranks a').first().click()
@@ -153,6 +171,11 @@ try {
   await page.waitForSelector('#feed .event')
   await noOverflow()
   await proof('pocket-room')
+  for(const width of [320,375,430,768,1024]){
+    await page.setViewportSize({width,height:820})
+    await noOverflow()
+    assert.equal(await page.evaluate(()=>$('weekly').offsetTop===$('saved').offsetTop),true)
+  }
   await click('exitRoom')
   await page.locator('[data-view=week]').click()
   await page.locator('.sheet').first().click()

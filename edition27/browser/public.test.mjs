@@ -8,6 +8,7 @@ const errors=[],events=[]
 let embeds=0
 try{
   const ctx=await browser.newContext({viewport:{width:375,height:820},hasTouch:true,isMobile:true})
+  await ctx.routeWebSocket('**/ticker',ws=>ws.send('{"totalDownloads":0}'))
   const p=await ctx.newPage()
   p.setDefaultTimeout(7500)
   p.on('pageerror',err=>errors.push(err.message))

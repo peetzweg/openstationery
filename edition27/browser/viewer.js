@@ -12,8 +12,8 @@ function showTotalDownloads(n){
  const count=Number(n)||0;
  const el=$('totalDownloads');
  if(!el)return;
- el.hidden=count<=0;
- if(count>0)el.textContent=count.toLocaleString()+(count===1?' download':' downloads');
+ el.hidden=false;
+ el.textContent=count.toLocaleString()+(count===1?' download':' downloads');
 }
 function applyScores(map,rerender=false){
  if(!map||typeof map!=='object')return;
@@ -22,7 +22,7 @@ function applyScores(map,rerender=false){
  if(rerender&&!interacted&&scrollY<40&&!$('detail').open)grid(true);
 }
 try{applyScores(JSON.parse(localStorage.getItem(scoresKey)||'null'))}catch{}
-try{showTotalDownloads(localStorage.getItem(totalDownloadsKey))}catch{}
+try{const cached=localStorage.getItem(totalDownloadsKey);if(cached)showTotalDownloads(cached)}catch{}
 
 const filters={
  search:'',orientation:'',flex:false,colour:'original',language:'',paper:'',
@@ -607,6 +607,7 @@ function openItem(v,fresh=false,params=null){
  $('language').replaceChildren(...langs.map(code=>new Option(languageNames[code],code)));
  $('language').value=langs.includes(preferred)?preferred:'en';
  $('position').textContent=it.no+'  /  '+(archive?'Archive':'Collection');
+ $('receipt').hidden=true;
  window.printRoom?.track(v.id,'click');
  $('copyCredit').textContent='Copy credit';
  $('sheetInfo').hidden=archive;

@@ -7,7 +7,13 @@ window.printRoom=(()=>{
   const room=$('room')
   const latest=$('lastPrint')
   $('shareChoice').hidden=!allowed()
-  $('activity').hidden=!supported
+  $('liveStrip').hidden=$('activity').hidden=!supported
+  const privacy='Your browser’s privacy preference is on. Your downloads won’t be counted.'
+  $('trackingInfo').textContent=allowed()?'Only template names appear by default. Share settings at download time to include paper, ink and time.':privacy
+  if(supported){
+    $('counterNotice').hidden=false
+    $('counterNotice').textContent=allowed()?'Downloads appear by template name in the Print room.':privacy
+  }
   function sync(){
     try{$('share').checked=allowed()&&localStorage.getItem(preference)==='on'}catch{$('share').checked=false}
   }
@@ -25,23 +31,31 @@ window.printRoom=(()=>{
   let confirmedTotal=0
   function updateTotal(total){
     if(!Number.isFinite(total))return
-    confirmedTotal=Math.max(confirmedTotal,total)
+    if(total<confirmedTotal)return
+    const increased=total>confirmedTotal&&confirmedTotal>0
+    confirmedTotal=total
     try{localStorage.setItem(totalDownloadsKey,String(confirmedTotal))}catch{}
-    showTotalDownloads(confirmedTotal)
+    showTotalDownloads(total)
+    $('downloadTotal').textContent=$('totalDownloads').textContent
+    if(increased&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      for(const id of ['downloadTotal','totalDownloads']){
+        $(id).animate?.([{opacity:.4,transform:'translateY(4px)'},{opacity:1,transform:'translateY(0)'}],{duration:380})
+      }
+    }
   }
   function updateScores(scores,initial){
     for(const [id,value] of Object.entries(confirmed))scores[id]=Math.max(scores[id]||0,value)
     try{localStorage.setItem(scoresKey,JSON.stringify(scores))}catch{}
     applyScores(scores,initial)
   }
-  async function track(design,kind){
+  async function track(design,kind,settings){
     if(!allowed()||!design||!['click','save','download'].includes(kind))return
     const key=kind+':'+design,once=kind!=='download'
     if(once&&(seen.has(key)||pending.has(key)))return
     if(once)pending.add(key)
     try{
       const res=await fetch(endpoint+'/events',{method:'POST',headers:{'Content-Type':'application/json'},
-        referrerPolicy:'no-referrer',credentials:'omit',keepalive:true,body:JSON.stringify({design,kind})})
+        referrerPolicy:'no-referrer',credentials:'omit',keepalive:true,signal:AbortSignal.timeout(10000),body:JSON.stringify({design,kind,settings})})
       if(!res.ok)return
       if(once){
         seen.add(key)
@@ -55,6 +69,7 @@ window.printRoom=(()=>{
       let scores={}
       try{scores=JSON.parse(localStorage.getItem(scoresKey))||{}}catch{}
       updateScores(scores,false)
+      return data
     }catch{}finally{pending.delete(key)}
   }
   async function loadScores(){
@@ -68,14 +83,25 @@ window.printRoom=(()=>{
       updateTotal(data.totalDownloads)
     }catch{}
   }
-  function record(data){
-    if(allowed()&&$('share').checked){
-      fetch(endpoint+'/downloads',{method:'POST',headers:{'Content-Type':'application/json'},
-        referrerPolicy:'no-referrer',credentials:'omit',keepalive:true,body:JSON.stringify(data)}).catch(()=>{})
+  let lastDownload=0
+  async function download(design,job){
+    if(!supported)return
+    const receipt=$('receipt'),serial=++lastDownload
+    receipt.hidden=false
+    if(!allowed()){
+      receipt.textContent='Counting off · Explore the Print room ↗'
+      return
     }
+    receipt.textContent='Updating Print room…'
+    const share=!design.frames&&$('share').checked
+    const data=await track(design.id,'download',share?job:undefined)
+    if(serial!==lastDownload||it?.id!==design.id)return
+    receipt.textContent=data
+      ? (share?'Settings shared':'Download counted')+' · '+confirmedTotal.toLocaleString()+' total ↗'
+      : 'Count unconfirmed · Check Print room ↗'
   }
 
-  let state,showEditions=false,socket,retry,attempts=0,timer
+  let state,showEditions=false,sharedOnly=false
   const formats={pdf:'PDF',digital:'Fillable PDF',pack:'SVG set',single:'SVG',press:'Bleed PDF'}
   const inks={original:'Original',iris:'Iris',carbon:'Carbon'}
   const node=(name,text,cls='')=>{
@@ -119,7 +145,12 @@ window.printRoom=(()=>{
       e.preventDefault();room.close()
       restore('#'+params)
     }
-    if(row.n)link.append(node('span',nn(i+1),'code'))
+    link.dataset.key=row.id!=null?'event-'+row.id:JSON.stringify({...row,n:undefined})
+    if(row.n){
+      link.append(node('span',nn(i+1),'code'))
+      const max=(showEditions?state.editions:state.ranks)[0]?.n||1
+      link.style.setProperty('--share',100*row.n/max+'%')
+    }
     link.append(art,info)
     if(row.ts){
       const time=node('time',age(row.ts),'mono')
@@ -127,98 +158,141 @@ window.printRoom=(()=>{
       time.title=new Date(row.ts).toLocaleString()
       time.dataset.ts=row.ts
       link.append(time)
-    }else link.append(node('strong',row.n.toLocaleString(),'mono'))
+    }else if(row.n)link.append(node('strong',row.n.toLocaleString(),'mono'))
+    else link.append(node('span','↗','mono'))
     return link
   }
   function list(id,rows,empty){
     const box=$(id)
-    const active=[...box.children].indexOf(document.activeElement)
+    const active=box.contains(document.activeElement)?document.activeElement.dataset.key:null
+    const top=box.scrollTop,old=box.firstElementChild?.dataset.key
     const children=rows.filter(v=>Object.hasOwn(printNames,v.design)).map(card)
     box.replaceChildren(...(children.length?children:[node('p',empty,'empty')]))
-    if(active!==-1)box.children[active]?.focus({preventScroll:true})
+    if(active)children.find(el=>el.dataset.key===active)?.focus({preventScroll:true})
+    const anchor=children.find(el=>el.dataset.key===old)
+    if(top>0&&anchor)box.scrollTop=top+anchor.offsetTop-children[0].offsetTop
   }
+  function historyRows(fresh=false){
+    $('allPrints').setAttribute('aria-pressed',!sharedOnly)
+    $('sharedPrints').setAttribute('aria-pressed',sharedOnly)
+    if(!state)return
+    list('feed',sharedOnly?state.recent:state.history,sharedOnly?'No one has shared print settings yet.':'New downloads will appear here.')
+    if(fresh)$('feed').firstElementChild?.classList.add('incoming')
+  }
+  $('allPrints').onclick=()=>{sharedOnly=false;$('feed').scrollTop=0;historyRows()}
+  $('sharedPrints').onclick=()=>{sharedOnly=true;$('feed').scrollTop=0;historyRows()}
   function leaders(){
     $('rankDesigns').setAttribute('aria-pressed',!showEditions)
     $('rankSettings').setAttribute('aria-pressed',showEditions)
     if(state)list('ranks',showEditions?state.editions:state.ranks,showEditions?'The ten most downloaded print settings will appear here.':'Designs will be ranked after the first download.')
   }
-  $('rankDesigns').onclick=()=>{showEditions=false;leaders()}
-  $('rankSettings').onclick=()=>{showEditions=true;leaders()}
+  $('rankDesigns').onclick=()=>{showEditions=false;$('ranks').scrollTop=0;leaders()}
+  $('rankSettings').onclick=()=>{showEditions=true;$('ranks').scrollTop=0;leaders()}
+  let latestId=0
   function draw(data){
-    const fresh=state&&data.recent[0]?.id> (state.recent[0]?.id||0)
-    state=data
-    const newest=data.recent[0]
-    if(newest&&Object.hasOwn(printNames,newest.design)){
+    const total=data.totalDownloads??data.ranks?.reduce((sum,row)=>sum+row.n,0)
+    if(total!==undefined&&total<confirmedTotal)return
+    updateTotal(total)
+    const newest=data.latest||data.history?.[0]||data.recent?.[0]
+    if(newest&&newest.id>latestId&&Object.hasOwn(printNames,newest.design)){
+      const design=window.reissues[newest.design]||newest.design
+      const art=new Image()
+      art.alt=''
+      art.src=design+'/original/cover.webp'
       latest.hidden=false
-      latest.replaceChildren(node('span',printNames[newest.design][0]+' · '+paperName(newest.size)+' · '+(inks[newest.ink]||newest.ink.toUpperCase()),fresh?'incoming':''))
+      latest.replaceChildren(art,node('span',printNames[design][0],latestId?'incoming':''))
+      latestId=newest.id
     }
-    updateTotal(data.totalDownloads??data.ranks.reduce((sum,row)=>sum+row.n,0))
-    const n=confirmedTotal
-    if(!room.open)return
-    $('downloadTotal').textContent=n.toLocaleString()+(n===1?' download':' downloads')
-    list('feed',data.recent,'No shared downloads yet. The first one will appear here automatically.')
-    if(fresh)$('feed').firstElementChild.classList.add('incoming')
+    if(!data.ranks||!room.open)return
+    const previous=state
+    state={...data,history:data.history??data.recent}
+    const key=sharedOnly?'recent':'history'
+    const fresh=previous&&state[key][0]?.id>(previous[key][0]?.id||0)
+    const n=data.ranks.length
+    $('designTotal').textContent='across '+n.toLocaleString()+(n===1?' design':' designs')
+    historyRows(fresh)
     leaders()
   }
   function status(s,live=false){
     $('signal').textContent=s
     $('signal').classList.toggle('connected',live)
+    $('liveStrip').classList.toggle('connected',live)
+    $('activity').classList.toggle('connected',live)
   }
-  // Most visitors only browse. Start a socket on demand, then keep the desktop ticker live.
-  let joined=false
-  const visible=()=>supported&&joined&&!document.hidden&&(room.open||wide.matches)
-  const wide=matchMedia('(min-width:1100px)')
+  // The gallery only receives a total and one design ID. Load the history
+  // and rankings while the reader is actually looking at the Print room.
+  let socket,retry,timeout,timer,attempts=0,epoch=0
   function disconnect(){
+    epoch++
     clearTimeout(retry)
+    clearTimeout(timeout)
     const previous=socket
     socket=null
     if(previous)previous.close()
   }
+  async function snapshot(token){
+    try{
+      const res=await fetch(endpoint+'/snapshot',{credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(8000)})
+      if(!res.ok)throw Error()
+      const data=await res.json()
+      if(token!==epoch)return
+      draw(data)
+      status('Last snapshot · retrying')
+    }catch{
+      if(token!==epoch)return
+      status('Offline · retrying')
+      if(!state)for(const id of ['feed','ranks'])$(id).replaceChildren(node('p','Activity unavailable. Downloads still work.','empty'))
+    }
+  }
   function connect(){
     disconnect()
-    if(!visible())return
-    status('Connecting…')
-    const ws=socket=new WebSocket(endpoint.replace(/^http/,'ws')+'/live')
+    if(!supported||document.hidden)return
+    const token=epoch
+    const fallback=()=>{
+      if(epoch!==token)return
+      disconnect()
+      status('Reconnecting…')
+      snapshot(epoch)
+      retry=setTimeout(connect,Math.min(30000,2000*2**attempts++)+Math.random()*800)
+    }
+    status(attempts?'Reconnecting…':'Connecting…')
+    let ws
+    try{ws=socket=new WebSocket(endpoint.replace(/^http/,'ws')+(room.open?'/live':'/ticker'))}
+    catch{return fallback()}
+    timeout=setTimeout(fallback,8000)
     ws.onmessage=e=>{
-      if(socket!==ws)return
+      if(token!==epoch)return
+      clearTimeout(timeout)
       attempts=0
       status('Live',true)
       draw(JSON.parse(e.data))
     }
-    ws.onclose=()=>{
-      if(socket!==ws||!visible())return
-      status('Reconnecting…')
-      if(++attempts>4){status('Feed unavailable · reopen to retry');socket=null;return}
-      retry=setTimeout(connect,Math.min(60000,3000*2**attempts)+Math.random()*1800)
-      fetch(endpoint+'/snapshot',{referrerPolicy:'no-referrer'}).then(res=>res.json()).then(data=>{
-        if(socket===ws&&data.ranks){draw(data);status('Last snapshot')}
-      }).catch(()=>{if(socket===ws)status('Offline · retrying')})
-    }
+    ws.onclose=fallback
   }
-  $('activity').onclick=()=>{
-    joined=true
+  function refresh(){attempts=0;connect()}
+  function openRoom(){
+    if(room.open||!supported)return
     room.showModal()
     room.scrollTop=0
     if(state)draw(state)
-    if(!socket){attempts=0;connect()}
-    try{history.replaceState(null,'',location.pathname+'#live')}catch{}
+    refresh()
+    if(!$('detail').open)try{history.replaceState(history.state,'',location.pathname+'#live')}catch{}
     timer=setInterval(()=>room.querySelectorAll('time').forEach(t=>t.textContent=age(+t.dataset.ts)),15000)
   }
+  $('liveStrip').onclick=$('receipt').onclick=$('activity').onclick=openRoom
+  $('refreshRoom').onclick=refresh
   $('exitRoom').onclick=()=>room.close()
   room.onclose=()=>{
-    if(!wide.matches)disconnect()
     clearInterval(timer)
-    if(location.hash==='#live')try{history.replaceState(null,'',location.pathname)}catch{}
+    if(location.hash==='#live')try{history.replaceState(history.state,'',location.pathname)}catch{}
+    refresh()
   }
-  function reconcile(){
-    if(!visible())disconnect()
-    else if(!socket)connect()
-  }
-  wide.addEventListener('change',reconcile)
-  document.addEventListener('visibilitychange',reconcile)
+  document.addEventListener('visibilitychange',refresh)
   window.addEventListener('pagehide',disconnect)
-  window.addEventListener('pageshow',e=>{reconcile();if(e.persisted)loadScores()})
-  reconcile()
+  window.addEventListener('pageshow',e=>{if(e.persisted){refresh();loadScores()}})
+  window.addEventListener('online',refresh)
+  window.addEventListener('hashchange',()=>{if(location.hash==='#live')openRoom()})
+  if(location.hash!=='#live')connect()
   loadScores()
-  return {record,track}
+  return {download,track}
 })()

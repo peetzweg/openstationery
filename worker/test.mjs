@@ -20,7 +20,7 @@ test('two concurrent readers, aggregation, validation and private data boundarie
   const connect = async ()=>{
     const socket=new WebSocket('ws://'+app.address+':'+app.port+'/live',{headers})
     const [initial]=await once(socket,'message')
-    assert.deepEqual(JSON.parse(initial),{recent:[],editions:[],ranks:[],totalDownloads:0})
+    assert.deepEqual(JSON.parse(initial),{recent:[],history:[],editions:[],ranks:[],totalDownloads:0})
     t.after(()=>socket.terminate())
     return socket
   }
@@ -32,7 +32,7 @@ test('two concurrent readers, aggregation, validation and private data boundarie
   const privateUpdates = Promise.all([once(left,'message'),once(right,'message')])
   assert.deepEqual(await (await count('sidenote')).json(),{score:6,totalDownloads:1})
   for(const [text] of await privateUpdates){
-    assert.deepEqual(JSON.parse(text),{recent:[],editions:[],ranks:[{design:'sidenote',n:1}],totalDownloads:1})
+    assert.deepEqual(JSON.parse(text),{recent:[],history:[{id:1,design:'sidenote'}],editions:[],ranks:[{design:'sidenote',n:1}],totalDownloads:1})
   }
   const both = Promise.all([once(left,'message'),once(right,'message')])
   await count()
@@ -76,4 +76,35 @@ test('weighted engagement scoring, validation and caching',async t=>{
   assert.equal(scoreBody.scores['blueprint-21'],4)
   assert.equal(scoreBody.totalDownloads,1)
   assert(!JSON.stringify(scoreBody).includes('ignored'))
+})
+
+test('latest 100 designs, opt-in settings, compact gallery stream and lifetime totals',async t=>{
+  const app = await unstable_dev('index.js',{local:true,persist:false,port:0,logLevel:'error',experimental:{disableExperimentalWarning:true}})
+  t.after(()=>app.stop())
+  const headers = {Origin:'https://openstationery.com','Content-Type':'application/json'}
+  const socket = new WebSocket('ws://'+app.address+':'+app.port+'/ticker',{headers})
+  t.after(()=>socket.terminate())
+  assert.deepEqual(JSON.parse((await once(socket,'message'))[0]),{totalDownloads:0})
+  const send = (i,design,settings)=>app.fetch('/events',{method:'POST',
+    headers:{...headers,'CF-Connecting-IP':'192.0.2.'+i},body:JSON.stringify({design,kind:'download',settings})})
+  const sample = {design:'long-weekend',week:'sun',size:'a4',format:'single',ink:'#006348',sheet:2,mark:''}
+  assert.equal((await send(1,'sidenote',sample)).status,400)
+  assert.equal((await send(1,'silverprint',{...sample,design:'silverprint'})).status,400)
+  const next=once(socket,'message')
+  assert.equal((await send(1,sample.design,sample)).status,200)
+  assert.deepEqual(JSON.parse((await next)[0]),{totalDownloads:1,latest:{id:1,design:sample.design}})
+  socket.terminate()
+  for(let i=2;i<=103;i++){
+    const res=i===103?await send(i,'sidenote'):await send(i,sample.design,{...sample,notes:'secret'})
+    assert.equal(res.status,200)
+  }
+  const state=await (await app.fetch('/snapshot',{headers})).json()
+  assert.equal(state.totalDownloads,103)
+  assert.equal(state.history.length,100)
+  assert.equal(state.recent.length,100)
+  assert.equal(state.editions[0].n,102)
+  assert.deepEqual(state.history[0],{id:103,design:'sidenote'})
+  assert.equal(state.history[1].ink,sample.ink)
+  assert.equal(state.history.at(-1).id,4)
+  assert(!JSON.stringify(state).includes('secret'))
 })

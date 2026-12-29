@@ -125,9 +125,7 @@ $('dismiss').onclick=()=>{
 }
 function afterDownload(design,size,page,ink,start,mark,format){
   try{if(localStorage.getItem('hide-kofi')!=='yes')$('thanks').hidden=false}catch{}
-  window.printRoom?.track(design.id,'download')
-  if(design.frames||!$('share').checked)return
-  window.printRoom.record({
+  window.printRoom?.download(design, {
     design:design.id,size,ink,week:design.flex&&start?'sun':'mon',
     mark:design.group==='forms'?mark.slice(1)||'hatch':'',format,
     sheet:format==='single'&&(design.kind==='month'||design.kind==='week')?page:0

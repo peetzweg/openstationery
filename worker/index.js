@@ -53,7 +53,7 @@ export default {
     if (request.method === 'OPTIONS') return reply(204,origin)
     const post = path === '/downloads' && request.method === 'POST'
     const event = path === '/events' && request.method === 'POST'
-    const live = path === '/live' && request.method === 'GET' && request.headers.get('Upgrade')?.toLowerCase() === 'websocket'
+    const live = (path === '/live' || path === '/ticker') && request.method === 'GET' && request.headers.get('Upgrade')?.toLowerCase() === 'websocket'
     const read = path === '/snapshot' && request.method === 'GET'
     const scores = path === '/scores' && request.method === 'GET'
     if (!post && !event && !live && !read && !scores) return reply(404,origin)
@@ -61,12 +61,12 @@ export default {
     const key = request.headers.get('CF-Connecting-IP') || 'local'
     if (!(await limit.limit({key})).success) return reply(429,origin)
     const room = env.COUNTER.getByName('2027')
-    if (live) return room.fetch('https://room/live',{headers:{Upgrade:'websocket'}})
+    if (live) return room.fetch('https://room'+path,{headers:{Upgrade:'websocket'}})
     if (read) return Response.json(await room.snapshot(), {headers:reply(200,origin).headers})
     if (scores) return Response.json(await room.scores(), {headers:reply(200,origin).headers})
     if (!request.headers.get('Content-Type')?.toLowerCase().startsWith('application/json')) return reply(415,origin)
     if (!request.body) return reply(400,origin)
-    const reader = request.body.getReader(), data = new Uint8Array(event ? 128 : 512)
+    const reader = request.body.getReader(), data = new Uint8Array(512)
     let offset = 0
     for (;;) {
       const {done,value} = await reader.read()
@@ -81,10 +81,15 @@ export default {
     if (event) {
       const hit = normalizeEvent(body)
       if (!hit) return reply(400,origin)
-      return Response.json(await room.score(hit.design, hit.kind), {headers:reply(200,origin).headers})
+      let settings
+      if (body.settings !== undefined) {
+        settings = normalize(body.settings)
+        if (hit.kind !== 'download' || !settings || settings.design !== hit.design || catalog.designs[hit.design].photo) return reply(400,origin)
+      }
+      return Response.json(await room.score(hit.design, hit.kind, settings), {headers:reply(200,origin).headers})
     }
     const job = normalize(body)
-    if (!job) return reply(400,origin)
+    if (!job || catalog.designs[job.design].photo) return reply(400,origin)
     await room.record(job)
     return reply(204,origin)
   }
@@ -95,6 +100,12 @@ export class PrintRoom extends DurableObject {
     super(ctx,env)
     this.sql = ctx.storage.sql
     this.sql.exec('CREATE TABLE IF NOT EXISTS recent (id INTEGER PRIMARY KEY, ts INTEGER, job TEXT)')
+    // Keep only the template ID for an anonymous print. A shared print can
+    // also point to a timestamped edition. Import only the existing public rows.
+    this.sql.exec('CREATE TABLE IF NOT EXISTS history (id INTEGER PRIMARY KEY, design TEXT NOT NULL, shared INTEGER)')
+    this.sql.exec(`INSERT INTO history(design, shared)
+      SELECT json_extract(job, '$.design'), id FROM recent
+      WHERE NOT EXISTS (SELECT 1 FROM history) ORDER BY id`)
     this.sql.exec('CREATE TABLE IF NOT EXISTS totals (design TEXT PRIMARY KEY, n INTEGER NOT NULL)')
     this.sql.exec('CREATE TABLE IF NOT EXISTS editions (job TEXT PRIMARY KEY, n INTEGER NOT NULL)')
     this.sql.exec('CREATE INDEX IF NOT EXISTS popular ON editions(n DESC,job)')
@@ -112,7 +123,15 @@ export class PrintRoom extends DurableObject {
     const editions = this.sql.exec('SELECT * FROM editions ORDER BY n DESC, job LIMIT 10').toArray()
       .map(row=>({n:row.n,...JSON.parse(row.job)}))
     const totalDownloads = ranks.reduce((sum,row)=>sum+row.n,0)
-    return { recent, ranks, editions, totalDownloads }
+    const jobs = new Map(recent.map(row=>[row.id,row]))
+    const history = this.sql.exec('SELECT * FROM history ORDER BY id DESC LIMIT 100').toArray()
+      .map(row=>({...jobs.get(row.shared),id:row.id,design:row.design}))
+    return { recent, history, ranks, editions, totalDownloads }
+  }
+  ticker() {
+    const totalDownloads = this.sql.exec('SELECT COALESCE(SUM(downloads),0) AS n FROM engagement').one().n
+    const latest = this.sql.exec('SELECT id, design FROM history ORDER BY id DESC LIMIT 1').toArray()[0]
+    return {totalDownloads,latest}
   }
   scores() {
     const rows = this.sql.exec('SELECT design, clicks, saves, downloads FROM engagement').toArray()
@@ -125,13 +144,18 @@ export class PrintRoom extends DurableObject {
     }
     return { weights: WEIGHTS, scores, totalDownloads }
   }
-  score(design, kind) {
+  score(design, kind, settings) {
     if (kind === 'click') {
       this.sql.exec('INSERT INTO engagement(design, clicks, saves, downloads) VALUES (?,1,0,0) ON CONFLICT(design) DO UPDATE SET clicks=clicks+1', design)
     } else if (kind === 'save') {
       this.sql.exec('INSERT INTO engagement(design, clicks, saves, downloads) VALUES (?,0,1,0) ON CONFLICT(design) DO UPDATE SET saves=saves+1', design)
     } else {
-      this.sql.exec('INSERT INTO engagement(design, clicks, saves, downloads) VALUES (?,0,0,1) ON CONFLICT(design) DO UPDATE SET downloads=downloads+1', design)
+      this.ctx.storage.transactionSync(()=>{
+        this.sql.exec('INSERT INTO engagement(design, clicks, saves, downloads) VALUES (?,0,0,1) ON CONFLICT(design) DO UPDATE SET downloads=downloads+1', design)
+        const shared = settings ? this.saveEdition(settings) : null
+        this.sql.exec('INSERT INTO history(design,shared) VALUES (?,?)',design,shared)
+        this.sql.exec('DELETE FROM history WHERE id <= (SELECT max(id) FROM history) - 100')
+      })
     }
     const row = this.sql.exec('SELECT clicks, saves, downloads FROM engagement WHERE design = ?',design).one()
     const result = {score: row.clicks * WEIGHTS.click + row.saves * WEIGHTS.save + row.downloads * WEIGHTS.download}
@@ -141,31 +165,35 @@ export class PrintRoom extends DurableObject {
     }
     return result
   }
-  // Sharing settings is independent. The event above already counted the download.
-  record(job) {
+  saveEdition(job) {
     const data = JSON.stringify(job)
-    this.ctx.storage.transactionSync(()=>{
-      this.sql.exec('INSERT INTO recent(ts,job) VALUES (?,?)',Date.now(),data)
-      this.sql.exec('DELETE FROM recent WHERE id <= (SELECT max(id) FROM recent) - 16')
-      this.sql.exec('INSERT INTO editions VALUES (?,1) ON CONFLICT(job) DO UPDATE SET n=n+1',data)
-    })
+    const {id} = this.sql.exec('INSERT INTO recent(ts,job) VALUES (?,?) RETURNING id',Date.now(),data).one()
+    this.sql.exec('DELETE FROM recent WHERE id <= ?',id-100)
+    this.sql.exec('INSERT INTO editions VALUES (?,1) ON CONFLICT(job) DO UPDATE SET n=n+1',data)
+    return id
+  }
+  // Old clients submit shared settings separately after counting a download.
+  record(job) {
+    this.ctx.storage.transactionSync(()=>this.saveEdition(job))
     this.broadcast()
   }
   broadcast() {
-    const clients = this.ctx.getWebSockets()
-    if (!clients.length) return
-    const text = JSON.stringify(this.snapshot())
-    for (const ws of clients) {
-      try { ws.send(text) } catch { ws.close(1011,'Reconnect') }
+    let full, compact
+    for (const ws of this.ctx.getWebSockets()) {
+      try {
+        if (this.ctx.getTags(ws).includes('ticker')) ws.send(compact ??= JSON.stringify(this.ticker()))
+        else ws.send(full ??= JSON.stringify(this.snapshot()))
+      } catch { try { ws.close(1011,'Reconnect') } catch {} }
     }
   }
-  fetch() {
+  fetch(request) {
     const [client,server] = Object.values(new WebSocketPair())
-    this.ctx.acceptWebSocket(server)
-    server.send(JSON.stringify(this.snapshot()))
+    const compact = new URL(request.url).pathname === '/ticker'
+    this.ctx.acceptWebSocket(server,[compact?'ticker':'live'])
+    server.send(JSON.stringify(compact?this.ticker():this.snapshot()))
     return new Response(null,{status:101,webSocket:client})
   }
   webSocketMessage(ws) { ws.close(1008,'Read only') }
-  webSocketClose(ws,code,reason) { ws.close(code,reason) }
+  webSocketClose(ws) { ws.close(1000) }
   webSocketError(ws) { ws.close(1011,'Reconnect') }
 }
