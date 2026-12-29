@@ -29,6 +29,11 @@ try{
         window.plausible("pageview")
       `})
     }
+    if(u.origin==='https://api.openstationery.com'){
+      assert(u.pathname==='/scores'||u.pathname==='/events',u.pathname)
+      if(u.pathname==='/events')assert(!req.postData().includes('PRIVATE'))
+      return route.fulfill({status:u.pathname==='/scores'?200:204,contentType:'application/json',headers:{'Access-Control-Allow-Origin':origin},body:u.pathname==='/scores'?'{"scores":{}}':''})
+    }
     assert.equal(u.origin,origin)
     const file=resolve('docs','.'+u.pathname+(u.pathname.endsWith('/')?'index.html':''))
     return route.fulfill({path:file})

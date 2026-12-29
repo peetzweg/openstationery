@@ -1,0 +1,156 @@
+/** Test Pinterest-style pill filters across desktop, mobile and archive views. */
+import assert from 'node:assert/strict'
+import {resolve} from 'node:path'
+import {pathToFileURL} from 'node:url'
+import {chromium} from 'playwright-core'
+
+const base=process.argv[2]||pathToFileURL(resolve('docs/index.html')).href
+const archiveBase=pathToFileURL(resolve('docs/archive.html')).href
+const browser=await chromium.launch(process.env.CHROME?{executablePath:process.env.CHROME}:{channel:'chrome'})
+const errors=[]
+
+try{
+  // Desktop pill filter flow
+  const dp=await browser.newPage({viewport:{width:1366,height:900}})
+  dp.on('pageerror',e=>errors.push(String(e)))
+  await dp.goto(base)
+  await dp.waitForSelector('#pillStrip .pill')
+
+  // No Picks tab; gallery opens directly on All with popularity sorting support
+  assert.equal(await dp.locator('[data-view=pick]').count(),0)
+  assert.equal(await dp.locator('[data-view=all]').getAttribute('aria-pressed'),'true')
+  assert.equal(await dp.evaluate(()=>subset.length),await dp.evaluate(()=>items.length))
+
+  // Top utility bar links and bookmark badge
+  for(const href of ['about/','protocol/','https://github.com/peetzweg/openstationery','https://ko-fi.com/peetzweg']){
+    assert.equal(await dp.locator('.topbar a[href*="'+href+'"]').count(),1,'missing topbar link '+href)
+  }
+  assert.equal(await dp.locator('#saved svg.bm').count(),1)
+  assert.equal((await dp.textContent('#saved')).trim(),'Saved')
+  await dp.locator('#grid article .save').first().click()
+  assert.equal(await dp.textContent('#saved .bm-badge'),'1')
+  await dp.locator('#grid article .save').first().click()
+  assert.equal(await dp.locator('#saved .bm-badge').count(),0)
+
+  // Desktop landscape vs portrait visual balance (justified rows with big previews)
+  const desktopGeom=await dp.evaluate(()=>{
+    const wide=document.querySelector('#grid article.wide .paper').getBoundingClientRect()
+    const tall=document.querySelector('#grid article:not(.wide) .paper').getBoundingClientRect()
+    return {wideW:wide.width,wideH:wide.height,tallW:tall.width,tallH:tall.height}
+  })
+  assert(desktopGeom.wideW>desktopGeom.tallW*1.65,'landscape paper should be substantially wider than portrait on desktop')
+  assert(Math.abs(desktopGeom.wideH-desktopGeom.tallH)<desktopGeom.tallH*0.18,'landscape and portrait papers should share similar height')
+
+  // No select dropdowns inside the filter bar or options panel
+  assert.equal(await dp.locator('#options select, #pillStrip select').count(),0)
+  assert.equal(await dp.locator('#activeFilters').isHidden(),true)
+
+  // Quick-add pills from the strip update grid and populate the active filter bar
+  await dp.click('#pillStrip [data-filter=orientation][data-value=Portrait]')
+  await dp.click('#pillStrip [data-filter=style][data-value=minimal]')
+  await dp.click('#pillStrip [data-filter=colour][data-value=carbon]')
+  assert.equal(await dp.locator('#activeFilters').isVisible(),true)
+  assert.equal(await dp.locator('#activeFilters .active-pill').count(),3)
+  assert.equal(await dp.textContent('#filters'),'Filters (3) +')
+  const minimalPortrait=await dp.locator('#grid article').count()
+  assert(minimalPortrait>0&&minimalPortrait<30)
+  assert.match(await dp.locator('#grid article img').first().getAttribute('src'),/\/carbon\/cover/)
+
+  // Combine multiple styles (AND) and multiple series (OR) inside the full pill panel
+  await dp.click('#filters')
+  assert.equal(await dp.locator('#pillStrip').isHidden(),true)
+  assert.equal(await dp.locator('#options').isVisible(),true)
+  await dp.click('#style [data-value=planner]')
+  const combined=await dp.locator('#grid article').count()
+  assert(combined>0&&combined<=minimalPortrait)
+  assert.equal(await dp.locator('#activeFilters .active-pill').count(),4)
+
+  // Multi-select series (OR logic): picking a second series adds designs rather than zeroing out
+  await dp.click('#series [data-value=forms]')
+  const oneSeries=await dp.locator('#grid article').count()
+  await dp.click('#series [data-value=plotter]')
+  const twoSeries=await dp.locator('#grid article').count()
+  assert(twoSeries>oneSeries)
+  assert.equal(await dp.locator('#activeFilters .active-pill').count(),6)
+
+  // Preferred paper pill passes default size to opened design
+  await dp.click('#paper [data-value=a4]')
+  assert.equal(await dp.locator('#activeFilters .active-pill').count(),7)
+  await dp.click('#doneFilters')
+  assert.equal(await dp.locator('#options').isHidden(),true)
+  assert.equal(await dp.locator('#pillStrip').isVisible(),true)
+  assert.equal(await dp.locator('#activeFilters .active-pill').count(),7)
+  await dp.locator('#grid .sheet').first().click()
+  await dp.waitForSelector('#detail[open]')
+  assert.equal(await dp.inputValue('#size'),'a4')
+  assert.equal(await dp.inputValue('#ink'),'carbon')
+  await dp.click('#close')
+
+  // Remove a single active filter pill via its button, then Clear all
+  await dp.locator('#activeFilters .active-pill',{hasText:'A4'}).click()
+  assert.equal(await dp.locator('#activeFilters .active-pill').count(),6)
+  await dp.click('#activeFilters .active-clear')
+  assert.equal(await dp.locator('#activeFilters').isHidden(),true)
+  assert.equal(await dp.textContent('#filters'),'Filters +')
+  await dp.close()
+
+  // Mobile touch flow across widths
+  const mp=await browser.newPage({viewport:{width:375,height:812},isMobile:true,hasTouch:true})
+  mp.on('pageerror',e=>errors.push(String(e)))
+  await mp.goto(base)
+  await mp.waitForSelector('#pillStrip .pill')
+  const noOverflow=()=>mp.waitForFunction(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1)
+  for(const width of [320,375,430,768]){
+    await mp.setViewportSize({width,height:812})
+    await noOverflow()
+  }
+  await mp.setViewportSize({width:375,height:812})
+  await noOverflow()
+  await mp.waitForFunction(()=>{
+    const gridW=document.getElementById('grid').clientWidth
+    const wide=document.querySelector('#grid article.wide')
+    return wide&&Math.abs(wide.getBoundingClientRect().width-gridW)<=2
+  })
+  const mobileGeom=await mp.evaluate(()=>{
+    const gridW=document.getElementById('grid').clientWidth
+    const wide=document.querySelector('#grid article.wide').getBoundingClientRect()
+    const talls=[...document.querySelectorAll('#grid article:not(.wide)')].slice(0,2).map(el=>el.getBoundingClientRect())
+    return {gridW,wideW:wide.width,t0:talls[0],t1:talls[1]}
+  })
+  assert(mobileGeom.wideW>=mobileGeom.gridW-2,'landscape card should span full width on mobile')
+  assert(Math.abs(mobileGeom.t0.top-mobileGeom.t1.top)<=1&&mobileGeom.t1.left>mobileGeom.t0.right,'portrait cards should pair 2-up on mobile')
+  await mp.locator('#pillStrip [data-filter=orientation][data-value=Portrait]').tap()
+  await mp.locator('#pillStrip [data-filter=colour][data-value=iris]').tap()
+  assert.equal(await mp.locator('#activeFilters .active-pill').count(),2)
+  await noOverflow()
+  await mp.locator('#filters').tap()
+  assert(await mp.locator('#options').isVisible())
+  await noOverflow()
+  await mp.locator('[data-expand=series]').tap()
+  assert.equal(await mp.locator('[data-expand=series]').getAttribute('aria-expanded'),'true')
+  await noOverflow()
+  await mp.locator('#search').fill('sidenote')
+  assert.equal(await mp.locator('#grid article').count(),1)
+  await mp.locator('#clearSearch').tap()
+  assert.equal(await mp.inputValue('#search'),'')
+  await mp.locator('#doneFilters').tap()
+  assert(await mp.locator('#options').isHidden())
+  await mp.close()
+
+  // Archive pill filters
+  const ap=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true})
+  ap.on('pageerror',e=>errors.push(String(e)))
+  await ap.goto(archiveBase)
+  await ap.waitForSelector('#pillStrip .pill')
+  assert(await ap.locator('#colourGroup').isHidden())
+  assert(await ap.locator('#styleGroup').isHidden())
+  await ap.locator('#pillStrip [data-filter=series]').first().tap()
+  assert.equal(await ap.locator('#activeFilters .active-pill').count(),1)
+  assert(await ap.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1))
+  await ap.close()
+
+  assert.deepEqual(errors,[])
+  console.log('Passed pill filter strip, multi-select styles/series, active pill tray, mobile and archive checks.')
+}finally{
+  await browser.close()
+}

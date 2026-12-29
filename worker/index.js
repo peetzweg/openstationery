@@ -24,13 +24,23 @@ function normalize(input) {
   return {design, ink:ink.toLowerCase(), size, week, mark, format, sheet}
 }
 
-function reply(code, origin) {
+const WEIGHTS = { click: 1, download: 6 }
+
+function normalizeEvent(input) {
+  if (!input || typeof input !== 'object' || Array.isArray(input)) return
+  const { design, kind } = input
+  if (typeof design !== 'string' || !Object.hasOwn(catalog.designs, design)) return
+  if (kind !== 'click' && kind !== 'download') return
+  return { design, kind }
+}
+
+function reply(code, origin, cache = 'no-store') {
   const headers = {
     'Access-Control-Allow-Origin': origin,
     'Access-Control-Allow-Headers': 'Content-Type',
     'Access-Control-Allow-Methods': 'POST, GET, OPTIONS',
     'Access-Control-Max-Age': '3600',
-    'Cache-Control': 'no-store', Vary: 'Origin',
+    'Cache-Control': cache, Vary: 'Origin',
   }
   return new Response(null, {status:code, headers})
 }
@@ -42,18 +52,21 @@ export default {
     if (!env.ORIGINS.split(' ').includes(origin)) return new Response(null, {status:403})
     if (request.method === 'OPTIONS') return reply(204,origin)
     const post = path === '/downloads' && request.method === 'POST'
+    const event = path === '/events' && request.method === 'POST'
     const live = path === '/live' && request.method === 'GET' && request.headers.get('Upgrade')?.toLowerCase() === 'websocket'
     const read = path === '/snapshot' && request.method === 'GET'
-    if (!post && !live && !read) return reply(404,origin)
-    const limit = post ? env.WRITES : env.READS
+    const scores = path === '/scores' && request.method === 'GET'
+    if (!post && !event && !live && !read && !scores) return reply(404,origin)
+    const limit = post || event ? env.WRITES : env.READS
     const key = request.headers.get('CF-Connecting-IP') || 'local'
     if (!(await limit.limit({key})).success) return reply(429,origin)
     const room = env.COUNTER.getByName('2027')
     if (live) return room.fetch('https://room/live',{headers:{Upgrade:'websocket'}})
     if (read) return Response.json(await room.snapshot(), {headers:reply(200,origin).headers})
+    if (scores) return Response.json(await room.scores(), {headers:reply(200,origin,'public, max-age=300').headers})
     if (!request.headers.get('Content-Type')?.toLowerCase().startsWith('application/json')) return reply(415,origin)
     if (!request.body) return reply(400,origin)
-    const reader = request.body.getReader(), data = new Uint8Array(512)
+    const reader = request.body.getReader(), data = new Uint8Array(event ? 128 : 512)
     let offset = 0
     for (;;) {
       const {done,value} = await reader.read()
@@ -62,9 +75,16 @@ export default {
       data.set(value,offset)
       offset += value.length
     }
-    let job
-    try { job = normalize(JSON.parse(new TextDecoder().decode(data.subarray(0,offset)))) }
+    let body
+    try { body = JSON.parse(new TextDecoder().decode(data.subarray(0,offset))) }
     catch { return reply(400,origin) }
+    if (event) {
+      const hit = normalizeEvent(body)
+      if (!hit) return reply(400,origin)
+      await room.score(hit.design, hit.kind)
+      return reply(204,origin)
+    }
+    const job = normalize(body)
     if (!job) return reply(400,origin)
     await room.record(job)
     return reply(204,origin)
@@ -79,6 +99,11 @@ export class PrintRoom extends DurableObject {
     this.sql.exec('CREATE TABLE IF NOT EXISTS totals (design TEXT PRIMARY KEY, n INTEGER NOT NULL)')
     this.sql.exec('CREATE TABLE IF NOT EXISTS editions (job TEXT PRIMARY KEY, n INTEGER NOT NULL)')
     this.sql.exec('CREATE INDEX IF NOT EXISTS popular ON editions(n DESC,job)')
+    this.sql.exec('CREATE TABLE IF NOT EXISTS engagement (design TEXT PRIMARY KEY, clicks INTEGER NOT NULL DEFAULT 0, downloads INTEGER NOT NULL DEFAULT 0)')
+    const hasEngagement = this.sql.exec('SELECT 1 FROM engagement LIMIT 1').toArray().length > 0
+    if (!hasEngagement) {
+      this.sql.exec('INSERT OR IGNORE INTO engagement(design, clicks, downloads) SELECT design, 0, n FROM totals')
+    }
   }
   snapshot() {
     const recent = this.sql.exec('SELECT * FROM recent ORDER BY id DESC').toArray()
@@ -86,7 +111,27 @@ export class PrintRoom extends DurableObject {
     const ranks = this.sql.exec('SELECT * FROM totals ORDER BY n DESC, design').toArray()
     const editions = this.sql.exec('SELECT * FROM editions ORDER BY n DESC, job LIMIT 10').toArray()
       .map(row=>({n:row.n,...JSON.parse(row.job)}))
-    return { recent, ranks, editions }
+    const row = this.sql.exec('SELECT COALESCE(SUM(downloads),0) AS total FROM engagement').toArray()[0]
+    const totalDownloads = row ? row.total : 0
+    return { recent, ranks, editions, totalDownloads }
+  }
+  scores() {
+    const rows = this.sql.exec('SELECT design, clicks, downloads FROM engagement').toArray()
+    const scores = {}
+    let totalDownloads = 0
+    for (const row of rows) {
+      totalDownloads += row.downloads
+      const value = row.clicks * WEIGHTS.click + row.downloads * WEIGHTS.download
+      if (value > 0) scores[row.design] = value
+    }
+    return { weights: WEIGHTS, scores, totalDownloads }
+  }
+  score(design, kind) {
+    if (kind === 'click') {
+      this.sql.exec('INSERT INTO engagement(design, clicks, downloads) VALUES (?,1,0) ON CONFLICT(design) DO UPDATE SET clicks=clicks+1', design)
+    } else {
+      this.sql.exec('INSERT INTO engagement(design, clicks, downloads) VALUES (?,0,1) ON CONFLICT(design) DO UPDATE SET downloads=downloads+1', design)
+    }
   }
   record(job) {
     const data = JSON.stringify(job)

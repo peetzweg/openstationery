@@ -20,7 +20,7 @@ test('two concurrent readers, aggregation, validation and private data boundarie
   const connect = async ()=>{
     const socket=new WebSocket('ws://'+app.address+':'+app.port+'/live',{headers})
     const [initial]=await once(socket,'message')
-    assert.deepEqual(JSON.parse(initial),{recent:[],editions:[],ranks:[]})
+    assert.deepEqual(JSON.parse(initial),{recent:[],editions:[],ranks:[],totalDownloads:0})
     t.after(()=>socket.terminate())
     return socket
   }
@@ -40,4 +40,27 @@ test('two concurrent readers, aggregation, validation and private data boundarie
   assert.deepEqual(state.ranks,[{design:sample.design,n:3}])
   assert.equal(state.editions[0].n,2)
   assert.equal(state.recent.length,3)
+})
+
+test('weighted engagement scoring, validation and caching',async t=>{
+  const app = await unstable_dev('index.js',{local:true,persist:false,port:0,logLevel:'error',experimental:{disableExperimentalWarning:true}})
+  t.after(()=>app.stop())
+  const headers = {Origin:'https://openstationery.com','Content-Type':'application/json'}
+  const sendEvent = data=>app.fetch('/events',{method:'POST',headers,body:JSON.stringify(data)})
+  for (const bad of [{design:'bad',kind:'click'},{design:'__proto__',kind:'click'},{design:'long-weekend',kind:'star'},{design:'long-weekend'}]) {
+    assert.equal((await sendEvent(bad)).status,400)
+  }
+  assert.equal((await sendEvent({design:'sidenote',kind:'click',extra:'ignored'})).status,204)
+  assert.equal((await sendEvent({design:'sidenote',kind:'click'})).status,204)
+  assert.equal((await sendEvent({design:'sidenote',kind:'download'})).status,204)
+  assert.equal((await sendEvent({design:'blueprint-21',kind:'click'})).status,204)
+  const scoreRes = await app.fetch('/scores',{headers})
+  assert.equal(scoreRes.status,200)
+  assert.equal(scoreRes.headers.get('Cache-Control'),'public, max-age=300')
+  const scoreBody = await scoreRes.json()
+  assert.deepEqual(scoreBody.weights,{click:1,download:6})
+  assert.equal(scoreBody.scores['sidenote'],8)
+  assert.equal(scoreBody.scores['blueprint-21'],1)
+  assert.equal(scoreBody.totalDownloads,1)
+  assert(!JSON.stringify(scoreBody).includes('ignored'))
 })

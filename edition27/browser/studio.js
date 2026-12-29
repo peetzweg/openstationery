@@ -40,7 +40,7 @@ function relatedShelf(design){
   $('backDesign').hidden=!prev
   if(prev)$('backDesign').textContent='← '+prev.name
   const lang=$('language').value
-  const candidates=items.filter(v=>(view!=='pick'||v.pick)&&(lang==='en'||v.languages?.includes(lang)))
+  const candidates=items.filter(v=>lang==='en'||v.languages?.includes(lang))
   $('relations').replaceChildren(...window.relatedDesigns(candidates,design).map(other=>{
     const a=document.createElement('a'),img=new Image(),caption=document.createElement('span')
     img.src=artworkCover(other,'original',lang)
@@ -125,6 +125,7 @@ $('dismiss').onclick=()=>{
 }
 function afterDownload(design,size,page,ink,start,mark,format){
   try{if(localStorage.getItem('hide-kofi')!=='yes')$('thanks').hidden=false}catch{}
+  window.printRoom?.track(design.id,'download')
   if(design.frames||!$('share').checked)return
   window.printRoom.record({
     design:design.id,size,ink,week:design.flex&&start?'sun':'mon',

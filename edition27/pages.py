@@ -6,6 +6,7 @@ from locales import LANGUAGES
 from protocol import VERSION, LICENSE_URL
 
 REPO='https://github.com/peetzweg/openstationery'
+DONATE='https://ko-fi.com/peetzweg'
 CONTRIBUTE=REPO+'/blob/main/CONTRIBUTING.md'
 PAGES={
  'about':('About Open Stationery · Free printable templates',
@@ -37,7 +38,7 @@ if(location.hash.startsWith('#design='))location.replace(new URL('index.html'+lo
 <script defer src="metrics.js"></script>
 </head><body class="publication">
 <div class="pubbar"><a class="wordmark" href="index.html">Open Stationery</a>
-<div><a href="calendars/">Calendars</a><a href="about/">About</a><a href="protocol/">Protocol</a></div></div>
+<div><a href="calendars/">Calendars</a><a href="about/">About</a><a href="protocol/">Protocol</a><a href="{REPO}" target="_blank" rel="noopener">GitHub ↗</a><a href="{DONATE}" target="_blank" rel="noopener noreferrer">Donate ↗</a></div></div>
 <main>{body}</main>
 <div class="pubfoot"><a href="index.html">Browse the collection ↗</a><a href="privacy/">Privacy</a>
 <a href="{CONTRIBUTE}">Contribute a template ↗</a><a href="{REPO}">GitHub ↗</a></div>
@@ -165,8 +166,9 @@ const matches = catalog.templates.filter(t =&gt;
         copy=f'''<h2>What happens on your device</h2>
 <p>The browser processes your photos and builds the print files. Photo templates never share download events with the Print room. Favourites and settings are saved in this browser’s local storage and shared between tabs on this site. Clearing site data removes them. Export your saved list first if you want to keep it.</p>
 <p>Edition links include settings like the design, month, language, ink and size. They contain no photo or private note. A downloaded print or exported shortlist is yours to share.</p>
-<h2>The public Print room</h2>
-<p>Sharing is optional and off by default for new visitors. If you enable the checkbox by the download buttons, a download can show its design, ink, size, week start, weekend treatment, format and sheet in the public feed. The service records the time and updates rankings. Uncheck the box to stop sharing future downloads.</p>
+<h2>The public Print room &amp; popularity</h2>
+<p>To surface popular designs in the gallery, opening or downloading a template increments an anonymous aggregate counter (design ID only—no settings, photos, notes or personal identifiers, deduplicated per session). Global Privacy Control and Do Not Track disable this counter.</p>
+<p>Sharing download details in the Print room is separate, optional and off by default for new visitors. If you enable the checkbox by the download buttons, a download can show its design, ink, size, week start, weekend treatment, format and sheet in the public feed. The service records the time and updates rankings. Uncheck the box to stop sharing future downloads.</p>
 <h2>Site statistics</h2>
 <p>On openstationery.com we use Plausible at analytics.466920160.xyz to count page views, clicks to other sites and links to public files. It runs in a separate sandbox. We send page paths and link destinations without query strings or fragments. The editor’s generated files and shortlist exports are excluded.</p>
 <p>Enable Global Privacy Control or Do Not Track to disable these statistics and public download sharing. The site still requests the pages and artwork you open. Hosting and analytics services receive network requests, including an IP address.</p>

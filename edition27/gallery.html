@@ -12,31 +12,43 @@
 </head>
 <body data-design="@@DESIGN@@">
 <noscript>@@STATIC@@</noscript>
+<div class="topbar" aria-label="Site links">
+<div class="topbar-links"><a href="about/">About</a><a href="protocol/">Protocol</a></div>
+<div class="topbar-links"><a href="https://github.com/peetzweg/openstationery" target="_blank" rel="noopener">GitHub ↗</a><a href="https://ko-fi.com/peetzweg" target="_blank" rel="noopener noreferrer">Donate ↗</a></div>
+</div>
 <header>
 <h1>2027<span class="sr"> Wall calendars</span><button id="watch" aria-label="Play the 12-second collection film" title="Play the collection film"><svg id="coil" aria-hidden="true" viewBox="0 0 222 100" fill="none" stroke="currentColor" stroke-width=".84"></svg><span>▶ 00:12</span></button></h1>
-<div class="head"><div><h2 id="masthead">Open<br>Stationery</h2><div class="sub mono"><span id="counts"></span></div></div>
+<div class="head"><div><h2 id="masthead">Open<br>Stationery</h2><div class="sub mono"><span id="counts"></span><span id="totalDownloads" hidden></span></div></div>
 <div class="side"><a id="specimens" href="2027-monthly.pdf" target="_blank">Specimen books ↗</a><a id="library" href="archive.html">Typst archive ↗</a><a id="uses" href="in-use.pdf" target="_blank">Writing tests ↗</a>
 <div class="sub mono"><span>1:1 proof</span><a target="_blank" href="proof-a4.pdf">A4</a><a target="_blank" href="proof-letter.pdf">Letter</a></div></div></div>
 </header>
 <div class="sticky">
 <nav aria-label="Collection">
-<button data-view="pick">Picks</button><button data-view="all">All</button><button data-view="year">Annual</button><button data-view="month">Monthly</button>
+<button data-view="all">All</button><button data-view="year">Annual</button><button data-view="month">Monthly</button>
 <button data-view="write">Write-in</button><button data-view="photo">Photos</button><button data-view="week" id="weekly" hidden>Weekly</button><span class="count" id="total" aria-live="polite"></span>
 <button id="activity" aria-haspopup="dialog"><span id="lastPrint" hidden></span><i></i>Live</button>
 <button id="filters" aria-expanded="false" aria-controls="options">Filters +</button>
 <button id="saved" data-view="saved"></button>
 </nav>
-<div id="options" hidden>
-<label>Search<input type="search" aria-label="Search calendars" id="search" placeholder="Find a design"></label>
-<label>Series<select id="series"><option value="">All series</option></select></label>
-<label>Layout<select id="orientation"><option value="">Both directions</option><option>Portrait</option><option>Landscape</option></select></label>
-<label>Week start<select id="flex"><option value="">All designs</option><option value="yes">Mon / Sun</option></select></label>
-<label>Ink<select id="colour"><option value="original">Original inks</option><option value="carbon">Carbon · B/W</option><option value="iris">Iris · Colour</option></select></label>
-<label>Paper<select id="paper"><option value="">Design default</option></select></label>
-<label>Print language<select id="languageFilter"><option value="">All languages</option></select></label>
-<label>Style<select id="style"><option value="">All styles</option></select></label>
-<label>Author<select id="origin"><option value="">All authors</option></select></label>
-<button id="reset">Reset</button>
+<div id="pillStrip" aria-label="Quick filters"></div>
+<div id="activeFilters" hidden aria-label="Active filters"></div>
+<div id="options" hidden role="region" aria-label="Filter options">
+<div class="filter-head">
+<div class="search-wrap"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="7" r="4.8"/><path d="m10.7 10.7 3.3 3.3"/></svg><input type="search" aria-label="Search calendars" id="search" placeholder="Search designs, styles, keywords…"><button type="button" id="clearSearch" aria-label="Clear search" hidden>×</button></div>
+<div class="filter-meta"><span class="mono" id="filterCount"></span><button type="button" id="reset" hidden>Clear all</button><button type="button" id="doneFilters">Done</button></div>
+</div>
+<div class="filter-groups">
+<div class="filter-compact">
+<div class="filter-group" id="orientationGroup"><span class="group-label">Layout</span><div class="pill-row" id="orientation"></div></div>
+<div class="filter-group" id="flexGroup"><span class="group-label">Week start</span><div class="pill-row" id="flex"></div></div>
+<div class="filter-group" id="colourGroup"><span class="group-label">Ink</span><div class="pill-row" id="colour"></div></div>
+<div class="filter-group" id="languageGroup"><span class="group-label">Print language</span><div class="pill-row" id="languageFilter"></div></div>
+</div>
+<div class="filter-group" id="styleGroup"><div class="group-head"><span class="group-label">Style <small class="group-hint">combine any</small></span><button type="button" class="expand-row" data-expand="style" aria-expanded="false">Show all</button></div><div class="pill-row scroll-mobile" id="style"></div></div>
+<div class="filter-group" id="paperGroup"><div class="group-head"><span class="group-label" id="paperLabel">Paper <small class="group-hint">download default</small></span><button type="button" class="expand-row" data-expand="paper" aria-expanded="false">Show all</button></div><div class="pill-row scroll-mobile" id="paper"></div></div>
+<div class="filter-group" id="seriesGroup"><div class="group-head"><span class="group-label">Series <small class="group-hint">pick any</small></span><button type="button" class="expand-row" data-expand="series" aria-expanded="false">Show all</button></div><div class="pill-row scroll-mobile" id="series"></div></div>
+<div class="filter-group" id="originGroup" hidden><span class="group-label">Author</span><div class="pill-row" id="origin"></div></div>
+</div>
 </div></div>
 <div id="pick-list" hidden><div id="shortlist" hidden><span class="help">Saved here with print settings. Photos stay in their tab.</span> <button id="exportList">Export list ↓</button> <button id="importList">Import list ↑</button><input id="fileList" type="file" accept=".txt" hidden><span id="feedback" role="status" class="help"></span></div><div class="modes" id="sampleGroup" hidden></div><p class="help" id="sampleInfo" hidden><button id="notebooks">A5 notebooks</button> · Downloads start blank. Test your pen at actual size on <a href="writing-a4.pdf" target="_blank">A4</a> or <a href="writing-letter.pdf" target="_blank">Letter</a>.</p></div>
 <main id="grid"></main>
@@ -67,7 +79,7 @@
 </div>
 <aside>
 <div class="row"><button id="prev" class="navkey" aria-label="Previous design">←</button><span class="mono" id="position"></span><button id="next" class="navkey" aria-label="Next design">→</button><button id="close">Close ×</button></div>
-<div><div class="row"><h2 id="name" tabindex="-1" autofocus></h2><button class="save" id="keep"></button></div><p id="desc"></p><div id="byline" class="help"></div><a id="sheetInfo" target="_blank" rel="noopener" class="help" hidden>Print details &amp; similar calendars ↗</a></div>
+<div><div class="row"><h2 id="name" tabindex="-1" autofocus></h2><button class="save keep-btn" id="keep"></button></div><p id="desc"></p><div id="byline" class="help"></div><a id="sheetInfo" target="_blank" rel="noopener" class="help" hidden>Print details &amp; similar calendars ↗</a></div>
 <div class="block" id="photoDesk" hidden>
 <div class="row"><small>Your photos</small><button id="focusCrop" aria-pressed="false" hidden>Close-up</button><button id="choose">Add photo</button></div>
 <div class="modes" id="frames"></div>

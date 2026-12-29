@@ -49,7 +49,7 @@ try{
   p.setDefaultTimeout(7500)
   await p.goto(base)
   await p.click('#filters')
-  await p.selectOption('#languageFilter','ko')
+  await p.click('#languageFilter [data-value="ko"]')
   assert.equal(await p.locator('#grid article').count(),translated.length)
   await p.fill('#search','메모')
   assert.equal(await p.locator('#grid article').count(),3)

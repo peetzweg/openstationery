@@ -6,7 +6,8 @@ import path from 'node:path'
 
 const domain='https://openstationery.com'
 const browser=await chromium.launch(process.env.CHROME?{executablePath:process.env.CHROME}:{channel:'chrome'})
-const log=[],issues=[]
+const log=[],events=[],issues=[]
+const scores={'sidenote':42,'quicksilver':18}
 try {
   const ctx=await browser.newContext({viewport:{width:1366,height:900}})
   const page=await ctx.newPage()
@@ -24,6 +25,16 @@ try {
     if(url.origin==='https://analytics.466920160.xyz'){
       assert.equal(url.pathname,'/js/script.file-downloads.outbound-links.js')
       return route.fulfill({contentType:'application/javascript',body:''})
+    }
+    if(url.pathname==='/scores'){
+      assert.equal(url.origin,'https://api.openstationery.com')
+      return route.fulfill({status:200,contentType:'application/json',headers:{'Access-Control-Allow-Origin':domain},body:JSON.stringify({weights:{click:1,download:6},scores,totalDownloads:128})})
+    }
+    if(url.pathname==='/events'){
+      assert.equal(url.origin,'https://api.openstationery.com')
+      const data=route.request().postDataJSON()
+      events.push(data)
+      return route.fulfill({status:204,headers:{'Access-Control-Allow-Origin':domain}})
     }
     if(url.pathname==='/downloads'){
       assert.equal(url.origin,'https://api.openstationery.com')
@@ -44,6 +55,9 @@ try {
   const view=async()=>{await page.waitForSelector('#detail[open]');await page.locator('#large').evaluate(im=>im.decode())}
   const noOverflow=()=>page.waitForFunction(()=>[document.documentElement,...document.querySelectorAll('dialog[open]')].every(el=>el.scrollWidth<=el.clientWidth+1))
   await page.goto(domain)
+  await page.waitForFunction(()=>document.querySelector('#grid article .title')?.textContent==='Sidenote')
+  assert.equal(await page.locator('#grid article .title').nth(1).textContent(),'Quicksilver')
+  assert.equal(await page.textContent('#totalDownloads'),'128 downloads')
   await noOverflow()
   await proof('shelf')
   await click('watch')
@@ -70,6 +84,9 @@ try {
   await download('single')
   assert(await page.isVisible('#thanks'))
   assert.equal(log.length,0)
+  await page.waitForTimeout(50)
+  assert(events.some(e=>e.design==='blueprint-21'&&e.kind==='click'))
+  assert(events.some(e=>e.design==='blueprint-21'&&e.kind==='download'))
   await click('dismiss')
   await page.check('#share')
   await download('single')
@@ -122,7 +139,7 @@ try {
   await page.waitForFunction(()=>location.pathname==='/')
   const other=await ctx.newPage()
   await other.goto(domain)
-  await other.locator('article .save').first().click()
+  await other.locator('article',{hasText:'Long weekend'}).locator('.save').click()
   await page.waitForFunction(()=>document.querySelectorAll('article').length===1)
   await other.close()
   await click('activity')
