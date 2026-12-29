@@ -1,9 +1,9 @@
-import {chromium} from 'playwright-core'
+import {chromium,webkit} from 'playwright-core'
 import {pathToFileURL} from 'node:url'
 import {resolve} from 'node:path'
 import {readFile,mkdir} from 'node:fs/promises'
 import assert from 'node:assert/strict'
-const browser=await chromium.launch(process.env.CHROME?{executablePath:process.env.CHROME}:{channel:'chrome'})
+const browser=process.env.BROWSER==='webkit'?await webkit.launch():await chromium.launch(process.env.CHROME?{executablePath:process.env.CHROME}:{channel:'chrome'})
 const base=process.argv[2]||pathToFileURL(resolve('docs/index.html')).href
 try{
   await mkdir('build',{recursive:true})

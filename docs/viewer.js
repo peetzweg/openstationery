@@ -179,7 +179,16 @@ const loader=new IntersectionObserver(entries=>{
  loader.observe($('ending'));
 },{rootMargin:'1100px'});
 loader.observe($('ending'));
-new ResizeObserver(arrange).observe(document.body);
+// The gallery writes its own height. Observe width only and lay out outside
+// the observer's delivery cycle, particularly during iOS orientation changes.
+let observedWidth=-1, layoutFrame;
+new ResizeObserver(([entry])=>{
+ const width=entry.contentRect.width;
+ if(width===observedWidth)return;
+ observedWidth=width;
+ cancelAnimationFrame(layoutFrame);
+ layoutFrame=requestAnimationFrame(arrange);
+}).observe(document.body);
 const controls=['colour','series','origin','style','search','orientation','flex','paper'];
 function grid(keep=false){
  const q=$('search').value.toLowerCase().trim();
