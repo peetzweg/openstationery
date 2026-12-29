@@ -24,7 +24,28 @@ edition27-check: $(OUT)/e27env/.ready
 
 test: edition27/browser/node_modules/.ready
 	node edition27/browser/test.mjs
+	node edition27/browser/related.test.mjs
+	node edition27/browser/community.test.mjs
+	node edition27/browser/metadata.test.mjs
 
 site: $(OUT)/e27env/.ready edition27/browser/node_modules/.ready
 	$(E27_PYTHON) edition27/build.py gallery
 	cp -R build/stationery-studio/. docs/
+
+.PHONY: web social test-worker pages
+web: $(OUT)/e27env/.ready
+	$(E27_PYTHON) edition27/web.py
+
+social: edition27/browser/node_modules/.ready
+	node edition27/browser/cards.mjs
+	node edition27/browser/film.mjs
+
+worker/node_modules/.ready: worker/package.json worker/package-lock.json
+	npm ci --prefix worker
+	touch $@
+
+test-worker: worker/node_modules/.ready
+	npm --prefix worker test
+
+pages: worker/node_modules/.ready
+	worker/node_modules/.bin/wrangler pages deploy docs --project-name=peetzweg-stationery --branch=main

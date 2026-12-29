@@ -13,6 +13,7 @@ const folder=await mkdtemp(join(tmpdir(),'stationery-'))
 const errors=[]
 try{
   const page=await browser.newPage({viewport:{width:1366,height:960}})
+  await page.addInitScript(()=>localStorage.setItem('stationery-share','off'))
   page.on('pageerror',e=>errors.push(String(e)))
   page.on('response',resp=>{if(resp.status()>=400)errors.push(resp.url())})
   await page.goto(base)

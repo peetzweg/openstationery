@@ -1,0 +1,121 @@
+const trail=history.state?.trail||[]
+let leaving=false
+// Add browser history between designs, never between every ink or paper change.
+function visit(){
+  if(location.protocol==='file:')return
+  try{history.pushState({depth:(history.state?.depth||0)+1},'',location.href)}catch{}
+}
+function returnToGrid(){
+  const home=location.protocol==='file:'?location.pathname:baseURL.pathname+(archive?'archive.html':'')
+  try{history.replaceState(null,'',home)}catch{}
+  document.title=archive?'Peetzweg Stationery — 2027 Archive':'Free Printable 2027 Wall Calendars & Planners | Peetzweg Stationery'
+}
+function closeDesign(){
+  trail.length=0
+  if(history.state?.depth){
+    leaving=true
+    history.go(-history.state.depth)
+  }else returnToGrid()
+  if(view==='saved')grid(true)
+}
+window.addEventListener('popstate',e=>{
+  if(leaving){leaving=false;returnToGrid();return}
+  if(!location.hash.startsWith('#design=')){
+    if($('detail').open)$('detail').close()
+    return
+  }
+  trail.splice(0,trail.length,...(e.state?.trail||[]))
+  restore()
+})
+const plainClick=e=>!(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button)
+function designURL(design){
+  if(archive||location.protocol==='file:')return (archive?'archive':'index')+'.html#design='+encodeURIComponent(design.id)
+  return 'calendars/'+design.id+'/'
+}
+function relatedShelf(design){
+  const prev=trail.at(-1)
+  $('backDesign').hidden=!prev
+  if(prev)$('backDesign').textContent='← '+prev.name
+  $('relations').replaceChildren(...window.relatedDesigns(items,design).map(other=>{
+    const a=document.createElement('a'),img=new Image(),caption=document.createElement('span')
+    img.src=other.id+'/original/cover.webp'
+    img.alt=''
+    caption.textContent=other.title
+    a.href=designURL(other)
+    a.title=other.title
+    a.append(img,caption)
+    a.onclick=e=>{
+      if(!plainClick(e))return
+      e.preventDefault()
+      visit()
+      trail.push({hash:location.hash,name:it.title,mode})
+      if(trail.length>100)trail.shift()
+      const current=ticket
+      openItem(other,true)
+      if(!archive&&current){
+        if(current.ink.startsWith('#'))useInk(current.ink)
+        else $('ink').value=current.ink
+        if(other.flex&&current.extra.includes('-sun'))$('start').value='-sun'
+        if(other.group==='forms')$('weekend').value=current.extra.replace('-sun','')
+        if(current.size!=='panorama')$('size').value=current.size
+        if(current.set&&other.kind==='month')month=current.page
+        update()
+      }
+      $('close').focus({preventScroll:true})
+    }
+    return a
+  }))
+}
+$('backDesign').onclick=()=>{
+  if(history.state?.depth){history.back();return}
+  const past=trail.pop()
+  if(past){restore(past.hash);mode=past.mode;update()}
+}
+
+function savedElsewhere(e){
+  if(e.key!==storageKey&&e.key!==null)return
+  try{
+    const list=JSON.parse(e.newValue||'[]')
+    selected=new Set(items.filter(v=>list.includes(v.id)).map(v=>v.id))
+    if(view==='saved'&&!$('detail').open)grid(true)
+    else updateStars()
+  }catch{}
+}
+window.addEventListener('storage',savedElsewhere)
+$('importList').onclick=()=>$('fileList').click()
+$('fileList').onchange=async e=>{
+  const file=e.target.files[0]
+  e.target.value=''
+  if(!file)return
+  try {
+    if(file.size>50000)throw Error()
+    const ids=new Set((await file.text()).split(/\r?\n/).map(line=>line.split('  /  ').at(-1).trim()))
+    const found=items.filter(v=>ids.has(v.id))
+    if(!found.length)throw Error()
+    for(const v of found)selected.add(v.id)
+    localStorage.setItem(storageKey,JSON.stringify([...selected]))
+    $('feedback').textContent=found.length+' matched'
+    grid(true)
+  } catch { $('feedback').textContent='Choose a shortlist exported from this collection.' }
+}
+
+$('playFilm').onclick=$('watch').onclick=async e=>{
+  e.preventDefault()
+  $('film').showModal()
+  try{await $('reel').play()}catch{}
+}
+$('stopFilm').onclick=()=>$('film').close()
+$('film').onclose=()=>$('reel').pause()
+$('dismiss').onclick=()=>{
+  $('thanks').hidden=true
+  try{localStorage.setItem('hide-kofi','yes')}catch{}
+}
+function afterDownload(design,size,page,ink,start,mark,format){
+  try{if(localStorage.getItem('hide-kofi')!=='yes')$('thanks').hidden=false}catch{}
+  if(!$('share').checked)return
+  window.printRoom.record({
+    design:design.id,size,ink,week:design.flex&&start?'sun':'mon',
+    mark:design.group==='forms'?mark.slice(1)||'hatch':'',format,
+    sheet:format==='single'&&design.kind!=='year'?page:0
+  })
+}

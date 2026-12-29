@@ -105,10 +105,12 @@ def publish():
         copy(folder/'cover.webp')
         for path in folder.glob(it['slug']+'-2027-original*'):
             if path.suffix in ('.pdf','.zip','.svg'):copy(path)
+    from web import web
+    web(site)
     (site/'.nojekyll').touch()
     files=list(f for f in site.rglob('*') if f.is_file())
     total=sum(f.stat().st_size for f in files)
-    assert total<1_000_000_000 and max(f.stat().st_size for f in files)<99_000_000
+    assert total<1_000_000_000 and max(f.stat().st_size for f in files)<=25 * 1024**2
     print(site,len(files),round(total/1e6,1),'MB')
 
 

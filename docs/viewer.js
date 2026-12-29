@@ -1,0 +1,297 @@
+const $=id=>document.getElementById(id);
+const nn=n=>String(n).padStart(2,'0');
+items.forEach((v,i)=>v.no=nn(i+1));
+const baseURL=new URL(document.baseURI);
+document.querySelector('base').href=baseURL.href;
+const storageKey=archive?'wall27-archive':'wall27';
+$('library').hidden=!hasArchive;
+if(archive){
+ document.title='Peetzweg Stationery — 2027 Archive';$('masthead').textContent='Typst archive';
+ $('library').textContent='Wall calendars ↗';$('library').href='index.html';
+ $('specimens').href='archive-specimens.pdf';$('weekly').hidden=false;
+ $('uses').hidden=$('switch').hidden=$('pressInks').hidden=true;
+ $('formatHelp').textContent='The archive keeps native SVG dimensions. Print PDFs fit the selected paper.';
+ document.querySelector('[data-view="write"]').hidden=true;
+ for(const id of ['origin','flex','colour'])$(id).parentNode.hidden=true;
+ $('paper').options[0].text='Native size';
+ for(let i=0;i<53;i++){
+  const first=new Date(Date.UTC(2026,11,28+i*7));
+  const last=new Date(first.getTime()+6*86400000);
+  const pretty=d=>months[d.getUTCMonth()].slice(0,3)+' '+d.getUTCDate();
+  $('weekPage').add(new Option(pretty(first)+' – '+pretty(last),i+1));
+ }
+ $('weekPage').onchange=()=>{month=Number($('weekPage').value);update()};
+}
+let view='all',subset=items,it,month=1,selected=new Set(),shown=0,mode='',overview='pen';
+try{selected=new Set(JSON.parse(localStorage.getItem(storageKey)||'[]').filter(id=>items.some(v=>v.id===id)))}catch{}
+const labels={native:'Native','arch-c':'Arch C','arch-d':'Arch D',letter:'Letter',tabloid:'Tabloid',legal:'Legal',panorama:'Panorama'};
+const paperName=s=>labels[s]||s.toUpperCase();
+const options=(node,map)=>Object.entries(map).forEach(([key,value])=>node.add(new Option(value,key)));
+options($('series'),series);
+for(const key of Object.keys(papers))if(!archive||key!=='panorama')$('paper').add(new Option(paperName(key),key));
+$('ink').innerHTML=$('colour').innerHTML;
+$('counts').textContent=(archive?'Archive':'Wall calendars')+' / '+items.length+' designs';
+const press=window.Stationery;
+let ticket,previewId=0,url='',printing=false;
+$('ink').add(new Option('Single ink','mono'));
+function useInk(value){
+ $('custom').value=value;$('hex').value=value.toUpperCase();$('ink').value='mono';update()
+}
+for(const [name,hex] of inkList){
+ const b=document.createElement('button');b.title=name;b.setAttribute('aria-label',name);
+ b.dataset.hex=hex;b.style.setProperty('--ink-chip',hex);b.onclick=()=>useInk(hex);
+ $('swatches').insertBefore(b,$('colourWell'))
+}
+$('resetInk').onclick=()=>{$('ink').value='original';update()};
+$('custom').oninput=e=>useInk(e.target.value);
+$('hex').oninput=e=>{
+ const value=e.target.value.replace(/^#/,'');
+ if(/^[0-9a-f]{6}$/i.test(value))useInk('#'+value);
+};
+$('hex').onblur=()=>{$('hex').value=$('custom').value.toUpperCase()};
+function inkPanel(){
+ const mono=$('ink').value==='mono',key=$('custom').value;
+ const current=inkList.find(pair=>pair[1]===key);
+ for(const b of $('swatches').querySelectorAll('button'))b.setAttribute('aria-pressed',mono&&b.dataset.hex===key);
+ $('inkName').textContent=mono?(current?current[0]:'Custom'):'';
+ $('codeRow').hidden=!mono;$('colorHint').hidden=!mono||press.contrast(key)>=4.5;
+ return mono?key:$('ink').value
+}
+function message(text=''){$('pressMessage').hidden=!text;$('pressMessage').textContent=text}
+async function renderSheet(job){
+ const version=++previewId;
+ try{
+  const svg=await press.preview(job);
+  if(version!==previewId)return;
+  const previous=url;
+  url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));
+  $('large').src=url;
+  if(previous)URL.revokeObjectURL(previous);
+ }catch(e){if(version===previewId){$('large').removeAttribute('src');message('Unable to load artwork. Reopen this sheet to retry.');console.error(e)}}
+}
+async function exportFile(e){
+ if(archive){afterDownload(it,$('size').value==='native'||e.currentTarget.id!=='pdf'?'native':$('size').value,month,'original','','',e.currentTarget.id);return}
+ e.preventDefault();
+ if(printing)return;
+ const link=e.currentTarget,job=ticket,design=it;
+ const start=$('start').value,mark=$('weekend').value;
+ printing=true;link.setAttribute('aria-busy','true');
+ try{
+  const [filename,file]=await press.download(job,link.id,(i,n)=>message('Preparing '+job.title+' · '+i+' / '+n));
+  const a=document.createElement('a');
+  a.download=filename;a.href=URL.createObjectURL(file);document.body.appendChild(a);a.click();a.remove();
+  afterDownload(design,job.size,job.page,job.ink,start,mark,link.id);
+  setTimeout(()=>URL.revokeObjectURL(a.href),60000);message();
+ }catch(e){console.error(e);message('Could not create this download. Please retry.')}
+ finally{printing=false;link.removeAttribute('aria-busy')}
+}
+for(const link of document.querySelectorAll('#downloads a'))link.addEventListener('click',exportFile);
+function setLink(){
+ if(!it)return;
+ const attrs=new URLSearchParams({design:it.id});
+ if(it.kind!=='year')attrs.set('sheet',month);
+ if(!archive&&ticket.ink!=='original')attrs.set('ink',ticket.ink);
+ if(it.flex&&$('start').value)attrs.set('week','sun');
+ if(it.group==='forms'&&$('weekend').value)attrs.set('mark',$('weekend').value.slice(1));
+ if($('size').value!==it.wall)attrs.set('size',$('size').value);
+ const hash='#'+attrs.toString();
+ const path=location.protocol==='file:'?location.pathname:archive?baseURL.pathname+'archive.html':baseURL.pathname+'calendars/'+it.id+'/';
+ try{history.replaceState({depth:history.state?.depth||0,trail},'',path+hash)}catch{}
+ document.title=it.title+' · 2027 '+(it.kind==='year'?'Year Planner':it.kind==='month'?'Monthly Calendar':'Weekly Planner')+' | Peetzweg Stationery'
+ $('copyLink').textContent='Copy link to this edition'
+}
+$('copyLink').onclick=async()=>{
+ try{await navigator.clipboard.writeText(location.href);$('copyLink').textContent='Copied'}
+ catch{window.prompt('Copy this link',location.href)}
+};
+for(let j=0;j<53;j++){
+ const t=j/52,angle=Math.PI*(t*1.35-.13),x=26+170*t;
+ const r=28+17*Math.sin(Math.PI*t);
+ $('coil').insertAdjacentHTML('beforeend','<ellipse cx="'+x+'" cy="50" rx="14" ry="'+r+'" transform="rotate('+(angle*180/Math.PI)+' '+x+' 50)"/>');
+}
+function star(btn,v){
+ const saved=selected.has(v.id);
+ btn.setAttribute('aria-label',(saved?'Remove ':'Save ')+v.title);
+ btn.setAttribute('aria-pressed',String(saved));
+ btn.classList.toggle('on',saved);btn.textContent=saved?'★':'☆';
+ btn.onclick=()=>{if(saved)selected.delete(v.id);else selected.add(v.id);
+ try{localStorage.setItem(storageKey,JSON.stringify([...selected]))}catch{}
+ updateStars();if(view==='saved'&&!$('detail').open)grid(true)};
+}
+function updateStars(){
+ $('saved').textContent='★ Saved '+selected.size;
+ if(it)star($('keep'),it);
+ $('exportList').hidden=!selected.size;
+ document.querySelectorAll('article').forEach((a,i)=>star(a.querySelector('.save'),subset[i]));
+}
+function sampleButtons(id,value,change){
+ $(id).replaceChildren(...['','pen','typed'].map((key,i)=>{
+   const b=document.createElement('button');b.textContent=['Blank','Pen','Typed'][i];b.dataset.mode=key;
+   b.setAttribute('aria-pressed',key===value);b.classList.toggle('on',key===value);
+   b.onclick=()=>change(key);return b;
+ }));
+}
+function arrange(){
+ const W=$('grid').clientWidth,cols=W<345?1:W<735?2:W<1050?3:W<1610?4:W<2050?5:6;
+ const gap=innerWidth<590?12:Math.round(innerWidth*.015),width=(W-gap*(cols-1))/cols;
+ const heights=Array(cols).fill(0);
+ Array.from($('grid').children).forEach((article,i)=>{
+  const col=heights.indexOf(Math.min(...heights)),v=subset[i];
+  const ratio=v.native?v.native[0]/v.native[1]:v.landscape?1.414:1/1.414;
+  const height=Math.round(width*(.14+.86/ratio));
+  article.querySelector('.paper').style.aspectRatio=String(ratio);
+  article.style.width=width+'px';article.style.left=col*(width+gap)+'px';
+  article.style.top=heights[col]+'px';article.firstChild.style.height=height+'px';
+  heights[col]+=height+(innerWidth<590?76:88);
+ });
+ $('grid').style.height=Math.max(...heights)+'px';
+ $('ending').textContent=shown<subset.length?'Loading…':shown+' designs';
+}
+function appendBatch(minimum=20){
+ const end=Math.min(subset.length,shown+minimum);
+ const frag=document.createDocumentFragment();
+ for(;shown<end;shown++){
+  const v=subset[shown],article=document.createElement('article');
+  article.innerHTML='<a class="sheet"><span class="paper"><img loading="lazy"></span></a><div class="caption"><span class="code"></span><button class="title"></button><button class="save"></button></div><div class="tags"></div>';
+  if(v.landscape)article.classList.add('wide');
+  const im=article.querySelector('img');if(shown<10)im.loading='eager';im.src=v.id+'/'+$('colour').value+'/cover.webp';im.alt=v.title;
+  if(view==='write'&&overview){const layer=new Image();layer.alt='';layer.src=v.id+'/notes'+(v.kind==='month'?'-01':'')+'-'+overview+'.svg';im.after(layer)}
+  article.querySelector('.code').textContent=v.no;
+  article.querySelector('.title').textContent=v.title;
+  article.querySelector('.tags').textContent=(v.kind==='year'?'Annual':v.kind==='week'?'53 weeks':'12 months')+'  ·  '+v.series+(v.write?'  ·  Fillable':'');
+  article.querySelector('.sheet').href=designURL(v);
+  article.querySelectorAll('.sheet,.title').forEach(n=>n.onclick=e=>{if(plainClick(e)){e.preventDefault();visit();openItem(v,true)}});
+  star(article.querySelector('.save'),v);frag.append(article);
+ }
+ $('grid').append(frag);arrange();
+}
+// Recheck after each batch, even when a fast scroll keeps the sentinel in view.
+const loader=new IntersectionObserver(entries=>{
+ if(!entries.at(-1).isIntersecting||shown>=subset.length)return;
+ loader.unobserve($('ending'));
+ appendBatch();
+ loader.observe($('ending'));
+},{rootMargin:'1100px'});
+loader.observe($('ending'));
+new ResizeObserver(arrange).observe(document.body);
+const controls=['colour','series','origin','search','orientation','flex','paper'];
+function grid(keep=false){
+ const q=$('search').value.toLowerCase().trim();
+ $('pick-list').hidden=view!=='write'&&view!=='saved';
+ $('shortlist').hidden=view!=='saved';$('sampleGroup').hidden=$('sampleInfo').hidden=view!=='write';
+ sampleButtons('sampleGroup',overview,k=>{overview=k;grid(true)});
+ subset=items.filter(v=>(view==='all'||v.kind===view||(view==='write'&&v.write)||(view==='saved'&&selected.has(v.id)))&&
+ (!$('series').value||$('series').value===v.group)&&(!$('origin').value||$('origin').value===v.origin)&&
+ (!$('flex').value||v.flex)&&($('paper').value!=='panorama'||v.id==='relay')&&
+ (!$('orientation').value||$('orientation').value===(v.landscape?'Landscape':'Portrait'))&&
+ [v.title,v.no,v.info,v.series,v.id,v.landscape?'landscape':'portrait'].join(' ').toLowerCase().includes(q));
+ document.querySelectorAll('[data-view]').forEach(n=>{n.classList.toggle('on',n.dataset.view===view);n.setAttribute('aria-pressed',n.dataset.view===view)});
+ $('total').textContent=nn(subset.length)+' / '+items.length;$('none').hidden=!!subset.length;
+ $('grid').replaceChildren();const n=shown;shown=0;appendBatch(keep?Math.max(n,20):20);updateStars();filterTitle();
+ if(!keep&&scrollY>$('grid').offsetTop)window.scrollTo(0,$('grid').offsetTop-$('options').parentElement.offsetHeight);
+}
+function filterTitle(){
+ const n=controls.filter(id=>$(id).value&&$(id).value!=='original').length;
+ $('filters').textContent='Filters'+(n?' ('+n+')':'')+($('options').hidden?' +':' −');
+}
+$('filters').onclick=()=>{$('options').hidden=!$('options').hidden;$('filters').setAttribute('aria-expanded',!$('options').hidden);filterTitle()};
+function unzoom(){$('studio').classList.remove('big');$('studio').scrollTo(0,0)}
+function openItem(v,fresh=false){
+ const prior=$('size').value;
+ it=v;if(fresh){$('ink').value=$('colour').value;month=1;$('start').value='';$('weekend').value='';mode=view==='write'?overview:''}
+ $('position').textContent=it.no+'  /  '+it.origin;
+ $('name').textContent=it.title;$('desc').textContent=it.info;
+ $('weekLabel').hidden=!v.flex;$('weekendLabel').hidden=v.group!=='forms';
+ $('monthly').hidden=v.kind!=='month';$('weekNav').hidden=v.kind!=='week';if(v.kind==='month'&&month>12)month=1;$('examples').hidden=!v.write;
+ $('size').replaceChildren();
+ if(v.native)$('size').add(new Option('Native / '+v.native.join(' × ')+' mm','native'));
+ for(const [key,dims] of Object.entries(papers)){
+   if(key==='panorama'&&v.id!=='relay')continue;
+   $('size').add(new Option(paperName(key)+'   /   '+(v.landscape?[...dims].reverse():dims).join(' × ')+' mm',key));
+ }
+ $('size').value=(!fresh&&$('paper').value?prior:$('paper').value)||v.wall;
+ if(!$('size').value)$('size').value=v.wall;
+ relatedShelf(v);
+ star($('keep'),v);unzoom();update();
+ if(!$('detail').open)$('detail').showModal();$('detail').scrollTo(0,0)
+}
+function update(){
+ const s=$('size').value,roll=s==='panorama',set=it.kind!=='year',week=it.kind==='week';
+ const start=it.flex?$('start').value:'',key=set?'-'+nn(month):roll?'-panorama':'';
+ const ink=$('ink').value+start+(it.group==='forms'?$('weekend').value:'');
+ const base=it.id+'/'+ink+'/'+(it.slug||it.id)+'-2027-'+ink;
+ const svg=base+key+'.svg',stock=roll?s:it.wall;
+ const dims=s==='native'?it.native:it.landscape?[...papers[s]].reverse():papers[s];
+ $('art').style.setProperty('--ratio',dims[0]/dims[1]);
+ $('art').style.backgroundColor='white';
+ if(week)$('weekPage').value=month;
+ const pageName=week?$('weekPage').selectedOptions[0].text:months[month-1];
+ if(archive)$('large').src=svg;
+ else{
+  ticket={slug:it.id,title:it.title,dims,size:s,set,roll,page:month,extra:start+(it.group==='forms'?$('weekend').value:''),ink:inkPanel()};
+  if(!printing)message();
+  renderSheet(ticket);
+ }
+ setLink();$('large').alt=it.title+(set?' / '+pageName:'')+' 2027';
+ $('layer').hidden=!it.write||!mode;
+ if(!$('layer').hidden)$('layer').src=it.id+'/notes'+start+key+'-'+mode+'.svg';
+ sampleButtons('sample',mode,k=>{mode=k;update()});
+ $('months').replaceChildren(...months.map((m,i)=>{
+   const b=document.createElement('button');b.textContent=m.slice(0,3);b.classList.toggle('on',month===i+1);
+   b.setAttribute('aria-pressed',month===i+1);b.onclick=()=>{month=i+1;update()};return b}));
+ $('pdf').href=base+'-'+s+'.pdf';$('pdf').textContent=paperName(s)+' PDF  ·  '+(week?'53 pages':set?'12 pages':'1 sheet')+' ↓';
+ $('digital').hidden=!it.write;
+ if(it.write){$('digital').href=base+'-'+stock+'-fillable.pdf';$('digital').textContent='Fillable PDF  ·  '+paperName(stock)+' ↓'}
+ $('single').href=svg;$('single').textContent=(set?pageName+' ':'')+'SVG ↓';
+ $('pack').hidden=!set;$('pack').textContent=week?'All 53 SVGs ↓':'All twelve SVGs ↓';$('pack').href=base+'-svg.zip';
+ $('press').hidden=roll||archive;$('press').href=base+'-'+it.wall+'-bleed.pdf';$('press').textContent=paperName(it.wall)+' PDF  ·  3 mm bleed ↓';
+ if(!archive){
+  for(const node of document.querySelectorAll('#downloads a'))node.href='#download-'+node.id;
+  $('digital').textContent='Fillable PDF  ·  '+paperName(s)+' ↓';
+  $('single').textContent=(set?pageName+' · ':'')+paperName(s)+' SVG ↓';
+  $('press').textContent=paperName(s)+' PDF  ·  3 mm bleed ↓';
+ }
+ $('sizes').textContent=(!set&&s!=='native'&&Math.min(...dims)<594?'Fine print. '+(it.write?'Use A1 or larger for handwriting. ':'Check at actual size. '):set&&s!=='native'&&Math.min(...dims)<297?'Small format. Check at actual size. ':'')+
+ (roll?'Reflowed to four weeks across. ':'')+'Vector artwork. No fonts needed.';
+}
+function turn(delta){
+ const list=subset.includes(it)&&subset.length>1?subset:items;
+ openItem(list[(list.indexOf(it)+delta+list.length)%list.length])
+}
+$('prev').onclick=()=>turn(-1);$('next').onclick=()=>turn(1);
+$('close').onclick=()=>$('detail').close()
+$('detail').onclose=()=>closeDesign()
+$('detail').onkeydown=e=>{if(['SELECT','INPUT'].includes(e.target.tagName))return;if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();turn(e.key==='ArrowRight'?1:-1)}};
+$('studio').onclick=e=>{
+ const frame=$('studio'),im=$('large'),r=im.getBoundingClientRect();
+ const x=e.detail?(e.clientX-r.left)/r.width:.5,y=e.detail?(e.clientY-r.top)/r.height:.5;
+ if(frame.classList.contains('big'))return unzoom();
+ frame.classList.add('big');frame.scrollTo(im.offsetWidth*x-frame.clientWidth/2,im.offsetHeight*y-frame.clientHeight/2)
+};
+$('studio').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('studio').click()}};
+for(const id of ['ink','size','start','weekend'])$(id).onchange=update;
+for(const id of controls)$(id).oninput=()=>grid();
+document.querySelectorAll('[data-view]').forEach(n=>n.onclick=()=>{view=n.dataset.view;grid()});
+$('reset').onclick=()=>{for(const id of controls)$(id).value=id==='colour'?'original':'';grid()};
+$('clear').onclick=()=>{view='all';$('reset').click()};
+$('top').onclick=()=>window.scrollTo(0,0);
+$('exportList').onclick=()=>{
+ const link=document.createElement('a');
+ link.href=URL.createObjectURL(new Blob([items.filter(v=>selected.has(v.id)).map(v=>v.no+'  '+v.title+'  /  '+v.id).join('\n')],{type:'text/plain'}));
+ link.download='wall-2027-shortlist.txt';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),4000)
+};
+function restore(hash=location.hash){
+ const params=new URLSearchParams(hash.slice(1));
+ const target=items.find(v=>v.id===(params.get('design')||document.body.dataset.design));
+ if(!target)return;
+ openItem(target,true);
+ const page=Number(params.get('sheet'));
+ if(it.kind!=='year'&&Number.isInteger(page)&&page>=1&&page<=(it.kind==='week'?53:12))month=page;
+ const ink=params.get('ink')||'';
+ if(!archive&&/^#[a-f0-9]{6}$/i.test(ink)){$('custom').value=ink;$('hex').value=ink.toUpperCase();$('ink').value='mono'}
+ else if(!archive&&['iris','original','carbon'].includes(ink))$('ink').value=ink;
+ if(it.flex&&params.get('week')==='sun')$('start').value='-sun';
+ if(it.group==='forms'&&['dot','tint'].includes(params.get('mark')))$('weekend').value='-'+params.get('mark');
+ if(Array.from($('size').options).some(o=>o.value===params.get('size')))$('size').value=params.get('size');
+ update()
+}

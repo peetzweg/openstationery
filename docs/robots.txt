@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://peetzweg-stationery.pages.dev/sitemap.xml

@@ -1,9 +1,6 @@
 """Offline gallery, print index and vector sample book."""
-import base64
-import calendar
 import json
 from notes import writable
-from swatches import INKS, ink_proof
 
 from engine import FACES, HERE, OUT
 from press import EDITIONS, FAMILIES, catalog, flexible, inks, papers, pdf, sheet_name
@@ -50,23 +47,16 @@ def book(items,filename):
     doc.save(OUT/filename,deterministic_id=True)
 
 
-def write_site(items,series,archive=False):
-    data=dict(items=items,inkList=INKS,papers=papers(),series=series,months=list(calendar.month_name)[1:],
-              archive=archive,hasArchive=(OUT/'archive/catalog.json').exists())
-    html=(HERE/'gallery.html').read_text().replace('/*CATALOG*/',json.dumps(data,ensure_ascii=False))
-    for font in ['sans','bold','mono','cooper-i']:
-        html=html.replace('@'+font+'@',base64.b64encode(FACES[font].read_bytes()).decode())
-    (OUT/('archive.html' if archive else 'index.html')).write_text(html)
-    book(items,'archive-specimens.pdf' if archive else '2027-specimens.pdf')
-
-
 def gallery():
     items=entries()
-    write_site(items,FAMILIES)
+    from web import web
+    from compact import compact
+    web(OUT)
+    book(items,'2027-specimens.pdf')
+    compact(OUT/'2027-specimens.pdf')
     previous=OUT/'archive/catalog.json'
     if previous.exists():
-        from archive import GROUPS
-        write_site(json.loads(previous.read_text()),GROUPS,True)
+        book(json.loads(previous.read_text()),'archive-specimens.pdf')
     licences=[FACES['sans'].with_name('Inter-OFL.txt'),HERE/'fonts/ibmplexmono-OFL.txt',FACES['cooper-i'].with_name('Cooper-OFL.txt')]
     (OUT/'fonts.txt').write_text('\n\n'.join(path.read_text() for path in licences))
     print(f'{len(items)} designs in {OUT}')

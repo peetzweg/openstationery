@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "stationery-activity",
+  "main": "index.js",
+  "compatibility_date": "2026-03-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": {"enabled": false},
+  "vars": {
+    "ORIGINS": "https://peetzweg-stationery.pages.dev https://peetzweg.github.io"
+  },
+  "durable_objects": {
+    "bindings": [{"name": "COUNTER", "class_name": "PrintRoom"}]
+  },
+  "migrations": [{"tag": "v1", "new_sqlite_classes": ["PrintRoom"]}],
+  "ratelimits": [
+    {"name": "WRITES", "namespace_id": "2772701", "simple": {"limit": 16, "period": 60}},
+    {"name": "READS", "namespace_id": "2772702", "simple": {"limit": 60, "period": 60}}
+  ]
+}
