@@ -3,6 +3,7 @@ import json
 from notes import writable
 from manifest import GROUPS
 from series.darkroom import FRAMES
+from series.paper import SPECS as PAPER_SPECS
 
 from engine import FACES, HERE, OUT
 from press import EDITIONS, FAMILIES, catalog, flexible, inks, page, papers, pdf, sheet_name
@@ -36,7 +37,10 @@ def entries():
                           frames=FRAMES.get(slug),id=slug,title=title,kind=period,group=group,series=FAMILIES[group],
                           landscape=orientation=='L',info=note,write=writable(group,slug),flex=flexible(group,slug),
                           stocks={e:inks(tuple('#'+k.lstrip('#') for k in colors),e)[0] for e in EDITIONS},
-                          wall='a2' if period=='month' else 'a1',pick=slug in PICKS))
+                          wall=('letter' if slug.endswith('-imperial') else 'a4') if period=='sheet' else ('a2' if period=='month' else 'a1'),
+                          pick=slug in PICKS))
+        if group=='paper':
+            items[-1]['sheetSpec']={**PAPER_SPECS[slug],'colors':['#'+k.lstrip('#') for k in colors]}
         if group=='pocket':
             item=items[-1]
             item['wall']='a5'

@@ -88,11 +88,82 @@ function finished(plate,job){
     return rows ? rows.map(d=>'<path d="'+d+'" fill="'+color+'"/>').join('') : original
   })
 }
+const fmt=n=>Number(n.toFixed(4))
+function mixHex(a,b,t){
+  const p=rgb(a),q=rgb(b)
+  return '#'+p.map((v,i)=>Math.round(v+(q[i]-v)*t).toString(16).padStart(2,'0')).join('')
+}
+function paperColors(spec,key){
+  if(key==='carbon')return ['#ffffff','#868686','#4e4e4e']
+  if(key==='iris')return ['#fcf8ff','#9682b8',spec.marginLine?'#a44c8e':'#5d3e94']
+  if(key.startsWith('#')){
+    if(!/^#[\da-f]{6}$/i.test(key))throw Error('Use six hex digits for ink')
+    return ['#ffffff',mixHex('#ffffff',key,.52),mixHex('#ffffff',key,.76)]
+  }
+  return spec.colors
+}
+function paperSVG(job){
+  const spec=job.sheetSpec
+  const [W,H]=job.dims
+  const [bg,rule,accent]=paperColors(spec,job.ink)
+  const step=spec.step
+  const elements=[]
+  if(spec.pattern==='dots'||spec.pattern==='grid'){
+    const m=Math.min(12,Math.max(7,Math.min(W,H)*.055))
+    const nx=Math.max(1,Math.floor((W-2*m)/step))
+    const ny=Math.max(1,Math.floor((H-2*m)/step))
+    const x0=(W-nx*step)/2,y0=(H-ny*step)/2
+    if(spec.pattern==='dots'){
+      const r=.33,fast=(nx+1)*(ny+1)>8000,parts=[]
+      for(let j=0;j<=ny;j++){
+        const cy=y0+j*step
+        for(let i=0;i<=nx;i++){
+          const cx=x0+i*step
+          if(fast)parts.push('M'+fmt(cx-r)+' '+fmt(cy-r)+'H'+fmt(cx+r)+'V'+fmt(cy+r)+'H'+fmt(cx-r)+'Z')
+          else parts.push('M'+fmt(cx)+','+fmt(cy-r)+'Q'+fmt(cx+r)+','+fmt(cy-r)+' '+fmt(cx+r)+','+fmt(cy)+'Q'+fmt(cx+r)+','+fmt(cy+r)+' '+fmt(cx)+','+fmt(cy+r)+'Q'+fmt(cx-r)+','+fmt(cy+r)+' '+fmt(cx-r)+','+fmt(cy)+'Q'+fmt(cx-r)+','+fmt(cy-r)+' '+fmt(cx)+','+fmt(cy-r)+'Z')
+        }
+      }
+      elements.push('<path d="'+parts.join('')+'" fill="'+rule+'"/>')
+    }else{
+      const gw=nx*step,gh=ny*step,parts=[]
+      for(let i=1;i<nx;i++)parts.push('M'+fmt(x0+i*step)+' '+fmt(y0)+'V'+fmt(y0+gh))
+      for(let j=1;j<ny;j++)parts.push('M'+fmt(x0)+' '+fmt(y0+j*step)+'H'+fmt(x0+gw))
+      if(parts.length)elements.push('<path d="'+parts.join('')+'" fill="none" stroke="'+rule+'" stroke-width="0.22"/>')
+      elements.push('<rect x="'+fmt(x0)+'" y="'+fmt(y0)+'" width="'+fmt(gw)+'" height="'+fmt(gh)+'" fill="none" stroke="'+accent+'" stroke-width="0.34"/>')
+    }
+  }else{
+    const mx=Math.min(16,Math.max(10,W*.075))
+    const top=spec.unit==='in'?Math.min(25.4,Math.max(16,H*.09)):Math.min(24,Math.max(14,H*.08))
+    const bot=Math.min(16,Math.max(10,H*.055))
+    const rows=Math.max(2,Math.floor((H-top-bot)/step))
+    const x1=mx,x2=W-mx,parts=[]
+    for(let i=1;i<=rows;i++)parts.push('M'+fmt(x1)+' '+fmt(top+i*step)+'H'+fmt(x2))
+    elements.push('<path d="'+parts.join('')+'" fill="none" stroke="'+rule+'" stroke-width="0.24"/>')
+    const headCol=spec.marginLine?rule:accent,headW=spec.marginLine?'0.28':'0.36'
+    elements.push('<path d="M'+fmt(x1)+' '+fmt(top)+'H'+fmt(x2)+'" fill="none" stroke="'+headCol+'" stroke-width="'+headW+'"/>')
+    if(spec.marginLine){
+      const xm=Math.min(31.75,W*.147)
+      elements.push('<path d="M'+fmt(xm)+' 0V'+fmt(H)+'" fill="none" stroke="'+accent+'" stroke-width="0.32"/>')
+    }
+  }
+  const esc=s=>String(s||'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+  const desc=job.attribution?'<desc>Template design: '+esc(job.attribution)+'</desc>':''
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="'+fmt(W)+'mm" height="'+fmt(H)+'mm" viewBox="0 0 '+fmt(W)+' '+fmt(H)+'" role="img"><title>'+esc(job.title)+'</title>'+desc+'<defs><clipPath id="sheet"><rect width="'+fmt(W)+'" height="'+fmt(H)+'"/></clipPath></defs><rect x="0" y="0" width="'+fmt(W)+'" height="'+fmt(H)+'" fill="'+bg+'"/><g clip-path="url(#sheet)">'+elements.join('')+'</g></svg>'
+}
 async function preview(job){
+  if(job.sheetSpec)return paperSVG(job)
   const plate=await load(id(job,job.page))
   return paper(finished(plate,job),job.dims)
 }
 async function download(job,kind,progress=()=>{}){
+  if(job.sheetSpec){
+    const name=job.slug+'-'+job.ink.replace('#','')+'-'+job.size
+    const svg=paperSVG(job)
+    if(kind==='single')return [name+'.svg',new Blob([strToU8(svg)],{type:'image/svg+xml'})]
+    const doc=new PrintDocument()
+    doc.sheet(svg,job.dims,kind==='press'?3:0,null,null)
+    return [name+(kind==='press'?'-bleed':'')+'.pdf',doc.save(job)]
+  }
   const pack=kind==='pack',svg=kind==='single'
   const count=job.set&&!svg?12:1
   const pages={},doc=new PrintDocument()

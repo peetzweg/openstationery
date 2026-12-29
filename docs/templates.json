@@ -220,7 +220,7 @@
         "perforation",
         "relay",
         "register",
-        "quarter-towers-4"
+        "dot-grid-metric"
       ]
     },
     {
@@ -302,11 +302,11 @@
       },
       "recommendations": [
         "sidenote",
+        "lined-imperial",
         "vermilion-broadsheet",
         "field-trip",
         "daybook",
-        "atelier",
-        "linefeed"
+        "atelier"
       ]
     },
     {
@@ -381,8 +381,8 @@
         "weekend-index",
         "tide-21",
         "teletype-27",
-        "atelier-blocks-4x3",
-        "typecase"
+        "square-grid-metric",
+        "atelier-blocks-4x3"
       ]
     },
     {
@@ -673,7 +673,7 @@
         "blueprint-21",
         "index-twelve",
         "relay",
-        "interval"
+        "square-grid-imperial"
       ]
     },
     {
@@ -761,8 +761,8 @@
         "atelier",
         "reservoir",
         "linefeed",
-        "monolith-cascade-53",
-        "soundings"
+        "dot-grid-metric",
+        "monolith-cascade-53"
       ]
     },
     {
@@ -838,7 +838,7 @@
         "atelier",
         "slipcase",
         "vermilion-broadsheet",
-        "daybook"
+        "lined-metric"
       ]
     },
     {
@@ -1053,10 +1053,10 @@
       "recommendations": [
         "fins",
         "carbon-copy",
+        "lined-metric",
         "linefeed",
         "counterfoil",
-        "contact-strip",
-        "lenticular-fold"
+        "contact-strip"
       ]
     },
     {
@@ -1304,8 +1304,8 @@
         "splices",
         "folio",
         "day-train",
-        "monolith-cascade-53",
-        "slipcase"
+        "dot-grid-imperial",
+        "monolith-cascade-53"
       ]
     },
     {
@@ -1621,11 +1621,11 @@
       },
       "recommendations": [
         "reservoir",
+        "lined-metric",
         "long-weekend",
         "longhand",
         "bodoni-folio",
-        "section-a",
-        "date-wheel"
+        "section-a"
       ]
     },
     {
@@ -2138,8 +2138,8 @@
         "register",
         "tide-21",
         "relay",
-        "swiss-matrix-37",
-        "splices"
+        "square-grid-metric",
+        "swiss-matrix-37"
       ]
     },
     {
@@ -3235,7 +3235,7 @@
         "atelier-axon",
         "vasarely-matrix",
         "epicycle",
-        "plan-view"
+        "square-grid-imperial"
       ]
     },
     {
@@ -3305,9 +3305,9 @@
         "atelier",
         "soundings",
         "sidenote",
+        "square-grid-metric",
         "vermilion-broadsheet",
-        "linefeed",
-        "reservoir"
+        "linefeed"
       ]
     },
     {
@@ -3666,8 +3666,8 @@
         "plan-view",
         "turntable-draft",
         "noir-ledger-12",
-        "day-drum",
-        "signal-circuit"
+        "square-grid-imperial",
+        "day-drum"
       ]
     },
     {
@@ -4032,7 +4032,7 @@
         "modular-rack",
         "date-wheel",
         "marginalia",
-        "long-weekend"
+        "square-grid-imperial"
       ]
     },
     {
@@ -4248,11 +4248,11 @@
       },
       "recommendations": [
         "quarter-towers-4",
+        "square-grid-imperial",
         "blueprint-21",
         "staves",
         "atelier-axon",
-        "playbook",
-        "day-train"
+        "playbook"
       ]
     },
     {
@@ -4538,9 +4538,9 @@
         "daybook",
         "sidenote",
         "soundings",
+        "lined-metric",
         "vermilion-broadsheet",
-        "track",
-        "linefeed"
+        "track"
       ]
     },
     {
@@ -5178,10 +5178,10 @@
       "recommendations": [
         "marginalia",
         "dusk-archway",
+        "lined-imperial",
         "atelier-blocks-4x3",
         "daybook",
-        "phosphor",
-        "long-weekend"
+        "phosphor"
       ]
     },
     {
@@ -5461,7 +5461,7 @@
         "rationalist-sheet",
         "cantilever-study",
         "bauhaus-loom",
-        "reservoir"
+        "square-grid-metric"
       ]
     },
     {
@@ -6159,12 +6159,12 @@
         "photoSlots": 0
       },
       "recommendations": [
+        "lined-imperial",
         "postmark",
         "daybook",
         "atelier",
         "longhand",
-        "field-trip",
-        "linefeed"
+        "field-trip"
       ]
     },
     {
@@ -6592,9 +6592,9 @@
         "noir-ledger-12",
         "vermilion-broadsheet",
         "parallel",
+        "lined-imperial",
         "typecase",
-        "teletype-27",
-        "index-twelve"
+        "teletype-27"
       ]
     },
     {
@@ -6742,9 +6742,9 @@
         "cantilever-study",
         "bodoni-folio",
         "slipcase",
+        "dot-grid-metric",
         "section-a",
-        "daybook",
-        "sidenote"
+        "daybook"
       ]
     },
     {
@@ -8084,6 +8084,507 @@
       ]
     },
     {
+      "id": "dot-grid-metric",
+      "title": "Dot grid · 5 mm",
+      "series": "Paper",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "minimal",
+        "notes",
+        "technical"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "dot grid",
+        "5mm",
+        "metric",
+        "bullet journal",
+        "a4",
+        "a5",
+        "stationery",
+        "dots",
+        "matrix",
+        "draft",
+        "swiss",
+        "cobalt",
+        "mono"
+      ],
+      "related": [
+        "dot-grid-imperial",
+        "square-grid-metric",
+        "lined-metric",
+        "sidenote",
+        "blueprint-21",
+        "marginalia"
+      ],
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Dot grid · 5 mm by Open Stationery (https://openstationery.pages.dev/calendars/dot-grid-metric/). CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "description": "True 5 mm metric dot grid centred cleanly within printable margins. Stays exact 5 mm at any paper size from A5 to A0.",
+      "type": "paper",
+      "year": 2027,
+      "period": "sheet",
+      "sheets": 1,
+      "orientation": "portrait",
+      "href": "calendars/dot-grid-metric/",
+      "cover": "dot-grid-metric/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a4",
+        "weekStarts": [],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "square-grid-metric",
+        "sidenote",
+        "blueprint-21",
+        "marginalia",
+        "register",
+        "atelier-axon"
+      ]
+    },
+    {
+      "id": "dot-grid-imperial",
+      "title": "Dot grid · ¼ in",
+      "series": "Paper",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "minimal",
+        "notes",
+        "technical"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "dot grid",
+        "quarter inch",
+        "imperial",
+        "letter",
+        "bullet journal",
+        "stationery",
+        "dots",
+        "matrix",
+        "draft",
+        "craft",
+        "cobalt",
+        "mono"
+      ],
+      "related": [
+        "dot-grid-metric",
+        "square-grid-imperial",
+        "lined-imperial",
+        "longhand",
+        "counterfoil",
+        "reservoir"
+      ],
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Dot grid · ¼ in by Open Stationery (https://openstationery.pages.dev/calendars/dot-grid-imperial/). CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "description": "True quarter-inch imperial dot grid centred cleanly on Letter, Legal, Tabloid or any selected stock.",
+      "type": "paper",
+      "year": 2027,
+      "period": "sheet",
+      "sheets": 1,
+      "orientation": "portrait",
+      "href": "calendars/dot-grid-imperial/",
+      "cover": "dot-grid-imperial/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "letter",
+        "weekStarts": [],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "dot-grid-metric",
+        "counterfoil",
+        "reservoir",
+        "longhand",
+        "day-train",
+        "atelier-axon"
+      ]
+    },
+    {
+      "id": "square-grid-metric",
+      "title": "Square grid · 5 mm",
+      "series": "Paper",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "minimal",
+        "notes",
+        "technical",
+        "linear"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "square grid",
+        "graph paper",
+        "5mm",
+        "metric",
+        "a4",
+        "a5",
+        "quadrille",
+        "engineering",
+        "matrix",
+        "draft",
+        "swiss",
+        "cobalt",
+        "mono",
+        "rules"
+      ],
+      "related": [
+        "square-grid-imperial",
+        "dot-grid-metric",
+        "lined-metric",
+        "section-21",
+        "modular-rack",
+        "daybook"
+      ],
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Square grid · 5 mm by Open Stationery (https://openstationery.pages.dev/calendars/square-grid-metric/). CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "description": "True 5 mm metric graph paper with hairline rules and a crisp outer bounding frame. Scales by adding squares, never stretching.",
+      "type": "paper",
+      "year": 2027,
+      "period": "sheet",
+      "sheets": 1,
+      "orientation": "portrait",
+      "href": "calendars/square-grid-metric/",
+      "cover": "square-grid-metric/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a4",
+        "weekStarts": [],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "dot-grid-metric",
+        "daybook",
+        "section-21",
+        "modular-rack",
+        "swiss-matrix-37",
+        "sidenote"
+      ]
+    },
+    {
+      "id": "square-grid-imperial",
+      "title": "Square grid · ¼ in",
+      "series": "Paper",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "minimal",
+        "notes",
+        "technical",
+        "linear"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "square grid",
+        "graph paper",
+        "quarter inch",
+        "imperial",
+        "letter",
+        "quadrille",
+        "engineering",
+        "matrix",
+        "draft",
+        "arch",
+        "cobalt",
+        "mono",
+        "rules"
+      ],
+      "related": [
+        "square-grid-metric",
+        "dot-grid-imperial",
+        "lined-imperial",
+        "section-a",
+        "plan-view",
+        "register"
+      ],
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Square grid · ¼ in by Open Stationery (https://openstationery.pages.dev/calendars/square-grid-imperial/). CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "description": "True quarter-inch imperial quadrille graph paper (4 squares per inch) with hairline rules and a clean frame.",
+      "type": "paper",
+      "year": 2027,
+      "period": "sheet",
+      "sheets": 1,
+      "orientation": "portrait",
+      "href": "calendars/square-grid-imperial/",
+      "cover": "square-grid-imperial/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "letter",
+        "weekStarts": [],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "square-grid-metric",
+        "plan-view",
+        "register",
+        "atelier-axon",
+        "rationalist-sheet",
+        "bauhaus-ledger-2x6"
+      ]
+    },
+    {
+      "id": "lined-metric",
+      "title": "Lined · 7 mm",
+      "series": "Paper",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "minimal",
+        "notes",
+        "linear"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "lined paper",
+        "ruled paper",
+        "7mm",
+        "metric",
+        "a4",
+        "a5",
+        "writing paper",
+        "notebook",
+        "agenda",
+        "minimal",
+        "swiss",
+        "mono",
+        "earth",
+        "rules"
+      ],
+      "related": [
+        "lined-imperial",
+        "dot-grid-metric",
+        "square-grid-metric",
+        "rest-days",
+        "atelier",
+        "slipcase"
+      ],
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Lined · 7 mm by Open Stationery (https://openstationery.pages.dev/calendars/lined-metric/). CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "description": "Clean 7 mm metric ruled writing paper with a calm top header margin. Stays exact 7 mm across A5, A4, A3 and larger.",
+      "type": "paper",
+      "year": 2027,
+      "period": "sheet",
+      "sheets": 1,
+      "orientation": "portrait",
+      "href": "calendars/lined-metric/",
+      "cover": "lined-metric/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a4",
+        "weekStarts": [],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "lined-imperial",
+        "atelier",
+        "rest-days",
+        "slipcase",
+        "daybook",
+        "contact-strip"
+      ]
+    },
+    {
+      "id": "lined-imperial",
+      "title": "Lined · 9/32 in",
+      "series": "Paper",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "minimal",
+        "notes",
+        "linear"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "lined paper",
+        "college ruled",
+        "ruled paper",
+        "imperial",
+        "letter",
+        "writing paper",
+        "notebook",
+        "agenda",
+        "minimal",
+        "craft",
+        "signal",
+        "earth",
+        "rules"
+      ],
+      "related": [
+        "lined-metric",
+        "dot-grid-imperial",
+        "square-grid-imperial",
+        "longhand",
+        "vermilion-broadsheet",
+        "bodoni-folio"
+      ],
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Lined · 9/32 in by Open Stationery (https://openstationery.pages.dev/calendars/lined-imperial/). CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "description": "Classic US college-ruled writing paper at 9/32 inch spacing with a subtle vertical left margin rule.",
+      "type": "paper",
+      "year": 2027,
+      "period": "sheet",
+      "sheets": 1,
+      "orientation": "portrait",
+      "href": "calendars/lined-imperial/",
+      "cover": "lined-imperial/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "letter",
+        "weekStarts": [],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "lined-metric",
+        "vermilion-broadsheet",
+        "longhand",
+        "postmark",
+        "soundings",
+        "atelier"
+      ]
+    },
+    {
       "id": "noir-ledger-12",
       "title": "Nocturne Pen Ledger",
       "series": "Annual planners",
@@ -8429,8 +8930,8 @@
         "typecase",
         "playbook",
         "twelve-faces",
-        "teletype-27",
-        "silverprint"
+        "square-grid-metric",
+        "teletype-27"
       ]
     },
     {

@@ -116,6 +116,7 @@ class Canvas(Labels):
         self.fields[date] = (x, y, width, height)
 
     def verify(self):
+        if self.kind == 'sheet': return
         if self.fields:
             assert self.fields.keys() == self.dates.keys(), self.slug
         dates = [dt.date(2027,1,1) + dt.timedelta(i) for i in range(365)]
@@ -185,7 +186,7 @@ class Canvas(Labels):
         dx,dy = (W/scale-self.w)/2,(H/scale-self.h)/2
         defs = ''.join(f'<path id="{k}" d="{v}"/>' for k,v in self.defs.items())
         meta = ' '.join(f'{d.isoformat()}@{x},{y}' for d,(x,y) in sorted(self.dates.items()))
-        name = f'{self.title} · {self.month_label(self.month)+" " if self.month else ""}2027'
+        name = self.title if self.kind=='sheet' else f'{self.title} · {self.month_label(self.month)+" " if self.month else ""}2027'
         box = f'{num(-dx)} {num(-dy)} {num(W/scale)} {num(H/scale)}'
         bg = '' if transparent else f'<rect x="{num(-dx)}" y="{num(-dy)}" width="{num(W/scale)}" height="{num(H/scale)}" fill="{self.colors[0]}"/>'
         lang = '' if self.lang=='en' else f' xml:lang="{self.lang}"'

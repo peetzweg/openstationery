@@ -1,0 +1,44 @@
+{
+  "series": "Paper",
+  "author": {
+    "name": "Open Stationery"
+  },
+  "designs": {
+    "dot-grid-metric": {
+      "styles": ["minimal", "notes", "technical"],
+      "sunday": false,
+      "keywords": ["dot grid", "5mm", "metric", "bullet journal", "a4", "a5", "stationery", "dots"],
+      "related": ["dot-grid-imperial", "square-grid-metric", "lined-metric", "sidenote", "blueprint-21", "marginalia"]
+    },
+    "dot-grid-imperial": {
+      "styles": ["minimal", "notes", "technical"],
+      "sunday": false,
+      "keywords": ["dot grid", "quarter inch", "imperial", "letter", "bullet journal", "stationery", "dots"],
+      "related": ["dot-grid-metric", "square-grid-imperial", "lined-imperial", "longhand", "counterfoil", "reservoir"]
+    },
+    "square-grid-metric": {
+      "styles": ["minimal", "notes", "technical", "linear"],
+      "sunday": false,
+      "keywords": ["square grid", "graph paper", "5mm", "metric", "a4", "a5", "quadrille", "engineering"],
+      "related": ["square-grid-imperial", "dot-grid-metric", "lined-metric", "section-21", "modular-rack", "daybook"]
+    },
+    "square-grid-imperial": {
+      "styles": ["minimal", "notes", "technical", "linear"],
+      "sunday": false,
+      "keywords": ["square grid", "graph paper", "quarter inch", "imperial", "letter", "quadrille", "engineering"],
+      "related": ["square-grid-metric", "dot-grid-imperial", "lined-imperial", "section-a", "plan-view", "register"]
+    },
+    "lined-metric": {
+      "styles": ["minimal", "notes", "linear"],
+      "sunday": false,
+      "keywords": ["lined paper", "ruled paper", "7mm", "metric", "a4", "a5", "writing paper", "notebook"],
+      "related": ["lined-imperial", "dot-grid-metric", "square-grid-metric", "rest-days", "atelier", "slipcase"]
+    },
+    "lined-imperial": {
+      "styles": ["minimal", "notes", "linear"],
+      "sunday": false,
+      "keywords": ["lined paper", "college ruled", "ruled paper", "imperial", "letter", "writing paper", "notebook"],
+      "related": ["lined-metric", "dot-grid-imperial", "square-grid-imperial", "longhand", "vermilion-broadsheet", "bodoni-folio"]
+    }
+  }
+}

@@ -29,7 +29,7 @@ try{
       const col=v.landscape?462:567
       print('Open Stationery','37px Cooper',52,80,-1.7)
       c.fillRect(54,111,col,1.3)
-      print(v.section||(v.kind==='year'?'ANNUAL':'MONTHLY')+(v.write?'    /    FILLABLE PDF':''),'17px Plex',54,149,.4)
+      print(v.section||(v.kind==='sheet'?'STATIONERY PAPER':v.kind==='year'?'ANNUAL':'MONTHLY')+(v.write?'    /    FILLABLE PDF':''),'17px Plex',54,149,.4)
       c.save()
       c.translate(54,305)
       for(let j=0;j<53;j++){

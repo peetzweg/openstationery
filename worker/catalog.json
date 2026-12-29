@@ -660,6 +660,42 @@
       "write": false,
       "forms": false
     },
+    "dot-grid-metric": {
+      "kind": "sheet",
+      "flex": false,
+      "write": false,
+      "forms": false
+    },
+    "dot-grid-imperial": {
+      "kind": "sheet",
+      "flex": false,
+      "write": false,
+      "forms": false
+    },
+    "square-grid-metric": {
+      "kind": "sheet",
+      "flex": false,
+      "write": false,
+      "forms": false
+    },
+    "square-grid-imperial": {
+      "kind": "sheet",
+      "flex": false,
+      "write": false,
+      "forms": false
+    },
+    "lined-metric": {
+      "kind": "sheet",
+      "flex": false,
+      "write": false,
+      "forms": false
+    },
+    "lined-imperial": {
+      "kind": "sheet",
+      "flex": false,
+      "write": false,
+      "forms": false
+    },
     "noir-ledger-12": {
       "kind": "year",
       "flex": false,

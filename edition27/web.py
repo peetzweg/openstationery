@@ -45,14 +45,15 @@ def metadata(items, archive, selected, guide=None):
             entity['hasPart']=[{'@type':'DigitalDocument','url':HOST+file,'encodingFormat':'application/json'}
                                for file in ('templates.json','template.schema.json')]
     elif selected:
+        sheet = selected['kind'] == 'sheet'
         annual = selected['kind'] == 'year'
-        kind = 'Year Planner' if annual else 'Monthly Calendar'
-        title = f"{selected['title']} · 2027 {kind} | {BRAND}"
+        kind = 'Stationery Sheet' if sheet else ('Year Planner' if annual else 'Monthly Calendar')
+        title = f"{selected['title']} · Printable Stationery | {BRAND}" if sheet else f"{selected['title']} · 2027 {kind} | {BRAND}"
         if selected['group']=='pocket':
             title = f"{selected['title']} · A5 Monthly Planner with Notes for 2027 | {BRAND}"
         desc = selected['info'] + ' Choose your ink and paper size. Download a vector PDF or SVG.'
         image, mime = HOST+f'cards/{slug}.jpg', 'image/jpeg'
-        alt = f"{selected['title']}, a 2027 {kind.lower()} by {BRAND}"
+        alt = f"{selected['title']}, printable stationery by {BRAND}" if sheet else f"{selected['title']}, a 2027 {kind.lower()} by {BRAND}"
         entity = {'@type':'CreativeWork','identifier':slug,'isAccessibleForFree':True,'image':image,'genre':selected['series'],
                   'license':selected['licenseUrl'],'creditText':selected['attribution'],
                   'creator':({'@type':'Organization','name':BRAND,'url':HOST} if selected['author']['name']==BRAND

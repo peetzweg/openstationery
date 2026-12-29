@@ -16,6 +16,12 @@
   //   m: distinctive detail / motif tags
   //   t: hand-curated close sibling slugs (symmetric affinity boost)
   var TAXONOMY = {
+    'dot-grid-metric': {u:'pen',l:['matrix'],s:['draft','swiss'],p:['cobalt','mono'],m:['dots'],t:['sidenote','blueprint-21','marginalia','modular-rack','register','square-grid-metric']},
+    'dot-grid-imperial': {u:'pen',l:['matrix'],s:['draft','craft'],p:['cobalt','mono'],m:['dots'],t:['longhand','counterfoil','perforation','reservoir','day-train','dot-grid-metric']},
+    'square-grid-metric': {u:'pen',l:['matrix'],s:['draft','swiss'],p:['cobalt','mono'],m:['rules'],t:['section-21','modular-rack','daybook','swiss-matrix-37','cantilever-study','dot-grid-metric']},
+    'square-grid-imperial': {u:'pen',l:['matrix'],s:['draft','arch'],p:['cobalt','mono'],m:['rules'],t:['section-a','plan-view','register','rationalist-sheet','turntable-draft','square-grid-metric']},
+    'lined-metric': {u:'pen',l:['agenda'],s:['minimal','swiss'],p:['mono','earth'],m:['rules'],t:['rest-days','atelier','slipcase','daybook','bodoni-folio','dot-grid-metric']},
+    'lined-imperial': {u:'pen',l:['agenda'],s:['minimal','craft'],p:['signal','earth'],m:['rules'],t:['longhand','vermilion-broadsheet','bodoni-folio','soundings','field-trip','lined-metric']},
     'longhand': {u:'pen',l:['agenda'],s:['playful'],p:['earth'],m:['serif-cooper','rules'],t:['sidenote','vermilion-broadsheet','daybook','field-trip']},
     'sidenote': {u:'pen',l:['agenda','flow'],s:['draft','swiss'],p:['cobalt'],m:['rules','dots'],t:['longhand','atelier','linefeed','daybook']},
     'rest-days': {u:'pen',l:['7col','wide-wknd'],s:['minimal'],p:['earth'],m:['rules'],t:['long-weekend','reservoir','longhand','bodoni-folio']},

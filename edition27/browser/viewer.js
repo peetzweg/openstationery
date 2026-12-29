@@ -44,7 +44,7 @@ if(archive){
  $('uses').hidden=$('switch').hidden=$('pressInks').hidden=true;
  $('formatHelp').textContent='The archive keeps native SVG dimensions. Print PDFs fit the selected paper.';
  document.body.dataset.archive='';
- for(const k of ['write','photo'])document.querySelector('[data-view="'+k+'"]').hidden=true;
+ for(const k of ['write','photo','sheet'])document.querySelector('[data-view="'+k+'"]').hidden=true;
  for(const id of ['flexGroup','colourGroup','languageGroup','styleGroup','originGroup'])$(id).hidden=true;
  $('paperLabel').innerHTML='Paper <small class="group-hint">native by default</small>';
  for(let i=0;i<53;i++){
@@ -64,7 +64,7 @@ function artworkCover(v,ink,lang){
  return v.id+'/'+ink+'/cover'+tag+'.webp'
 }
 for(const v of items){
- v._haystack=[v.title,v.no,v.info,v.series,v.id,v.author?.name,v.kind==='year'?'annual yearly':v.kind==='month'?'monthly':'weekly',...(v.styles||[]),...(v.keywords||[]),...window.designKeywords(v),...(v.languages||[]).map(l=>languageNames[l]),v.landscape?'landscape':'portrait'].join(' ').toLowerCase();
+ v._haystack=[v.title,v.no,v.info,v.series,v.id,v.author?.name,v.kind==='year'?'annual yearly':v.kind==='month'?'monthly':v.kind==='sheet'?'paper stationery grid lined dot':'weekly',...(v.styles||[]),...(v.keywords||[]),...window.designKeywords(v),...(v.languages||[]).map(l=>languageNames[l]),v.landscape?'landscape':'portrait'].join(' ').toLowerCase();
 }
 const allStyles=archive?[]:[...new Set(items.flatMap(v=>v.styles||[]))].sort();
 const styleCounts=Object.fromEntries(allStyles.map(s=>[s,items.filter(v=>v.styles?.includes(s)).length]));
@@ -206,7 +206,7 @@ for(const link of document.querySelectorAll('#downloads a'))link.addEventListene
 function setLink(){
  if(!it)return;
  const attrs=new URLSearchParams({design:it.id});
- if(it.kind!=='year')attrs.set('sheet',month);
+ if(it.kind==='month'||it.kind==='week')attrs.set('sheet',month);
  if(!archive&&ticket.lang!=='en')attrs.set('lang',ticket.lang);
  if(!archive&&ticket.ink!=='original')attrs.set('ink',ticket.ink);
  if(it.flex&&$('start').value)attrs.set('week','sun');
@@ -222,7 +222,7 @@ function setLink(){
  savedButton();
  const path=location.protocol==='file:'?location.pathname:archive?baseURL.pathname+'archive.html':baseURL.pathname+'calendars/'+it.id+'/';
  try{history.replaceState({depth:history.state?.depth||0,trail},'',path+hash)}catch{}
- document.title=it.group==='pocket'?it.title+' · A5 Monthly Planner with Notes for 2027 | Open Stationery':it.title+' · 2027 '+(it.kind==='year'?'Year Planner':it.kind==='month'?'Monthly Calendar':'Weekly Planner')+' | Open Stationery'
+ document.title=it.kind==='sheet'?it.title+' · Printable Stationery | Open Stationery':it.group==='pocket'?it.title+' · A5 Monthly Planner with Notes for 2027 | Open Stationery':it.title+' · 2027 '+(it.kind==='year'?'Year Planner':it.kind==='month'?'Monthly Calendar':'Weekly Planner')+' | Open Stationery'
  window.dispatchEvent(new Event('stationery:navigate'));
  $('copyLink').textContent='Copy link to this edition'
 }
@@ -288,7 +288,7 @@ function star(btn,v){
   if(btn===$('keep'))editions.set(v.id,currentEdition);
   else{
    const p=new URLSearchParams({design:v.id,size:filters.paper||v.wall});
-   if(v.kind!=='year')p.set('sheet','1');
+   if(v.kind==='month'||v.kind==='week')p.set('sheet','1');
    if(filters.language&&filters.language!=='en')p.set('lang',filters.language);
    if(!archive)p.set('ink',filters.colour);
    editions.set(v.id,'#'+p.toString())
@@ -420,7 +420,7 @@ function appendBatch(minimum=20){
   if(view==='write'&&overview){const layer=new Image();layer.alt='';layer.src=v.id+'/notes'+(v.kind==='month'?'-01':'')+'-'+overview+'.svg';im.after(layer)}
   article.querySelector('.code').textContent=v.no;
   article.querySelector('.title').textContent=v.title;
-  article.querySelector('.tags').textContent=(v.kind==='year'?'Annual':v.kind==='week'?'53 weeks':'12 months')+'  ·  '+v.series+(v.write?'  ·  Fillable':'');
+  article.querySelector('.tags').textContent=(v.kind==='year'?'Annual':v.kind==='week'?'53 weeks':v.kind==='sheet'?(v.sheetSpec?.unit==='in'?'Imperial':'Metric'):'12 months')+'  ·  '+v.series+(v.write?'  ·  Fillable':'');
   article.querySelector('.sheet').href=edition?designURL(v).split('#')[0]+edition:designURL(v,lang);
   if(edition){
    const attrs=new URLSearchParams(edition.slice(1));
@@ -609,7 +609,7 @@ function openItem(v,fresh=false,params=null){
  if(!$('detail').open)$('detail').showModal();$('detail').scrollTo(0,0)
 }
 function update(){
- const s=$('size').value,roll=s==='panorama',set=it.kind!=='year',week=it.kind==='week';
+ const s=$('size').value,roll=s==='panorama',set=it.kind==='month'||it.kind==='week',week=it.kind==='week';
  const start=it.flex?$('start').value:'',key=set?'-'+nn(month):roll?'-panorama':'';
  const ink=$('ink').value+start+(it.group==='forms'?$('weekend').value:'');
  const base=it.id+'/'+ink+'/'+(it.slug||it.id)+'-2027-'+ink;
@@ -621,11 +621,11 @@ function update(){
  const pageName=week?$('weekPage').selectedOptions[0].text:months[month-1];
  if(archive)$('large').src=svg;
  else{
-  ticket={attribution:it.attribution,author:it.author.name,lang:$('language').value,photos:photoDesk.plates(),slug:it.id,title:it.title,dims,size:s,set,roll,page:month,extra:start+(it.group==='forms'?$('weekend').value:''),ink:inkPanel()};
+  ticket={attribution:it.attribution,author:it.author.name,lang:$('language').value,photos:photoDesk.plates(),sheetSpec:it.sheetSpec||null,slug:it.id,title:it.title,dims,size:s,set,roll,page:month,extra:start+(it.group==='forms'?$('weekend').value:''),ink:inkPanel()};
   if(!printing)message();
   renderSheet(ticket);
  }
- setLink();$('large').alt=it.title+(set?' / '+pageName:'')+' 2027';
+ setLink();$('large').alt=it.kind==='sheet'?it.title:it.title+(set?' / '+pageName:'')+' 2027';
  $('layer').hidden=!it.write||!mode;
  if(!$('layer').hidden)$('layer').src=it.id+'/notes'+start+key+'-'+mode+'.svg';
  sampleButtons('sample',mode,k=>{mode=k;update()});
@@ -644,8 +644,22 @@ function update(){
   $('single').textContent=(set?pageName+' · ':'')+paperName(s)+' SVG ↓';
   $('press').textContent=paperName(s)+' PDF  ·  3 mm bleed ↓';
  }
- $('sizes').textContent=(!set&&s!=='native'&&Math.min(...dims)<594?'Fine print. '+(it.write?'Use A1 or larger for handwriting. ':'Check at actual size. '):set&&s!=='native'&&Math.min(...dims)<297?'Small format. Check at actual size. ':'')+
+ $('sizes').textContent=(!set&&it.kind!=='sheet'&&s!=='native'&&Math.min(...dims)<594?'Fine print. '+(it.write?'Use A1 or larger for handwriting. ':'Check at actual size. '):set&&s!=='native'&&Math.min(...dims)<297?'Small format. Check at actual size. ':'')+
  (roll?'Reflowed to four weeks across. ':'')+'Vector artwork. No fonts needed.';
+ if(it.sheetSpec){
+  const [W,H]=dims,sp=it.sheetSpec,step=sp.step;
+  if(sp.pattern==='lines'){
+   const top=sp.unit==='in'?Math.min(25.4,Math.max(16,H*.09)):Math.min(24,Math.max(14,H*.08));
+   const bot=Math.min(16,Math.max(10,H*.055));
+   const rows=Math.max(2,Math.floor((H-top-bot)/step));
+   $('sizes').textContent=(sp.unit==='in'?'9/32 in (7.14 mm) college-ruled':'7 mm ruled')+' · '+rows+' lines. Print at 100%.'
+  }else{
+   const m=Math.min(12,Math.max(7,Math.min(W,H)*.055));
+   const nx=Math.max(1,Math.floor((W-2*m)/step)),ny=Math.max(1,Math.floor((H-2*m)/step));
+   const unitLabel=sp.unit==='in'?'¼ in (6.35 mm)':'5 mm';
+   $('sizes').textContent=unitLabel+(sp.pattern==='dots'?' dot grid · '+(nx+1)+' × '+(ny+1)+' dots':' square grid · '+nx+' × '+ny+' squares')+'. Print at 100%.'
+  }
+ }
  if(it.writing){
   const k=Math.min(dims[0]/(it.landscape?1414:1000),dims[1]/(it.landscape?1000:1414));
   const [w,h,mw,mh]=it.writing[start?'sun':'mon'][month-1].map(n=>(n*k).toFixed(1));
@@ -679,7 +693,7 @@ function restore(hash=location.hash){
  openItem(target,true,params);
  if(target.frames&&params.has('crop'))photoDesk.apply(params.get('crop'));
  const page=Number(params.get('sheet'));
- if(it.kind!=='year'&&Number.isInteger(page)&&page>=1&&page<=(it.kind==='week'?53:12))month=page;
+ if((it.kind==='month'||it.kind==='week')&&Number.isInteger(page)&&page>=1&&page<=(it.kind==='week'?53:12))month=page;
  const ink=params.get('ink')||'';
  if(!archive&&/^#[a-f0-9]{6}$/i.test(ink)){$('custom').value=ink;$('hex').value=ink.toUpperCase();$('ink').value='mono'}
  else if(!archive&&['iris','original','carbon'].includes(ink))$('ink').value=ink;

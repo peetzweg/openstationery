@@ -28,7 +28,7 @@ try{
   await tap('#filters')
   for(const term of ['A5 stationary notes','A5 stationery notes']){
     await p.fill('#search',term)
-    assert.equal(await p.locator('article').count(),3)
+    assert.equal(await p.locator('article').count(),6)
   }
   await tap('#filters')
   // A fresh start covers direct links to the A5 series.

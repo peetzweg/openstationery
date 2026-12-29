@@ -221,12 +221,11 @@ h3{margin:0;font:normal 23px/56px Inter;letter-spacing:-.045em}
   #shareChoice{min-height:40px}
 }
 @media(max-width:670px){
-  nav{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:0 4px;font-size:13px;padding-block:2px}
+  nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0 4px;font-size:13px;padding-block:2px}
   nav button{justify-content:center;white-space:nowrap;min-height:42px}
-  nav [data-view]{grid-column:span 6}
   nav [data-view=write]{letter-spacing:-.05em}
-  #activity,#filters,#saved{grid-column:span 10;border-top:1px solid var(--line);margin:0}
-  #activity[hidden]~button{grid-column:span 15}
+  #activity,#filters,#saved{grid-column:span 2;border-top:1px solid var(--line);margin:0}
+  #activity[hidden]~button{grid-column:span 3}
   body[data-archive] nav{display:flex;justify-content:space-between}
   body[data-archive] nav button{border:0!important}
   #activity{margin-left:0}

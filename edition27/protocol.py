@@ -22,16 +22,17 @@ def rights(item,host):
 
 def describe(item,papers):
     slug=item['id']
+    sheet=item['kind']=='sheet'
     common={k:item[k] for k in ('id','title','series','author','styles','languages','keywords','related',
                                      'license','licenseUrl','attribution')}
-    return dict(**common,description=item['info'],type='calendar',year=2027,period=item['kind'],
+    return dict(**common,description=item['info'],type='paper' if sheet else 'calendar',year=2027,period=item['kind'],
                 sheets=12 if item['kind']=='month' else 1,
                 orientation='landscape' if item['landscape'] else 'portrait',
                 href=f'calendars/{slug}/',cover=f'{slug}/original/cover.webp',
                 capabilities=dict(
                     paper=[p for p in papers if p!='panorama' or slug=='relay'],
                     defaultPaper=item['wall'],
-                    weekStarts=['mon','sun'] if item['flex'] else ['mon'],
+                    weekStarts=[] if sheet else (['mon','sun'] if item['flex'] else ['mon']),
                     weekendStyles=['hatch','tint','dot'] if item['group']=='forms' else [],
                     formats=['pdf','pdf-bleed','svg']+(['pdf-fillable'] if item['write'] else []),
                     customInk=True,photoSlots=len(item['frames'] or [])))

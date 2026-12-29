@@ -47,15 +47,17 @@ if(location.hash.startsWith('#design='))location.replace(new URL('index.html'+lo
 
 
 def thumbnail(t):
+    label='Paper' if t['period']=='sheet' else ('Annual' if t['period']=='year' else 'Monthly')
     return f'''<a class="specimen" href="{t['href']}"><span><img loading="lazy" src="{t['cover']}" alt=""></span>
-<strong>{e(t['title'])}</strong><small>{'Annual' if t['period']=='year' else 'Monthly'} · {e(t['series'])}</small></a>'''
+<strong>{e(t['title'])}</strong><small>{label} · {e(t['series'])}</small></a>'''
 
 
 def detail(t,templates,index):
     cap=t['capabilities']
     slug=t['id']
+    sheet=t['period']=='sheet'
     annual=t['period']=='year'
-    kind='Annual planner' if annual else 'Monthly calendar'
+    kind='Stationery sheet' if sheet else ('Annual planner' if annual else 'Monthly calendar')
     name=e(t['title'])
     author=e(t['author']['name'])
     if 'url' in t['author']:
@@ -73,25 +75,28 @@ def detail(t,templates,index):
         extra=f'Add {slots} and try a halftone or engraving. Photos stay on your device.'
     elif 'pdf-fillable' in cap['formats']:
         extra='Write by hand or open the fillable PDF to type your plans.'
-    date='2027' if annual else 'January 2027'
+    date='1:1 scale' if sheet else ('2027' if annual else 'January 2027')
     proofs='2027-annual.pdf' if annual else '2027-notebooks.pdf' if size=='A5' else '2027-monthly.pdf'
-    advice=('Print a test page at 100% and check the writing space before binding.' if size=='A5'
+    advice=('Print at 100% scale (no fit-to-page) so the physical spacing stays exact on every paper size.' if sheet
+            else 'Print a test page at 100% and check the writing space before binding.' if size=='A5'
             else 'For a wall print, start with '+size+'. Check the smallest labels before choosing a smaller sheet.')
+    subtitle=f'{kind} · 1 sheet · true scale' if sheet else f"2027 {kind.lower()} · {t['sheets']} {'sheet' if annual else 'sheets'}"
+    extra_rows='' if sheet else f'<dt>First day</dt><dd>{starts}</dd><dt>Language</dt><dd>{langs}</dd>'
     return f'''<div class="detailspread">
-<div class="plate"><a href="{edit}"><img fetchpriority="high" src="{t['cover']}" alt="{name} · {date} · {t['orientation']} calendar print"></a>
+<div class="plate"><a href="{edit}"><img fetchpriority="high" src="{t['cover']}" alt="{name} · {date} · {t['orientation']} print"></a>
 <small>{date} / Original inks</small></div>
 <article class="datablock">
-<div class="eyebrow"><a href="calendars/">2027 calendars</a> / {index:03d}</div>
+<div class="eyebrow"><a href="calendars/">Templates</a> / {index:03d}</div>
 <h1>{name}</h1>
-<p class="subtitle">2027 {kind.lower()} · {t['sheets']} {'sheet' if annual else 'sheets'}</p>
+<p class="subtitle">{subtitle}</p>
 <p>{e(t['description'])} {extra}</p>
 <a class="primary" href="{edit}">Customise &amp; download free <span>↗</span></a>
 <dl><dt>Files</dt><dd>{fmt}</dd><dt>Paper</dt><dd>{paper}</dd>
 <dt>Orientation</dt><dd>{t['orientation'].capitalize()}</dd>
-<dt>First day</dt><dd>{starts}</dd><dt>Language</dt><dd>{langs}</dd>
+{extra_rows}
 <dt>Design</dt><dd>{credits}</dd>
 <dt>License</dt><dd><a rel="license" href="{t['licenseUrl']}">CC BY 4.0</a> · <a href="about/#licensing">How to give credit</a></dd></dl>
-<p class="fine">{advice} <a href="{proofs}">Browse the specimen book ↗</a></p>
+<p class="fine">{advice}{'' if sheet else f' <a href="{proofs}">Browse the specimen book ↗</a>'}</p>
 <noscript><p>Custom downloads need JavaScript. You can still view the print above or open the specimen book.</p></noscript>
 </article></div>
 <section class="more"><h2>More like {name}</h2><div class="specimens">
@@ -112,7 +117,7 @@ def coil(offset):
 def article(key,templates):
     if key=='calendars':
         sections=[]
-        for period,title in [('year','Annual planners'),('month','Monthly calendars')]:
+        for period,title in [('year','Annual planners'),('month','Monthly calendars'),('sheet','Stationery paper')]:
             group=sorted((v for v in templates.values() if v['period']==period),key=lambda t:t['title'].casefold())
             rows=''.join(f'<a href="{v["href"]}">{e(v["title"])} <span>{e(v["series"])}</span></a>' for v in group)
             sections.append(f'<section><h2>{title} <small>({len(group)})</small></h2>{rows}</section>')

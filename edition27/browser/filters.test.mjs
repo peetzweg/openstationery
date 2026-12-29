@@ -92,6 +92,27 @@ try{
   await dp.click('#activeFilters .active-clear')
   assert.equal(await dp.locator('#activeFilters').isHidden(),true)
   assert.equal(await dp.textContent('#filters'),'Filters +')
+
+  // Paper tab: 6 metric & imperial templates with true 1:1 physical scaling
+  await dp.click('[data-view=sheet]')
+  assert.equal(await dp.locator('#grid article').count(),6)
+  await dp.locator('#grid .title',{hasText:'Dot grid · 5 mm'}).click()
+  await dp.waitForSelector('#detail[open]')
+  assert.equal(await dp.inputValue('#size'),'a4')
+  assert.match(await dp.textContent('#sizes'),/5 mm dot grid · 38 × 55 dots/)
+  await dp.selectOption('#size','a5')
+  assert.match(await dp.textContent('#sizes'),/5 mm dot grid · 27 × 39 dots/)
+  const paperCheck=await dp.evaluate(async()=>{
+    const [svgName,svgBlob]=await press.download(ticket,'single')
+    const svg=await svgBlob.text()
+    const [pdfName,pdfBlob]=await press.download(ticket,'pdf')
+    const pdf=await pdfBlob.text()
+    return {svgName,pdfName,hasA5:svg.includes('width="148mm" height="210mm"'),isPdf:pdf.startsWith('%PDF-1.7')}
+  })
+  assert.equal(paperCheck.svgName,'dot-grid-metric-original-a5.svg')
+  assert.equal(paperCheck.pdfName,'dot-grid-metric-original-a5.pdf')
+  assert(paperCheck.hasA5&&paperCheck.isPdf)
+  await dp.click('#close')
   await dp.close()
 
   // Mobile touch flow across widths

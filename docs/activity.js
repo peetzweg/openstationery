@@ -92,7 +92,7 @@ window.printRoom=(()=>{
       if(flex){params.set('week',row.week);meta.push(row.week==='sun'?'Sun first':'Mon first')}
       if(row.mark){params.set('mark',row.mark);meta.push(row.mark+' weekends')}
     }
-    const label=row.format?meta.join(' · '):({year:'Annual',week:'Weekly',month:'Monthly'})[kind]
+    const label=row.format?meta.join(' · '):({year:'Annual',week:'Weekly',month:'Monthly',sheet:'Paper'})[kind]
     info.append(node('span',label+(legacy?' · Archive':''),'help'))
     link.href=(legacy?'archive.html':'index.html')+'#'+params
     if(legacy===archive)link.onclick=e=>{

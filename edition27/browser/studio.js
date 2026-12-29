@@ -130,6 +130,6 @@ function afterDownload(design,size,page,ink,start,mark,format){
   window.printRoom.record({
     design:design.id,size,ink,week:design.flex&&start?'sun':'mon',
     mark:design.group==='forms'?mark.slice(1)||'hatch':'',format,
-    sheet:format==='single'&&design.kind!=='year'?page:0
+    sheet:format==='single'&&(design.kind==='month'||design.kind==='week')?page:0
   })
 }
