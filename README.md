@@ -4,6 +4,7 @@
 
 A collection of 58 annual calendars and 60 monthly sets. Choose a paper size, pick an ink, or enter your own hex color. The browser generates the PDF or SVG on your device.
 
+- **Print language** filters the collection by the wording printed on the sheet. Try [Korean Sidenote](https://openstationery.pages.dev/calendars/sidenote/#design=sidenote&lang=ko) or [Simplified Chinese Reservoir](https://openstationery.pages.dev/calendars/reservoir/#design=reservoir&lang=zh-Hans). The site interface is in English.
 - **Picks** opens the reviewed selection. All shows the entire catalogue. Filter by style, author or series.
 - **Photos** turns your images into one of ten vector print treatments on this device. Try [Silverprint](https://openstationery.pages.dev/calendars/silverprint/) or [Contact strip](https://openstationery.pages.dev/calendars/contact-strip/).
 - **Terminal** uses IBM Plex Mono, character shading and weekend strips. Start with [Linefeed](https://openstationery.pages.dev/calendars/linefeed/).
@@ -39,7 +40,7 @@ Open `docs/index.html` in a browser. The gallery, sample layers, paper sizes and
 
 ## Contributing
 
-[Add a series](CONTRIBUTING.md) or explore the [issue index](WISHLIST.md). [Launch notes](LAUNCH.md) cover naming, competition and traffic limits.
+[Read the v1 template protocol](PROTOCOL.md) or [download the catalog](docs/templates.json). [Add a series](CONTRIBUTING.md) or explore the [issue index](WISHLIST.md). [Launch notes](LAUNCH.md) cover naming, competition and traffic limits.
 
 ## Development
 

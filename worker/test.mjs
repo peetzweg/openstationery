@@ -8,6 +8,11 @@ test('two concurrent readers, aggregation, validation and private data boundarie
   const app = await unstable_dev('index.js',{local:true,persist:false,port:0,logLevel:'error',experimental:{disableExperimentalWarning:true}})
   t.after(()=>app.stop())
   const headers = {Origin:'https://openstationery.pages.dev','Content-Type':'application/json'}
+  const production=await app.fetch('/snapshot',{headers:{Origin:'https://openstationery.com'}})
+  assert.equal(production.status,200)
+  assert.equal((await app.fetch('/snapshot',{headers:{Origin:'https://www.openstationery.com'}})).status,200)
+  assert.equal(production.headers.get('Access-Control-Allow-Origin'),'https://openstationery.com')
+  assert.equal((await app.fetch('/snapshot',{headers:{Origin:'https://openstationery.com.example.org'}})).status,403)
   const post = data=>app.fetch('/downloads',{method:'POST',headers,body:JSON.stringify(data)})
   const sample = {design:'long-weekend',week:'sun',size:'a4',format:'single',ink:'#006348',sheet:2,mark:''}
   assert.equal((await app.fetch('/snapshot')).status,403)

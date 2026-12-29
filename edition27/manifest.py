@@ -1,5 +1,6 @@
 """One reviewed JSON manifest per series. Checking metadata never imports a submission."""
 import json
+from locales import LANGUAGES
 from pathlib import Path
 import re
 from urllib.parse import urlsplit
@@ -34,7 +35,15 @@ def validate(data):
     require(isinstance(data['designs'],dict) and data['designs'], 'List the designs')
     for slug,spec in data['designs'].items():
         require(re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*',slug) and len(slug)<=64,'Invalid design slug')
-        require(set(spec)=={'styles','sunday'} and type(spec['sunday']) is bool,slug+' needs styles and sunday')
+        require({'styles','sunday'}<=set(spec)<={'styles','sunday','languages','keywords','related'} and type(spec['sunday']) is bool,slug+' needs styles and sunday')
+        for key,limit in [('languages',len(LANGUAGES)),('keywords',16),('related',6)]:
+            values=spec.get(key,[])
+            require(isinstance(values,list) and len(values)<=limit and
+                    all(label(v) and v==v.strip() for v in values) and
+                    len({v.casefold() for v in values})==len(values),slug+' invalid '+key)
+        langs=spec.get('languages',['en'])
+        require(langs and langs[0]=='en' and set(langs)<=LANGUAGES.keys(),slug+' invalid languages')
+        require(slug not in spec.get('related',[]),slug+' links to itself')
         tags=spec['styles']
         require(isinstance(tags,list) and 1<=len(tags)<=4 and len(set(tags))==len(tags) and
                 set(tags)<=STYLES,slug+' needs 1–4 unique known styles')
@@ -52,6 +61,9 @@ def load():
         groups[path.stem]=data
     series={p.stem for p in (ROOT/'series').glob('*.py') if not p.stem.startswith('_')}
     require(series==set(groups), 'Missing matching series metadata for '+str(series-set(groups)))
+    for group in groups.values():
+        for slug,spec in group['designs'].items():
+            require(set(spec.get('related',[]))<=ids,slug+' unknown related design')
     return groups
 
 

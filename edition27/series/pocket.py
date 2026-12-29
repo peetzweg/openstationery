@@ -1,5 +1,5 @@
 """A5 inserts. All live content stays 10 mm inside the binding edges."""
-from calendar import monthrange, month_name, day_abbr
+from calendar import monthrange, day_abbr
 from datetime import date
 
 DESIGNS = [
@@ -22,7 +22,7 @@ def longhand(c,m):
     for j in range(12):
         x=76+j*71
         c.path(f'M{x} 72 c12 -40 24 -40 36 0 s24 40 35 0',None,red if j<m else peach,6)
-    c.text(70,208,month_name[m],123,ink,'cooper-i',maxw=666)
+    c.text(70,208,c.month_label(m),123,ink,'cooper-i',maxw=666)
     c.text(930,205,'2027',65,red,'slab','right',maxw=175)
     for n in range(1,monthrange(2027,m)[1]+1):
         col,r=divmod(n-1,16)
@@ -32,13 +32,13 @@ def longhand(c,m):
         if day>=5:
             c.rect(x,y+5,84,42,red,r=21)
         c.text(x+25,y+35,f'{n:02}',25,paper if day>=5 else ink,'bold','center')
-        c.text(x+61,y+32,day_abbr[day][:2],16,paper if day>=5 else ink,'bold','center')
+        c.text(x+61,y+32,c.weekday_label(day,day_abbr[day][:2]),16,paper if day>=5 else ink,'bold','center')
         c.line(x+92,y+50,x+412,y+50,rule,1)
         if day==c.first:c.circle(x-9,y+26,3.8,red)
         c.day(d,x+25,y+26)
         c.field(d,x+94,y+2,315,47)
     c.line(72,1112,928,1112,ink,2.4)
-    c.text(72,1160,'Notes',39,red,'cooper-i')
+    c.text(72,1160,c.label('Notes'),39,red,'cooper-i')
     for j in range(4):c.line(72,1212+j*48,928,1212+j*48,rule,1)
     c.memo=(74,1166,852,188)
 
@@ -46,10 +46,10 @@ def longhand(c,m):
 def sidenote(c,m):
     paper,ink,blue,tint,rule=c.colors
     c.text(70,108,f'{m:02}',95,blue,'bold',tracking=-6)
-    c.text(221,106,month_name[m],55,ink,'sans',maxw=320,tracking=-2)
+    c.text(221,106,c.month_label(m),55,ink,'sans',maxw=320,tracking=-2)
     c.text(928,103,'2027',30,ink,'mono','right')
     c.line(72,135,928,135,ink,2)
-    c.text(586,173,'NOTES',20,blue,'mono',tracking=2)
+    c.text(586,173,c.label('NOTES'),20,blue,'mono',tracking=2)
     # Optical register, twelve punched marks, current month reversed.
     for j in range(12):
         c.rect(710+j*19,154,9,20,blue if j==m-1 else tint)
@@ -65,7 +65,7 @@ def sidenote(c,m):
             c.line(72,y,551,y,ink,1.9)
         color=blue if day>=5 else ink
         c.text(87,y+28,f'{n:02}',24,color,'bold')
-        c.text(131,y+26,day_abbr[day].upper(),18,color,'mono')
+        c.text(131,y+26,c.weekday_label(day,day_abbr[day].upper()),18,color,'mono')
         c.day(d,103,y+19)
         c.field(d,181,y+1,366,37)
     for j in range(35):
@@ -76,7 +76,7 @@ def sidenote(c,m):
 
 def rest_days(c,m):
     paper,ink,green,tint,rule=c.colors
-    c.text(70,114,month_name[m],97,ink,'italic',maxw=645)
+    c.text(70,114,c.month_label(m),97,ink,'italic',maxw=645)
     c.text(1342,111,'2027',64,green,'serif','right')
     x=72
     weeks=c.weeks(m)
@@ -86,7 +86,7 @@ def rest_days(c,m):
         wide=day>=5
         w=230 if wide else 162
         if wide:c.rect(x,146,w,624,tint)
-        c.text(x+9,174,day_abbr[day].upper(),20,green if wide else ink,'bold',tracking=2)
+        c.text(x+9,174,c.weekday_label(day,day_abbr[day].upper()),20,green if wide else ink,'bold',tracking=2)
         c.line(x,189,x,770,rule,.9)
         for r,week in enumerate(weeks):
             n=week[j]
@@ -99,6 +99,6 @@ def rest_days(c,m):
         x+=w
     c.line(x,189,x,770,rule,.9)
     for j in range(len(weeks)+1):c.line(72,190+pitch*j,1342,190+pitch*j,ink if not j else rule,2 if not j else 1)
-    c.text(72,819,'Notes',40,ink,'italic')
+    c.text(72,819,c.label('Notes'),40,ink,'italic')
     for j in range(3):c.line(72,861+j*42,1342,861+j*42,rule,.9)
     c.memo=(74,822,1266,121)

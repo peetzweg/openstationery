@@ -1,7 +1,7 @@
 /* The press, stars and gallery work independently of the optional public feed. */
 window.printRoom=(()=>{
-  const endpoint='https://stationery-activity.phil-czek.workers.dev'
-  const supported=['https://openstationery.pages.dev','https://peetzweg-stationery.pages.dev','https://peetzweg.github.io'].includes(location.origin)
+  const endpoint=['https://openstationery.com','https://www.openstationery.com'].includes(location.origin)?'https://api.openstationery.com':'https://stationery-activity.phil-czek.workers.dev'
+  const supported=['https://openstationery.com','https://www.openstationery.com','https://openstationery.pages.dev','https://peetzweg-stationery.pages.dev','https://peetzweg.github.io'].includes(location.origin)
   const preference='stationery-share'
   const allowed=()=>supported&&navigator.doNotTrack!=='1'&&!navigator.globalPrivacyControl
   const room=$('room')

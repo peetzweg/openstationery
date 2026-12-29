@@ -18,6 +18,14 @@ class ManifestTest(unittest.TestCase):
         for tags in [[],['planner','planner'],['spam']]:
             self.design['styles']=tags
             with self.assertRaises(ValueError):validate(self.data)
+    def test_discovery(self):
+        for key,invalid in [('languages',[]),('languages',['ko']),('languages',['en','xx']),
+                            ('keywords',['Dot','dot']),('related',['my-calendar']),('script',True)]:
+            with self.assertRaises(ValueError):
+                validate({**self.data,'designs':{'my-calendar':{**self.design,key:invalid}}})
+        self.design.update(languages=['en','ko'],keywords=['메모'],related=['longhand'])
+        validate(self.data)
+
     def test_duplicate_keys(self):
         with self.assertRaises(ValueError):unique([('slug',1),('slug',2)])
     def test_slug(self):

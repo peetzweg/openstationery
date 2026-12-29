@@ -2,8 +2,11 @@
   "series": "Terminal",
   "author": {"name": "Open Stationery"},
   "designs": {
-    "linefeed": {"styles": ["terminal", "typography", "planner"], "sunday": true},
-    "phosphor": {"styles": ["terminal", "generative", "technical"], "sunday": true},
-    "teletype-27": {"styles": ["terminal", "typography", "technical"], "sunday": true}
+    "linefeed": {"styles": ["terminal", "typography", "planner"], "sunday": true,
+      "keywords": ["ASCII", "monospace", "writing grid"], "related": ["teletype-27", "sidenote"]},
+    "phosphor": {"styles": ["terminal", "generative", "technical"], "sunday": true,
+      "keywords": ["ASCII", "monospace", "daylight"], "related": ["linefeed", "signal-wavefield"]},
+    "teletype-27": {"styles": ["terminal", "typography", "technical"], "sunday": true,
+      "keywords": ["ASCII", "monospace", "almanac"], "related": ["phosphor", "linefeed"]}
   }
 }

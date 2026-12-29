@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Open Stationery catalog v1",
+  "type": "object",
+  "required": ["version","languages","paperMM","templates"],
+  "properties": {
+    "version": {"type":"string","pattern":"^1\\.[0-9]+$"},
+    "languages": {"type":"object","required":["en"],"additionalProperties":{"$ref":"#/$defs/text"}},
+    "paperMM": {"type":"object","minProperties":1,"additionalProperties":{"type":"array","minItems":2,"maxItems":2,"items":{"type":"number","exclusiveMinimum":0}}},
+    "templates": {"type":"array","items":{"$ref":"#/$defs/template"}}
+  },
+  "$defs": {
+    "text": {"type":"string","minLength":1},
+    "id": {"type":"string","pattern":"^[a-z0-9]+(-[a-z0-9]+)*$","maxLength":64},
+    "list": {"type":"array","uniqueItems":true,"items":{"$ref":"#/$defs/text"}},
+    "template": {
+      "type":"object",
+      "required":["id","title","description","series","author","type","year","period","sheets","orientation","languages","keywords","styles","related","capabilities","href","cover"],
+      "properties":{
+        "id":{"$ref":"#/$defs/id"},
+        "title":{"$ref":"#/$defs/text"},
+        "description":{"$ref":"#/$defs/text"},
+        "series":{"$ref":"#/$defs/text"},
+        "author":{"type":"object","required":["name"],"properties":{"name":{"$ref":"#/$defs/text"},"url":{"type":"string","pattern":"^https://"}}},
+        "type":{"const":"calendar"},
+        "year":{"type":"integer"},
+        "period":{"enum":["month","year"]},
+        "sheets":{"enum":[1,12]},
+        "orientation":{"enum":["portrait","landscape"]},
+        "languages":{"$ref":"#/$defs/list","minItems":1,"prefixItems":[{"const":"en"}]},
+        "keywords":{"$ref":"#/$defs/list"},
+        "recommendations":{"type":"array","uniqueItems":true,"maxItems":6,"items":{"$ref":"#/$defs/id"}},
+        "styles":{"$ref":"#/$defs/list","minItems":1,"maxItems":4},
+        "related":{"type":"array","uniqueItems":true,"maxItems":6,"items":{"$ref":"#/$defs/id"}},
+        "href":{"type":"string","pattern":"^calendars/[a-z0-9-]+/$"},
+        "cover":{"type":"string","pattern":"^[a-z0-9-]+/original/cover\\.webp$"},
+        "capabilities":{
+          "type":"object",
+          "required":["paper","defaultPaper","weekStarts","weekendStyles","formats","customInk","photoSlots"],
+          "properties":{
+            "paper":{"$ref":"#/$defs/list","minItems":1},
+            "defaultPaper":{"$ref":"#/$defs/text"},
+            "weekStarts":{"type":"array","minItems":1,"uniqueItems":true,"items":{"enum":["mon","sun"]}},
+            "weekendStyles":{"type":"array","uniqueItems":true,"items":{"enum":["hatch","tint","dot"]}},
+            "formats":{"type":"array","minItems":1,"uniqueItems":true,"items":{"enum":["pdf","pdf-bleed","pdf-fillable","svg"]}},
+            "customInk":{"type":"boolean"},
+            "photoSlots":{"type":"integer","minimum":0}
+          }
+        }
+      },
+      "if":{"properties":{"period":{"const":"month"}}},
+      "then":{"properties":{"sheets":{"const":12}}},
+      "else":{"properties":{"sheets":{"const":1}}}
+    }
+  }
+}

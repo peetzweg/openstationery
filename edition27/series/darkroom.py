@@ -50,16 +50,16 @@ def draw(c,i,m):
         c.text(690,202,'2027',212,ink,'bold',tracking=-17)
         c.text(1365,78,'365',36,ink,'mono','right')
         c.line(1299,96,1365,96,ink,2)
-        c.text(1365,133,'DAYS',22,ink,'mono','right')
+        c.text(1365,133,c.label('DAYS'),22,ink,'mono','right')
         for n in range(12):
             month=n+1
             x,y = 704+(n%3)*225,257+(n//3)*181
             c.line(x,y,x+205,y,ink,1.4)
-            c.text(x,y+24,calendar.month_name[month],20,ink,'bold',tracking=-.65)
+            c.text(x,y+24,c.month_label(month),20,ink,'bold',tracking=-.65)
             c.text(x+205,y+23,f'{month:02}',13,ink,'mono','right')
             for col,name in enumerate(c.headings(['M','T','W','T','F','S','S'])):
                 X=x+(col+.5)*29.25
-                c.text(X,y+47,name,12,ink,'mono','center')
+                c.text(X,y+47,c.weekday_label(c.weekday(col),name),12,ink,'mono','center')
                 if c.weekday(col)>4:c.line(X-12,y+52,X+12,y+52,ink,2.4)
             for row,week in enumerate(c.weeks(month)):
                 for col,d in enumerate(week):
@@ -69,12 +69,12 @@ def draw(c,i,m):
                     c.day(date(2027,month,d),X,Y)
         c.line(704,954,1359,954,ink,1.4)
     else:
-        c.text(40,578,calendar.month_name[m],108,ink,'serif',maxw=690,tracking=-5)
+        c.text(40,578,c.month_label(m),108,ink,'serif',maxw=690,tracking=-5)
         c.text(955,575,'2027',45,accent,'mono','right',tracking=-3)
         for col,name in enumerate(c.headings(list(calendar.day_name))):
             X=45+130*col
             weekend=c.weekday(col)>4
-            c.text(X,635,name,18,accent if weekend else ink,'bold',tracking=-.5)
+            c.text(X,635,c.weekday_label(c.weekday(col),name,True),18,accent if weekend else ink,'bold',tracking=-.5)
             if weekend:c.line(X,650,X+130,650,accent,5)
         weeks=c.weeks(m)
         h=708/len(weeks)

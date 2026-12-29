@@ -844,6 +844,10 @@
 
   function scoreCandidate(cur, curSlug, curP, cand, candSlug, candP, sameGroupPenalty) {
     var score = 0;
+    if (cur.related?.includes(cand.id) || cand.related?.includes(cur.id)) score += .5;
+    if (cur.keywords && cand.keywords) {
+      score += .06 * Math.min(3, cur.keywords.filter(k=>cand.keywords.includes(k)).length);
+    }
     if (cur.styles && cand.styles) {
       score += .055 * cur.styles.filter(function(tag){return cand.styles.includes(tag)}).length;
       if (cur.frames && cand.frames) score += 1.4;
@@ -1080,5 +1084,10 @@
     return result;
   }
 
+  // The static catalog can expose the same signals without a browser runtime.
+  root.designKeywords = function (item) {
+    var p = Object.prototype.hasOwnProperty.call(TAXONOMY,item.id) && TAXONOMY[item.id];
+    return p ? [].concat(p.l, p.s, p.p, p.m) : [];
+  };
   root.relatedDesigns = relatedDesigns;
 })(typeof window !== 'undefined' ? window : globalThis);

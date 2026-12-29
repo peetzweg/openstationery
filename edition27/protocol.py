@@ -1,0 +1,44 @@
+"""Public, data-only discovery contract. No gallery code is needed to read it."""
+import json
+from pathlib import Path
+import shutil
+import jsonschema
+import subprocess
+from locales import LANGUAGES
+
+
+def describe(item,papers):
+    slug=item['id']
+    common={k:item[k] for k in ('id','title','series','author','styles','languages','keywords','related')}
+    return dict(**common,description=item['info'],type='calendar',year=2027,period=item['kind'],
+                sheets=12 if item['kind']=='month' else 1,
+                orientation='landscape' if item['landscape'] else 'portrait',
+                href=f'calendars/{slug}/',cover=f'{slug}/original/cover.webp',
+                capabilities=dict(
+                    paper=[p for p in papers if p!='panorama' or slug=='relay'],
+                    defaultPaper=item['wall'],
+                    weekStarts=['mon','sun'] if item['flex'] else ['mon'],
+                    weekendStyles=['hatch','tint','dot'] if item['group']=='forms' else [],
+                    formats=['pdf','pdf-bleed','svg']+(['pdf-fillable'] if item['write'] else []),
+                    customInk=True,photoSlots=len(item['frames'] or [])))
+
+
+def publish_catalog(site,items,papers):
+    schema=Path(__file__).with_name('template.schema.json')
+    shutil.copyfile(schema,site/schema.name)
+    # Use the gallery scorer itself so external clients get the same neighbours.
+    program = """
+        require('./browser/related.js')
+        const items=JSON.parse(require('node:fs').readFileSync(0,'utf8'))
+        console.log(JSON.stringify(items.map(item=>({
+          keywords:designKeywords(item), recommendations:relatedDesigns(items,item).map(v=>v.id)
+        }))))
+    """
+    links=json.loads(subprocess.check_output(['node','-e',program],input=json.dumps(items).encode(),cwd=schema.parent))
+    data={'$schema':schema.name,'version':'1.0','languages':LANGUAGES,'paperMM':{k:list(v) for k,v in papers.items()},
+          'templates':[describe(item,papers) for item in items]}
+    for template,signals in zip(data['templates'],links,strict=True):
+        template['recommendations']=signals['recommendations']
+        template['keywords']=list(dict.fromkeys(template['keywords']+signals['keywords']))
+    jsonschema.validate(data,json.loads(schema.read_text()))
+    (site/'templates.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')

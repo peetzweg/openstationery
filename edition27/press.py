@@ -61,9 +61,10 @@ def inks(colors,edition):
     return result
 
 
-def page(module,i,spec,edition,month,panorama=False,first=0,weekends="hatch"):
+def page(module,i,spec,edition,month,panorama=False,first=0,weekends="hatch",lang="en"):
     c=Canvas(spec,month,(8000/3,1000) if panorama else None)
-    c.first,c.weekends=first,weekends
+    require(lang in GROUPS[module]['designs'][spec[0]].get('languages',['en']), 'Unsupported print language')
+    c.first,c.weekends,c.lang=first,weekends,lang
     c.colors=inks(c.colors,edition)
     import_module('series.'+module).draw(c,i,month)
     c.verify()

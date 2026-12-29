@@ -36,7 +36,7 @@ def dims(c,x,X,y,name,size=10,bg=None):
     for t in (x,X):
         c.line(t,y-7,t,y+7,k,.68)
         c.line(t-3.5,y+3.5,t+3.5,y-3.5,k,1.1)
-    w=min(c.width(name,size,'mono')+11,ww-8)
+    w=min(c.width(name,size,*c.type_style(name,'mono'))+11,ww-8)
     c.rect((x+X-w)/2,y-size*.67,w,size*1.3,bg or p)
     c.text((x+X)/2,y+size*.35,name,size,k,'mono','center',w-7)
 

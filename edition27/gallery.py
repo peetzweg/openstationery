@@ -30,7 +30,9 @@ def origin(name):
 def entries():
     items=[]
     for group,i,(slug,title,period,orientation,colors,note) in catalog():
-        items.append(dict(origin=origin(group),author=GROUPS[group]['author'],styles=GROUPS[group]['designs'][slug]['styles'],
+        meta=GROUPS[group]['designs'][slug]
+        items.append(dict(origin=origin(group),author=GROUPS[group]['author'],styles=meta['styles'],
+                          languages=meta.get('languages',['en']),keywords=meta.get('keywords',[]),related=meta.get('related',[]),
                           frames=FRAMES.get(slug),id=slug,title=title,kind=period,group=group,series=FAMILIES[group],
                           landscape=orientation=='L',info=note,write=writable(group,slug),flex=flexible(group,slug),
                           stocks={e:inks(tuple('#'+k.lstrip('#') for k in colors),e)[0] for e in EDITIONS},
@@ -86,7 +88,7 @@ def gallery():
     previous=OUT/'archive/catalog.json'
     if previous.exists():
         book(json.loads(previous.read_text()),'archive-specimens.pdf')
-    licences=[FACES['sans'].with_name('Inter-OFL.txt'),HERE/'fonts/ibmplexmono-OFL.txt',FACES['cooper-i'].with_name('Cooper-OFL.txt')]
+    licences=[FACES['sans'].with_name('Inter-OFL.txt'),HERE/'fonts/ibmplexmono-OFL.txt',FACES['cooper-i'].with_name('Cooper-OFL.txt'),HERE/'fonts/noto-OFL.txt']
     (OUT/'fonts.txt').write_text('\n\n'.join(path.read_text() for path in licences))
     print(f'{len(items)} designs in {OUT}')
     from swatches import swatches, ink_proof

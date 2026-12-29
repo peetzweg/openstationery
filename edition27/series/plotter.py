@@ -48,7 +48,7 @@ def blueprint(c):
             else:
                 c.line(x,y+1,x+tab,y+1,k,1)
                 c.rect(x,y,2,13,k)
-            c.text(x+5,y+10,f'{d.month:02}  {title}',10,p if d.day==1 else k,'bold',maxw=tab-9,tracking=.32)
+            c.text(x+5,y+10,c.month_label(d.month,f'{d.month:02}  {title}'),10,p if d.day==1 else k,'bold',maxw=tab-9,tracking=.32)
             if end-x>tab+28:
                 c.line(x+tab+3,y+6.5,end-3,y+6.5,b,.62)
                 for i in range(1,len(g)):
@@ -69,14 +69,14 @@ def blueprint(c):
                 elif day.weekday()==c.first:c.line(u,y+13,u,y+h-2,k,1.15)
                 else:c.line(u,y+13,u,y+h-2,b,.55)
                 c.text(u+5,y+25.7,f'{day.day:02}',13,p if day.day==1 else a,'bold',tracking=-.65)
-                c.text(u+w-4,y+24.5,wd(day),9.2,k,'mono','right')
+                c.text(u+w-4,y+24.5,c.weekday_label(day.weekday(),wd(day)),9.2,k,'mono','right')
                 if off:hatch(c,u+26,y+16,12,9,k,3,1)
                 dots(c,u+7,y+32,49,15,7.8)
                 c.day(day,u+w/2,y+32)
                 c.field(day,u+4,y+29,w-7,20)
     # A ruled notes area occupies the otherwise empty end of December.
     x=left+(DAYS[-1]-anchor(c)).days%21*w+w+14
-    c.text(x,top+17*h+10,'NOTES',10,k,'mono')
+    c.text(x,top+17*h+10,c.label('NOTES'),10,k,'mono')
     for j in range(3):c.line(x,top+17*h+14+j*16,1379,top+17*h+14+j*16,b,.7)
 
 
@@ -88,7 +88,7 @@ def perforation(c):
     for i in range(14):
         x=x0+i*cw
         day=c.weekday(i)
-        c.text(x+4,65,day_name[day][:3],15,k,'sans',tracking=-.65)
+        c.text(x+4,65,c.weekday_label(day,day_name[day][:3]),15,k,'sans',tracking=-.65)
         if day>4:hatch(c,x,36,cw-2,10,k,4)
         else:c.line(x,41,x+cw-2,41,b,.7)
     for r,ds in rows(c,14):
@@ -101,7 +101,7 @@ def perforation(c):
             y0=y+index*22
             if d.day==1:
                 c.rect(37,y0,72,21,k)
-            c.text(41,y0+15,ab(d),14,p if d.day==1 else k,'bold',tracking=-.6)
+            c.text(41,y0+15,c.month_label(d.month,ab(d)),14,p if d.day==1 else k,'bold',tracking=-.6)
             c.text(104,y0+14,f'{d.month:02}',10,p if d.day==1 else k,'mono','right')
             if index:c.line(39,y+21,108,y+21,k,.6)
             for i,t in enumerate(g):
@@ -112,7 +112,7 @@ def perforation(c):
                 if t.day==1:
                     c.line(u,y,u,y+rh,k,2.2)
                     c.rect(u,y,cw,17,k)
-                    c.text(u+cw-4,y+12,ab(t),10,p,'bold','right')
+                    c.text(u+cw-4,y+12,c.month_label(t.month,ab(t)),10,p,'bold','right')
                 elif t.weekday()>=5:
                     for j in range(3):c.circle(u+cw-6-j*7,y+9,2.55,k)
                 if t.day!=1:c.line(u,y,u,y+9,k,.8)
@@ -145,21 +145,21 @@ def index(c):
     for i,d in enumerate(DAYS):
         x=299+i*2.95
         c.line(x,97,x,49 if d.day==1 else 68 if d.weekday()>4 else 87,k,1.9 if d.weekday()>4 else .8)
-        if d.day==1:c.text(x+4,58,ab(d),12,k,'mono')
+        if d.day==1:c.text(x+4,58,c.month_label(d.month,ab(d)),12,k,'mono')
     lanes=list(spans(c,605))
     for bank in range(2):
         x0=96+682*bank
         for u,w,dow in lanes:
             x=x0+u
             if dow>=5:c.rect(x,122,w-.9,22,k)
-            c.text(x+5,138,day_name[dow] if dow>4 else day_name[dow][:3],15,p if dow>4 else k,'bold',tracking=-.5)
+            c.text(x+5,138,c.weekday_label(dow,day_name[dow] if dow>4 else day_name[dow][:3],dow>4),15,p if dow>4 else k,'bold',tracking=-.5)
         c.line(x0-61,145,x0+605,145,k,1)
     for r,ds in rows(c,7):
         bank,j=divmod(r,27)
         x0=96+682*bank
         y=145+j*30
         first=ds[0]
-        c.text(x0-59,y+19,ab(first),12,k,'bold',tracking=-.3)
+        c.text(x0-59,y+19,c.month_label(first.month,ab(first)),12,k,'bold',tracking=-.3)
         mon=anchor(c)+timedelta(days=r*7+c.column(0))
         c.text(x0-6,y+19,f'{mon.isocalendar().week:02}',10,k,'mono','right')
         c.line(x0-61,y+30,x0+605,y+30,b,.55)
@@ -170,7 +170,7 @@ def index(c):
             if t.day<=7:c.line(x,y,x+w,y,k,1.65)
             if t.day==1:
                 c.rect(x,y,21,30,k)
-                c.text(x+25,y+10,ab(t),8.6,k,'bold')
+                c.text(x+25,y+10,c.month_label(t.month,ab(t)),8.6,k,'bold')
             else:c.line(x,y,x,y+30,b,.54)
             c.text(x+3,y+18,t.day,13,p if t.day==1 else a,'bold',tracking=-.6)
             c.day(t,x+w/2,y+15)
@@ -180,7 +180,7 @@ def index(c):
 
 def reservoir(c,m):
     p,k,a,b,l=c.colors
-    name=month_name[m]
+    name=c.month_label(m)
     c.text(35,145,name,139,k,'sans',maxw=719,tracking=-9)
     c.text(1372,82,'2027',48,k,'bold','right',tracking=-3.6)
     c.text(1372,143,f'{m:02} / 12',17,k,'mono','right')
@@ -195,7 +195,7 @@ def reservoir(c,m):
     for col,(xx,w,dow) in enumerate(spans(c,1323)):
         x=45+xx
         if dow>=5:c.rect(x,189,w-1,31,k)
-        c.text(x+7,211,day_name[dow],19,p if dow>=5 else k,'bold',tracking=-.8)
+        c.text(x+7,211,c.weekday_label(dow,day_name[dow],True),19,p if dow>=5 else k,'bold',tracking=-.8)
         c.line(x,220,x,959,b,.7)
         for row,week in enumerate(weeks):
             y=220+row*rh
@@ -217,12 +217,12 @@ def copy(c,m):
     p,k,a,b,l=c.colors
     weeks=c.weeks(m)
     step=1068/len(weeks)
-    c.text(42,142,month_name[m],121,k,'bold',tracking=-8,maxw=680)
+    c.text(42,142,c.month_label(m),121,k,'bold',tracking=-8,maxw=680)
     c.text(944,142,'2027',77,k,'sans','right',tracking=-6)
     for j in range(7):
         x=49+125*j
         dow=c.weekday(j)
-        dims(c,x,x+125,235,day_name[dow][:3].upper(),16)
+        dims(c,x,x+125,235,c.weekday_label(dow,day_name[dow][:3].upper()),16)
         if dow>4:hatch(c,x+5,185,115,23,k,4,.76)
     for i,week in enumerate(weeks):
         y=291+i*step

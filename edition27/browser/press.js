@@ -69,8 +69,11 @@ function paper(svg,dims) {
   return svg.replace(/width="[^"]+" height="[^"]+" viewBox="[^"]+"/,'width="'+w+'mm" height="'+h+'mm" viewBox="'+view+'"')
     .replace(/<\/defs><rect [^>]+? fill=/,'</defs><rect x="'+x+'" y="'+y+'" width="'+width+'" height="'+height+'" fill=')
 }
+function languageTag(job){
+  return job.lang && job.lang!=='en'?'-'+job.lang:''
+}
 function id(job,page){
-  return job.slug+'/art'+job.extra+(job.roll?'-panorama':job.set?'-'+String(page).padStart(2,'0'):'')
+  return job.slug+'/art'+languageTag(job)+job.extra+(job.roll?'-panorama':job.set?'-'+String(page).padStart(2,'0'):'')
 }
 function finished(plate,job){
   const svg=recolor(plate,job.ink)
@@ -90,7 +93,7 @@ async function download(job,kind,progress=()=>{}){
   const pack=kind==='pack',svg=kind==='single'
   const count=job.set&&!svg?12:1
   const pages={},doc=new PrintDocument()
-  const name=job.slug+'-2027-'+job.ink.replace('#','')+job.extra+'-'+job.size
+  const name=job.slug+'-2027-'+job.ink.replace('#','')+languageTag(job)+job.extra+'-'+job.size
   for(let i=1;i<=count;i++){
     const n=svg?job.page:i
     progress(i,count)

@@ -7,3 +7,4 @@ simplification==2.0.0
 contourpy==1.4.0
 zopfli==0.4.3
 brotli==1.2.1
+jsonschema==4.26.0

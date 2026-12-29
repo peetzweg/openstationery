@@ -28,7 +28,9 @@ window.addEventListener('popstate',e=>{
   restore()
 })
 const plainClick=e=>!(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button)
-function designURL(design){
+function designURL(design,lang){
+  if(lang&&lang!=='en'&&design.languages?.includes(lang))
+    return designURL(design).split('#')[0]+'#design='+design.id+'&lang='+lang
   if(archive||location.protocol==='file:')return (archive?'archive':'index')+'.html#design='+encodeURIComponent(design.id)
   return 'calendars/'+design.id+'/'
 }
@@ -36,12 +38,14 @@ function relatedShelf(design){
   const prev=trail.at(-1)
   $('backDesign').hidden=!prev
   if(prev)$('backDesign').textContent='← '+prev.name
-  $('relations').replaceChildren(...window.relatedDesigns(view==='pick'?items.filter(v=>v.pick):items,design).map(other=>{
+  const lang=$('language').value
+  const candidates=items.filter(v=>(view!=='pick'||v.pick)&&(lang==='en'||v.languages?.includes(lang)))
+  $('relations').replaceChildren(...window.relatedDesigns(candidates,design).map(other=>{
     const a=document.createElement('a'),img=new Image(),caption=document.createElement('span')
-    img.src=other.id+'/original/cover.webp'
+    img.src=artworkCover(other,'original',lang)
     img.alt=''
     caption.textContent=other.title
-    a.href=designURL(other)
+    a.href=designURL(other,lang)
     a.title=other.title
     a.append(img,caption)
     a.onclick=e=>{
@@ -53,6 +57,7 @@ function relatedShelf(design){
       const current=ticket
       openItem(other,true)
       if(!archive&&current){
+        if(other.languages?.includes(current.lang)){$('language').value=current.lang;relatedShelf(other)}
         if(current.ink.startsWith('#'))useInk(current.ink)
         else $('ink').value=current.ink
         if(other.flex&&current.extra.includes('-sun'))$('start').value='-sun'

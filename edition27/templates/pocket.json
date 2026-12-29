@@ -1,9 +1,95 @@
 {
   "series": "A5 notebook planners",
-  "author": {"name": "Open Stationery"},
+  "author": {
+    "name": "Open Stationery"
+  },
   "designs": {
-    "longhand": {"styles": ["notes", "planner", "typography", "linear"], "sunday": true},
-    "sidenote": {"styles": ["notes", "planner", "technical", "linear"], "sunday": true},
-    "rest-days": {"styles": ["notes", "planner", "minimal"], "sunday": true}
+    "longhand": {
+      "styles": [
+        "notes",
+        "planner",
+        "typography",
+        "linear"
+      ],
+      "sunday": true,
+      "languages": [
+        "en",
+        "ko",
+        "zh-Hans",
+        "zh-Hant",
+        "ja"
+      ],
+      "keywords": [
+        "ruled",
+        "handwriting",
+        "agenda",
+        "A5",
+        "메모",
+        "笔记",
+        "筆記",
+        "メモ"
+      ],
+      "related": [
+        "sidenote"
+      ]
+    },
+    "sidenote": {
+      "styles": [
+        "notes",
+        "planner",
+        "technical",
+        "linear"
+      ],
+      "sunday": true,
+      "languages": [
+        "en",
+        "ko",
+        "zh-Hans",
+        "zh-Hant",
+        "ja"
+      ],
+      "keywords": [
+        "dot grid",
+        "agenda",
+        "handwriting",
+        "A5",
+        "메모",
+        "笔记",
+        "筆記",
+        "メモ"
+      ],
+      "related": [
+        "longhand",
+        "reservoir"
+      ]
+    },
+    "rest-days": {
+      "styles": [
+        "notes",
+        "planner",
+        "minimal"
+      ],
+      "sunday": true,
+      "languages": [
+        "en",
+        "ko",
+        "zh-Hans",
+        "zh-Hant",
+        "ja"
+      ],
+      "keywords": [
+        "wide weekends",
+        "ruled",
+        "handwriting",
+        "A5",
+        "메모",
+        "笔记",
+        "筆記",
+        "メモ"
+      ],
+      "related": [
+        "reservoir"
+      ]
+    }
   }
 }

@@ -6,7 +6,8 @@ Describe the layout, intended paper size and the main design decision.
 
 - Series and template slugs
 - Public author name and optional HTTPS portfolio
-- Styles and nearest existing designs
+- Styles, keywords and related design IDs
+- Supported print languages and who checked the translations
 - Artwork, fonts and permission to distribute them
 
 ## Proofs and checks

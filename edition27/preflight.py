@@ -1,6 +1,6 @@
 """Small review job for PRs. Verify every month, palette and supported start."""
 import argparse
-from itertools import combinations
+from itertools import combinations, product
 from datetime import date
 from collections import Counter
 import re
@@ -14,8 +14,8 @@ def check(modules):
         slug=spec[0]
         for first,style in variants(group,slug):
             for m in (range(1,13) if spec[2]=='month' else [None]):
-                for ink in EDITIONS:
-                    c=page(group,i,spec,ink,m,False,first,style)
+                for ink,lang in product(EDITIONS,GROUPS[group]['designs'][slug].get('languages',['en'])):
+                    c=page(group,i,spec,ink,m,False,first,style,lang)
                     expected={date.fromordinal(date(2027,1,1).toordinal()+j) for j in range(365)}
                     if m:expected={d for d in expected if d.month==m}
                     require(set(c.dates)==expected,slug+' missing or extra days')

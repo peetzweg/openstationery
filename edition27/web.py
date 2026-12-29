@@ -15,6 +15,8 @@ from swatches import INKS
 from activity_catalog import generate
 from archive import GROUPS
 from gallery import entries
+from locales import LANGUAGES
+from protocol import publish_catalog
 
 HOST = 'https://openstationery.pages.dev/'
 BRAND = 'Open Stationery'
@@ -22,7 +24,7 @@ MOVIE = HOST + 'stationery-2027.mp4'
 POSTER = HOST + 'stationery-2027.png'
 ALT = 'Open Stationery 2027 wall calendars with the Quicksilver and Overcrank prints on blue'
 TEMPLATE = (HERE/'gallery.html').read_text()
-CATALOG = '<script>\nconst {items,inkList,papers,series,months,archive,hasArchive}=/*CATALOG*/;\n</script>'
+CATALOG = '<script>\nconst {items,inkList,papers,series,months,archive,hasArchive,languageNames}=/*CATALOG*/;\n</script>'
 
 
 def metadata(items, archive, selected):
@@ -40,7 +42,7 @@ def metadata(items, archive, selected):
         entity = {'@type':'CreativeWork','image':image,'genre':selected['series'],
                   'creator':({'@type':'Organization','name':BRAND,'url':HOST} if selected['author']['name']==BRAND
                              else {'@type':'Person',**selected['author']}),
-                  'keywords':selected['styles'],
+                  'keywords':selected['styles']+selected['keywords'],
                   'isPartOf':{'@type':'CollectionPage','url':HOST}}
     else:
         image, mime, alt = POSTER, 'image/png', ALT
@@ -54,7 +56,7 @@ def metadata(items, archive, selected):
             entity['video']={'@type':'VideoObject','name':BRAND+' · 2027 wall calendars',
                 'description':'Twelve printed calendar designs pass through two moving columns alongside a rotating wire coil.',
                 'thumbnailUrl':[POSTER],'uploadDate':'2026-12-29T02:15:00+01:00','duration':'PT12S','contentUrl':MOVIE}
-    entity.update({'@context':'https://schema.org','url':url,'name':title,'description':desc,'inLanguage':'en'})
+    entity.update({'@context':'https://schema.org','url':url,'name':title,'description':desc,'inLanguage':selected['languages'] if selected else 'en'})
     props = {'og:site_name':BRAND,'og:type':'website','og:locale':'en_US','og:title':title,'og:description':desc,
              'og:url':url,'og:image':image,'og:image:secure_url':image,'og:image:type':mime,'og:image:width':1200,
              'og:image:height':630,'og:image:alt':alt}
@@ -90,7 +92,7 @@ or <a href="calendars/blueprint-21/">printable year planner</a>.</p></section>''
 
 
 def write_pages(site,items,series,archive=False):
-    data = dict(items=items,inkList=INKS,papers=papers(),series=series,months=list(calendar.month_name)[1:],
+    data = dict(languageNames=LANGUAGES,items=items,inkList=INKS,papers=papers(),series=series,months=list(calendar.month_name)[1:],
                 archive=archive,hasArchive=(site/'archive/catalog.json').exists())
     source = CATALOG.replace('/*CATALOG*/',json.dumps(data,ensure_ascii=False).replace('<','\\u003c'))
     assert CATALOG in TEMPLATE
@@ -124,6 +126,7 @@ def stylesheet():
 def web(site):
     site = Path(site)
     items = entries()
+    publish_catalog(site,items,papers())
     write_pages(site,items,FAMILIES)
     previous = site/'archive/catalog.json'
     if previous.exists():
@@ -136,7 +139,7 @@ def web(site):
     (site/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+HOST+'sitemap.xml\n')
     (site/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
                                     ''.join('  <url><loc>'+url+'</loc></url>\n' for url in urls)+'</urlset>\n')
-    (site/'_headers').write_text('/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n')
+    (site/'_headers').write_text('/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n/templates.json\n  Access-Control-Allow-Origin: *\n/template.schema.json\n  Access-Control-Allow-Origin: *\n')
     if site != ROOT/'docs':
         for name in ['stationery-2027.png','stationery-2027.mp4']:
             shutil.copyfile(ROOT/'docs'/name,site/name)

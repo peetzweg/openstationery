@@ -27,8 +27,9 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Advection, a 2027 year planner by Open Stationery">
-<script type="application/ld+json">{"@type": "CreativeWork", "image": "https://openstationery.pages.dev/cards/advection.jpg", "genre": "Year prints", "creator": {"@type": "Organization", "name": "Open Stationery", "url": "https://openstationery.pages.dev/"}, "keywords": ["generative"], "isPartOf": {"@type": "CollectionPage", "url": "https://openstationery.pages.dev/"}, "@context": "https://schema.org", "url": "https://openstationery.pages.dev/calendars/advection/", "name": "Advection · 2027 Year Planner | Open Stationery", "description": "Streamlines grow from the year’s twelve starting weekdays. Read the calendar in four rows beneath the drawing. Choose your ink and paper size. Download a vector PDF or SVG.", "inLanguage": "en"}</script>
+<script type="application/ld+json">{"@type": "CreativeWork", "image": "https://openstationery.pages.dev/cards/advection.jpg", "genre": "Year prints", "creator": {"@type": "Organization", "name": "Open Stationery", "url": "https://openstationery.pages.dev/"}, "keywords": ["generative"], "isPartOf": {"@type": "CollectionPage", "url": "https://openstationery.pages.dev/"}, "@context": "https://schema.org", "url": "https://openstationery.pages.dev/calendars/advection/", "name": "Advection · 2027 Year Planner | Open Stationery", "description": "Streamlines grow from the year’s twelve starting weekdays. Read the calendar in four rows beneath the drawing. Choose your ink and paper size. Download a vector PDF or SVG.", "inLanguage": ["en"]}</script>
 <link rel="preload" as="image" href="advection/original/cover.webp">
+<link rel="alternate" type="application/json" title="Open Stationery templates" href="templates.json">
 <link rel="stylesheet" href="studio.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23073fce' d='M1 1h30v30H1z'/%3E%3Cpath stroke='white' stroke-width='3' d='M6 9h20M6 16h13M6 23h6'/%3E%3C/svg%3E">
 </head>
@@ -55,6 +56,7 @@
 <label>Week start<select id="flex"><option value="">All designs</option><option value="yes">Mon / Sun</option></select></label>
 <label>Ink<select id="colour"><option value="original">Original inks</option><option value="carbon">Carbon · B/W</option><option value="iris">Iris · Colour</option></select></label>
 <label>Paper<select id="paper"><option value="">Design default</option></select></label>
+<label>Print language<select id="languageFilter"><option value="">All languages</option></select></label>
 <label>Style<select id="style"><option value="">All styles</option></select></label>
 <label>Author<select id="origin"><option value="">All authors</option></select></label>
 <button id="reset">Reset</button>
@@ -113,6 +115,7 @@
 <p role="status" id="photoStatus"></p>
 <p class="help">Processed in this tab. Photos are never uploaded. Photo downloads stay out of the live feed. Saved settings exclude the images.</p></div>
 <div class="block" id="examples"><small>Writing preview</small><div class="modes" id="sample"></div><p class="help">Sample notes stay out of your downloads.</p></div>
+<label id="languageLabel" class="block" hidden>Print language<select id="language"></select></label>
 <div class="block" id="monthly"><small>Sheet</small><div id="months"></div></div>
 <div id="weekNav" hidden><label>Week<select id="weekPage"></select></label></div>
 <div class="row block" id="switch"><label>Ink<select id="ink"></select></label><label id="weekLabel">First day<select id="start"><option value="">Monday</option><option value="-sun">Sunday</option></select></label></div>

@@ -1,0 +1,8295 @@
+{
+  "$schema": "template.schema.json",
+  "version": "1.0",
+  "languages": {
+    "en": "English",
+    "ko": "한국어",
+    "zh-Hans": "简体中文",
+    "zh-Hant": "繁體中文",
+    "ja": "日本語"
+  },
+  "paperMM": {
+    "a0": [
+      841.0,
+      1189.0
+    ],
+    "a1": [
+      594.0,
+      841.0
+    ],
+    "a2": [
+      420.0,
+      594.0
+    ],
+    "a3": [
+      297.0,
+      420.0
+    ],
+    "a4": [
+      210.0,
+      297.0
+    ],
+    "a5": [
+      148.0,
+      210.0
+    ],
+    "letter": [
+      215.9,
+      279.4
+    ],
+    "legal": [
+      215.9,
+      355.6
+    ],
+    "tabloid": [
+      279.4,
+      431.8
+    ],
+    "arch-c": [
+      457.2,
+      609.6
+    ],
+    "arch-d": [
+      609.6,
+      914.4
+    ],
+    "panorama": [
+      600.0,
+      1600.0
+    ]
+  },
+  "templates": [
+    {
+      "id": "long-weekend",
+      "title": "Long weekend",
+      "series": "Off duty",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "graphic",
+        "planner",
+        "typography"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "7col",
+        "wide-wknd",
+        "playful",
+        "swiss",
+        "primary",
+        "earth",
+        "serif-cooper"
+      ],
+      "related": [],
+      "description": "Loose Cooper lettering, primary shapes and extra room on Saturdays and Sundays. The seven hanging forms above the month follow the widths of the seven days.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "month",
+      "sheets": 12,
+      "orientation": "landscape",
+      "href": "calendars/long-weekend/",
+      "cover": "long-weekend/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a2",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg",
+          "pdf-fillable"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "field-trip",
+        "reservoir",
+        "color-field",
+        "section-a",
+        "rest-days",
+        "date-wheel"
+      ]
+    },
+    {
+      "id": "blueprint-21",
+      "title": "Blueprint 21",
+      "series": "Blue ink",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "linear",
+        "minimal",
+        "planner",
+        "technical"
+      ],
+      "languages": [
+        "en",
+        "ko",
+        "zh-Hans",
+        "zh-Hant",
+        "ja"
+      ],
+      "keywords": [
+        "three weeks",
+        "dot grid",
+        "linear",
+        "blue ink",
+        "파란색",
+        "蓝色",
+        "藍色",
+        "青",
+        "3wk",
+        "flow",
+        "draft",
+        "swiss",
+        "cobalt",
+        "dots",
+        "rules"
+      ],
+      "related": [
+        "perforation",
+        "section-21"
+      ],
+      "description": "Three continuous weeks per line. A solid blue tab marks the first day of every month. The little dot fields take two short lines of handwriting at A1.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "year",
+      "sheets": 1,
+      "orientation": "landscape",
+      "href": "calendars/blueprint-21/",
+      "cover": "blueprint-21/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a1",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg",
+          "pdf-fillable"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "section-21",
+        "tide-21",
+        "perforation",
+        "relay",
+        "register",
+        "quarter-towers-4"
+      ]
+    },
+    {
+      "id": "longhand",
+      "title": "Longhand",
+      "series": "A5 notebook planners",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "notes",
+        "planner",
+        "typography",
+        "linear"
+      ],
+      "languages": [
+        "en",
+        "ko",
+        "zh-Hans",
+        "zh-Hant",
+        "ja"
+      ],
+      "keywords": [
+        "ruled",
+        "handwriting",
+        "agenda",
+        "A5",
+        "메모",
+        "笔记",
+        "筆記",
+        "メモ",
+        "playful",
+        "earth",
+        "serif-cooper",
+        "rules"
+      ],
+      "related": [
+        "sidenote"
+      ],
+      "description": "Two half-month lists with a ruled notebook below. Red weekend tabs leave a full line for every date.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "month",
+      "sheets": 12,
+      "orientation": "portrait",
+      "href": "calendars/longhand/",
+      "cover": "longhand/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a5",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg",
+          "pdf-fillable"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "sidenote",
+        "vermilion-broadsheet",
+        "field-trip",
+        "daybook",
+        "atelier",
+        "linefeed"
+      ]
+    },
+    {
+      "id": "silverprint",
+      "title": "Silverprint",
+      "series": "Photo calendars",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "photo",
+        "typography"
+      ],
+      "languages": [
+        "en",
+        "ko",
+        "zh-Hans",
+        "zh-Hant",
+        "ja"
+      ],
+      "keywords": [
+        "photos",
+        "portrait",
+        "사진",
+        "照片",
+        "写真"
+      ],
+      "related": [
+        "contact-strip"
+      ],
+      "description": "One portrait in blue ink beside twelve small calendars. The weekends are underlined in pairs. Try a close crop with a clear silhouette.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "year",
+      "sheets": 1,
+      "orientation": "landscape",
+      "href": "calendars/silverprint/",
+      "cover": "silverprint/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a1",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 1
+      },
+      "recommendations": [
+        "contact-strip",
+        "weekend-index",
+        "tide-21",
+        "teletype-27",
+        "atelier-blocks-4x3",
+        "typecase"
+      ]
+    },
+    {
+      "id": "quicksilver",
+      "title": "Quicksilver",
+      "series": "Material studies",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "generative",
+        "sculptural"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "agenda",
+        "sculpt",
+        "optic",
+        "signal",
+        "mono",
+        "wave"
+      ],
+      "related": [],
+      "description": "A continuous, reflective knot turns behind the month. Read down the two rails, with a colour change on weekends.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "month",
+      "sheets": 12,
+      "orientation": "portrait",
+      "href": "calendars/quicksilver/",
+      "cover": "quicksilver/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a2",
+        "weekStarts": [
+          "mon"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "undula-wave",
+        "helical-torsion",
+        "molten-meridian",
+        "signal-wiretower",
+        "fault",
+        "afterimage"
+      ]
+    },
+    {
+      "id": "linefeed",
+      "title": "Linefeed",
+      "series": "Terminal",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "terminal",
+        "typography",
+        "planner"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "ASCII",
+        "monospace",
+        "writing grid"
+      ],
+      "related": [
+        "teletype-27",
+        "sidenote"
+      ],
+      "description": "An oversized month number made of shaded characters. A strip marks each weekend above an open grid with space to write.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "month",
+      "sheets": 12,
+      "orientation": "portrait",
+      "href": "calendars/linefeed/",
+      "cover": "linefeed/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a2",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "contact-strip",
+        "phosphor",
+        "sidenote",
+        "slipcase",
+        "daybook",
+        "marginalia"
+      ]
+    },
+    {
+      "id": "field-trip",
+      "title": "Field trip",
+      "series": "Off duty",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "graphic",
+        "planner",
+        "typography"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "7col",
+        "wide-wknd",
+        "playful",
+        "craft",
+        "primary",
+        "earth",
+        "serif-cooper",
+        "dots"
+      ],
+      "related": [],
+      "description": "A different stack of shapes each month. The rounded display letters sit over open daily columns with weekend tickets and a line for one priority.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "month",
+      "sheets": 12,
+      "orientation": "portrait",
+      "href": "calendars/field-trip/",
+      "cover": "field-trip/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a2",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg",
+          "pdf-fillable"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "long-weekend",
+        "carbon-copy",
+        "vermilion-broadsheet",
+        "matisse-cutouts",
+        "fins",
+        "longhand"
+      ]
+    },
+    {
+      "id": "register",
+      "title": "Register",
+      "series": "Year prints",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "generative",
+        "linear",
+        "planner"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "12row",
+        "flow",
+        "swiss",
+        "draft",
+        "signal",
+        "mono",
+        "dots",
+        "hatch"
+      ],
+      "related": [],
+      "description": "A field for stickers or pencil. Mondays carry a dot and weekends carry hatching. Each new month starts in reverse.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "year",
+      "sheets": 1,
+      "orientation": "landscape",
+      "href": "calendars/register/",
+      "cover": "register/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a1",
+        "weekStarts": [
+          "mon"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg",
+          "pdf-fillable"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "section-21",
+        "swiss-matrix-37",
+        "blueprint-21",
+        "index-twelve",
+        "relay",
+        "interval"
+      ]
+    },
+    {
+      "id": "sidenote",
+      "title": "Sidenote",
+      "series": "A5 notebook planners",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "notes",
+        "planner",
+        "technical",
+        "linear"
+      ],
+      "languages": [
+        "en",
+        "ko",
+        "zh-Hans",
+        "zh-Hant",
+        "ja"
+      ],
+      "keywords": [
+        "dot grid",
+        "agenda",
+        "handwriting",
+        "A5",
+        "메모",
+        "笔记",
+        "筆記",
+        "メモ",
+        "flow",
+        "draft",
+        "swiss",
+        "cobalt",
+        "rules",
+        "dots"
+      ],
+      "related": [
+        "longhand",
+        "reservoir"
+      ],
+      "description": "One continuous agenda alongside a full-height dot grid for notes, sketches and lists. Blue bars mark weekends.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "month",
+      "sheets": 12,
+      "orientation": "portrait",
+      "href": "calendars/sidenote/",
+      "cover": "sidenote/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a5",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg",
+          "pdf-fillable"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "longhand",
+        "atelier",
+        "reservoir",
+        "linefeed",
+        "monolith-cascade-53",
+        "soundings"
+      ]
+    },
+    {
+      "id": "contact-strip",
+      "title": "Contact strip",
+      "series": "Photo calendars",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "photo",
+        "typography"
+      ],
+      "languages": [
+        "en",
+        "ko",
+        "zh-Hans",
+        "zh-Hant",
+        "ja"
+      ],
+      "keywords": [
+        "photos",
+        "triptych",
+        "사진",
+        "照片",
+        "写真"
+      ],
+      "related": [
+        "silverprint"
+      ],
+      "description": "Three photographs, a wide date grid and open lines for plans. The same triptych carries through all twelve sheets. Replace one frame or all three.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "month",
+      "sheets": 12,
+      "orientation": "portrait",
+      "href": "calendars/contact-strip/",
+      "cover": "contact-strip/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a2",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 3
+      },
+      "recommendations": [
+        "silverprint",
+        "linefeed",
+        "atelier",
+        "slipcase",
+        "vermilion-broadsheet",
+        "daybook"
+      ]
+    },
+    {
+      "id": "phosphor",
+      "title": "Phosphor",
+      "series": "Terminal",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "terminal",
+        "generative",
+        "technical"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "ASCII",
+        "monospace",
+        "daylight"
+      ],
+      "related": [
+        "linefeed",
+        "signal-wavefield"
+      ],
+      "description": "Green type on a dark terminal. Each row charts approximate daylight at 47.37° north and the phase of the moon.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "month",
+      "sheets": 12,
+      "orientation": "landscape",
+      "href": "calendars/phosphor/",
+      "cover": "phosphor/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a2",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "teletype-27",
+        "section-a",
+        "bodoni-folio",
+        "interval",
+        "reservoir",
+        "nocturne-blueprint"
+      ]
+    },
+    {
+      "id": "tide-21",
+      "title": "Tide 21",
+      "series": "Off duty",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "graphic",
+        "planner"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "3wk",
+        "wide-wknd",
+        "flow",
+        "draft",
+        "swiss",
+        "cobalt",
+        "rules",
+        "wave"
+      ],
+      "related": [],
+      "description": "Three weeks per line. Each weekend opens out to a pair of wider fields. A solid month tab and a fine connecting rule carry the date across the sheet.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "year",
+      "sheets": 1,
+      "orientation": "landscape",
+      "href": "calendars/tide-21/",
+      "cover": "tide-21/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a1",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg",
+          "pdf-fillable"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "blueprint-21",
+        "section-21",
+        "relay",
+        "quarter-towers-4",
+        "silverprint",
+        "day-train"
+      ]
+    },
+    {
+      "id": "slipcase",
+      "title": "Slipcase",
+      "series": "Off duty",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "graphic",
+        "planner"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "fold",
+        "wide-wknd",
+        "craft",
+        "draft",
+        "mono",
+        "rules"
+      ],
+      "related": [],
+      "description": "Each week is a folded paper sleeve. The shallow drawing at the top indexes the weeks in this month. A change of edge marks the weekend.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "month",
+      "sheets": 12,
+      "orientation": "portrait",
+      "href": "calendars/slipcase/",
+      "cover": "slipcase/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a2",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg",
+          "pdf-fillable"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "fins",
+        "carbon-copy",
+        "linefeed",
+        "counterfoil",
+        "contact-strip",
+        "lenticular-fold"
+      ]
+    },
+    {
+      "id": "carbon-copy",
+      "title": "Carbon copy",
+      "series": "Blue ink",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "minimal",
+        "planner",
+        "technical"
+      ],
+      "languages": [
+        "en",
+        "ko",
+        "zh-Hans",
+        "zh-Hant",
+        "ja"
+      ],
+      "keywords": [
+        "isometric",
+        "folds",
+        "blue ink",
+        "파란색",
+        "蓝色",
+        "藍色",
+        "青",
+        "fold",
+        "7col",
+        "craft",
+        "draft",
+        "cobalt",
+        "rules"
+      ],
+      "related": [
+        "reservoir"
+      ],
+      "description": "Lifted weekly sheets, divided into open daily panels. The depth of each fold marks the end of one week and the start of the next.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "month",
+      "sheets": 12,
+      "orientation": "portrait",
+      "href": "calendars/carbon-copy/",
+      "cover": "carbon-copy/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a2",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg",
+          "pdf-fillable"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "fins",
+        "slipcase",
+        "reservoir",
+        "rationalist-sheet",
+        "sidenote",
+        "membrane"
+      ]
+    },
+    {
+      "id": "perforation",
+      "title": "Perforation",
+      "series": "Blue ink",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "linear",
+        "minimal",
+        "planner",
+        "technical"
+      ],
+      "languages": [
+        "en",
+        "ko",
+        "zh-Hans",
+        "zh-Hant",
+        "ja"
+      ],
+      "keywords": [
+        "fortnight",
+        "linear",
+        "blue ink",
+        "파란색",
+        "蓝色",
+        "藍色",
+        "青",
+        "2wk",
+        "wide-wknd",
+        "flow",
+        "draft",
+        "craft",
+        "cobalt",
+        "dots",
+        "rules"
+      ],
+      "related": [
+        "blueprint-21"
+      ],
+      "description": "A fortnight on each line. Follow the stepped month cuts down the page. Punch marks separate Saturdays and Sundays from the week.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "year",
+      "sheets": 1,
+      "orientation": "portrait",
+      "href": "calendars/perforation/",
+      "cover": "perforation/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a1",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg",
+          "pdf-fillable"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "counterfoil",
+        "day-train",
+        "splices",
+        "blueprint-21",
+        "folio",
+        "monolith-cascade-53"
+      ]
+    },
+    {
+      "id": "counterfoil",
+      "title": "Counterfoil",
+      "series": "Off duty",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "graphic",
+        "planner"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "2wk",
+        "wide-wknd",
+        "flow",
+        "craft",
+        "draft",
+        "mono",
+        "dots",
+        "rules"
+      ],
+      "related": [],
+      "description": "A long register of tear-off week tickets. Circle a punch to reserve a weekend. Month tabs and ISO week numbers sit at opposite ends.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "year",
+      "sheets": 1,
+      "orientation": "portrait",
+      "href": "calendars/counterfoil/",
+      "cover": "counterfoil/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a1",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg",
+          "pdf-fillable"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "perforation",
+        "splices",
+        "folio",
+        "day-train",
+        "monolith-cascade-53",
+        "slipcase"
+      ]
+    },
+    {
+      "id": "day-drum",
+      "title": "Day drum",
+      "series": "Instruments",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "sculptural",
+        "technical"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "radial",
+        "12row",
+        "mech",
+        "draft",
+        "mono",
+        "hatch",
+        "rules"
+      ],
+      "related": [],
+      "description": "Twelve engraved drums share a day scale. Read across each rim, with weekends reversed.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "year",
+      "sheets": 1,
+      "orientation": "portrait",
+      "href": "calendars/day-drum/",
+      "cover": "day-drum/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a1",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "turntable-draft",
+        "impeller",
+        "epicycle",
+        "day-train",
+        "radial-shutter",
+        "splices"
+      ]
+    },
+    {
+      "id": "playbook",
+      "title": "Playbook",
+      "series": "Off duty",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "graphic",
+        "planner"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "matrix",
+        "4q",
+        "wide-wknd",
+        "playful",
+        "swiss",
+        "primary",
+        "seasons"
+      ],
+      "related": [],
+      "description": "Twelve bright month blocks. The pennants follow the quarters and shaded weekend squares leave space for short plans.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "year",
+      "sheets": 1,
+      "orientation": "landscape",
+      "href": "calendars/playbook/",
+      "cover": "playbook/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a1",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg",
+          "pdf-fillable"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "bauhaus-ledger-2x6",
+        "twelve-faces",
+        "supergraphic-27",
+        "staves",
+        "plan-view",
+        "long-weekend"
+      ]
+    },
+    {
+      "id": "reservoir",
+      "title": "Reservoir",
+      "series": "Blue ink",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "minimal",
+        "planner",
+        "technical",
+        "typography"
+      ],
+      "languages": [
+        "en",
+        "ko",
+        "zh-Hans",
+        "zh-Hant",
+        "ja"
+      ],
+      "keywords": [
+        "wide weekends",
+        "dot grid",
+        "blue ink",
+        "파란색",
+        "蓝色",
+        "藍色",
+        "青",
+        "7col",
+        "wide-wknd",
+        "draft",
+        "swiss",
+        "cobalt",
+        "dots",
+        "rules"
+      ],
+      "related": [
+        "rest-days",
+        "weekend-index"
+      ],
+      "description": "The amount of room reflects the day. Saturday and Sunday expand into double-width dotted fields. Use the small circles to check off a daily priority.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "month",
+      "sheets": 12,
+      "orientation": "landscape",
+      "href": "calendars/reservoir/",
+      "cover": "reservoir/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a2",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg",
+          "pdf-fillable"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "weekend-index",
+        "date-wheel",
+        "rest-days",
+        "section-a",
+        "rationalist-sheet",
+        "long-weekend"
+      ]
+    },
+    {
+      "id": "rest-days",
+      "title": "Rest days",
+      "series": "A5 notebook planners",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "notes",
+        "planner",
+        "minimal"
+      ],
+      "languages": [
+        "en",
+        "ko",
+        "zh-Hans",
+        "zh-Hant",
+        "ja"
+      ],
+      "keywords": [
+        "wide weekends",
+        "ruled",
+        "handwriting",
+        "A5",
+        "메모",
+        "笔记",
+        "筆記",
+        "メモ",
+        "7col",
+        "wide-wknd",
+        "minimal",
+        "earth",
+        "rules"
+      ],
+      "related": [
+        "reservoir"
+      ],
+      "description": "A landscape week grid with extra-wide Saturdays and Sundays and a full-width ruled notes section.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "month",
+      "sheets": 12,
+      "orientation": "landscape",
+      "href": "calendars/rest-days/",
+      "cover": "rest-days/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a5",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg",
+          "pdf-fillable"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "reservoir",
+        "long-weekend",
+        "longhand",
+        "bodoni-folio",
+        "section-a",
+        "date-wheel"
+      ]
+    },
+    {
+      "id": "concertina",
+      "title": "Concertina",
+      "series": "Type in relief",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "sculptural",
+        "typography"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "fold",
+        "sculpt",
+        "craft",
+        "dark",
+        "acid",
+        "type-hero"
+      ],
+      "related": [],
+      "description": "The folds of three monumental letters open into weekly strips. Read each strip from left to right.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "month",
+      "sheets": 12,
+      "orientation": "portrait",
+      "href": "calendars/concertina/",
+      "cover": "concertina/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a2",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "afterimage",
+        "lenticular-fold",
+        "fluted-refraction",
+        "signal-scanline",
+        "kinetic-moire",
+        "nocturne-arch"
+      ]
+    },
+    {
+      "id": "afterimage",
+      "title": "Afterimage",
+      "series": "Material studies",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "generative",
+        "sculptural"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "agenda",
+        "fold",
+        "optic",
+        "sculpt",
+        "dark",
+        "signal",
+        "hatch"
+      ],
+      "related": [],
+      "description": "A refracting screen samples an imaginary light source through narrow vertical lenses. Read down the weeks.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "month",
+      "sheets": 12,
+      "orientation": "portrait",
+      "href": "calendars/afterimage/",
+      "cover": "afterimage/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a2",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "signal-scanline",
+        "fluted-refraction",
+        "kinetic-moire",
+        "concertina",
+        "lenticular-fold",
+        "escher-year"
+      ]
+    },
+    {
+      "id": "index-twelve",
+      "title": "Index twelve",
+      "series": "Off duty",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "graphic",
+        "planner"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "12col",
+        "12row",
+        "draft",
+        "swiss",
+        "cobalt",
+        "rules"
+      ],
+      "related": [],
+      "description": "Twelve upright month strips on a shared weekday ruler. January through December start at their true weekday offsets.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "year",
+      "sheets": 1,
+      "orientation": "landscape",
+      "href": "calendars/index-twelve/",
+      "cover": "index-twelve/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a1",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg",
+          "pdf-fillable"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "swiss-matrix-37",
+        "register",
+        "tabs",
+        "blueprint-21",
+        "parallel",
+        "tide-21"
+      ]
+    },
+    {
+      "id": "soundings",
+      "title": "Soundings",
+      "series": "Off duty",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "graphic",
+        "planner"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "agenda",
+        "wide-wknd",
+        "draft",
+        "craft",
+        "cobalt",
+        "rules",
+        "wave"
+      ],
+      "related": [],
+      "description": "A folded tide chart at the edge of a ruled agenda. The two halves run down the sheet, leaving a separate ledger for weekend ideas.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "month",
+      "sheets": 12,
+      "orientation": "landscape",
+      "href": "calendars/soundings/",
+      "cover": "soundings/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a2",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg",
+          "pdf-fillable"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "daybook",
+        "atelier",
+        "date-wheel",
+        "chronicle-31",
+        "sidenote",
+        "slipcase"
+      ]
+    },
+    {
+      "id": "day-train",
+      "title": "Day train",
+      "series": "Clockwork",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "linear",
+        "planner",
+        "technical"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "2wk",
+        "radial",
+        "wide-wknd",
+        "mech",
+        "draft",
+        "cobalt",
+        "dots",
+        "rules"
+      ],
+      "related": [],
+      "description": "Two weeks per line. The twelve wheels have one tooth per day. Fill a circle to reserve a Saturday or Sunday.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "year",
+      "sheets": 1,
+      "orientation": "portrait",
+      "href": "calendars/day-train/",
+      "cover": "day-train/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a1",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg",
+          "pdf-fillable"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "perforation",
+        "counterfoil",
+        "date-wheel",
+        "splices",
+        "day-drum",
+        "epicycle"
+      ]
+    },
+    {
+      "id": "teletype-27",
+      "title": "Teletype 27",
+      "series": "Terminal",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "terminal",
+        "typography",
+        "technical"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "ASCII",
+        "monospace",
+        "almanac"
+      ],
+      "related": [
+        "phosphor",
+        "linefeed"
+      ],
+      "description": "An amber and ivory almanac. Read the year across 53 columns or use the twelve month panels below.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "year",
+      "sheets": 1,
+      "orientation": "portrait",
+      "href": "calendars/teletype-27/",
+      "cover": "teletype-27/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a1",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "phosphor",
+        "interval",
+        "silverprint",
+        "noir-ledger-12",
+        "parallel",
+        "typecase"
+      ]
+    },
+    {
+      "id": "section-21",
+      "title": "Section 21",
+      "series": "Technical grids",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "linear",
+        "minimal",
+        "planner",
+        "technical"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "3wk",
+        "flow",
+        "draft",
+        "swiss",
+        "mono",
+        "rules",
+        "hatch"
+      ],
+      "related": [],
+      "description": "Twenty-one days across at a fixed weekday pitch. Heavy cuts mark month boundaries. Each dimension line gives the month again.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "year",
+      "sheets": 1,
+      "orientation": "landscape",
+      "href": "calendars/section-21/",
+      "cover": "section-21/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a1",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [
+          "hatch",
+          "tint",
+          "dot"
+        ],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg",
+          "pdf-fillable"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "blueprint-21",
+        "register",
+        "tide-21",
+        "relay",
+        "swiss-matrix-37",
+        "splices"
+      ]
+    },
+    {
+      "id": "impeller",
+      "title": "Impeller",
+      "series": "Instruments",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "sculptural",
+        "technical"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "radial",
+        "mech",
+        "draft",
+        "mono",
+        "rules",
+        "hatch"
+      ],
+      "related": [],
+      "description": "Read clockwise from the top. Each vane carries one date and each change of week opens a gap.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "month",
+      "sheets": 12,
+      "orientation": "portrait",
+      "href": "calendars/impeller/",
+      "cover": "impeller/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a2",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "radial-shutter",
+        "optical-section",
+        "day-drum",
+        "epicycle",
+        "date-wheel",
+        "spore"
+      ]
+    },
+    {
+      "id": "torsion-sheets",
+      "title": "Torsion Sheets",
+      "series": "Sculptural type",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "sculptural",
+        "typography"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "fold",
+        "matrix",
+        "sculpt",
+        "swiss",
+        "signal",
+        "mono",
+        "type-hero"
+      ],
+      "related": [],
+      "description": "Twelve torque-rotated 3D architectural folios slicing a monumental 2027 monolith, each bearing its tilted weekday-aligned month strip.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "year",
+      "sheets": 1,
+      "orientation": "portrait",
+      "href": "calendars/torsion-sheets/",
+      "cover": "torsion-sheets/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a1",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "overcrank",
+        "fault",
+        "silica",
+        "helical-torsion",
+        "monolith-axon",
+        "molten-meridian"
+      ]
+    },
+    {
+      "id": "date-wheel",
+      "title": "Date wheel",
+      "series": "Clockwork",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "linear",
+        "technical"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "7col",
+        "radial",
+        "wide-wknd",
+        "mech",
+        "draft",
+        "cobalt",
+        "rules",
+        "dots"
+      ],
+      "related": [],
+      "description": "A month in seven columns, with a separate line for each weekend. The weekend dates are picked out on the wheel.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "month",
+      "sheets": 12,
+      "orientation": "landscape",
+      "href": "calendars/date-wheel/",
+      "cover": "date-wheel/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a2",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg",
+          "pdf-fillable"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "reservoir",
+        "day-train",
+        "section-a",
+        "long-weekend",
+        "impeller",
+        "sidenote"
+      ]
+    },
+    {
+      "id": "overcrank",
+      "title": "Overcrank",
+      "series": "Type in relief",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "sculptural",
+        "typography"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "matrix",
+        "sculpt",
+        "swiss",
+        "signal",
+        "type-hero"
+      ],
+      "related": [],
+      "description": "Four twisting figures cast in vermilion, with January to June on the left and July to December on the right.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "year",
+      "sheets": 1,
+      "orientation": "portrait",
+      "href": "calendars/overcrank/",
+      "cover": "overcrank/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a1",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "torsion-sheets",
+        "silica",
+        "supergraphic-27",
+        "fault",
+        "escher-year",
+        "botanical-year-arch"
+      ]
+    },
+    {
+      "id": "weekend-index",
+      "title": "Weekend index",
+      "series": "Blue ink",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "minimal",
+        "planner",
+        "technical"
+      ],
+      "languages": [
+        "en",
+        "ko",
+        "zh-Hans",
+        "zh-Hant",
+        "ja"
+      ],
+      "keywords": [
+        "wide weekends",
+        "weekly",
+        "blue ink",
+        "파란색",
+        "蓝色",
+        "藍色",
+        "青",
+        "flow",
+        "wide-wknd",
+        "draft",
+        "swiss",
+        "cobalt",
+        "rules"
+      ],
+      "related": [
+        "reservoir",
+        "rest-days"
+      ],
+      "description": "Two banks of weeks. Saturday and Sunday each have double the writing space. Month names repeat at the leading edge and changes are flagged inside the week.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "year",
+      "sheets": 1,
+      "orientation": "landscape",
+      "href": "calendars/weekend-index/",
+      "cover": "weekend-index/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a1",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg",
+          "pdf-fillable"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "tide-21",
+        "reservoir",
+        "section-21",
+        "rest-days",
+        "relay",
+        "quarter-towers-4"
+      ]
+    },
+    {
+      "id": "spore",
+      "title": "Spore",
+      "series": "Material studies",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "generative",
+        "sculptural"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "radial",
+        "optic",
+        "sculpt",
+        "dark",
+        "acid",
+        "dots",
+        "hatch"
+      ],
+      "related": [],
+      "description": "A halftone relief grows a lobe for every weekday. Read clockwise around the edge from the top left.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "month",
+      "sheets": 12,
+      "orientation": "portrait",
+      "href": "calendars/spore/",
+      "cover": "spore/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a2",
+        "weekStarts": [
+          "mon"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "radial-shutter",
+        "signal-scanline",
+        "kinetic-moire",
+        "concertina",
+        "impeller",
+        "afterimage"
+      ]
+    },
+    {
+      "id": "helical-torsion",
+      "title": "Helical Torsion",
+      "series": "Optical volumes",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "sculptural"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "flow",
+        "sculpt",
+        "optic",
+        "dark",
+        "mono",
+        "hatch",
+        "wave"
+      ],
+      "related": [],
+      "description": "All 365 days mapped along a 3D torqued double-helix ribbon with chrome line-screen shading.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "year",
+      "sheets": 1,
+      "orientation": "portrait",
+      "href": "calendars/helical-torsion/",
+      "cover": "helical-torsion/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a1",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "fluted-refraction",
+        "mono-kinetik",
+        "escher-year",
+        "signal-wavefield",
+        "quicksilver",
+        "interval"
+      ]
+    },
+    {
+      "id": "fluted-refraction",
+      "title": "Fluted Refraction",
+      "series": "Sculptural type",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "sculptural",
+        "typography"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "12col",
+        "matrix",
+        "sculpt",
+        "optic",
+        "dark",
+        "signal",
+        "type-hero",
+        "hatch"
+      ],
+      "related": [],
+      "description": "Darkroom fluted-glass refraction and burnt-red chromatic dispersion over colossal Inter numerals, intersected by twelve full-height weekday date channels.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "year",
+      "sheets": 1,
+      "orientation": "portrait",
+      "href": "calendars/fluted-refraction/",
+      "cover": "fluted-refraction/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a1",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "mono-kinetik",
+        "afterimage",
+        "helical-torsion",
+        "escher-year",
+        "concertina",
+        "fault"
+      ]
+    },
+    {
+      "id": "molten-meridian",
+      "title": "Molten Meridian",
+      "series": "Sculptural type",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "sculptural",
+        "typography"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "matrix",
+        "sculpt",
+        "swiss",
+        "mono",
+        "type-hero",
+        "wave"
+      ],
+      "related": [],
+      "description": "Monochrome 3D kinetic ribbon extrusion of liquified 2027 letterforms surging diagonally between stepped Swiss monthly terraces.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "year",
+      "sheets": 1,
+      "orientation": "landscape",
+      "href": "calendars/molten-meridian/",
+      "cover": "molten-meridian/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a1",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "overcrank",
+        "vasarely-matrix",
+        "quicksilver",
+        "penrose-foundry",
+        "torsion-sheets",
+        "lenticular-fold"
+      ]
+    },
+    {
+      "id": "cantilever-study",
+      "title": "Cantilever Study",
+      "series": "Exploded views",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "illustration",
+        "technical"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "7col",
+        "draft",
+        "arch",
+        "mono",
+        "rules"
+      ],
+      "related": [],
+      "description": "Twelve exploded tubular-steel furniture assemblies with section loupes, orthographic projections, and a ruled monthly grid.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "month",
+      "sheets": 12,
+      "orientation": "portrait",
+      "href": "calendars/cantilever-study/",
+      "cover": "cantilever-study/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a2",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "monolith-axon",
+        "marginalia",
+        "signal-wiretower",
+        "modular-rack",
+        "woodcut-timberline",
+        "rationalist-sheet"
+      ]
+    },
+    {
+      "id": "advection",
+      "title": "Advection",
+      "series": "Year prints",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "generative"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "4q",
+        "matrix",
+        "optic",
+        "swiss",
+        "primary",
+        "signal",
+        "wave"
+      ],
+      "related": [],
+      "description": "Streamlines grow from the year’s twelve starting weekdays. Read the calendar in four rows beneath the drawing.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "year",
+      "sheets": 1,
+      "orientation": "portrait",
+      "href": "calendars/advection/",
+      "cover": "advection/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a1",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "silica",
+        "undula-wave",
+        "signal-wavefield",
+        "overcrank",
+        "molten-meridian",
+        "drift"
+      ]
+    },
+    {
+      "id": "fins",
+      "title": "Day plates",
+      "series": "Technical grids",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "minimal",
+        "planner",
+        "technical"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "fold",
+        "7col",
+        "draft",
+        "craft",
+        "signal",
+        "mono",
+        "rules"
+      ],
+      "related": [],
+      "description": "Seven day columns on separated weekly plates. Every ledge is a day. The offset edge makes a place for a one-line annotation.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "month",
+      "sheets": 12,
+      "orientation": "portrait",
+      "href": "calendars/fins/",
+      "cover": "fins/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a2",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [
+          "hatch",
+          "tint",
+          "dot"
+        ],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg",
+          "pdf-fillable"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "carbon-copy",
+        "slipcase",
+        "section-a",
+        "bodoni-folio",
+        "cantilever-study",
+        "lenticular-fold"
+      ]
+    },
+    {
+      "id": "relay",
+      "title": "Relay",
+      "series": "Continuous years",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "linear",
+        "planner",
+        "technical"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "3wk",
+        "flow",
+        "swiss",
+        "playful",
+        "primary",
+        "acid",
+        "transit",
+        "rules"
+      ],
+      "related": [],
+      "description": "Three weeks across. A named rail follows each month onto the next line. Weekends have a wash of ink.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "year",
+      "sheets": 1,
+      "orientation": "landscape",
+      "href": "calendars/relay/",
+      "cover": "relay/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d",
+          "panorama"
+        ],
+        "defaultPaper": "a1",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg",
+          "pdf-fillable"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "blueprint-21",
+        "neon-ribbon-53",
+        "section-21",
+        "tide-21",
+        "register",
+        "railway"
+      ]
+    },
+    {
+      "id": "optical-section",
+      "title": "Optical Cutaway",
+      "series": "Exploded views",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "illustration",
+        "technical"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "7col",
+        "draft",
+        "mech",
+        "mono",
+        "hatch",
+        "rules"
+      ],
+      "related": [],
+      "description": "Twelve exploded precision lens half-sections with optical glass hatching, ray paths, evolving iris blades, and a crosshair grid.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "month",
+      "sheets": 12,
+      "orientation": "portrait",
+      "href": "calendars/optical-section/",
+      "cover": "optical-section/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a2",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "impeller",
+        "marginalia",
+        "penrose-foundry",
+        "radial-shutter",
+        "cantilever-study",
+        "woodcut-timberline"
+      ]
+    },
+    {
+      "id": "turntable-draft",
+      "title": "Direct-Drive Deck",
+      "series": "Exploded views",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "illustration",
+        "technical"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "matrix",
+        "draft",
+        "mech",
+        "mono",
+        "rules"
+      ],
+      "related": [],
+      "description": "A vertically exploded direct-drive turntable assembly with stator coils, tonearm gimbal, plan view, and a 3x4 annual calendar.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "year",
+      "sheets": 1,
+      "orientation": "landscape",
+      "href": "calendars/turntable-draft/",
+      "cover": "turntable-draft/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a1",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "signal-circuit",
+        "day-drum",
+        "atelier-axon",
+        "vasarely-matrix",
+        "epicycle",
+        "plan-view"
+      ]
+    },
+    {
+      "id": "daybook",
+      "title": "Daybook",
+      "series": "Blue ink",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "minimal",
+        "planner",
+        "technical"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "agenda",
+        "draft",
+        "swiss",
+        "cobalt",
+        "rules"
+      ],
+      "related": [],
+      "description": "One unbroken agenda with a wider planning column and a narrow reminder column. Week numbers sit on the spine. A fine clock scale marks the working day.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "month",
+      "sheets": 12,
+      "orientation": "portrait",
+      "href": "calendars/daybook/",
+      "cover": "daybook/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a2",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg",
+          "pdf-fillable"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "atelier",
+        "soundings",
+        "sidenote",
+        "vermilion-broadsheet",
+        "linefeed",
+        "reservoir"
+      ]
+    },
+    {
+      "id": "signal-wiretower",
+      "title": "Tower Cadence",
+      "series": "Signal",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "generative",
+        "technical"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "agenda",
+        "draft",
+        "arch",
+        "signal",
+        "mono",
+        "rules"
+      ],
+      "related": [],
+      "description": "CAD wireframe tower elevation whose floor decks, terraces, and setbacks encode the month.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "month",
+      "sheets": 12,
+      "orientation": "portrait",
+      "href": "calendars/signal-wiretower/",
+      "cover": "signal-wiretower/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a2",
+        "weekStarts": [
+          "mon"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "monolith-axon",
+        "cantilever-study",
+        "quicksilver",
+        "signal-transit",
+        "monolith-31",
+        "fault"
+      ]
+    },
+    {
+      "id": "epicycle",
+      "title": "Epicycle",
+      "series": "Year prints",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "generative"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "radial",
+        "matrix",
+        "mech",
+        "optic",
+        "cobalt",
+        "mono",
+        "rules"
+      ],
+      "related": [],
+      "description": "Twelve gears, one tooth per date. Start at twelve o’clock and read clockwise. Each Sunday turns the curve inwards.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "year",
+      "sheets": 1,
+      "orientation": "portrait",
+      "href": "calendars/epicycle/",
+      "cover": "epicycle/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a1",
+        "weekStarts": [
+          "mon"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "impeller",
+        "radial-shutter",
+        "signal-circuit",
+        "day-train",
+        "turntable-draft",
+        "silica"
+      ]
+    },
+    {
+      "id": "monolith-axon",
+      "title": "Axonometric Steps",
+      "series": "Built forms",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "illustration",
+        "technical"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "7col",
+        "arch",
+        "sculpt",
+        "signal",
+        "mono",
+        "hatch",
+        "rules"
+      ],
+      "related": [],
+      "description": "Twelve isometric architectural monoliths with hatched shadow lines above a drafted surveyor schedule.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "month",
+      "sheets": 12,
+      "orientation": "portrait",
+      "href": "calendars/monolith-axon/",
+      "cover": "monolith-axon/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a2",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "cantilever-study",
+        "signal-wiretower",
+        "penrose-foundry",
+        "fault",
+        "torsion-sheets",
+        "woodcut-timberline"
+      ]
+    },
+    {
+      "id": "parallel",
+      "title": "Parallel",
+      "series": "Technical grids",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "minimal",
+        "planner",
+        "technical"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "flow",
+        "12col",
+        "draft",
+        "swiss",
+        "signal",
+        "mono",
+        "rules"
+      ],
+      "related": [],
+      "description": "Seven long writing lanes. Follow the stepped boundary across the first week of a new month.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "year",
+      "sheets": 1,
+      "orientation": "portrait",
+      "href": "calendars/parallel/",
+      "cover": "parallel/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a1",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [
+          "hatch",
+          "tint",
+          "dot"
+        ],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg",
+          "pdf-fillable"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "noir-ledger-12",
+        "folio",
+        "perforation",
+        "counterfoil",
+        "register",
+        "section-21"
+      ]
+    },
+    {
+      "id": "atelier-axon",
+      "title": "Domestic Axonometric",
+      "series": "Exploded views",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "illustration",
+        "technical"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "matrix",
+        "draft",
+        "arch",
+        "mono",
+        "rules"
+      ],
+      "related": [],
+      "description": "An exploded axonometric cutaway of a modernist studio residence and courtyard paired with a 2D floor plan and 4x3 annual matrix.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "year",
+      "sheets": 1,
+      "orientation": "portrait",
+      "href": "calendars/atelier-axon/",
+      "cover": "atelier-axon/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a1",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "twelve-towers",
+        "plan-view",
+        "turntable-draft",
+        "noir-ledger-12",
+        "day-drum",
+        "signal-circuit"
+      ]
+    },
+    {
+      "id": "signal-transit",
+      "title": "Metro Line 2027",
+      "series": "Signal",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "generative",
+        "technical"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "agenda",
+        "draft",
+        "mech",
+        "cobalt",
+        "mono",
+        "transit",
+        "rules"
+      ],
+      "related": [],
+      "description": "Octilinear transit schematic where every station stop is a real date with express weekend loops.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "month",
+      "sheets": 12,
+      "orientation": "landscape",
+      "href": "calendars/signal-transit/",
+      "cover": "signal-transit/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a2",
+        "weekStarts": [
+          "mon"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "chronicle-31",
+        "track",
+        "membrane",
+        "signal-wiretower",
+        "impeller",
+        "domino-pavilion"
+      ]
+    },
+    {
+      "id": "drift",
+      "title": "Drift",
+      "series": "Technical grids",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "minimal",
+        "planner",
+        "technical"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "7col",
+        "draft",
+        "optic",
+        "signal",
+        "cobalt",
+        "wave",
+        "rules"
+      ],
+      "related": [],
+      "description": "A different current runs through the unoccupied days of each month. Fine horizontal rules leave room to write.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "month",
+      "sheets": 12,
+      "orientation": "portrait",
+      "href": "calendars/drift/",
+      "cover": "drift/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a2",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [
+          "hatch",
+          "tint",
+          "dot"
+        ],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg",
+          "pdf-fillable"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "carbon-copy",
+        "undula-wave",
+        "monolith-31",
+        "soundings",
+        "marginalia",
+        "date-wheel"
+      ]
+    },
+    {
+      "id": "fault",
+      "title": "Fault lines",
+      "series": "Year prints",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "generative"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "fold",
+        "matrix",
+        "sculpt",
+        "optic",
+        "signal",
+        "mono",
+        "rules"
+      ],
+      "related": [],
+      "description": "Twelve lifted sections. The two steep cuts on each ridge correspond to Saturday and Sunday.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "year",
+      "sheets": 1,
+      "orientation": "portrait",
+      "href": "calendars/fault/",
+      "cover": "fault/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a1",
+        "weekStarts": [
+          "mon"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "torsion-sheets",
+        "overcrank",
+        "signal-wavefield",
+        "monolith-axon",
+        "silica",
+        "lenticular-fold"
+      ]
+    },
+    {
+      "id": "penrose-foundry",
+      "title": "Impossible Object",
+      "series": "Built forms",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "illustration",
+        "technical"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "7col",
+        "arch",
+        "sculpt",
+        "mono",
+        "hatch"
+      ],
+      "related": [],
+      "description": "Pure black-and-white paradoxical isometric sculptures with engraved shadow hatching and Swiss typography.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "month",
+      "sheets": 12,
+      "orientation": "landscape",
+      "href": "calendars/penrose-foundry/",
+      "cover": "penrose-foundry/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a2",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "modular-rack",
+        "woodcut-timberline",
+        "monolith-axon",
+        "vasarely-matrix",
+        "molten-meridian",
+        "lenticular-fold"
+      ]
+    },
+    {
+      "id": "section-a",
+      "title": "Section A–A",
+      "series": "Technical grids",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "minimal",
+        "planner",
+        "technical"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "7col",
+        "draft",
+        "swiss",
+        "mono",
+        "rules"
+      ],
+      "related": [],
+      "description": "Seven bays with a ruled dimension chain. Put a short note below each date. Short headers distinguish weekends.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "month",
+      "sheets": 12,
+      "orientation": "landscape",
+      "href": "calendars/section-a/",
+      "cover": "section-a/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a2",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [
+          "hatch",
+          "tint",
+          "dot"
+        ],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg",
+          "pdf-fillable"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "reservoir",
+        "rationalist-sheet",
+        "modular-rack",
+        "date-wheel",
+        "marginalia",
+        "long-weekend"
+      ]
+    },
+    {
+      "id": "interval",
+      "title": "Interval",
+      "series": "Year prints",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "generative",
+        "terminal"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "12row",
+        "flow",
+        "swiss",
+        "optic",
+        "dark",
+        "acid",
+        "dots",
+        "transit"
+      ],
+      "related": [],
+      "description": "A pulse train of twelve months. Cross out a day as it passes. Sundays are boxed, Mondays have a week number.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "year",
+      "sheets": 1,
+      "orientation": "portrait",
+      "href": "calendars/interval/",
+      "cover": "interval/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a1",
+        "weekStarts": [
+          "mon"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "signal-scanline",
+        "obsidian-punch-28",
+        "mono-kinetik",
+        "teletype-27",
+        "register",
+        "helical-torsion"
+      ]
+    },
+    {
+      "id": "signal-wavefield",
+      "title": "Solar Wavefield",
+      "series": "Signal",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "generative",
+        "technical"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "flow",
+        "draft",
+        "optic",
+        "signal",
+        "mono",
+        "wave",
+        "hatch",
+        "seasons"
+      ],
+      "related": [],
+      "description": "All 53 weeks flowing along the modelled daylight envelope at 47.37° N with hatched night contours.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "year",
+      "sheets": 1,
+      "orientation": "portrait",
+      "href": "calendars/signal-wavefield/",
+      "cover": "signal-wavefield/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a1",
+        "weekStarts": [
+          "mon"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "helical-torsion",
+        "advection",
+        "undula-wave",
+        "silica",
+        "signal-circuit",
+        "monolith-cascade-53"
+      ]
+    },
+    {
+      "id": "plan-view",
+      "title": "Plan view",
+      "series": "Technical grids",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "minimal",
+        "planner",
+        "technical"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "4q",
+        "draft",
+        "arch",
+        "cobalt",
+        "rules"
+      ],
+      "related": [],
+      "description": "Four quarter plans made of seven-day rooms. The week runs down, the quarter runs across.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "year",
+      "sheets": 1,
+      "orientation": "landscape",
+      "href": "calendars/plan-view/",
+      "cover": "plan-view/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a1",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [
+          "hatch",
+          "tint",
+          "dot"
+        ],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg",
+          "pdf-fillable"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "quarter-towers-4",
+        "blueprint-21",
+        "staves",
+        "atelier-axon",
+        "playbook",
+        "day-train"
+      ]
+    },
+    {
+      "id": "folio",
+      "title": "Folio",
+      "series": "Continuous years",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "linear",
+        "planner"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "2wk",
+        "flow",
+        "swiss",
+        "draft",
+        "mono",
+        "rules"
+      ],
+      "related": [],
+      "description": "Two continuous weeks per line. A second month name appears at the right whenever a row crosses a boundary.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "year",
+      "sheets": 1,
+      "orientation": "portrait",
+      "href": "calendars/folio/",
+      "cover": "folio/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a1",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "splices",
+        "monolith-cascade-53",
+        "counterfoil",
+        "perforation",
+        "register",
+        "day-train"
+      ]
+    },
+    {
+      "id": "signal-scanline",
+      "title": "Scanline Field",
+      "series": "Signal",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "generative",
+        "technical",
+        "terminal"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "agenda",
+        "optic",
+        "draft",
+        "dark",
+        "acid",
+        "dots",
+        "hatch"
+      ],
+      "related": [],
+      "description": "3D perspective scanline terrain of real days paired with a pixel-grid signal calendar.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "month",
+      "sheets": 12,
+      "orientation": "portrait",
+      "href": "calendars/signal-scanline/",
+      "cover": "signal-scanline/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a2",
+        "weekStarts": [
+          "mon"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "interval",
+        "afterimage",
+        "kinetic-moire",
+        "pelagic-nocturne",
+        "obsidian-punch-28",
+        "concertina"
+      ]
+    },
+    {
+      "id": "twelve-faces",
+      "title": "Twelve faces",
+      "series": "Year prints",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "generative"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "matrix",
+        "playful",
+        "swiss",
+        "primary",
+        "dots"
+      ],
+      "related": [],
+      "description": "The number of days sets the density of each mark. The first weekday rotates it. A compact index for a small wall.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "year",
+      "sheets": 1,
+      "orientation": "landscape",
+      "href": "calendars/twelve-faces/",
+      "cover": "twelve-faces/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a1",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "supergraphic-27",
+        "bauhaus-ledger-2x6",
+        "playbook",
+        "color-field",
+        "railway",
+        "turntable-draft"
+      ]
+    },
+    {
+      "id": "atelier",
+      "title": "Drawing office",
+      "series": "Technical grids",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "minimal",
+        "planner",
+        "technical"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "agenda",
+        "draft",
+        "swiss",
+        "cobalt",
+        "rules"
+      ],
+      "related": [],
+      "description": "Workday register with week cuts, fields for two parallel schedules and a rolling day count.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "month",
+      "sheets": 12,
+      "orientation": "portrait",
+      "href": "calendars/atelier/",
+      "cover": "atelier/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a2",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [
+          "hatch",
+          "tint",
+          "dot"
+        ],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg",
+          "pdf-fillable"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "daybook",
+        "sidenote",
+        "soundings",
+        "vermilion-broadsheet",
+        "track",
+        "linefeed"
+      ]
+    },
+    {
+      "id": "neon-ribbon-53",
+      "title": "Acid Week Ribbon",
+      "series": "Annual planners",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "linear",
+        "planner"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "flow",
+        "swiss",
+        "playful",
+        "acid",
+        "transit"
+      ],
+      "related": [],
+      "description": "Continuous 53-week grid across seven tall weekday rows with restrained acid month anchors and stepped boundaries.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "year",
+      "sheets": 1,
+      "orientation": "landscape",
+      "href": "calendars/neon-ribbon-53/",
+      "cover": "neon-ribbon-53/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a1",
+        "weekStarts": [
+          "mon"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "relay",
+        "interval",
+        "signal-circuit",
+        "obsidian-punch-28",
+        "section-21",
+        "blueprint-21"
+      ]
+    },
+    {
+      "id": "obsidian-punch-28",
+      "title": "Nightshift Four-Week Wrap",
+      "series": "Annual planners",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "linear",
+        "planner"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "4wk",
+        "flow",
+        "swiss",
+        "draft",
+        "dark",
+        "acid",
+        "dots"
+      ],
+      "related": [],
+      "description": "Dark technical frame holding 28-column four-week punch cards, ruled writing space, and a quarterly index panel.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "year",
+      "sheets": 1,
+      "orientation": "portrait",
+      "href": "calendars/obsidian-punch-28/",
+      "cover": "obsidian-punch-28/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a1",
+        "weekStarts": [
+          "mon"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "interval",
+        "perforation",
+        "signal-scanline",
+        "folio",
+        "sidenote",
+        "neon-ribbon-53"
+      ]
+    },
+    {
+      "id": "undula-wave",
+      "title": "Undula",
+      "series": "Optical studies",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "generative",
+        "graphic"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "7col",
+        "optic",
+        "swiss",
+        "signal",
+        "mono",
+        "wave"
+      ],
+      "related": [],
+      "description": "Monochrome op-art wave ribbons with an evolving optical crest and a vermilion Sunday accent.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "month",
+      "sheets": 12,
+      "orientation": "portrait",
+      "href": "calendars/undula-wave/",
+      "cover": "undula-wave/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a2",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "quicksilver",
+        "monolith-31",
+        "advection",
+        "drift",
+        "signal-wavefield",
+        "dusk-archway"
+      ]
+    },
+    {
+      "id": "bauhaus-loom",
+      "title": "Warp & Weft",
+      "series": "Optical studies",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "generative",
+        "graphic"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "7col",
+        "optic",
+        "print",
+        "earth",
+        "primary",
+        "serif-cooper",
+        "hatch"
+      ],
+      "related": [],
+      "description": "Twelve distinct architectural textile weave drafts paired with an editorial serif monthly calendar.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "month",
+      "sheets": 12,
+      "orientation": "landscape",
+      "href": "calendars/bauhaus-loom/",
+      "cover": "bauhaus-loom/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a2",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "citrus-orchard",
+        "color-field",
+        "modular-rack",
+        "woodcut-timberline",
+        "chroma-vortex",
+        "la-muralla"
+      ]
+    },
+    {
+      "id": "monolith-31",
+      "title": "Monolith",
+      "series": "Type studies",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "minimal",
+        "typography"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "7col",
+        "swiss",
+        "signal",
+        "mono",
+        "type-hero"
+      ],
+      "related": [],
+      "description": "Ultra-minimalist poster led by a colossal two-digit month numeral above a crisp, boxless vermilion-accented date matrix.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "month",
+      "sheets": 12,
+      "orientation": "portrait",
+      "href": "calendars/monolith-31/",
+      "cover": "monolith-31/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a2",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "undula-wave",
+        "marginalia",
+        "vertical-tempo",
+        "torsion-sheets",
+        "signal-wiretower",
+        "cantilever-study"
+      ]
+    },
+    {
+      "id": "vertical-tempo",
+      "title": "Vertical Tempo",
+      "series": "Type studies",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "typography"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "7col",
+        "swiss",
+        "signal",
+        "cobalt",
+        "type-hero",
+        "hatch"
+      ],
+      "related": [],
+      "description": "Experimental Dutch-modernist landscape sheet with a rotated full-height spine title, oversized date numerals, and hatched empty slots.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "month",
+      "sheets": 12,
+      "orientation": "landscape",
+      "href": "calendars/vertical-tempo/",
+      "cover": "vertical-tempo/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a2",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "modular-rack",
+        "chroma-vortex",
+        "monolith-31",
+        "section-a",
+        "reservoir",
+        "penrose-foundry"
+      ]
+    },
+    {
+      "id": "woodcut-timberline",
+      "title": "Timberline Woodcut",
+      "series": "Landscapes",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "illustration"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "7col",
+        "print",
+        "mono",
+        "earth",
+        "flora",
+        "hatch"
+      ],
+      "related": [],
+      "description": "Monochrome sumi-ink relief woodcut of steep hatched granite crags, layered conifer valleys, a winding river gorge, and a gouge-carved lunar sky.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "month",
+      "sheets": 12,
+      "orientation": "portrait",
+      "href": "calendars/woodcut-timberline/",
+      "cover": "woodcut-timberline/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a2",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "terracotta-herbarium",
+        "penrose-foundry",
+        "shin-hanga-vista",
+        "optical-section",
+        "nocturne-arch",
+        "bauhaus-loom"
+      ]
+    },
+    {
+      "id": "splices",
+      "title": "Splice",
+      "series": "Technical grids",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "minimal",
+        "planner",
+        "technical"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "2wk",
+        "flow",
+        "draft",
+        "craft",
+        "mono",
+        "rules",
+        "hatch"
+      ],
+      "related": [],
+      "description": "Fourteen days per line. End ticks and half-tone patches mark the actual length of each month.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "year",
+      "sheets": 1,
+      "orientation": "portrait",
+      "href": "calendars/splices/",
+      "cover": "splices/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a1",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [
+          "hatch",
+          "tint",
+          "dot"
+        ],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg",
+          "pdf-fillable"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "counterfoil",
+        "perforation",
+        "folio",
+        "day-train",
+        "monolith-cascade-53",
+        "section-21"
+      ]
+    },
+    {
+      "id": "bodoni-folio",
+      "title": "Bodoni Folio",
+      "series": "Type studies",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "typography"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "7col",
+        "swiss",
+        "signal",
+        "earth",
+        "serif-cooper",
+        "rules"
+      ],
+      "related": [],
+      "description": "High-fashion literary serif calendar with an oversized italic masthead, open horizontal-ruled writing cells, and a notes band.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "month",
+      "sheets": 12,
+      "orientation": "portrait",
+      "href": "calendars/bodoni-folio/",
+      "cover": "bodoni-folio/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a2",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "marginalia",
+        "dusk-archway",
+        "atelier-blocks-4x3",
+        "daybook",
+        "phosphor",
+        "long-weekend"
+      ]
+    },
+    {
+      "id": "swiss-matrix-37",
+      "title": "Swiss Weekday Matrix",
+      "series": "Annual planners",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "linear",
+        "planner"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "12row",
+        "swiss",
+        "draft",
+        "signal",
+        "rules"
+      ],
+      "related": [],
+      "description": "Twelve month rows aligned to a 37-column weekday grid so every Monday-Sunday lines up vertically.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "year",
+      "sheets": 1,
+      "orientation": "landscape",
+      "href": "calendars/swiss-matrix-37/",
+      "cover": "swiss-matrix-37/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a1",
+        "weekStarts": [
+          "mon"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "tabs",
+        "register",
+        "index-twelve",
+        "section-21",
+        "weekend-index",
+        "noir-ledger-12"
+      ]
+    },
+    {
+      "id": "glasshouse",
+      "title": "Glasshouse",
+      "series": "Material studies",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "generative",
+        "sculptural"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "4q",
+        "optic",
+        "sculpt",
+        "dark",
+        "cobalt",
+        "seasons"
+      ],
+      "related": [],
+      "description": "A fluted glass field moves through the year in four bands. The turning angle changes at every quarter.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "year",
+      "sheets": 1,
+      "orientation": "landscape",
+      "href": "calendars/glasshouse/",
+      "cover": "glasshouse/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a1",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "fluted-refraction",
+        "escher-year",
+        "kinetic-moire",
+        "helical-torsion",
+        "advection",
+        "four-seasons-frieze"
+      ]
+    },
+    {
+      "id": "rationalist-sheet",
+      "title": "Rationalist Sheet",
+      "series": "Type studies",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "typography"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "7col",
+        "swiss",
+        "draft",
+        "cobalt",
+        "rules"
+      ],
+      "related": [],
+      "description": "Swiss modular 12-column landscape planner pairing a bold signal-blue index spine and mini adjacent months with spacious writing cells.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "month",
+      "sheets": 12,
+      "orientation": "landscape",
+      "href": "calendars/rationalist-sheet/",
+      "cover": "rationalist-sheet/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a2",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "reservoir",
+        "section-a",
+        "modular-rack",
+        "phosphor",
+        "date-wheel",
+        "sidenote"
+      ]
+    },
+    {
+      "id": "modular-rack",
+      "title": "Modular System",
+      "series": "Exploded views",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "illustration",
+        "technical"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "7col",
+        "draft",
+        "arch",
+        "mono",
+        "rules",
+        "dots"
+      ],
+      "related": [],
+      "description": "Twelve evolving exploded modular shelving configurations with ball-joint cutaways, micro-perforated panels, and Swiss typography.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "month",
+      "sheets": 12,
+      "orientation": "landscape",
+      "href": "calendars/modular-rack/",
+      "cover": "modular-rack/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a2",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "section-a",
+        "penrose-foundry",
+        "rationalist-sheet",
+        "cantilever-study",
+        "bauhaus-loom",
+        "reservoir"
+      ]
+    },
+    {
+      "id": "membrane",
+      "title": "Membrane",
+      "series": "Material studies",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "generative",
+        "sculptural"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "fold",
+        "7col",
+        "sculpt",
+        "optic",
+        "cobalt",
+        "wave"
+      ],
+      "related": [],
+      "description": "A twisted mesh opens at each week boundary. Week labels follow the declining edge, with the month on the long axis.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "month",
+      "sheets": 12,
+      "orientation": "landscape",
+      "href": "calendars/membrane/",
+      "cover": "membrane/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a2",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "lenticular-fold",
+        "undula-wave",
+        "carbon-copy",
+        "signal-transit",
+        "concertina",
+        "silica"
+      ]
+    },
+    {
+      "id": "color-field",
+      "title": "Color Field",
+      "series": "Type studies",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "typography"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "7col",
+        "swiss",
+        "playful",
+        "primary",
+        "earth",
+        "seasons"
+      ],
+      "related": [],
+      "description": "Collectible Bauhaus geometric print panel whose lead color shifts seasonally alongside a crisp right-hand monthly grid.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "month",
+      "sheets": 12,
+      "orientation": "landscape",
+      "href": "calendars/color-field/",
+      "cover": "color-field/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a2",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "long-weekend",
+        "bauhaus-loom",
+        "citrus-orchard",
+        "twelve-faces",
+        "domino-pavilion",
+        "vertical-tempo"
+      ]
+    },
+    {
+      "id": "nocturne-blueprint",
+      "title": "Cyanotype Blueprint",
+      "series": "Built forms",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "illustration",
+        "technical"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "7col",
+        "arch",
+        "draft",
+        "dark",
+        "cobalt",
+        "rules"
+      ],
+      "related": [],
+      "description": "Prussian-blue architectural cutaways with white linework, brass dimensioning, and a drafted title block.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "month",
+      "sheets": 12,
+      "orientation": "portrait",
+      "href": "calendars/nocturne-blueprint/",
+      "cover": "nocturne-blueprint/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a2",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "cantilever-study",
+        "aegean-botanica",
+        "nocturne-arch",
+        "pelagic-nocturne",
+        "kinetic-moire",
+        "monolith-axon"
+      ]
+    },
+    {
+      "id": "la-muralla",
+      "title": "Bofill Cutaway",
+      "series": "Built forms",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "illustration",
+        "technical"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "7col",
+        "arch",
+        "print",
+        "earth",
+        "primary",
+        "arch-frame"
+      ],
+      "related": [],
+      "description": "Sunlit Mediterranean isometric cutaways with arches, staircases, and plunge pools above an arcaded grid.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "month",
+      "sheets": 12,
+      "orientation": "portrait",
+      "href": "calendars/la-muralla/",
+      "cover": "la-muralla/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a2",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "dusk-archway",
+        "terracotta-herbarium",
+        "nocturne-arch",
+        "bauhaus-loom",
+        "cantilever-study",
+        "monolith-axon"
+      ]
+    },
+    {
+      "id": "domino-pavilion",
+      "title": "Vertical Courtyard",
+      "series": "Built forms",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "illustration",
+        "technical"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "agenda",
+        "arch",
+        "playful",
+        "earth",
+        "primary",
+        "rules"
+      ],
+      "related": [],
+      "description": "Playful modernist pavilions in emerald, vermilion, and ochre above a continuous 31-bay colonnade calendar.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "month",
+      "sheets": 12,
+      "orientation": "landscape",
+      "href": "calendars/domino-pavilion/",
+      "cover": "domino-pavilion/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a2",
+        "weekStarts": [
+          "mon"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "ridge-panorama",
+        "chronicle-31",
+        "signal-wiretower",
+        "bauhaus-loom",
+        "citrus-orchard",
+        "longhand"
+      ]
+    },
+    {
+      "id": "twelve-towers",
+      "title": "City of Twelve",
+      "series": "Built forms",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "illustration",
+        "technical"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "matrix",
+        "arch",
+        "print",
+        "earth",
+        "seasons"
+      ],
+      "related": [],
+      "description": "An imaginary lithograph city where twelve distinct miniature isometric landmarks crown each month of 2027.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "year",
+      "sheets": 1,
+      "orientation": "portrait",
+      "href": "calendars/twelve-towers/",
+      "cover": "twelve-towers/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a1",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "botanical-year-arch",
+        "atelier-axon",
+        "four-seasons-frieze",
+        "vasarely-matrix",
+        "escher-year",
+        "overcrank"
+      ]
+    },
+    {
+      "id": "escher-year",
+      "title": "Impossible Monument",
+      "series": "Built forms",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "illustration",
+        "technical"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "matrix",
+        "arch",
+        "sculpt",
+        "dark",
+        "signal",
+        "hatch"
+      ],
+      "related": [],
+      "description": "Obsidian gallery poster featuring a towering impossible isometric monument above a crisp 4x3 year matrix.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "year",
+      "sheets": 1,
+      "orientation": "portrait",
+      "href": "calendars/escher-year/",
+      "cover": "escher-year/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a1",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "fluted-refraction",
+        "helical-torsion",
+        "mono-kinetik",
+        "glasshouse",
+        "overcrank",
+        "atelier-axon"
+      ]
+    },
+    {
+      "id": "axon-metropolis",
+      "title": "Horizontal Elevation",
+      "series": "Built forms",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "illustration",
+        "technical"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "12col",
+        "arch",
+        "draft",
+        "cobalt",
+        "signal",
+        "rules"
+      ],
+      "related": [],
+      "description": "Panoramic cutaway cityscape spanning twelve vertical facade columns with stepped diagonal weekend bands.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "year",
+      "sheets": 1,
+      "orientation": "landscape",
+      "href": "calendars/axon-metropolis/",
+      "cover": "axon-metropolis/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a1",
+        "weekStarts": [
+          "mon"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "signal-wiretower",
+        "four-seasons-frieze",
+        "index-twelve",
+        "railway",
+        "noir-ledger-12",
+        "atelier-axon"
+      ]
+    },
+    {
+      "id": "chronicle-31",
+      "title": "Chronicle 31",
+      "series": "Type studies",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "typography"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "agenda",
+        "swiss",
+        "draft",
+        "earth",
+        "rules",
+        "transit"
+      ],
+      "related": [],
+      "description": "Vernacular timetable-inspired linear ribbon setting all days side by side as vertical ledger columns with project lanes and notes.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "month",
+      "sheets": 12,
+      "orientation": "landscape",
+      "href": "calendars/chronicle-31/",
+      "cover": "chronicle-31/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a2",
+        "weekStarts": [
+          "mon"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "track",
+        "soundings",
+        "domino-pavilion",
+        "signal-transit",
+        "ridge-panorama",
+        "daybook"
+      ]
+    },
+    {
+      "id": "vermilion-broadsheet",
+      "title": "Broadsheet",
+      "series": "Type studies",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "typography"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "agenda",
+        "swiss",
+        "craft",
+        "signal",
+        "earth",
+        "serif-cooper",
+        "rules"
+      ],
+      "related": [],
+      "description": "Double-ruled cultural broadsheet with a Cooper slab headline, edition stamp, and a generous two-column daily almanac for writing.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "month",
+      "sheets": 12,
+      "orientation": "portrait",
+      "href": "calendars/vermilion-broadsheet/",
+      "cover": "vermilion-broadsheet/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a2",
+        "weekStarts": [
+          "mon"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "postmark",
+        "daybook",
+        "atelier",
+        "longhand",
+        "field-trip",
+        "linefeed"
+      ]
+    },
+    {
+      "id": "nocturne-arch",
+      "title": "Nocturne",
+      "series": "Type studies",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "typography"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "7col",
+        "swiss",
+        "print",
+        "dark",
+        "earth",
+        "type-hero",
+        "serif-cooper",
+        "arch-frame"
+      ],
+      "related": [],
+      "description": "Sculptural dark-ground wall poster framing a monumental Bodoni numeral inside a fine brass arch over luminous minimal dates.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "month",
+      "sheets": 12,
+      "orientation": "portrait",
+      "href": "calendars/nocturne-arch/",
+      "cover": "nocturne-arch/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a2",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "dusk-archway",
+        "aegean-botanica",
+        "nocturne-blueprint",
+        "kinetic-moire",
+        "phosphor",
+        "concertina"
+      ]
+    },
+    {
+      "id": "typecase",
+      "title": "Typecase",
+      "series": "Continuous years",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "linear",
+        "planner"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "2wk",
+        "matrix",
+        "craft",
+        "swiss",
+        "primary",
+        "earth",
+        "rules"
+      ],
+      "related": [],
+      "description": "Read down a fortnight, across seven columns, then down to the next shelf. A letterpress index anchors each month.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "year",
+      "sheets": 1,
+      "orientation": "portrait",
+      "href": "calendars/typecase/",
+      "cover": "typecase/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a1",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "bauhaus-ledger-2x6",
+        "perforation",
+        "splices",
+        "counterfoil",
+        "postmark",
+        "teletype-27"
+      ]
+    },
+    {
+      "id": "staves",
+      "title": "Staves",
+      "series": "Continuous years",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "linear",
+        "planner"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "4q",
+        "12col",
+        "swiss",
+        "playful",
+        "primary",
+        "earth",
+        "rules"
+      ],
+      "related": [],
+      "description": "Each block of three months starts on the same baseline. Follow the ribbons down, with a separate column for each week.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "year",
+      "sheets": 1,
+      "orientation": "landscape",
+      "href": "calendars/staves/",
+      "cover": "staves/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a1",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "quarter-towers-4",
+        "plan-view",
+        "playbook",
+        "railway",
+        "four-seasons-frieze",
+        "teletype-27"
+      ]
+    },
+    {
+      "id": "tabs",
+      "title": "Twelve tabs",
+      "series": "Continuous years",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "linear",
+        "planner"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "12row",
+        "craft",
+        "swiss",
+        "primary",
+        "signal",
+        "rules"
+      ],
+      "related": [],
+      "description": "Twelve index tabs run along the left edge. Each month starts in exactly the same column.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "year",
+      "sheets": 1,
+      "orientation": "landscape",
+      "href": "calendars/tabs/",
+      "cover": "tabs/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a1",
+        "weekStarts": [
+          "mon"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "swiss-matrix-37",
+        "index-twelve",
+        "register",
+        "psyche-horizon",
+        "typecase",
+        "silverprint"
+      ]
+    },
+    {
+      "id": "new-wave",
+      "title": "New Wave",
+      "series": "Continuous years",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "graphic",
+        "linear",
+        "planner"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "12col",
+        "flow",
+        "playful",
+        "swiss",
+        "primary",
+        "cobalt",
+        "wave"
+      ],
+      "related": [],
+      "description": "Two halves of the year, staggered to keep weekdays aligned. Add a key or a short list underneath each month.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "year",
+      "sheets": 1,
+      "orientation": "portrait",
+      "href": "calendars/new-wave/",
+      "cover": "new-wave/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a1",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "bauhaus-ledger-2x6",
+        "supergraphic-27",
+        "index-twelve",
+        "railway",
+        "parallel",
+        "blueprint-21"
+      ]
+    },
+    {
+      "id": "postmark",
+      "title": "Postmark",
+      "series": "Continuous years",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "linear",
+        "planner"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "12col",
+        "agenda",
+        "craft",
+        "swiss",
+        "earth",
+        "signal",
+        "rules"
+      ],
+      "related": [],
+      "description": "Each month is a two-column address book. Short lines have room for a name, a place or a birthday.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "year",
+      "sheets": 1,
+      "orientation": "portrait",
+      "href": "calendars/postmark/",
+      "cover": "postmark/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a1",
+        "weekStarts": [
+          "mon"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "noir-ledger-12",
+        "vermilion-broadsheet",
+        "parallel",
+        "typecase",
+        "teletype-27",
+        "index-twelve"
+      ]
+    },
+    {
+      "id": "railway",
+      "title": "Railway",
+      "series": "Continuous years",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "linear",
+        "planner"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "12col",
+        "flow",
+        "swiss",
+        "playful",
+        "primary",
+        "cobalt",
+        "transit",
+        "rules"
+      ],
+      "related": [],
+      "description": "Seven days per column with a dedicated station for every month. Follow ISO week numbers across the four tracks.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "year",
+      "sheets": 1,
+      "orientation": "landscape",
+      "href": "calendars/railway/",
+      "cover": "railway/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a1",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "neon-ribbon-53",
+        "twelve-faces",
+        "new-wave",
+        "index-twelve",
+        "blueprint-21",
+        "parallel"
+      ]
+    },
+    {
+      "id": "marginalia",
+      "title": "Marginalia",
+      "series": "Technical grids",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "minimal",
+        "planner",
+        "technical"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "7col",
+        "draft",
+        "swiss",
+        "mono",
+        "rules",
+        "dots"
+      ],
+      "related": [],
+      "description": "A light registration grid and a fine pencil baseline. The month is indexed by a strip of daily marks.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "month",
+      "sheets": 12,
+      "orientation": "portrait",
+      "href": "calendars/marginalia/",
+      "cover": "marginalia/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a2",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [
+          "hatch",
+          "tint",
+          "dot"
+        ],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg",
+          "pdf-fillable"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "cantilever-study",
+        "bodoni-folio",
+        "slipcase",
+        "section-a",
+        "daybook",
+        "sidenote"
+      ]
+    },
+    {
+      "id": "track",
+      "title": "Column studies",
+      "series": "Technical grids",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "minimal",
+        "planner",
+        "technical"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "7col",
+        "agenda",
+        "draft",
+        "swiss",
+        "signal",
+        "rules",
+        "transit"
+      ],
+      "related": [],
+      "description": "Seven columns of dates, with the hours running across each one. The workday ruler covers 08 to 18.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "month",
+      "sheets": 12,
+      "orientation": "landscape",
+      "href": "calendars/track/",
+      "cover": "track/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a2",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [
+          "hatch",
+          "tint",
+          "dot"
+        ],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg",
+          "pdf-fillable"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "daybook",
+        "chronicle-31",
+        "section-a",
+        "signal-transit",
+        "sidenote",
+        "soundings"
+      ]
+    },
+    {
+      "id": "matisse-cutouts",
+      "title": "Paper Conservatory",
+      "series": "Paper garden",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "illustration"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "7col",
+        "print",
+        "playful",
+        "craft",
+        "primary",
+        "earth",
+        "flora",
+        "serif-cooper"
+      ],
+      "related": [],
+      "description": "Joyful biomorphic papercut foliage and coral blooms over an airy cream calendar with bold Cooper typography.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "month",
+      "sheets": 12,
+      "orientation": "portrait",
+      "href": "calendars/matisse-cutouts/",
+      "cover": "matisse-cutouts/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a2",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "shin-hanga-vista",
+        "la-muralla",
+        "chroma-vortex",
+        "field-trip",
+        "color-field",
+        "terracotta-herbarium"
+      ]
+    },
+    {
+      "id": "citrus-orchard",
+      "title": "Riviera Orchard",
+      "series": "Paper garden",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "illustration"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "7col",
+        "print",
+        "earth",
+        "flora",
+        "serif-cooper"
+      ],
+      "related": [],
+      "description": "Sun-drenched Mediterranean fruiting branches and sliced citrus paired with an open Bodoni landscape planner.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "month",
+      "sheets": 12,
+      "orientation": "landscape",
+      "href": "calendars/citrus-orchard/",
+      "cover": "citrus-orchard/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a2",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "bauhaus-loom",
+        "ridge-panorama",
+        "color-field",
+        "la-muralla",
+        "terracotta-herbarium",
+        "modular-rack"
+      ]
+    },
+    {
+      "id": "terracotta-herbarium",
+      "title": "Terracotta Herbarium",
+      "series": "Paper garden",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "illustration"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "7col",
+        "print",
+        "earth",
+        "flora"
+      ],
+      "related": [],
+      "description": "Calendar-on-top botanical plate anchored by evolving painted terracotta vessels and pressed-flower bouquets.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "month",
+      "sheets": 12,
+      "orientation": "portrait",
+      "href": "calendars/terracotta-herbarium/",
+      "cover": "terracotta-herbarium/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a2",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "shin-hanga-vista",
+        "la-muralla",
+        "citrus-orchard",
+        "nocturne-arch",
+        "bauhaus-loom",
+        "optical-section"
+      ]
+    },
+    {
+      "id": "aegean-botanica",
+      "title": "Cobalt Garden",
+      "series": "Paper garden",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "illustration"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "7col",
+        "print",
+        "dark",
+        "cobalt",
+        "flora"
+      ],
+      "related": [],
+      "description": "Luminous night-garden poster pairing ivory dates on deep Aegean cobalt with exuberant courtyard flora.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "month",
+      "sheets": 12,
+      "orientation": "landscape",
+      "href": "calendars/aegean-botanica/",
+      "cover": "aegean-botanica/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a2",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "pelagic-nocturne",
+        "nocturne-arch",
+        "nocturne-blueprint",
+        "kinetic-moire",
+        "terracotta-herbarium",
+        "glasshouse"
+      ]
+    },
+    {
+      "id": "botanical-year-arch",
+      "title": "Four Seasons Almanac",
+      "series": "Paper garden",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "illustration"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "matrix",
+        "print",
+        "earth",
+        "flora",
+        "arch-frame",
+        "seasons"
+      ],
+      "related": [],
+      "description": "Annual 3x4 botanical almanac framed by a lush clockwise garland of winter, spring, summer, and autumn flora.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "year",
+      "sheets": 1,
+      "orientation": "portrait",
+      "href": "calendars/botanical-year-arch/",
+      "cover": "botanical-year-arch/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a1",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "twelve-towers",
+        "four-seasons-frieze",
+        "harvest-tapestry",
+        "atelier-blocks-4x3",
+        "vasarely-matrix",
+        "overcrank"
+      ]
+    },
+    {
+      "id": "harvest-tapestry",
+      "title": "Harvest Tapestry",
+      "series": "Paper garden",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "illustration"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "matrix",
+        "print",
+        "earth",
+        "flora",
+        "arch-frame",
+        "seasons"
+      ],
+      "related": [],
+      "description": "Folk-modern landscape year calendar whose twin six-month wings frame a fruiting Mediterranean tree of life.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "year",
+      "sheets": 1,
+      "orientation": "landscape",
+      "href": "calendars/harvest-tapestry/",
+      "cover": "harvest-tapestry/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a1",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "four-seasons-frieze",
+        "twelve-towers",
+        "atelier-blocks-4x3",
+        "botanical-year-arch",
+        "vasarely-matrix",
+        "signal-circuit"
+      ]
+    },
+    {
+      "id": "shin-hanga-vista",
+      "title": "Shin-Hanga Vista",
+      "series": "Landscapes",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "illustration"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "7col",
+        "print",
+        "earth",
+        "flora",
+        "seasons"
+      ],
+      "related": [],
+      "description": "Stylized Japanese woodblock travel poster with a snow-veiled volcanic peak, waterside torii, gnarled pine, and bokashi sky evolving through the seasons.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "month",
+      "sheets": 12,
+      "orientation": "portrait",
+      "href": "calendars/shin-hanga-vista/",
+      "cover": "shin-hanga-vista/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a2",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "terracotta-herbarium",
+        "la-muralla",
+        "dusk-archway",
+        "nocturne-arch",
+        "bauhaus-loom",
+        "optical-section"
+      ]
+    },
+    {
+      "id": "pelagic-nocturne",
+      "title": "Pelagic Tides",
+      "series": "Landscapes",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "illustration"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "agenda",
+        "print",
+        "dark",
+        "cobalt",
+        "wave",
+        "flora"
+      ],
+      "related": [],
+      "description": "Dark-ground marine linocut pairing curling surf crests, kelp reefs, and migrating whales, mantas, sea turtles, and jellyfish with a serene vertical calendar.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "month",
+      "sheets": 12,
+      "orientation": "landscape",
+      "href": "calendars/pelagic-nocturne/",
+      "cover": "pelagic-nocturne/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a2",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "aegean-botanica",
+        "nocturne-arch",
+        "nocturne-blueprint",
+        "ridge-panorama",
+        "afterimage",
+        "signal-scanline"
+      ]
+    },
+    {
+      "id": "dusk-archway",
+      "title": "Solstice Archway",
+      "series": "Landscapes",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "illustration"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "7col",
+        "print",
+        "swiss",
+        "earth",
+        "arch-frame",
+        "serif-cooper",
+        "wave"
+      ],
+      "related": [],
+      "description": "Airy museum print framing a glowing horizon sun, twilight headlands, wheeling birds, and shimmering water inside a tall arch above boxless Bodoni dates.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "month",
+      "sheets": 12,
+      "orientation": "portrait",
+      "href": "calendars/dusk-archway/",
+      "cover": "dusk-archway/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a2",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "nocturne-arch",
+        "la-muralla",
+        "terracotta-herbarium",
+        "shin-hanga-vista",
+        "undula-wave",
+        "optical-section"
+      ]
+    },
+    {
+      "id": "ridge-panorama",
+      "title": "Alpine Tarn",
+      "series": "Landscapes",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "illustration"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "agenda",
+        "print",
+        "earth",
+        "flora",
+        "wave"
+      ],
+      "related": [],
+      "description": "Widescreen alpenglow woodcut of faceted alpine peaks mirrored in a mountain tarn above a full-width 31-day horizontal linear calendar strip.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "month",
+      "sheets": 12,
+      "orientation": "landscape",
+      "href": "calendars/ridge-panorama/",
+      "cover": "ridge-panorama/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a2",
+        "weekStarts": [
+          "mon"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "citrus-orchard",
+        "domino-pavilion",
+        "chronicle-31",
+        "pelagic-nocturne",
+        "quicksilver",
+        "bauhaus-loom"
+      ]
+    },
+    {
+      "id": "four-seasons-frieze",
+      "title": "Four Seasons Frieze",
+      "series": "Landscapes",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "illustration"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "12col",
+        "4q",
+        "print",
+        "earth",
+        "flora",
+        "seasons"
+      ],
+      "related": [],
+      "description": "Annual 2027 printmaker almanac uniting a continuous four-season panoramic woodcut frieze directly above winter, spring, summer, and autumn columns.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "year",
+      "sheets": 1,
+      "orientation": "landscape",
+      "href": "calendars/four-seasons-frieze/",
+      "cover": "four-seasons-frieze/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a1",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "harvest-tapestry",
+        "twelve-towers",
+        "staves",
+        "shin-hanga-vista",
+        "glasshouse",
+        "vasarely-matrix"
+      ]
+    },
+    {
+      "id": "silica",
+      "title": "Silica",
+      "series": "Material studies",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "generative",
+        "sculptural"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "matrix",
+        "optic",
+        "sculpt",
+        "signal",
+        "cobalt",
+        "wave"
+      ],
+      "related": [],
+      "description": "A chrome orbit separates two banks of six months. Look for the day of the week above each column.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "year",
+      "sheets": 1,
+      "orientation": "portrait",
+      "href": "calendars/silica/",
+      "cover": "silica/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a1",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "overcrank",
+        "advection",
+        "torsion-sheets",
+        "helical-torsion",
+        "vasarely-matrix",
+        "escher-year"
+      ]
+    },
+    {
+      "id": "kinetic-moire",
+      "title": "Phase Louver",
+      "series": "Optical studies",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "generative",
+        "graphic"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "7col",
+        "optic",
+        "dark",
+        "acid",
+        "hatch"
+      ],
+      "related": [],
+      "description": "Kinetic screenprint moire interference plates in luminous color on obsidian black stock.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "month",
+      "sheets": 12,
+      "orientation": "portrait",
+      "href": "calendars/kinetic-moire/",
+      "cover": "kinetic-moire/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a2",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "signal-scanline",
+        "afterimage",
+        "aegean-botanica",
+        "nocturne-blueprint",
+        "nocturne-arch",
+        "concertina"
+      ]
+    },
+    {
+      "id": "chroma-vortex",
+      "title": "Chromatica",
+      "series": "Optical studies",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "generative",
+        "graphic"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "7col",
+        "optic",
+        "playful",
+        "primary",
+        "serif-cooper",
+        "wave"
+      ],
+      "related": [],
+      "description": "Psychedelic harmonic contour silkscreen with morphing monthly lobes and bold Cooper slab typography.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "month",
+      "sheets": 12,
+      "orientation": "landscape",
+      "href": "calendars/chroma-vortex/",
+      "cover": "chroma-vortex/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a2",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "matisse-cutouts",
+        "color-field",
+        "long-weekend",
+        "membrane",
+        "bauhaus-loom",
+        "dusk-archway"
+      ]
+    },
+    {
+      "id": "supergraphic-27",
+      "title": "Supergraphic 27",
+      "series": "Optical studies",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "generative",
+        "graphic"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "matrix",
+        "swiss",
+        "playful",
+        "primary",
+        "type-hero"
+      ],
+      "related": [],
+      "description": "Monumental primary-color ribbon supergraphics crowning a crisp Swiss three-by-four annual grid.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "year",
+      "sheets": 1,
+      "orientation": "portrait",
+      "href": "calendars/supergraphic-27/",
+      "cover": "supergraphic-27/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a1",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "twelve-faces",
+        "bauhaus-ledger-2x6",
+        "overcrank",
+        "playbook",
+        "new-wave",
+        "molten-meridian"
+      ]
+    },
+    {
+      "id": "vasarely-matrix",
+      "title": "Cubes & Days",
+      "series": "Optical studies",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "generative",
+        "graphic"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "matrix",
+        "optic",
+        "sculpt",
+        "earth",
+        "hatch"
+      ],
+      "related": [],
+      "description": "Spherically warped isometric tumbling-block optical relief paired with a four-by-three year matrix.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "year",
+      "sheets": 1,
+      "orientation": "landscape",
+      "href": "calendars/vasarely-matrix/",
+      "cover": "vasarely-matrix/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a1",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "molten-meridian",
+        "twelve-towers",
+        "turntable-draft",
+        "atelier-blocks-4x3",
+        "silica",
+        "harvest-tapestry"
+      ]
+    },
+    {
+      "id": "mono-kinetik",
+      "title": "Nocturne Grid",
+      "series": "Optical studies",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "generative",
+        "graphic"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "12col",
+        "optic",
+        "swiss",
+        "dark",
+        "mono",
+        "hatch"
+      ],
+      "related": [],
+      "description": "Arresting black-and-white generative line-rotation frieze over a twelve-column vertical linear calendar.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "year",
+      "sheets": 1,
+      "orientation": "portrait",
+      "href": "calendars/mono-kinetik/",
+      "cover": "mono-kinetik/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a1",
+        "weekStarts": [
+          "mon"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "fluted-refraction",
+        "helical-torsion",
+        "interval",
+        "escher-year",
+        "signal-wavefield",
+        "afterimage"
+      ]
+    },
+    {
+      "id": "psyche-horizon",
+      "title": "Solar Horizon",
+      "series": "Optical studies",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "generative",
+        "graphic"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "12row",
+        "optic",
+        "playful",
+        "primary",
+        "wave"
+      ],
+      "related": [],
+      "description": "Screenprint sunburst and warped perspective checkerboard over a weekday-aligned twelve-row annual chart.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "year",
+      "sheets": 1,
+      "orientation": "landscape",
+      "href": "calendars/psyche-horizon/",
+      "cover": "psyche-horizon/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a1",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "tabs",
+        "twelve-faces",
+        "harvest-tapestry",
+        "chroma-vortex",
+        "silica",
+        "swiss-matrix-37"
+      ]
+    },
+    {
+      "id": "noir-ledger-12",
+      "title": "Nocturne Pen Ledger",
+      "series": "Annual planners",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "linear",
+        "planner"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "12col",
+        "draft",
+        "swiss",
+        "signal",
+        "mono",
+        "rules"
+      ],
+      "related": [],
+      "description": "Refined black-pen architectural ledger of twelve vertical month columns with stepped Monday rules.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "year",
+      "sheets": 1,
+      "orientation": "portrait",
+      "href": "calendars/noir-ledger-12/",
+      "cover": "noir-ledger-12/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a1",
+        "weekStarts": [
+          "mon"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "parallel",
+        "postmark",
+        "index-twelve",
+        "atelier-axon",
+        "teletype-27",
+        "monolith-cascade-53"
+      ]
+    },
+    {
+      "id": "quarter-towers-4",
+      "title": "Quarterly Field Sheet",
+      "series": "Annual planners",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "linear",
+        "planner"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "4q",
+        "draft",
+        "swiss",
+        "earth",
+        "cobalt",
+        "rules",
+        "seasons"
+      ],
+      "related": [],
+      "description": "Four equal 14-week quarter towers side by side with vertical month spines and drafting-grade cells.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "year",
+      "sheets": 1,
+      "orientation": "landscape",
+      "href": "calendars/quarter-towers-4/",
+      "cover": "quarter-towers-4/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a1",
+        "weekStarts": [
+          "mon"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "plan-view",
+        "staves",
+        "blueprint-21",
+        "tide-21",
+        "silverprint",
+        "signal-circuit"
+      ]
+    },
+    {
+      "id": "monolith-cascade-53",
+      "title": "Continuous Spine Almanac",
+      "series": "Annual planners",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "linear",
+        "planner"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "flow",
+        "swiss",
+        "draft",
+        "cobalt",
+        "signal",
+        "rules"
+      ],
+      "related": [],
+      "description": "Uninterrupted 53-row vertical year flow with wide single-line writing strips and tectonic month contours.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "year",
+      "sheets": 1,
+      "orientation": "portrait",
+      "href": "calendars/monolith-cascade-53/",
+      "cover": "monolith-cascade-53/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a1",
+        "weekStarts": [
+          "mon"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "parallel",
+        "folio",
+        "perforation",
+        "counterfoil",
+        "sidenote",
+        "register"
+      ]
+    },
+    {
+      "id": "atelier-blocks-4x3",
+      "title": "Bodoni Atelier Grid",
+      "series": "Annual planners",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "linear",
+        "planner"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "matrix",
+        "swiss",
+        "print",
+        "earth",
+        "serif-cooper",
+        "rules"
+      ],
+      "related": [],
+      "description": "Warm museum 4x3 calendar in Bodoni serif with fixed six-row month pitch and ruled handwriting lines.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "year",
+      "sheets": 1,
+      "orientation": "landscape",
+      "href": "calendars/atelier-blocks-4x3/",
+      "cover": "atelier-blocks-4x3/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a1",
+        "weekStarts": [
+          "mon"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "typecase",
+        "harvest-tapestry",
+        "bodoni-folio",
+        "vasarely-matrix",
+        "silverprint",
+        "bauhaus-ledger-2x6"
+      ]
+    },
+    {
+      "id": "bauhaus-ledger-2x6",
+      "title": "Bauhaus Bimonthly Sheet",
+      "series": "Annual planners",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "linear",
+        "planner"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "matrix",
+        "swiss",
+        "playful",
+        "primary",
+        "rules"
+      ],
+      "related": [],
+      "description": "Bold geometric 2x6 bimonthly wall poster with wide horizontal writing cells and primary month flags.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "year",
+      "sheets": 1,
+      "orientation": "portrait",
+      "href": "calendars/bauhaus-ledger-2x6/",
+      "cover": "bauhaus-ledger-2x6/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a1",
+        "weekStarts": [
+          "mon"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "supergraphic-27",
+        "typecase",
+        "playbook",
+        "twelve-faces",
+        "teletype-27",
+        "silverprint"
+      ]
+    },
+    {
+      "id": "signal-circuit",
+      "title": "Logic Board 2027",
+      "series": "Signal",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "generative",
+        "technical",
+        "terminal"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "matrix",
+        "flow",
+        "mech",
+        "draft",
+        "earth",
+        "mono",
+        "transit",
+        "rules"
+      ],
+      "related": [],
+      "description": "Twelve monolithic IC modules wired by chronological clock traces across a 365-tick system bus.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "year",
+      "sheets": 1,
+      "orientation": "landscape",
+      "href": "calendars/signal-circuit/",
+      "cover": "signal-circuit/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a1",
+        "weekStarts": [
+          "mon"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "turntable-draft",
+        "epicycle",
+        "neon-ribbon-53",
+        "vasarely-matrix",
+        "day-drum",
+        "signal-wavefield"
+      ]
+    },
+    {
+      "id": "radial-shutter",
+      "title": "Radial Shutter",
+      "series": "Optical volumes",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "sculptural"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "radial",
+        "optic",
+        "mech",
+        "mono",
+        "hatch",
+        "dots"
+      ],
+      "related": [],
+      "description": "Overlapping 3D radial fan blades with modulated halftone dot-screen shadows around a Fresnel core.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "month",
+      "sheets": 12,
+      "orientation": "portrait",
+      "href": "calendars/radial-shutter/",
+      "cover": "radial-shutter/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a2",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "impeller",
+        "spore",
+        "epicycle",
+        "optical-section",
+        "undula-wave",
+        "lenticular-fold"
+      ]
+    },
+    {
+      "id": "lenticular-fold",
+      "title": "Lenticular Fold",
+      "series": "Optical volumes",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "sculptural"
+      ],
+      "languages": [
+        "en"
+      ],
+      "keywords": [
+        "fold",
+        "optic",
+        "sculpt",
+        "mono",
+        "hatch"
+      ],
+      "related": [],
+      "description": "Six week bands folded into a curved-crease 3D accordion with vibrating lenticular optical slicing.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "month",
+      "sheets": 12,
+      "orientation": "landscape",
+      "href": "calendars/lenticular-fold/",
+      "cover": "lenticular-fold/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a2",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "membrane",
+        "concertina",
+        "penrose-foundry",
+        "slipcase",
+        "fault",
+        "molten-meridian"
+      ]
+    }
+  ]
+}

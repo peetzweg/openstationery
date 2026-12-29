@@ -12,6 +12,9 @@ from engine import HERE,OUT
 from press import EDITIONS,catalog,variants,suffix,sheet_name,pdf
 from notes import writable
 from gallery import VOLUMES
+from manifest import GROUPS
+from press import page,oriented
+from build import render
 
 SITE=OUT.parent/'openstationery'
 INK=re.compile(r'#[\da-fA-F]{6}(?=")')
@@ -43,7 +46,7 @@ def field_maps(path):
                    for f in page.Annots]
 
 
-def pack_design(job):
+def pack_design(job,translations_only=False):
     group,_,spec=job
     slug=spec[0]
     monthly=spec[2]=='month'
@@ -55,18 +58,35 @@ def pack_design(job):
         for roll in ([False,True] if slug=='relay' else [False]):
             size='panorama' if roll else 'a2' if monthly else 'a1'
             fillable=original/f'{prefix}-{size}-fillable.pdf'
-            maps=list(field_maps(fillable)) if writable(group,slug) else []
+            maps=list(field_maps(fillable)) if not translations_only and writable(group,slug) else []
             for n in (range(1,13) if monthly else [0]):
                 key=('-panorama' if roll else f'-{n:02}' if n else '')
-                sources=[(OUT/slug/(ed+extra)/(sheet_name(slug,None,ed+extra)+key+'.svg')).read_text() for ed in EDITIONS]
-                plate=artwork(sources,maps[max(n-1,0)] if maps else [])
-                result['plates']+=1
-                result['exception']+=int('editions' in plate)
-                data=json.dumps(plate,separators=(',',':'),ensure_ascii=False).encode()
-                payload=base64.b64encode(gzip.compress(data,compresslevel=6,mtime=0)).decode()
-                name=slug+'/art'+extra+key
-                # A script wrapper also works when the user opens a local file.
-                (OUT/(name+'.js')).write_text(f'Stationery.register("{name}","{payload}");\n')
+                langs=GROUPS[group]['designs'][slug].get('languages',['en'])
+                if translations_only:
+                    # Reuse the published, language-independent form rectangles.
+                    base=(OUT/(slug+'/art'+extra+key+'.js')).read_text().split('"')[3]
+                    fields=json.loads(gzip.decompress(base64.b64decode(base)))['fields']
+                    langs=langs[1:]
+                else:
+                    fields=maps[max(n-1,0)] if maps else []
+                for lang in langs:
+                    tag='' if lang=='en' else '-'+lang
+                    if tag:
+                        sources=[page(group,job[1],spec,ed,n or None,roll,first,mark,lang).svg(oriented(size,spec))
+                                 for ed in EDITIONS]
+                        if not first and mark=='hatch' and n<=1 and not roll:
+                            for ed,source in zip(EDITIONS,sources):
+                                render(source,600).save(OUT/slug/ed/('cover'+tag+'.webp'),quality=85)
+                    else:
+                        sources=[(OUT/slug/(ed+extra)/(sheet_name(slug,None,ed+extra)+key+'.svg')).read_text() for ed in EDITIONS]
+                    plate=artwork(sources,fields)
+                    result['plates']+=1
+                    result['exception']+=int('editions' in plate)
+                    data=json.dumps(plate,separators=(',',':'),ensure_ascii=False).encode()
+                    payload=base64.b64encode(gzip.compress(data,compresslevel=6,mtime=0)).decode()
+                    name=slug+'/art'+tag+extra+key
+                    # A script wrapper also works when the user opens a local file.
+                    (OUT/(name+'.js')).write_text(f'Stationery.register("{name}","{payload}");\n')
     return result
 
 
@@ -97,7 +117,8 @@ def publish():
     for name in PROOFS:copy(OUT/name)
     for _,_,spec in catalog():
         folder=OUT/spec[0]
-        for edition in EDITIONS:copy(folder/edition/'cover.webp')
+        for edition in EDITIONS:
+            for path in (folder/edition).glob('cover*.webp'):copy(path)
         for pattern in ['art*.js','notes*.svg']:
             for path in folder.glob(pattern):copy(path)
     copy(OUT/'archive/catalog.json')

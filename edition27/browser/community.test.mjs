@@ -4,7 +4,7 @@ import {chromium} from 'playwright-core'
 import {mkdir} from 'node:fs/promises'
 import path from 'node:path'
 
-const domain='https://openstationery.pages.dev'
+const domain='https://openstationery.com'
 const browser=await chromium.launch(process.env.CHROME?{executablePath:process.env.CHROME}:{channel:'chrome'})
 const log=[],issues=[]
 try {
@@ -22,6 +22,7 @@ try {
   await ctx.route('**/*',async route=>{
     const url=new URL(route.request().url())
     if(url.pathname==='/downloads'){
+      assert.equal(url.origin,'https://api.openstationery.com')
       const data=route.request().postDataJSON()
       log.push(data)
       room.recent.unshift({...data,ts:Date.now(),id:log.length})

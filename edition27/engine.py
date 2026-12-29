@@ -1,5 +1,6 @@
 """Small vector drawing vocabulary. Shape text once, use the same outlines everywhere."""
 import calendar
+from locales import Labels, LABELS
 import datetime as dt
 import math
 from functools import lru_cache
@@ -25,6 +26,9 @@ FACES = {
     'serif': HERE / 'fonts/BodoniModa.ttf',
     'italic': HERE / 'fonts/BodoniModa-Italic.ttf',
 }
+
+
+FACES.update({row[0]:HERE/'fonts'/f'noto-{row[0]}.ttf' for row in LABELS.values()})
 
 
 def num(v):
@@ -73,7 +77,7 @@ def hexcolor(channels):
     return '#' + bytes(max(0,min(255,round(k))) for k in channels).hex()
 
 
-class Canvas:
+class Canvas(Labels):
     def __init__(self, spec, month, dims=None):
         self.slug, self.title, self.kind, orientation, colors, _ = spec
         self.w, self.h = dims or ((1000,1414) if orientation == 'P' else (1414,1000))
@@ -155,6 +159,7 @@ class Canvas:
     def text(self,x,y,text,size,color,font='sans',align='left',maxw=None,tracking=0,rotate=0):
         t = str(text)
         if not t.strip(): return
+        font,tracking = self.type_style(t,font,tracking)
         width = self.width(t,size,font,tracking)
         factor = min(1,maxw/width) if maxw else 1
         assert factor>0 and size>0
@@ -180,10 +185,11 @@ class Canvas:
         dx,dy = (W/scale-self.w)/2,(H/scale-self.h)/2
         defs = ''.join(f'<path id="{k}" d="{v}"/>' for k,v in self.defs.items())
         meta = ' '.join(f'{d.isoformat()}@{x},{y}' for d,(x,y) in sorted(self.dates.items()))
-        name = f'{self.title} · {calendar.month_name[self.month]+" " if self.month else ""}2027'
+        name = f'{self.title} · {self.month_label(self.month)+" " if self.month else ""}2027'
         box = f'{num(-dx)} {num(-dy)} {num(W/scale)} {num(H/scale)}'
         bg = '' if transparent else f'<rect x="{num(-dx)}" y="{num(-dy)}" width="{num(W/scale)}" height="{num(H/scale)}" fill="{self.colors[0]}"/>'
-        return (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{num(W)}{unit}" height="{num(H)}{unit}" viewBox="{box}" role="img">'
+        lang = '' if self.lang=='en' else f' xml:lang="{self.lang}"'
+        return (f'<svg{lang} xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{num(W)}{unit}" height="{num(H)}{unit}" viewBox="{box}" role="img">'
                 f'<title>{escape(name)}</title><metadata>{meta}</metadata><defs>{defs}<clipPath id="sheet"><rect width="{num(self.w)}" height="{num(self.h)}"/></clipPath></defs>'
                 f'{bg}'
                 f'<g clip-path="url(#sheet)">{"".join(self.elements)}</g></svg>')
