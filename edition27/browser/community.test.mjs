@@ -21,6 +21,10 @@ try {
   await ctx.routeWebSocket('**/live',ws=>{send=()=>ws.send(JSON.stringify(room));send()})
   await ctx.route('**/*',async route=>{
     const url=new URL(route.request().url())
+    if(url.origin==='https://analytics.466920160.xyz'){
+      assert.equal(url.pathname,'/js/script.file-downloads.outbound-links.js')
+      return route.fulfill({contentType:'application/javascript',body:''})
+    }
     if(url.pathname==='/downloads'){
       assert.equal(url.origin,'https://api.openstationery.com')
       const data=route.request().postDataJSON()
@@ -62,7 +66,7 @@ try {
   await page.reload()
   await view()
   assert.equal(await page.getAttribute('#keep','aria-pressed'),'true')
-  await page.uncheck('#share')
+  assert.equal(await page.isChecked('#share'),false)
   await download('single')
   assert(await page.isVisible('#thanks'))
   assert.equal(log.length,0)

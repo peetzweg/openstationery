@@ -1,6 +1,7 @@
 """Publish the static gallery and a shareable, crawlable page for every design."""
 import base64
 import calendar
+import pages
 import io
 from functools import lru_cache
 from fontTools.ttLib import TTFont
@@ -27,10 +28,23 @@ TEMPLATE = (HERE/'gallery.html').read_text()
 CATALOG = '<script>\nconst {items,inkList,papers,series,months,archive,hasArchive,languageNames}=/*CATALOG*/;\n</script>'
 
 
-def metadata(items, archive, selected):
+def metadata(items, archive, selected, guide=None):
     slug = selected['id'] if selected else ''
     url = HOST + (f'calendars/{slug}/' if slug else 'archive' if archive else '')
-    if selected:
+    if guide:
+        title,desc,kind=pages.PAGES[guide]
+        if guide!='about':title+=' | '+BRAND
+        url=HOST+guide+'/'
+        image,mime,alt=HOST+f'cards/page-{guide}.jpg','image/jpeg',title
+        entity={'@type':kind,'image':image,'isPartOf':{'@type':'WebSite','url':HOST,'name':BRAND}}
+        if guide=='calendars':
+            entity['mainEntity']={'@type':'ItemList','numberOfItems':len(items),'itemListElement':[
+                {'@type':'ListItem','position':i,'name':v['title'],'url':HOST+'calendars/'+v['id']+'/'} for i,v in enumerate(items,1)]}
+        if guide=='protocol':
+            entity['version']='1.0'
+            entity['hasPart']=[{'@type':'DigitalDocument','url':HOST+file,'encodingFormat':'application/json'}
+                               for file in ('templates.json','template.schema.json')]
+    elif selected:
         annual = selected['kind'] == 'year'
         kind = 'Year Planner' if annual else 'Monthly Calendar'
         title = f"{selected['title']} · 2027 {kind} | {BRAND}"
@@ -39,7 +53,7 @@ def metadata(items, archive, selected):
         desc = selected['info'] + ' Choose your ink and paper size. Download a vector PDF or SVG.'
         image, mime = HOST+f'cards/{slug}.jpg', 'image/jpeg'
         alt = f"{selected['title']}, a 2027 {kind.lower()} by {BRAND}"
-        entity = {'@type':'CreativeWork','image':image,'genre':selected['series'],
+        entity = {'@type':'CreativeWork','identifier':slug,'isAccessibleForFree':True,'image':image,'genre':selected['series'],
                   'creator':({'@type':'Organization','name':BRAND,'url':HOST} if selected['author']['name']==BRAND
                              else {'@type':'Person',**selected['author']}),
                   'keywords':selected['styles']+selected['keywords'],
@@ -60,7 +74,7 @@ def metadata(items, archive, selected):
     props = {'og:site_name':BRAND,'og:type':'website','og:locale':'en_US','og:title':title,'og:description':desc,
              'og:url':url,'og:image':image,'og:image:secure_url':image,'og:image:type':mime,'og:image:width':1200,
              'og:image:height':630,'og:image:alt':alt}
-    if not selected and not archive:
+    if not selected and not archive and not guide:
         props.update({'og:video':MOVIE,'og:video:secure_url':MOVIE,'og:video:type':'video/mp4',
                       'og:video:width':1440,'og:video:height':756})
     names = {'description':desc,'author':BRAND,'theme-color':'#073fce',
@@ -73,10 +87,9 @@ def metadata(items, archive, selected):
     tags.append('<script type="application/ld+json">'+json.dumps(entity,ensure_ascii=False).replace('<','\\u003c')+'</script>')
     if selected:
         tags.append(f'<link rel="preload" as="image" href="{slug}/original/cover.webp">')
+    if selected or guide:return '\n'.join(tags)
     text = f'<h2>{escape(title)}</h2><p>{escape(desc)}</p>'
-    if selected:
-        text += f'<img src="{slug}/original/cover.webp" width="360" alt="{escape(alt)}"><a href="./">See all calendars</a>'
-    elif not archive:
+    if not archive:
         text += '<ul>'+''.join(f'<li><a href="calendars/{v["id"]}/">{escape(v["title"])}</a></li>' for v in items)+'</ul>'
     links = ('<a href="archive-specimens.pdf">Archive</a>' if archive else
              '<a href="2027-annual.pdf">Annual</a> · <a href="2027-monthly.pdf">Monthly</a> · <a href="2027-notebooks.pdf">A5 notebooks</a>')
@@ -96,18 +109,14 @@ def write_pages(site,items,series,archive=False):
                 archive=archive,hasArchive=(site/'archive/catalog.json').exists())
     source = CATALOG.replace('/*CATALOG*/',json.dumps(data,ensure_ascii=False).replace('<','\\u003c'))
     assert CATALOG in TEMPLATE
+    metas,noscript=metadata(items,archive,None)
+    html = (TEMPLATE.replace('@@ROOT@@','./').replace('@@DESIGN@@','')
+            .replace('@@SPELLING@@',SPELLING if not archive else '')
+            .replace('@@META@@',metas).replace('@@STATIC@@',noscript)
+            .replace(CATALOG,source))
+    (site/('archive.html' if archive else 'index.html')).write_text(html)
     if not archive:
-        (site/'catalog.js').write_text(source.split('\n')[1]+'\n')
-    for v in [None]+([] if archive else items):
-        slug = v['id'] if v else ''
-        metas,noscript = metadata(items,archive,v)
-        html = (TEMPLATE.replace('@@ROOT@@','../../' if v else './').replace('@@DESIGN@@',slug)
-                .replace('@@SPELLING@@',SPELLING if not archive and not v else '')
-                .replace('@@META@@',metas).replace('@@STATIC@@',noscript)
-                .replace(CATALOG,'<script src="catalog.js"></script>' if v else source))
-        path = site/(f'calendars/{slug}/index.html' if v else 'archive.html' if archive else 'index.html')
-        path.parent.mkdir(exist_ok=True,parents=True)
-        path.write_text(html)
+        pages.publish(site,items,metadata)
 
 
 @lru_cache(maxsize=1)
@@ -132,10 +141,10 @@ def web(site):
     if previous.exists():
         write_pages(site,json.loads(previous.read_text()),GROUPS,True)
         generate(site)
-    for name in ['viewer.js','preview.js','screens.js','photos.js','related.js','activity.js','studio.js']:
+    for name in ['viewer.js','preview.js','screens.js','photos.js','related.js','activity.js','studio.js','metrics.html','metrics.js','pages.css']:
         shutil.copyfile(HERE/'browser'/name,site/name)
     (site/'studio.css').write_text(stylesheet())
-    urls = [HOST]+([HOST+'archive'] if previous.exists() else [])+[HOST+'calendars/'+v['id']+'/' for v in items]
+    urls = [HOST]+[HOST+k+'/' for k in pages.PAGES]+([HOST+'archive'] if previous.exists() else [])+[HOST+'calendars/'+v['id']+'/' for v in items]
     (site/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+HOST+'sitemap.xml\n')
     (site/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
                                     ''.join('  <url><loc>'+url+'</loc></url>\n' for url in urls)+'</urlset>\n')

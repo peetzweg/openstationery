@@ -1,0 +1,184 @@
+"""Public reading pages. Each template is complete HTML before the editor starts."""
+from html import escape as e
+import json
+from math import sin, pi
+from locales import LANGUAGES
+
+REPO='https://github.com/peetzweg/openstationery'
+CONTRIBUTE=REPO+'/blob/main/CONTRIBUTING.md'
+PAGES={
+ 'about':('About Open Stationery · Free printable templates',
+          'An open workshop for printable stationery, from 2027 wall planners to A5 notebook inserts. Learn how to share a template, translation or print proof.','AboutPage'),
+ 'protocol':('Open Stationery template protocol v1.0',
+             'Read the free stationery catalog as JSON. Find template IDs, print languages, supported paper sizes and file formats, then link to a configured edition.','TechArticle'),
+ 'privacy':('Privacy and local printing',
+            'See how Open Stationery processes photos, builds files locally, stores favourites and handles optional sharing and site statistics.','WebPage'),
+ 'calendars':('2027 printable calendar index · Annual and monthly',
+              'Find a free 2027 calendar by name. Browse annual wall planners, monthly sets, A5 notebook inserts and photo calendars with PDF and SVG downloads.','CollectionPage')
+}
+
+
+def frame(meta,body,slug=''):
+    root='../../' if slug else '../'
+    redirect='''<script>
+if(location.hash.startsWith('#design='))location.replace(new URL('index.html'+location.hash,document.baseURI))
+</script>''' if slug else ''
+    return f'''<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="{root}">
+{redirect}
+{meta}
+<link rel="alternate" type="application/json" title="Open Stationery templates" href="templates.json">
+<link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="pages.css">
+<script defer src="metrics.js"></script>
+</head><body class="publication">
+<div class="pubbar"><a class="wordmark" href="index.html">Open Stationery</a>
+<div><a href="calendars/">Calendars</a><a href="about/">About</a><a href="protocol/">Protocol</a></div></div>
+<main>{body}</main>
+<div class="pubfoot"><a href="index.html">Browse the collection ↗</a><a href="privacy/">Privacy</a>
+<a href="{CONTRIBUTE}">Contribute a template ↗</a><a href="{REPO}">GitHub ↗</a></div>
+</body></html>
+'''
+
+
+def thumbnail(t):
+    return f'''<a class="specimen" href="{t['href']}"><span><img loading="lazy" src="{t['cover']}" alt=""></span>
+<strong>{e(t['title'])}</strong><small>{'Annual' if t['period']=='year' else 'Monthly'} · {e(t['series'])}</small></a>'''
+
+
+def detail(t,templates,index):
+    cap=t['capabilities']
+    slug=t['id']
+    annual=t['period']=='year'
+    kind='Annual planner' if annual else 'Monthly calendar'
+    name=e(t['title'])
+    author=e(t['author']['name'])
+    if 'url' in t['author']:
+        author=f'<a href="{e(t["author"]["url"])}">{author} ↗</a>'
+    size=cap['defaultPaper'].upper()
+    fmt='PDF · SVG'+(' · Fillable PDF' if 'pdf-fillable' in cap['formats'] else '')
+    paper='A5–A0 · Letter · Legal · Tabloid · ARCH C / D'+(' · Panorama' if 'panorama' in cap['paper'] else '')
+    starts='Monday or Sunday' if 'sun' in cap['weekStarts'] else 'Monday'
+    edit='index.html#design='+slug
+    langs=' · '.join(f'<a lang="{l}" href="{edit}&amp;lang={l}">{LANGUAGES[l]}</a>' for l in t['languages'])
+    credits=f'{e(t["series"])} / {author}'
+    extra=''
+    if cap['photoSlots']:
+        slots='one photo' if cap['photoSlots']==1 else 'up to three photos'
+        extra=f'Add {slots} and try a halftone or engraving. Photos stay on your device.'
+    elif 'pdf-fillable' in cap['formats']:
+        extra='Write by hand or open the fillable PDF to type your plans.'
+    date='2027' if annual else 'January 2027'
+    proofs='2027-annual.pdf' if annual else '2027-notebooks.pdf' if size=='A5' else '2027-monthly.pdf'
+    advice=('Print a test page at 100% and check the writing space before binding.' if size=='A5'
+            else 'For a wall print, start with '+size+'. Check the smallest labels before choosing a smaller sheet.')
+    return f'''<div class="detailspread">
+<div class="plate"><a href="{edit}"><img fetchpriority="high" src="{t['cover']}" alt="{name} · {date} · {t['orientation']} calendar print"></a>
+<small>{date} / Original inks</small></div>
+<article class="datablock">
+<div class="eyebrow"><a href="calendars/">2027 calendars</a> / {index:03d}</div>
+<h1>{name}</h1>
+<p class="subtitle">2027 {kind.lower()} · {t['sheets']} {'sheet' if annual else 'sheets'}</p>
+<p>{e(t['description'])} {extra}</p>
+<a class="primary" href="{edit}">Customise &amp; download free <span>↗</span></a>
+<dl><dt>Files</dt><dd>{fmt}</dd><dt>Paper</dt><dd>{paper}</dd>
+<dt>Orientation</dt><dd>{t['orientation'].capitalize()}</dd>
+<dt>First day</dt><dd>{starts}</dd><dt>Language</dt><dd>{langs}</dd>
+<dt>Design</dt><dd>{credits}</dd></dl>
+<p class="fine">{advice} <a href="{proofs}">Browse the specimen book ↗</a></p>
+<noscript><p>Custom downloads need JavaScript. You can still view the print above or open the specimen book.</p></noscript>
+</article></div>
+<section class="more"><h2>More like {name}</h2><div class="specimens">
+{''.join(thumbnail(templates[r]) for r in t['recommendations'])}</div></section>'''
+
+
+def coil(offset):
+    lines=[]
+    for j in range(68):
+        u=j/67
+        x=77+446*u
+        y=157+37*sin(2*pi*u+offset)
+        angle=180*u+offset*55
+        lines.append(f'<ellipse cx="{x:.2f}" cy="{y:.2f}" rx="35" ry="{65+48*sin(pi*u):.2f}" transform="rotate({angle:.2f} {x:.2f} {y:.2f})"/>')
+    return '<svg class="helix" viewBox="0 0 600 320" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.25">'+''.join(lines)+'</svg>'
+
+
+def article(key,templates):
+    if key=='calendars':
+        sections=[]
+        for period,title in [('year','Annual planners'),('month','Monthly calendars')]:
+            group=sorted((v for v in templates.values() if v['period']==period),key=lambda t:t['title'].casefold())
+            rows=''.join(f'<a href="{v["href"]}">{e(v["title"])} <span>{e(v["series"])}</span></a>' for v in group)
+            sections.append(f'<section><h2>{title} <small>({len(group)})</small></h2>{rows}</section>')
+        return f'''<div class="booktop"><div><div class="eyebrow">Design index / {len(templates)} templates</div>
+<h1>2027 calendars</h1><p>Pick a design by name or <a href="index.html">browse by image</a>. Each calendar is free to customise and print.</p></div>{coil(0)}</div>
+<div class="directory">{''.join(sections)}</div>'''
+    if key=='about':
+        heading='Open Stationery'
+        lead='Free templates for the things you put on paper.'
+        copy=f'''<h2>Start with a sheet</h2>
+<p>A year can run across a wall in a single line of weeks. A month can sit on the left of an A5 page and leave the right side for notes. We make both, because a good place to write depends on how you plan.</p>
+<div class="specimens">{''.join(thumbnail(templates[k]) for k in ('blueprint-21','sidenote','contact-strip'))}</div>
+<p>Choose a design, adjust the ink and paper, then download a PDF to print or an SVG to edit. No account is required. The files are made in your browser. <a href="privacy/">How your data is handled</a>.</p>
+<h2>Beyond calendars</h2>
+<p>Our goal is an open-source library of free print and stationery templates in all shapes and sizes. The first collection is <a href="calendars/">2027 calendars</a>. We want to grow it into a home for letter paper, to-do lists, notebook inserts and other everyday forms.</p>
+<h2>Make something together</h2>
+<p>The source is public on <a href="{REPO}">GitHub</a>. A project-wide reuse license has yet to be selected. Share a layout, check a translation or send a proof that shows how a design works in print. The <a href="protocol/">template protocol</a> connects designs, lists their print options and credits their authors.</p>
+<a class="primary" href="{CONTRIBUTE}">Contribute on GitHub <span>↗</span></a>'''
+    elif key=='protocol':
+        heading='Template protocol'
+        lead='One catalog for finding designs, checking print options and opening an exact edition.'
+        copy=f'''<h2>Read the catalog</h2>
+<p>Version 1.0 describes {len(templates)} calendars. Each record has a permanent ID, a cover, an author and a set of print capabilities. Read the static JSON without an API key. The earlier Typst archive is separate.</p>
+<div class="resources"><a href="templates.json">Catalog JSON ↗</a><a href="template.schema.json">JSON Schema ↗</a><a href="{REPO}/blob/main/PROTOCOL.md">Full specification ↗</a></div>
+<h2>Find a printable planner</h2>
+<p>Say you need Korean month names and a fillable PDF for an A5 notebook. Check the template’s print languages and capabilities together. The catalog’s language map gives native names and <code>paperMM</code> gives the short and long edges in millimetres.</p>
+<pre><code>const url = new URL("templates.json", document.baseURI)
+const catalog = await (await fetch(url)).json()
+const matches = catalog.templates.filter(t =&gt;
+  t.period === "month" &amp;&amp;
+  t.languages.includes("ko") &amp;&amp;
+  t.capabilities.paper.includes("a5") &amp;&amp;
+  t.capabilities.formats.includes("pdf-fillable")
+)</code></pre>
+<h2>Link to an edition</h2>
+<p>Resolve each <code>href</code> relative to the catalog. Add the design ID, language, sheet number and paper size to the fragment. This example opens May in Korean.</p>
+<pre><code>calendars/sidenote/#design=sidenote&amp;lang=ko&amp;sheet=5&amp;size=a5</code></pre>
+<a class="primary" href="calendars/sidenote/#design=sidenote&amp;lang=ko&amp;sheet=5&amp;size=a5">Open Sidenote in Korean <span>↗</span></a>
+<h2>Connect a new design</h2>
+<p>Use <code>styles</code> for shared filters and <code>keywords</code> for details like a dot grid or a typeface. Add up to six sibling IDs under <code>related</code>. The gallery combines those suggestions with layout, use and visual similarity to build <code>recommendations</code>.</p>
+<p>Keep IDs stable. Declare only languages you have checked on the actual print. Clients should skip unknown fields in the same major version. <a href="{CONTRIBUTE}">Read the contributor guide ↗</a></p>'''
+    else:
+        heading='Privacy'
+        lead='Your photos, favourites and finished files stay on your device.'
+        copy=f'''<h2>What happens on your device</h2>
+<p>The browser processes your photos and builds the print files. Photo templates never share download events with the Print room. Favourites and settings are saved in this browser’s local storage and shared between tabs on this site. Clearing site data removes them. Export your saved list first if you want to keep it.</p>
+<p>Edition links include settings like the design, month, language, ink and size. They contain no photo or private note. A downloaded print or exported shortlist is yours to share.</p>
+<h2>The public Print room</h2>
+<p>Sharing is optional and off by default for new visitors. If you enable the checkbox by the download buttons, a download can show its design, ink, size, week start, weekend treatment, format and sheet in the public feed. The service records the time and updates rankings. Uncheck the box to stop sharing future downloads.</p>
+<h2>Site statistics</h2>
+<p>On openstationery.com we use Plausible at analytics.466920160.xyz to count page views, clicks to other sites and links to public files. It runs in a separate sandbox. We send page paths and link destinations without query strings or fragments. The editor’s generated files and shortlist exports are excluded.</p>
+<p>Enable Global Privacy Control or Do Not Track to disable these statistics and public download sharing. The site still requests the pages and artwork you open. Hosting and analytics services receive network requests, including an IP address.</p>
+<h2>Use it offline</h2>
+<p>Download a copy of the <a href="{REPO}">repository</a> and open <code>docs/index.html</code>. Customisation and exports work locally without the activity service or analytics.</p>'''
+    return f'''<div class="booktop"><div><div class="eyebrow">Open Stationery / {key}</div>
+<h1>{heading}</h1><p>{lead}</p></div>{coil({'about':1,'protocol':2,'privacy':3}[key])}</div>
+<article class="reading">{copy}</article>'''
+
+
+def publish(site,items,metadata):
+    templates={v['id']:v for v in json.loads((site/'templates.json').read_text())['templates']}
+    for index,item in enumerate(items,1):
+        slug=item['id']
+        t=templates[slug]
+        dest=site/t['href']
+        dest.mkdir(exist_ok=True,parents=True)
+        meta=metadata(items,False,item)
+        (dest/'index.html').write_text(frame(meta,detail(t,templates,index),slug))
+    for key in PAGES:
+        dest=site/key
+        dest.mkdir(exist_ok=True)
+        (dest/'index.html').write_text(frame(metadata(items,False,None,key),article(key,templates)))

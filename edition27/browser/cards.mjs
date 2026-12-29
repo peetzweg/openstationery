@@ -29,7 +29,7 @@ try{
       const col=v.landscape?462:567
       print('Open Stationery','37px Cooper',52,80,-1.7)
       c.fillRect(54,111,col,1.3)
-      print((v.kind==='year'?'ANNUAL':'MONTHLY')+(v.write?'    /    FILLABLE PDF':''),'17px Plex',54,149,.4)
+      print(v.section||(v.kind==='year'?'ANNUAL':'MONTHLY')+(v.write?'    /    FILLABLE PDF':''),'17px Plex',54,149,.4)
       c.save()
       c.translate(54,305)
       for(let j=0;j<53;j++){
@@ -54,7 +54,7 @@ try{
         size--
       }while(size>24)
       lines.forEach((s,i)=>print(s,c.font,49,532-(lines.length-1-i)*size*.94,-size*.071,'#10100f'))
-      print('2027    /    '+v.no.padStart(3,'0')+' OF '+items.length,'17px Plex',54,581,.4)
+      print(v.section?'OPEN STATIONERY    /    '+v.id.toUpperCase():'2027    /    '+v.no.padStart(3,'0')+' OF '+items.length,'17px Plex',54,581,.4)
       c.save()
       c.translate(v.landscape?861:898,315)
       c.rotate(.115)
@@ -76,9 +76,15 @@ try{
     }
     return items
   })
-  for(const v of list){
-    const source='data:image/webp;base64,'+(await readFile('docs/'+v.id+'/original/cover.webp')).toString('base64')
+  const guides = [
+    ['about','About the project','FREE PRINTABLE STATIONERY','sidenote'],
+    ['protocol','Template protocol','DEVELOPER GUIDE    /    V1.0','blueprint-21'],
+    ['privacy','Privacy','PHOTOS    /    FILES    /    DATA','contact-strip'],
+    ['calendars','Calendar index','2027    /    ANNUAL & MONTHLY','long-weekend']
+  ].map(([id,title,section,source])=>({...list.find(v=>v.id===source),id,title,section,source}))
+  for(const v of process.argv.includes('--guides')?guides:[...list,...guides]){
+    const source='data:image/webp;base64,'+(await readFile('docs/'+(v.source||v.id)+'/original/cover.webp')).toString('base64')
     const data=await page.evaluate(job=>window.card(job),{v,source})
-    await writeFile('docs/cards/'+v.id+'.jpg',Buffer.from(data,'base64'))
+    await writeFile('docs/cards/'+(v.section?'page-':'')+v.id+'.jpg',Buffer.from(data,'base64'))
   }
 }finally{await browser.close()}

@@ -29,6 +29,7 @@
 <meta property="og:image:alt" content="Open Stationery 2027 wall calendars with the Quicksilver and Overcrank prints on blue">
 <script type="application/ld+json">{"@type": "CollectionPage", "isPartOf": {"@type": "WebSite", "url": "https://openstationery.pages.dev/", "name": "Open Stationery"}, "@context": "https://schema.org", "url": "https://openstationery.pages.dev/archive", "name": "2027 Calendar Archive · Weekly, Monthly & Annual | Open Stationery", "description": "Explore 118 Typst calendars, weekly planners and typographic studies for 2027. Download PDF or SVG files at their original size or choose standard paper.", "inLanguage": "en"}</script>
 <link rel="alternate" type="application/json" title="Open Stationery templates" href="templates.json">
+<script defer src="metrics.js"></script>
 <link rel="stylesheet" href="studio.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23073fce' d='M1 1h30v30H1z'/%3E%3Cpath stroke='white' stroke-width='3' d='M6 9h20M6 16h13M6 23h6'/%3E%3C/svg%3E">
 </head>
@@ -71,7 +72,7 @@
 <a href="2027-monthly.pdf" target="_blank">Monthly calendars <span>January sheets ↗</span></a>
 <a href="2027-annual.pdf" target="_blank">Annual calendars <span>Full years ↗</span></a>
 </dialog>
-<footer><a href="https://github.com/peetzweg/openstationery/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contribute a template ↗</a>　<a href="stationery-2027.mp4" id="playFilm">Collection film ↗</a>　 <span id="ending" class="mono"></span><button id="top">Back to top ↑</button>　 <a href="fonts.txt">Type credits</a>　 <a href="credits.txt">Software credits</a></footer>
+<footer><div class="guideLinks"><a href="calendars/">Calendar index</a><a href="about/">About Open Stationery</a><a href="protocol/">Template protocol</a><a href="privacy/">Privacy</a></div><a href="https://github.com/peetzweg/openstationery/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contribute a template ↗</a>　<a href="stationery-2027.mp4" id="playFilm">Collection film ↗</a>　 <span id="ending" class="mono"></span><button id="top">Back to top ↑</button>　 <a href="fonts.txt">Type credits</a>　 <a href="credits.txt">Software credits</a></footer>
 <dialog id="detail" aria-labelledby="name">
 <div id="easel">
 <section id="workbench" aria-label="Print preview">
@@ -89,7 +90,7 @@
 </div>
 <aside>
 <div class="row"><button id="prev" class="navkey" aria-label="Previous design">←</button><span class="mono" id="position"></span><button id="next" class="navkey" aria-label="Next design">→</button><button id="close">Close ×</button></div>
-<div><div class="row"><h2 id="name" tabindex="-1" autofocus></h2><button class="save" id="keep"></button></div><p id="desc"></p><div id="byline" class="help"></div></div>
+<div><div class="row"><h2 id="name" tabindex="-1" autofocus></h2><button class="save" id="keep"></button></div><p id="desc"></p><div id="byline" class="help"></div><a id="sheetInfo" target="_blank" rel="noopener" class="help" hidden>Print details &amp; similar calendars ↗</a></div>
 <div class="block" id="photoDesk" hidden>
 <div class="row"><small>Your photos</small><button id="focusCrop" aria-pressed="false" hidden>Close-up</button><button id="choose">Add photo</button></div>
 <div class="modes" id="frames"></div>

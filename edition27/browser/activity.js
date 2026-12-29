@@ -9,7 +9,7 @@ window.printRoom=(()=>{
   $('shareChoice').hidden=!allowed()
   $('activity').hidden=!supported
   function sync(){
-    try{$('share').checked=allowed()&&localStorage.getItem(preference)!=='off'}catch{$('share').checked=false}
+    try{$('share').checked=allowed()&&localStorage.getItem(preference)==='on'}catch{$('share').checked=false}
   }
   sync()
   $('share').onchange=()=>{

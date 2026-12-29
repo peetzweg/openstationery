@@ -36,7 +36,7 @@ for (const t of options) {
 | `weekStarts`, `weekendStyles` | Choices in capabilities. An empty style list means the treatment is fixed |
 | `formats`, `customInk`, `photoSlots` | Capabilities for PDF, bleed PDF, fillable PDF, SVG, custom single ink and the number of replaceable images |
 
-Set the fragment on the template page with `URLSearchParams`. Include `design` and optionally `lang`, `sheet`, `size`, `week=sun`, `mark=tint` or `mark=dot`, and `ink` (original, carbon, iris or an encoded hex colour). Only choose supported settings. English and Monday are the defaults. Keep photos and private notes out of links. Language is saved with personal favourites and omitted from public activity.
+The clean template URL opens its static print details. To go straight to the editor, set the fragment on the template page with `URLSearchParams`. Include `design` and optionally `lang`, `sheet`, `size`, `week=sun`, `mark=tint` or `mark=dot`, and `ink` (original, carbon, iris or an encoded hex colour). Only choose supported settings. English and Monday are the defaults. Keep photos and private notes out of links. Language is saved with personal favourites and omitted from public activity.
 
 ## Contribute a translation
 

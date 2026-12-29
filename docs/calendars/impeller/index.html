@@ -1,9 +1,11 @@
 <!doctype html>
-<html lang="en">
-<head>
+<html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <base href="../../">
+<script>
+if(location.hash.startsWith('#design='))location.replace(new URL('index.html'+location.hash,document.baseURI))
+</script>
 <title>Impeller · 2027 Monthly Calendar | Open Stationery</title>
 <link rel="canonical" href="https://openstationery.pages.dev/calendars/impeller/">
 <meta name="description" content="Read clockwise from the top. Each vane carries one date and each change of week opens a gap. Choose your ink and paper size. Download a vector PDF or SVG.">
@@ -27,140 +29,39 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Impeller, a 2027 monthly calendar by Open Stationery">
-<script type="application/ld+json">{"@type": "CreativeWork", "image": "https://openstationery.pages.dev/cards/impeller.jpg", "genre": "Instruments", "creator": {"@type": "Organization", "name": "Open Stationery", "url": "https://openstationery.pages.dev/"}, "keywords": ["sculptural", "technical"], "isPartOf": {"@type": "CollectionPage", "url": "https://openstationery.pages.dev/"}, "@context": "https://schema.org", "url": "https://openstationery.pages.dev/calendars/impeller/", "name": "Impeller · 2027 Monthly Calendar | Open Stationery", "description": "Read clockwise from the top. Each vane carries one date and each change of week opens a gap. Choose your ink and paper size. Download a vector PDF or SVG.", "inLanguage": ["en"]}</script>
+<script type="application/ld+json">{"@type": "CreativeWork", "identifier": "impeller", "isAccessibleForFree": true, "image": "https://openstationery.pages.dev/cards/impeller.jpg", "genre": "Instruments", "creator": {"@type": "Organization", "name": "Open Stationery", "url": "https://openstationery.pages.dev/"}, "keywords": ["sculptural", "technical"], "isPartOf": {"@type": "CollectionPage", "url": "https://openstationery.pages.dev/"}, "@context": "https://schema.org", "url": "https://openstationery.pages.dev/calendars/impeller/", "name": "Impeller · 2027 Monthly Calendar | Open Stationery", "description": "Read clockwise from the top. Each vane carries one date and each change of week opens a gap. Choose your ink and paper size. Download a vector PDF or SVG.", "inLanguage": ["en"]}</script>
 <link rel="preload" as="image" href="impeller/original/cover.webp">
 <link rel="alternate" type="application/json" title="Open Stationery templates" href="templates.json">
 <link rel="stylesheet" href="studio.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23073fce' d='M1 1h30v30H1z'/%3E%3Cpath stroke='white' stroke-width='3' d='M6 9h20M6 16h13M6 23h6'/%3E%3C/svg%3E">
-</head>
-<body data-design="impeller">
-<noscript><h2>Impeller · 2027 Monthly Calendar | Open Stationery</h2><p>Read clockwise from the top. Each vane carries one date and each change of week opens a gap. Choose your ink and paper size. Download a vector PDF or SVG.</p><img src="impeller/original/cover.webp" width="360" alt="Impeller, a 2027 monthly calendar by Open Stationery"><a href="./">See all calendars</a><p>Enable JavaScript to customise a calendar or browse the specimen PDFs below.</p><a href="2027-annual.pdf">Annual</a> · <a href="2027-monthly.pdf">Monthly</a> · <a href="2027-notebooks.pdf">A5 notebooks</a></noscript>
-<header>
-<h1>2027<span class="sr"> Wall calendars</span><button id="watch" aria-label="Play the 12-second collection film" title="Play the collection film"><svg id="coil" aria-hidden="true" viewBox="0 0 222 100" fill="none" stroke="currentColor" stroke-width=".84"></svg><span>▶ 00:12</span></button></h1>
-<div class="head"><div><h2 id="masthead">Open<br>Stationery</h2><div class="sub mono"><span id="counts"></span></div></div>
-<div class="side"><a id="specimens" href="2027-monthly.pdf" target="_blank">Specimen books ↗</a><a id="library" href="archive.html">Typst archive ↗</a><a id="uses" href="in-use.pdf" target="_blank">Writing tests ↗</a>
-<div class="sub mono"><span>1:1 proof</span><a target="_blank" href="proof-a4.pdf">A4</a><a target="_blank" href="proof-letter.pdf">Letter</a></div></div></div>
-</header>
-<div class="sticky">
-<nav aria-label="Collection">
-<button data-view="pick">Picks</button><button data-view="all">All</button><button data-view="year">Annual</button><button data-view="month">Monthly</button>
-<button data-view="write">Write-in</button><button data-view="photo">Photos</button><button data-view="week" id="weekly" hidden>Weekly</button><span class="count" id="total" aria-live="polite"></span>
-<button id="activity" aria-haspopup="dialog"><span id="lastPrint" hidden></span><i></i>Live</button>
-<button id="filters" aria-expanded="false" aria-controls="options">Filters +</button>
-<button id="saved" data-view="saved"></button>
-</nav>
-<div id="options" hidden>
-<label>Search<input type="search" aria-label="Search calendars" id="search" placeholder="Find a design"></label>
-<label>Series<select id="series"><option value="">All series</option></select></label>
-<label>Layout<select id="orientation"><option value="">Both directions</option><option>Portrait</option><option>Landscape</option></select></label>
-<label>Week start<select id="flex"><option value="">All designs</option><option value="yes">Mon / Sun</option></select></label>
-<label>Ink<select id="colour"><option value="original">Original inks</option><option value="carbon">Carbon · B/W</option><option value="iris">Iris · Colour</option></select></label>
-<label>Paper<select id="paper"><option value="">Design default</option></select></label>
-<label>Print language<select id="languageFilter"><option value="">All languages</option></select></label>
-<label>Style<select id="style"><option value="">All styles</option></select></label>
-<label>Author<select id="origin"><option value="">All authors</option></select></label>
-<button id="reset">Reset</button>
-</div></div>
-<div id="pick-list" hidden><div id="shortlist" hidden><span class="help">Saved here with print settings. Photos stay in their tab.</span> <button id="exportList">Export list ↓</button> <button id="importList">Import list ↑</button><input id="fileList" type="file" accept=".txt" hidden><span id="feedback" role="status" class="help"></span></div><div class="modes" id="sampleGroup" hidden></div><p class="help" id="sampleInfo" hidden><button id="notebooks">A5 notebooks</button> · Downloads start blank. Test your pen at actual size on <a href="writing-a4.pdf" target="_blank">A4</a> or <a href="writing-letter.pdf" target="_blank">Letter</a>.</p></div>
-<main id="grid"></main>
-<p id="none" hidden>No matches. <button id="clear">Show the full collection</button></p>
-
-<dialog id="books" aria-labelledby="bookTitle">
-<div class="row"><h2 id="bookTitle">Specimen books</h2><button id="closeBooks">Close ×</button></div>
-<p>Print one page at actual size to check the type and writing space.</p>
-<a href="2027-notebooks.pdf" target="_blank">A5 notebooks <span>Three January inserts ↗</span></a>
-<a href="2027-monthly.pdf" target="_blank">Monthly calendars <span>January sheets ↗</span></a>
-<a href="2027-annual.pdf" target="_blank">Annual calendars <span>Full years ↗</span></a>
-</dialog>
-<footer><a href="https://github.com/peetzweg/openstationery/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contribute a template ↗</a>　<a href="stationery-2027.mp4" id="playFilm">Collection film ↗</a>　 <span id="ending" class="mono"></span><button id="top">Back to top ↑</button>　 <a href="fonts.txt">Type credits</a>　 <a href="credits.txt">Software credits</a></footer>
-<dialog id="detail" aria-labelledby="name">
-<div id="easel">
-<section id="workbench" aria-label="Print preview">
-<div id="studio" role="region" aria-label="Interactive sheet" aria-describedby="gestureHelp" tabindex="0">
-<div id="fitFrame"><div id="art"><img id="large" draggable="false" alt=""><img id="layer" hidden draggable="false" alt=""><div id="guides"></div></div></div>
-</div>
-<div id="tools">
-<div id="targets" role="group" aria-label="Move and zoom" hidden><button id="sheetMode" aria-pressed="true">Sheet</button><button id="photoMode" aria-pressed="false">Photo</button></div>
-<div class="magnify"><button id="smaller" aria-label="Zoom out">−</button><output id="zoomLevel" aria-label="Zoom level">100%</output><button id="larger" aria-label="Zoom in">+</button></div>
-<button id="fit" title="Reset sheet view">Fit</button>
-<button id="expand" aria-label="Expand preview" aria-pressed="false" title="Expand preview"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 7V1H7 M11 1H17V7 M17 11V17H11 M7 17H1V11"/></svg></button>
-</div>
-</section>
-<section id="shelf"><div class="row"><small>More like this</small><button id="backDesign" hidden>← Back</button></div><div id="relations"></div></section>
-</div>
-<aside>
-<div class="row"><button id="prev" class="navkey" aria-label="Previous design">←</button><span class="mono" id="position"></span><button id="next" class="navkey" aria-label="Next design">→</button><button id="close">Close ×</button></div>
-<div><div class="row"><h2 id="name" tabindex="-1" autofocus></h2><button class="save" id="keep"></button></div><p id="desc"></p><div id="byline" class="help"></div></div>
-<div class="block" id="photoDesk" hidden>
-<div class="row"><small>Your photos</small><button id="focusCrop" aria-pressed="false" hidden>Close-up</button><button id="choose">Add photo</button></div>
-<div class="modes" id="frames"></div>
-<input id="pickPhoto" type="file" accept="image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif" hidden>
-<div id="adjust" hidden>
-<p class="help">Drag the photo on the sheet. Pinch or scroll to zoom in and move in both directions. Select Sheet to inspect the print.</p>
-<div class="sliders">
-<label>Photo zoom <output id="scaleLabel"></output><input id="scalePhoto" type="range" min="100" max="600" step="1"></label>
-<label>Ink density <output id="toneLabel"></output><input id="tone" type="range" min="35" max="180"></label>
-</div>
-<div class="row photoActions"><button id="rotatePhoto">↻ Rotate</button><button id="swapPhoto">Swap next</button><button id="resetPhoto">Reset crop</button></div>
-<button id="comparePrints" aria-haspopup="dialog">Compare all 10 filters ↗</button>
-<div class="printOptions">
-<label>Print filter · all frames<select id="screen">
-<option value="dots">Pointillism</option><option value="lines">Scan lines</option><option value="tiles">Mosaic</option>
-<option value="etch">Engraving</option><option value="hatch">Crosshatch</option><option value="stipple">Mezzotint</option>
-<option value="diffuse">Error diffusion</option><option value="diamond">Newsprint</option><option value="stencil">Stencil</option><option value="ascii">ASCII</option>
-</select></label>
-<label>Detail<select id="detailLevel"><option value="coarse">Coarse</option><option value="normal" selected>Medium</option><option value="fine">Fine</option></select></label></div>
-<div class="row photoActions"><label><input id="negative" type="checkbox"> Negative</label><button id="removePhoto">Remove photo</button></div>
-</div>
-<p role="status" id="photoStatus"></p>
-<p class="help">Processed in this tab. Photos are never uploaded. Photo downloads stay out of the live feed. Saved settings exclude the images.</p></div>
-<div class="block" id="examples"><small>Writing preview</small><div class="modes" id="sample"></div><p class="help">Sample notes stay out of your downloads.</p></div>
-<label id="languageLabel" class="block" hidden>Print language<select id="language"></select></label>
-<div class="block" id="monthly"><small>Sheet</small><div id="months"></div></div>
-<div id="weekNav" hidden><label>Week<select id="weekPage"></select></label></div>
-<div class="row block" id="switch"><label>Ink<select id="ink"></select></label><label id="weekLabel">First day<select id="start"><option value="">Monday</option><option value="-sun">Sunday</option></select></label></div>
-<div id="pressInks"><div class="row"><small>Single ink</small><span id="inkName"></span></div>
-<div id="swatches"><label id="colourWell" title="Custom ink"><input type="color" aria-label="Custom ink" id="custom" value="#073fce"></label></div>
-<div id="codeRow" hidden><label for="hex">Ink hex</label><input id="hex" maxlength="7" pattern="#?[0-9a-fA-F]{6}" spellcheck="false" autocomplete="off" value="#073FCE"><button id="resetInk">Original inks</button></div>
-<div class="help" style="margin-top:7px">Print an ink proof　<a href="inks-a4.pdf" target="_blank">A4</a>　<a href="inks-letter.pdf" target="_blank">Letter</a></div>
-<p class="help" id="colorHint" hidden>This ink may print faintly on white paper. Try a darker shade for small dates.</p></div>
-<label id="weekendLabel" style="flex:none">Weekends<select id="weekend"><option value="">Hatching</option><option value="-tint">Tint</option><option value="-dot">Dot</option></select></label>
-<div class="block"><label>Paper<select id="size"></select></label><p id="sizes"></p></div>
-<div><label id="shareChoice" class="help" hidden><input type="checkbox" id="share">Show my download settings in the public live feed</label>
-<p role="status" id="pressMessage" class="help" hidden></p><div id="downloads"><a id="pdf" download></a><a id="digital" download></a><a id="single" download></a><a id="pack" download>All twelve SVGs ↓</a><a id="press" download></a></div><div id="thanks" hidden><div>Enjoy your calendar. <a target="_blank" rel="noopener noreferrer" href="https://ko-fi.com/peetzweg">Support the project on Ko-fi ↗</a></div><button id="dismiss" aria-label="Dismiss support hint">×</button></div><div id="editionLinks"><button id="resave" hidden>Update saved settings</button><button id="copyLink">Copy link to this edition</button></div></div>
-<p class="help"><span id="gestureHelp">Drag to pan. Pinch, scroll or double-tap to zoom. Use + and − or the arrow keys in the preview. Press 0 to reset.</span> <span id="formatHelp">PDF and SVG fit your selected paper. For color, proof the ink on your stock.</span> Print at actual size.</p>
-</aside>
-</dialog>
-<dialog id="printProof" aria-labelledby="proofHeading">
-<div class="row"><h2 id="proofHeading">Compare filters</h2><button id="endProof" autofocus>Close ×</button></div>
-<p class="help">Choose a print treatment for all frames. Your photos stay in this tab.</p>
-<div id="proofs"></div></dialog>
-<dialog id="film" aria-label="2027 collection film"><button id="stopFilm">Close ×</button>
-<video id="reel" muted playsinline controls loop preload="none" poster="stationery-2027.png" src="stationery-2027.mp4" aria-label="A silent twelve-second loop of calendars from the collection"></video></dialog>
-<dialog id="room" aria-labelledby="roomHeading">
-<div class="row"><div class="mono" id="signal" role="status"></div><button id="exitRoom">Close ×</button></div>
-<div class="row"><h2 id="roomHeading">Print room</h2><span class="mono" id="downloadTotal"></span></div>
-<p class="intro">Open any recent download to try its paper, ink and layout.</p>
-<div id="streams">
-<section><h3>Latest downloads</h3><div id="feed" aria-live="polite"></div></section>
-<section><div class="row"><h3>All time</h3><div class="toggles"><button id="rankDesigns" aria-pressed="true">Designs</button><button id="rankSettings" aria-pressed="false">Editions</button></div></div><div id="ranks"></div></section>
-</div>
-<p class="help">Counts include downloads people choose to share, from both collections. A download is counted when it starts. Only the design and print settings appear here. Favourites and anything you type on the sheets stay private.</p>
-</dialog>
-<script src="press.js"></script>
-<script src="related.js"></script>
-<script src="names.js"></script>
-<script src="catalog.js"></script>
-<script src="screens.js"></script><script src="photos.js"></script>
-<script src="viewer.js"></script>
-<script src="preview.js"></script>
-<script src="studio.js"></script>
-<script src="activity.js"></script>
-<script>
-grid()
-if(location.hash==='#live'&&!$('activity').hidden)$('activity').click()
-else if(!archive&&location.hash==='#notebooks')$('notebooks').click()
-else if(location.hash==='#saved')$('saved').click()
-else restore()
-</script>
+<link rel="stylesheet" href="pages.css">
+<script defer src="metrics.js"></script>
+</head><body class="publication">
+<div class="pubbar"><a class="wordmark" href="index.html">Open Stationery</a>
+<div><a href="calendars/">Calendars</a><a href="about/">About</a><a href="protocol/">Protocol</a></div></div>
+<main><div class="detailspread">
+<div class="plate"><a href="index.html#design=impeller"><img fetchpriority="high" src="impeller/original/cover.webp" alt="Impeller · January 2027 · portrait calendar print"></a>
+<small>January 2027 / Original inks</small></div>
+<article class="datablock">
+<div class="eyebrow"><a href="calendars/">2027 calendars</a> / 028</div>
+<h1>Impeller</h1>
+<p class="subtitle">2027 monthly calendar · 12 sheets</p>
+<p>Read clockwise from the top. Each vane carries one date and each change of week opens a gap. </p>
+<a class="primary" href="index.html#design=impeller">Customise &amp; download free <span>↗</span></a>
+<dl><dt>Files</dt><dd>PDF · SVG</dd><dt>Paper</dt><dd>A5–A0 · Letter · Legal · Tabloid · ARCH C / D</dd>
+<dt>Orientation</dt><dd>Portrait</dd>
+<dt>First day</dt><dd>Monday or Sunday</dd><dt>Language</dt><dd><a lang="en" href="index.html#design=impeller&amp;lang=en">English</a></dd>
+<dt>Design</dt><dd>Instruments / Open Stationery</dd></dl>
+<p class="fine">For a wall print, start with A2. Check the smallest labels before choosing a smaller sheet. <a href="2027-monthly.pdf">Browse the specimen book ↗</a></p>
+<noscript><p>Custom downloads need JavaScript. You can still view the print above or open the specimen book.</p></noscript>
+</article></div>
+<section class="more"><h2>More like Impeller</h2><div class="specimens">
+<a class="specimen" href="calendars/radial-shutter/"><span><img loading="lazy" src="radial-shutter/original/cover.webp" alt=""></span>
+<strong>Radial Shutter</strong><small>Monthly · Optical volumes</small></a><a class="specimen" href="calendars/optical-section/"><span><img loading="lazy" src="optical-section/original/cover.webp" alt=""></span>
+<strong>Optical Cutaway</strong><small>Monthly · Exploded views</small></a><a class="specimen" href="calendars/day-drum/"><span><img loading="lazy" src="day-drum/original/cover.webp" alt=""></span>
+<strong>Day drum</strong><small>Annual · Instruments</small></a><a class="specimen" href="calendars/epicycle/"><span><img loading="lazy" src="epicycle/original/cover.webp" alt=""></span>
+<strong>Epicycle</strong><small>Annual · Year prints</small></a><a class="specimen" href="calendars/date-wheel/"><span><img loading="lazy" src="date-wheel/original/cover.webp" alt=""></span>
+<strong>Date wheel</strong><small>Monthly · Clockwork</small></a><a class="specimen" href="calendars/spore/"><span><img loading="lazy" src="spore/original/cover.webp" alt=""></span>
+<strong>Spore</strong><small>Monthly · Material studies</small></a></div></section></main>
+<div class="pubfoot"><a href="index.html">Browse the collection ↗</a><a href="privacy/">Privacy</a>
+<a href="https://github.com/peetzweg/openstationery/blob/main/CONTRIBUTING.md">Contribute a template ↗</a><a href="https://github.com/peetzweg/openstationery">GitHub ↗</a></div>
 </body></html>

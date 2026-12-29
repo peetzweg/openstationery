@@ -1,11 +1,19 @@
 import {readFile,readdir,stat} from 'node:fs/promises'
 import assert from 'node:assert/strict'
+import {createHash} from 'node:crypto'
 import {resolve} from 'node:path'
 
 const domain='https://openstationery.pages.dev/'
 const xml=await readFile('docs/sitemap.xml','utf8')
 const urls=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1])
-const cards=new Set(),titles=new Set()
+const templates=JSON.parse(await readFile('docs/templates.json','utf8')).templates
+const cards=new Set(),titles=new Set(),fingerprints=new Set()
+for(const path of ['about/','privacy/','protocol/','calendars/'])assert(urls.includes(domain+path))
+const directory=await readFile('docs/calendars/index.html','utf8')
+for(const t of templates){
+  assert(urls.includes(domain+t.href))
+  assert(directory.includes('href="'+t.href+'"'))
+}
 assert((await readFile('docs/robots.txt','utf8')).includes(domain+'sitemap.xml'))
 assert(urls.length>=112)
 assert.equal(new Set(urls).size,urls.length)
@@ -25,21 +33,31 @@ for(const url of urls){
   assert((await stat('docs/'+image)).size>5000)
   assert.equal(html.includes('Stationery or stationary?'),!slug)
   assert(!html.includes('peetzweg/stationery-studio'))
+  assert(html.includes('src="metrics.js"'))
+  assert(!html.includes('src="https://analytics.466920160.xyz'))
   if(!slug){
-    assert.equal(data.mainEntity.numberOfItems,urls.length-2)
+    assert.equal(data.mainEntity.numberOfItems,templates.length)
     assert.equal(data.video.contentUrl,social['og:video'])
     assert.equal(data.video.thumbnailUrl[0],social['og:image'])
     assert.equal((await readFile('docs/stationery-2027.mp4')).toString('ascii',4,8),'ftyp')
   }
-  if(slug.startsWith('calendars/')){
+  if(slug!=='calendars/'&&slug.startsWith('calendars/')){
     assert(html.includes('<base href="../../">'))
     assert.equal(image,'cards/'+slug.split('/')[1]+'.jpg')
+    const t=templates.find(t=>t.href===slug)
+    assert(t&&data.identifier===t.id)
+    assert(html.includes('<h1>')&&html.includes('class="primary"')&&html.includes('src="'+t.cover+'"'))
+    assert(!html.includes('id="grid"'))
+    assert(html.includes('href="index.html#design='+t.id+'"'))
+    for(const id of t.recommendations)assert(html.includes('href="calendars/'+id+'/"'))
     cards.add(image)
+    fingerprints.add(createHash('sha256').update(await readFile('docs/'+image)).digest('hex'))
   }
   titles.add(social['og:title'])
 }
 assert.equal(titles.size,urls.length)
-assert.equal(cards.size,urls.length-2)
+assert.equal(cards.size,templates.length)
+assert.equal(fingerprints.size,templates.length)
 const files=await readdir('docs',{recursive:true,withFileTypes:true})
 assert(files.length<20000)
 for(const f of files)if(f.isFile())assert((await stat(resolve(f.parentPath,f.name))).size<=25*1024**2,f.name)
