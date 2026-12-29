@@ -28,6 +28,15 @@ test('two concurrent readers, aggregation, validation and private data boundarie
   for (const diff of [{design:'bad'},{size:'panorama'},{sheet:13},{ink:'name'},{design:'__proto__'},{week:'wed'},{format:'pack'}]) {
     assert.equal((await post({...sample,...diff})).status,400)
   }
+  const count = (design=sample.design)=>app.fetch('/events',{method:'POST',headers,body:JSON.stringify({design,kind:'download'})})
+  const privateUpdates = Promise.all([once(left,'message'),once(right,'message')])
+  assert.deepEqual(await (await count('sidenote')).json(),{score:6,totalDownloads:1})
+  for(const [text] of await privateUpdates){
+    assert.deepEqual(JSON.parse(text),{recent:[],editions:[],ranks:[{design:'sidenote',n:1}],totalDownloads:1})
+  }
+  const both = Promise.all([once(left,'message'),once(right,'message')])
+  await count()
+  await both
   const updates = Promise.all([once(left,'message'),once(right,'message')])
   assert.equal((await post({...sample,notes:'private'})).status,204)
   for(const [text] of await updates){
@@ -36,8 +45,10 @@ test('two concurrent readers, aggregation, validation and private data boundarie
   }
   const jobs = await Promise.all([post(sample),post({...sample,ink:'carbon'})])
   assert(jobs.every(r=>r.status===204))
+  await Promise.all([count(),count()])
   const state = await (await app.fetch('/snapshot',{headers})).json()
-  assert.deepEqual(state.ranks,[{design:sample.design,n:3}])
+  assert.deepEqual(state.ranks,[{design:sample.design,n:3},{design:'sidenote',n:1}])
+  assert.equal(state.totalDownloads,4)
   assert.equal(state.editions[0].n,2)
   assert.equal(state.recent.length,3)
 })
@@ -50,15 +61,15 @@ test('weighted engagement scoring, validation and caching',async t=>{
   for (const bad of [{design:'bad',kind:'click'},{design:'__proto__',kind:'click'},{design:'long-weekend',kind:'star'},{design:'long-weekend'}]) {
     assert.equal((await sendEvent(bad)).status,400)
   }
-  assert.equal((await sendEvent({design:'sidenote',kind:'click',extra:'ignored'})).status,204)
-  assert.equal((await sendEvent({design:'sidenote',kind:'click'})).status,204)
-  assert.equal((await sendEvent({design:'sidenote',kind:'save'})).status,204)
-  assert.equal((await sendEvent({design:'sidenote',kind:'download'})).status,204)
-  assert.equal((await sendEvent({design:'blueprint-21',kind:'click'})).status,204)
-  assert.equal((await sendEvent({design:'blueprint-21',kind:'save'})).status,204)
+  assert.equal((await sendEvent({design:'sidenote',kind:'click',extra:'ignored'})).status,200)
+  assert.equal((await sendEvent({design:'sidenote',kind:'click'})).status,200)
+  assert.equal((await sendEvent({design:'sidenote',kind:'save'})).status,200)
+  assert.equal((await sendEvent({design:'sidenote',kind:'download'})).status,200)
+  assert.equal((await sendEvent({design:'blueprint-21',kind:'click'})).status,200)
+  assert.equal((await sendEvent({design:'blueprint-21',kind:'save'})).status,200)
   const scoreRes = await app.fetch('/scores',{headers})
   assert.equal(scoreRes.status,200)
-  assert.equal(scoreRes.headers.get('Cache-Control'),'public, max-age=300')
+  assert.equal(scoreRes.headers.get('Cache-Control'),'no-store')
   const scoreBody = await scoreRes.json()
   assert.deepEqual(scoreBody.weights,{click:1,save:3,download:6})
   assert.equal(scoreBody.scores['sidenote'],11)

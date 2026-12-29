@@ -181,6 +181,16 @@ try{
   await ap.locator('#pillStrip [data-filter=style]').first().tap()
   assert.equal(await ap.locator('#activeFilters .active-pill').count(),1)
   assert(await ap.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1))
+  await ap.evaluate(()=>{
+    localStorage.setItem('wall27',JSON.stringify(['day-slip','watermark','verso']))
+    localStorage.setItem('wall27-editions',JSON.stringify({'day-slip':'#design=day-slip&sheet=6&lang=ja',verso:'#design=verso&ink=carbon',watermark:'#design=watermark&ink=iris'}))
+  })
+  await ap.goto(new URL('calendars/day-slip/index.html#design=day-slip&size=letter&sheet=6&lang=ja',archiveBase).href)
+  await ap.waitForSelector('#detail[open]')
+  assert.deepEqual(await ap.evaluate(()=>[...selected]),['sidenote','verso'])
+  assert.equal(await ap.evaluate(()=>editions.get('sidenote')),'#design=sidenote&sheet=6&lang=ja')
+  assert.equal(await ap.evaluate(()=>editions.get('verso')),'#design=verso&ink=carbon')
+  assert.deepEqual(await ap.evaluate(()=>[it.id,month,$('size').value,$('language').value]),['sidenote',6,'letter','ja'])
   await ap.close()
 
   assert.deepEqual(errors,[])

@@ -12,10 +12,10 @@ from press import EDITIONS, FAMILIES, catalog, flexible, inks, page, papers, pdf
 PICKS=[
     'long-weekend','carriage','day-train','seven-lines','quicksilver','tabstop',
     'blueprint-21','verso','date-wheel','silverprint','fanfold','longhand',
-    'section-21','telegrid','reservoir','register','recto','perforation',
-    'carbon-copy','orbit-365','side-title','sidenote','running-head','contact-strip',
+    'section-21','telegrid','reservoir','register','perforation',
+    'carbon-copy','orbit-365','sidenote','running-head','contact-strip',
     'rest-days','impeller','advection','cantilever-study','relay','monolith-axon',
-    'overcrank','penrose-foundry','undula-wave','day-slip','linefeed','watermark',
+    'overcrank','penrose-foundry','undula-wave','six-pairs','linefeed',
     'drift','woodcut-timberline','bodoni-folio','rationalist-sheet','nocturne-blueprint',
 ]
 

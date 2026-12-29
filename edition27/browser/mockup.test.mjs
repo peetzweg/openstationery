@@ -12,7 +12,7 @@ try{
     assert(text.includes('class="desk '+t.orientation+'"')&&text.includes('data-slug="'+t.id+'"'))
   }
   await mkdir('build/mockups',{recursive:true})
-  const samples=['carriage','date-wheel','day-train','seven-lines','fanfold','watermark','blueprint-21','tabstop','telegrid','verso','orbit-365','side-title','dot-grid-imperial','lined-metric']
+  const samples=['carriage','date-wheel','day-train','seven-lines','fanfold','six-pairs','blueprint-21','tabstop','telegrid','verso','orbit-365','running-head','dot-grid-imperial','lined-metric']
   for(const width of [375,1440]){
     const p=await browser.newPage({viewport:{width,height:900},hasTouch:width<500,isMobile:width<500})
     p.setDefaultTimeout(5000)

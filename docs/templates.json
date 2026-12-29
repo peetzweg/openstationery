@@ -232,9 +232,9 @@
         "linefeed",
         "tabstop",
         "reservoir",
-        "recto",
         "rationalist-sheet",
-        "section-a"
+        "section-a",
+        "seven-lines"
       ]
     },
     {
@@ -405,11 +405,11 @@
       },
       "recommendations": [
         "section-a",
-        "day-slip",
         "linefeed",
         "carriage",
         "contact-strip",
-        "chronicle-31"
+        "chronicle-31",
+        "daybook"
       ]
     },
     {
@@ -567,9 +567,9 @@
         "carriage",
         "sidenote",
         "linefeed",
-        "week-scroll",
         "railway",
-        "index-twelve"
+        "index-twelve",
+        "swiss-matrix-37"
       ]
     },
     {
@@ -739,8 +739,8 @@
         "photoSlots": 0
       },
       "recommendations": [
-        "half-step",
         "telegrid",
+        "running-head",
         "atelier-blocks-4x3",
         "teletype-27",
         "square-grid-metric",
@@ -915,7 +915,7 @@
       },
       "recommendations": [
         "contact-strip",
-        "quarter-deck",
+        "six-pairs",
         "weekend-index",
         "telegrid",
         "tide-21",
@@ -1003,10 +1003,10 @@
       "recommendations": [
         "telegrid",
         "teletype-27",
-        "fourfold",
         "blueprint-21",
         "parallel",
-        "folio"
+        "folio",
+        "noir-ledger-12"
       ]
     },
     {
@@ -1260,7 +1260,7 @@
       "recommendations": [
         "teletype-27",
         "fanfold",
-        "half-step",
+        "verso",
         "silverprint",
         "bauhaus-ledger-2x6",
         "square-grid-metric"
@@ -1432,86 +1432,6 @@
         "index-twelve",
         "relay",
         "interval"
-      ]
-    },
-    {
-      "id": "recto",
-      "title": "Recto",
-      "series": "Reissues",
-      "author": {
-        "name": "Open Stationery"
-      },
-      "styles": [
-        "planner",
-        "notes"
-      ],
-      "languages": [
-        "en",
-        "es",
-        "fr",
-        "de",
-        "pt",
-        "hi",
-        "ko",
-        "zh-Hans",
-        "zh-Hant",
-        "ja"
-      ],
-      "keywords": [
-        "reissue",
-        "Typst",
-        "month",
-        "weekends",
-        "planner",
-        "notes"
-      ],
-      "related": [],
-      "license": "CC-BY-4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "attribution": "Recto by Open Stationery (https://openstationery.com/calendars/recto/). CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
-      "description": "A linen-coloured monthly sheet with a long writing line for each day and a separate bottom margin for notes.",
-      "type": "calendar",
-      "year": 2027,
-      "period": "month",
-      "sheets": 12,
-      "orientation": "landscape",
-      "href": "calendars/recto/",
-      "cover": "recto/original/cover.webp",
-      "capabilities": {
-        "paper": [
-          "a0",
-          "a1",
-          "a2",
-          "a3",
-          "a4",
-          "a5",
-          "letter",
-          "legal",
-          "tabloid",
-          "arch-c",
-          "arch-d"
-        ],
-        "defaultPaper": "a2",
-        "weekStarts": [
-          "mon",
-          "sun"
-        ],
-        "weekendStyles": [],
-        "formats": [
-          "pdf",
-          "pdf-bleed",
-          "svg"
-        ],
-        "customInk": true,
-        "photoSlots": 0
-      },
-      "recommendations": [
-        "carriage",
-        "bodoni-folio",
-        "phosphor",
-        "section-a",
-        "day-slip",
-        "contact-strip"
       ]
     },
     {
@@ -1771,91 +1691,11 @@
         "photoSlots": 0
       },
       "recommendations": [
-        "week-scroll",
+        "six-pairs",
         "parallel",
         "swiss-matrix-37",
         "weekend-index",
         "fanfold",
-        "index-twelve"
-      ]
-    },
-    {
-      "id": "side-title",
-      "title": "Side title",
-      "series": "Reissues",
-      "author": {
-        "name": "Open Stationery"
-      },
-      "styles": [
-        "typography",
-        "minimal"
-      ],
-      "languages": [
-        "en",
-        "es",
-        "fr",
-        "de",
-        "pt",
-        "hi",
-        "ko",
-        "zh-Hans",
-        "zh-Hant",
-        "ja"
-      ],
-      "keywords": [
-        "reissue",
-        "Typst",
-        "year",
-        "weekends",
-        "typography",
-        "minimal"
-      ],
-      "related": [],
-      "license": "CC-BY-4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "attribution": "Side title by Open Stationery (https://openstationery.com/calendars/side-title/). CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
-      "description": "A vertical blue year masthead and a narrow matrix of open calendars. Weekend columns share a blue wash.",
-      "type": "calendar",
-      "year": 2027,
-      "period": "year",
-      "sheets": 1,
-      "orientation": "portrait",
-      "href": "calendars/side-title/",
-      "cover": "side-title/original/cover.webp",
-      "capabilities": {
-        "paper": [
-          "a0",
-          "a1",
-          "a2",
-          "a3",
-          "a4",
-          "a5",
-          "letter",
-          "legal",
-          "tabloid",
-          "arch-c",
-          "arch-d"
-        ],
-        "defaultPaper": "a1",
-        "weekStarts": [
-          "mon",
-          "sun"
-        ],
-        "weekendStyles": [],
-        "formats": [
-          "pdf",
-          "pdf-bleed",
-          "svg"
-        ],
-        "customInk": true,
-        "photoSlots": 0
-      },
-      "recommendations": [
-        "silverprint",
-        "small-hours",
-        "teletype-27",
-        "weekend-index",
-        "telegrid",
         "index-twelve"
       ]
     },
@@ -2108,10 +1948,10 @@
       "recommendations": [
         "silverprint",
         "linefeed",
-        "day-slip",
+        "seven-lines",
         "carriage",
-        "atelier",
-        "slipcase"
+        "vermilion-broadsheet",
+        "atelier"
       ]
     },
     {
@@ -2777,15 +2617,15 @@
       ]
     },
     {
-      "id": "day-slip",
-      "title": "Day slip",
+      "id": "six-pairs",
+      "title": "Six pairs",
       "series": "Reissues",
       "author": {
         "name": "Open Stationery"
       },
       "styles": [
         "planner",
-        "notes"
+        "linear"
       ],
       "languages": [
         "en",
@@ -2802,23 +2642,23 @@
       "keywords": [
         "reissue",
         "Typst",
-        "month",
+        "year",
         "weekends",
         "planner",
-        "notes"
+        "linear"
       ],
       "related": [],
       "license": "CC-BY-4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "attribution": "Day slip by Open Stationery (https://openstationery.com/calendars/day-slip/). CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
-      "description": "One line for each day, plus a separate notes column. An open ledger for appointments and deadlines.",
+      "attribution": "Six pairs by Open Stationery (https://openstationery.com/calendars/six-pairs/). CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "description": "Two rows of six daily lists. Oversized italic month initials and red weekend dates keep a long plan easy to scan.",
       "type": "calendar",
       "year": 2027,
-      "period": "month",
-      "sheets": 12,
+      "period": "year",
+      "sheets": 1,
       "orientation": "portrait",
-      "href": "calendars/day-slip/",
-      "cover": "day-slip/original/cover.webp",
+      "href": "calendars/six-pairs/",
+      "cover": "six-pairs/original/cover.webp",
       "capabilities": {
         "paper": [
           "a0",
@@ -2833,7 +2673,7 @@
           "arch-c",
           "arch-d"
         ],
-        "defaultPaper": "a2",
+        "defaultPaper": "a1",
         "weekStarts": [
           "mon",
           "sun"
@@ -2848,12 +2688,12 @@
         "photoSlots": 0
       },
       "recommendations": [
+        "running-head",
+        "silverprint",
         "linefeed",
-        "contact-strip",
-        "carriage",
-        "double-entry",
-        "daybook",
-        "lined-metric"
+        "telegrid",
+        "bauhaus-ledger-2x6",
+        "typecase"
       ]
     },
     {
@@ -2924,88 +2764,8 @@
         "contact-strip",
         "phosphor",
         "sidenote",
-        "day-slip",
+        "seven-lines",
         "slipcase"
-      ]
-    },
-    {
-      "id": "watermark",
-      "title": "Watermark",
-      "series": "Reissues",
-      "author": {
-        "name": "Open Stationery"
-      },
-      "styles": [
-        "typography",
-        "minimal"
-      ],
-      "languages": [
-        "en",
-        "es",
-        "fr",
-        "de",
-        "pt",
-        "hi",
-        "ko",
-        "zh-Hans",
-        "zh-Hant",
-        "ja"
-      ],
-      "keywords": [
-        "reissue",
-        "Typst",
-        "year",
-        "weekends",
-        "typography",
-        "minimal"
-      ],
-      "related": [],
-      "license": "CC-BY-4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "attribution": "Watermark by Open Stationery (https://openstationery.com/calendars/watermark/). CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
-      "description": "A translucent pair of monumental year numerals behind a crisp four-column date grid.",
-      "type": "calendar",
-      "year": 2027,
-      "period": "year",
-      "sheets": 1,
-      "orientation": "landscape",
-      "href": "calendars/watermark/",
-      "cover": "watermark/original/cover.webp",
-      "capabilities": {
-        "paper": [
-          "a0",
-          "a1",
-          "a2",
-          "a3",
-          "a4",
-          "a5",
-          "letter",
-          "legal",
-          "tabloid",
-          "arch-c",
-          "arch-d"
-        ],
-        "defaultPaper": "a1",
-        "weekStarts": [
-          "mon",
-          "sun"
-        ],
-        "weekendStyles": [],
-        "formats": [
-          "pdf",
-          "pdf-bleed",
-          "svg"
-        ],
-        "customInk": true,
-        "photoSlots": 0
-      },
-      "recommendations": [
-        "double-entry",
-        "telegrid",
-        "teletype-27",
-        "silverprint",
-        "parallel",
-        "noir-ledger-12"
       ]
     },
     {
@@ -3222,8 +2982,8 @@
         "dusk-archway",
         "atelier-blocks-4x3",
         "daybook",
-        "recto",
-        "carriage"
+        "carriage",
+        "terracotta-herbarium"
       ]
     },
     {
@@ -3292,7 +3052,7 @@
         "modular-rack",
         "carriage",
         "signal-transit",
-        "recto"
+        "phosphor"
       ]
     },
     {
@@ -3927,7 +3687,7 @@
         "noir-ledger-12",
         "turntable-draft",
         "square-grid-imperial",
-        "half-step"
+        "telegrid"
       ]
     },
     {
@@ -4066,8 +3826,8 @@
         "marginalia",
         "signal-wiretower",
         "vertical-tempo",
-        "recto",
-        "torsion-sheets"
+        "torsion-sheets",
+        "carriage"
       ]
     },
     {
@@ -4348,7 +4108,7 @@
         "monolith-31",
         "section-a",
         "carriage",
-        "recto"
+        "reservoir"
       ]
     },
     {
@@ -4560,8 +4320,8 @@
         "monolith-cascade-53",
         "counterfoil",
         "perforation",
-        "week-scroll",
-        "day-train"
+        "day-train",
+        "fanfold"
       ]
     },
     {
@@ -4632,8 +4392,8 @@
         "plan-view",
         "playbook",
         "four-seasons-frieze",
-        "day-columns",
-        "railway"
+        "railway",
+        "tabstop"
       ]
     },
     {
@@ -4702,7 +4462,7 @@
         "index-twelve",
         "psyche-horizon",
         "register",
-        "fourfold",
+        "orbit-365",
         "tabstop"
       ]
     },
@@ -4846,7 +4606,7 @@
         "vermilion-broadsheet",
         "parallel",
         "lined-imperial",
-        "day-slip",
+        "running-head",
         "fanfold"
       ]
     },
@@ -4919,8 +4679,8 @@
         "twelve-faces",
         "axon-metropolis",
         "new-wave",
-        "double-entry",
-        "tabstop"
+        "tabstop",
+        "blueprint-21"
       ]
     },
     {
@@ -4996,9 +4756,9 @@
         "noir-ledger-12",
         "folio",
         "perforation",
-        "week-scroll",
         "fanfold",
-        "counterfoil"
+        "counterfoil",
+        "orbit-365"
       ]
     },
     {
@@ -5535,7 +5295,7 @@
         "daybook",
         "chronicle-31",
         "signal-transit",
-        "recto",
+        "seven-lines",
         "sidenote",
         "section-a"
       ]
@@ -6098,7 +5858,7 @@
         "epicycle",
         "day-train",
         "fanfold",
-        "week-scroll"
+        "radial-shutter"
       ]
     },
     {
@@ -7544,8 +7304,8 @@
         "daybook",
         "section-21",
         "modular-rack",
-        "half-step",
-        "telegrid"
+        "telegrid",
+        "verso"
       ]
     },
     {
@@ -7628,8 +7388,8 @@
         "plan-view",
         "register",
         "atelier-axon",
-        "half-step",
-        "telegrid"
+        "telegrid",
+        "rationalist-sheet"
       ]
     },
     {
@@ -7713,7 +7473,7 @@
         "rest-days",
         "slipcase",
         "daybook",
-        "day-slip"
+        "contact-strip"
       ]
     },
     {
@@ -8003,8 +7763,8 @@
         "postmark",
         "index-twelve",
         "atelier-axon",
-        "week-scroll",
-        "fanfold"
+        "fanfold",
+        "running-head"
       ]
     },
     {
@@ -8073,9 +7833,9 @@
         "plan-view",
         "staves",
         "blueprint-21",
-        "quarter-deck",
         "signal-circuit",
-        "tide-21"
+        "tide-21",
+        "day-train"
       ]
     },
     {
@@ -8354,7 +8114,7 @@
         "typecase",
         "playbook",
         "twelve-faces",
-        "half-step",
+        "running-head",
         "telegrid"
       ]
     },
@@ -8524,7 +8284,7 @@
         "vermilion-broadsheet",
         "sidenote",
         "square-grid-metric",
-        "day-slip"
+        "day-train"
       ]
     },
     {
@@ -8806,966 +8566,6 @@
         "color-field",
         "railway",
         "telegrid"
-      ]
-    },
-    {
-      "id": "small-hours",
-      "title": "Small hours",
-      "series": "Reissues",
-      "author": {
-        "name": "Open Stationery"
-      },
-      "styles": [
-        "typography",
-        "minimal"
-      ],
-      "languages": [
-        "en",
-        "es",
-        "fr",
-        "de",
-        "pt",
-        "hi",
-        "ko",
-        "zh-Hans",
-        "zh-Hant",
-        "ja"
-      ],
-      "keywords": [
-        "reissue",
-        "Typst",
-        "year",
-        "weekends",
-        "typography",
-        "minimal"
-      ],
-      "related": [],
-      "license": "CC-BY-4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "attribution": "Small hours by Open Stationery (https://openstationery.com/calendars/small-hours/). CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
-      "description": "Twelve open serif calendars in four columns. Red weekend dates and quiet rules separate the seasons.",
-      "type": "calendar",
-      "year": 2027,
-      "period": "year",
-      "sheets": 1,
-      "orientation": "landscape",
-      "href": "calendars/small-hours/",
-      "cover": "small-hours/original/cover.webp",
-      "capabilities": {
-        "paper": [
-          "a0",
-          "a1",
-          "a2",
-          "a3",
-          "a4",
-          "a5",
-          "letter",
-          "legal",
-          "tabloid",
-          "arch-c",
-          "arch-d"
-        ],
-        "defaultPaper": "a1",
-        "weekStarts": [
-          "mon",
-          "sun"
-        ],
-        "weekendStyles": [],
-        "formats": [
-          "pdf",
-          "pdf-bleed",
-          "svg"
-        ],
-        "customInk": true,
-        "photoSlots": 0
-      },
-      "recommendations": [
-        "side-title",
-        "swiss-matrix-37",
-        "silverprint",
-        "parallel",
-        "index-twelve",
-        "tabs"
-      ]
-    },
-    {
-      "id": "day-columns",
-      "title": "Day columns",
-      "series": "Reissues",
-      "author": {
-        "name": "Open Stationery"
-      },
-      "styles": [
-        "planner",
-        "linear"
-      ],
-      "languages": [
-        "en",
-        "es",
-        "fr",
-        "de",
-        "pt",
-        "hi",
-        "ko",
-        "zh-Hans",
-        "zh-Hant",
-        "ja"
-      ],
-      "keywords": [
-        "reissue",
-        "Typst",
-        "year",
-        "weekends",
-        "planner",
-        "linear"
-      ],
-      "related": [],
-      "license": "CC-BY-4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "attribution": "Day columns by Open Stationery (https://openstationery.com/calendars/day-columns/). CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
-      "description": "Twelve long columns of dates, with a mark at each new week. Read across to compare the same day of each month.",
-      "type": "calendar",
-      "year": 2027,
-      "period": "year",
-      "sheets": 1,
-      "orientation": "landscape",
-      "href": "calendars/day-columns/",
-      "cover": "day-columns/original/cover.webp",
-      "capabilities": {
-        "paper": [
-          "a0",
-          "a1",
-          "a2",
-          "a3",
-          "a4",
-          "a5",
-          "letter",
-          "legal",
-          "tabloid",
-          "arch-c",
-          "arch-d"
-        ],
-        "defaultPaper": "a1",
-        "weekStarts": [
-          "mon",
-          "sun"
-        ],
-        "weekendStyles": [],
-        "formats": [
-          "pdf",
-          "pdf-bleed",
-          "svg"
-        ],
-        "customInk": true,
-        "photoSlots": 0
-      },
-      "recommendations": [
-        "double-entry",
-        "telegrid",
-        "noir-ledger-12",
-        "teletype-27",
-        "silverprint",
-        "parallel"
-      ]
-    },
-    {
-      "id": "fourfold",
-      "title": "Fourfold",
-      "series": "Reissues",
-      "author": {
-        "name": "Open Stationery"
-      },
-      "styles": [
-        "planner",
-        "linear"
-      ],
-      "languages": [
-        "en",
-        "es",
-        "fr",
-        "de",
-        "pt",
-        "hi",
-        "ko",
-        "zh-Hans",
-        "zh-Hant",
-        "ja"
-      ],
-      "keywords": [
-        "reissue",
-        "Typst",
-        "year",
-        "weekends",
-        "planner",
-        "linear"
-      ],
-      "related": [],
-      "license": "CC-BY-4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "attribution": "Fourfold by Open Stationery (https://openstationery.com/calendars/fourfold/). CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
-      "description": "Twenty-eight continuous days on each line. Alternate months change tone and weekends carry a double rule.",
-      "type": "calendar",
-      "year": 2027,
-      "period": "year",
-      "sheets": 1,
-      "orientation": "landscape",
-      "href": "calendars/fourfold/",
-      "cover": "fourfold/original/cover.webp",
-      "capabilities": {
-        "paper": [
-          "a0",
-          "a1",
-          "a2",
-          "a3",
-          "a4",
-          "a5",
-          "letter",
-          "legal",
-          "tabloid",
-          "arch-c",
-          "arch-d"
-        ],
-        "defaultPaper": "a1",
-        "weekStarts": [
-          "mon",
-          "sun"
-        ],
-        "weekendStyles": [],
-        "formats": [
-          "pdf",
-          "pdf-bleed",
-          "svg"
-        ],
-        "customInk": true,
-        "photoSlots": 0
-      },
-      "recommendations": [
-        "fanfold",
-        "quarto",
-        "folio",
-        "section-21",
-        "counterfoil",
-        "weekend-index"
-      ]
-    },
-    {
-      "id": "half-step",
-      "title": "Half step",
-      "series": "Reissues",
-      "author": {
-        "name": "Open Stationery"
-      },
-      "styles": [
-        "planner",
-        "linear"
-      ],
-      "languages": [
-        "en",
-        "es",
-        "fr",
-        "de",
-        "pt",
-        "hi",
-        "ko",
-        "zh-Hans",
-        "zh-Hant",
-        "ja"
-      ],
-      "keywords": [
-        "reissue",
-        "Typst",
-        "year",
-        "weekends",
-        "planner",
-        "linear"
-      ],
-      "related": [],
-      "license": "CC-BY-4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "attribution": "Half step by Open Stationery (https://openstationery.com/calendars/half-step/). CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
-      "description": "Fourteen-day writing strips with a margin for week numbers. A green lead-in marks every change of month.",
-      "type": "calendar",
-      "year": 2027,
-      "period": "year",
-      "sheets": 1,
-      "orientation": "portrait",
-      "href": "calendars/half-step/",
-      "cover": "half-step/original/cover.webp",
-      "capabilities": {
-        "paper": [
-          "a0",
-          "a1",
-          "a2",
-          "a3",
-          "a4",
-          "a5",
-          "letter",
-          "legal",
-          "tabloid",
-          "arch-c",
-          "arch-d"
-        ],
-        "defaultPaper": "a1",
-        "weekStarts": [
-          "mon",
-          "sun"
-        ],
-        "weekendStyles": [],
-        "formats": [
-          "pdf",
-          "pdf-bleed",
-          "svg"
-        ],
-        "customInk": true,
-        "photoSlots": 0
-      },
-      "recommendations": [
-        "telegrid",
-        "day-columns",
-        "bauhaus-ledger-2x6",
-        "square-grid-metric",
-        "teletype-27",
-        "folio"
-      ]
-    },
-    {
-      "id": "six-pairs",
-      "title": "Six pairs",
-      "series": "Reissues",
-      "author": {
-        "name": "Open Stationery"
-      },
-      "styles": [
-        "planner",
-        "linear"
-      ],
-      "languages": [
-        "en",
-        "es",
-        "fr",
-        "de",
-        "pt",
-        "hi",
-        "ko",
-        "zh-Hans",
-        "zh-Hant",
-        "ja"
-      ],
-      "keywords": [
-        "reissue",
-        "Typst",
-        "year",
-        "weekends",
-        "planner",
-        "linear"
-      ],
-      "related": [],
-      "license": "CC-BY-4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "attribution": "Six pairs by Open Stationery (https://openstationery.com/calendars/six-pairs/). CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
-      "description": "Two rows of six daily lists. Oversized italic month initials and red weekend dates keep a long plan easy to scan.",
-      "type": "calendar",
-      "year": 2027,
-      "period": "year",
-      "sheets": 1,
-      "orientation": "portrait",
-      "href": "calendars/six-pairs/",
-      "cover": "six-pairs/original/cover.webp",
-      "capabilities": {
-        "paper": [
-          "a0",
-          "a1",
-          "a2",
-          "a3",
-          "a4",
-          "a5",
-          "letter",
-          "legal",
-          "tabloid",
-          "arch-c",
-          "arch-d"
-        ],
-        "defaultPaper": "a1",
-        "weekStarts": [
-          "mon",
-          "sun"
-        ],
-        "weekendStyles": [],
-        "formats": [
-          "pdf",
-          "pdf-bleed",
-          "svg"
-        ],
-        "customInk": true,
-        "photoSlots": 0
-      },
-      "recommendations": [
-        "running-head",
-        "silverprint",
-        "linefeed",
-        "telegrid",
-        "bauhaus-ledger-2x6",
-        "typecase"
-      ]
-    },
-    {
-      "id": "twelve-up",
-      "title": "Twelve up",
-      "series": "Reissues",
-      "author": {
-        "name": "Open Stationery"
-      },
-      "styles": [
-        "planner",
-        "linear"
-      ],
-      "languages": [
-        "en",
-        "es",
-        "fr",
-        "de",
-        "pt",
-        "hi",
-        "ko",
-        "zh-Hans",
-        "zh-Hant",
-        "ja"
-      ],
-      "keywords": [
-        "reissue",
-        "Typst",
-        "year",
-        "weekends",
-        "planner",
-        "linear"
-      ],
-      "related": [],
-      "license": "CC-BY-4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "attribution": "Twelve up by Open Stationery (https://openstationery.com/calendars/twelve-up/). CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
-      "description": "Quarterly shelves of three month logs with shaded weekend rows. The wide right side of each line is left clear for a pen.",
-      "type": "calendar",
-      "year": 2027,
-      "period": "year",
-      "sheets": 1,
-      "orientation": "portrait",
-      "href": "calendars/twelve-up/",
-      "cover": "twelve-up/original/cover.webp",
-      "capabilities": {
-        "paper": [
-          "a0",
-          "a1",
-          "a2",
-          "a3",
-          "a4",
-          "a5",
-          "letter",
-          "legal",
-          "tabloid",
-          "arch-c",
-          "arch-d"
-        ],
-        "defaultPaper": "a1",
-        "weekStarts": [
-          "mon",
-          "sun"
-        ],
-        "weekendStyles": [],
-        "formats": [
-          "pdf",
-          "pdf-bleed",
-          "svg"
-        ],
-        "customInk": true,
-        "photoSlots": 0
-      },
-      "recommendations": [
-        "index-37",
-        "telegrid",
-        "linefeed",
-        "contact-strip",
-        "folio",
-        "noir-ledger-12"
-      ]
-    },
-    {
-      "id": "two-tides",
-      "title": "Two tides",
-      "series": "Reissues",
-      "author": {
-        "name": "Open Stationery"
-      },
-      "styles": [
-        "planner",
-        "linear"
-      ],
-      "languages": [
-        "en",
-        "es",
-        "fr",
-        "de",
-        "pt",
-        "hi",
-        "ko",
-        "zh-Hans",
-        "zh-Hant",
-        "ja"
-      ],
-      "keywords": [
-        "reissue",
-        "Typst",
-        "year",
-        "weekends",
-        "planner",
-        "linear"
-      ],
-      "related": [],
-      "license": "CC-BY-4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "attribution": "Two tides by Open Stationery (https://openstationery.com/calendars/two-tides/). CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
-      "description": "Six months per bank of weeks, read down and across. A solid blue tab marks the first day of each month.",
-      "type": "calendar",
-      "year": 2027,
-      "period": "year",
-      "sheets": 1,
-      "orientation": "landscape",
-      "href": "calendars/two-tides/",
-      "cover": "two-tides/original/cover.webp",
-      "capabilities": {
-        "paper": [
-          "a0",
-          "a1",
-          "a2",
-          "a3",
-          "a4",
-          "a5",
-          "letter",
-          "legal",
-          "tabloid",
-          "arch-c",
-          "arch-d"
-        ],
-        "defaultPaper": "a1",
-        "weekStarts": [
-          "mon",
-          "sun"
-        ],
-        "weekendStyles": [],
-        "formats": [
-          "pdf",
-          "pdf-bleed",
-          "svg"
-        ],
-        "customInk": true,
-        "photoSlots": 0
-      },
-      "recommendations": [
-        "quarter-deck",
-        "silverprint",
-        "telegrid",
-        "bauhaus-ledger-2x6",
-        "blueprint-21",
-        "square-grid-metric"
-      ]
-    },
-    {
-      "id": "week-scroll",
-      "title": "Week scroll",
-      "series": "Reissues",
-      "author": {
-        "name": "Open Stationery"
-      },
-      "styles": [
-        "planner",
-        "linear"
-      ],
-      "languages": [
-        "en",
-        "es",
-        "fr",
-        "de",
-        "pt",
-        "hi",
-        "ko",
-        "zh-Hans",
-        "zh-Hant",
-        "ja"
-      ],
-      "keywords": [
-        "reissue",
-        "Typst",
-        "year",
-        "weekends",
-        "planner",
-        "linear"
-      ],
-      "related": [],
-      "license": "CC-BY-4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "attribution": "Week scroll by Open Stationery (https://openstationery.com/calendars/week-scroll/). CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
-      "description": "One continuous column of 53 weeks with wide fields, stepped month edges and a narrow index.",
-      "type": "calendar",
-      "year": 2027,
-      "period": "year",
-      "sheets": 1,
-      "orientation": "portrait",
-      "href": "calendars/week-scroll/",
-      "cover": "week-scroll/original/cover.webp",
-      "capabilities": {
-        "paper": [
-          "a0",
-          "a1",
-          "a2",
-          "a3",
-          "a4",
-          "a5",
-          "letter",
-          "legal",
-          "tabloid",
-          "arch-c",
-          "arch-d"
-        ],
-        "defaultPaper": "a1",
-        "weekStarts": [
-          "mon",
-          "sun"
-        ],
-        "weekendStyles": [],
-        "formats": [
-          "pdf",
-          "pdf-bleed",
-          "svg"
-        ],
-        "customInk": true,
-        "photoSlots": 0
-      },
-      "recommendations": [
-        "fanfold",
-        "fourfold",
-        "folio",
-        "parallel",
-        "noir-ledger-12",
-        "counterfoil"
-      ]
-    },
-    {
-      "id": "index-37",
-      "title": "Index 37",
-      "series": "Reissues",
-      "author": {
-        "name": "Open Stationery"
-      },
-      "styles": [
-        "planner",
-        "linear"
-      ],
-      "languages": [
-        "en",
-        "es",
-        "fr",
-        "de",
-        "pt",
-        "hi",
-        "ko",
-        "zh-Hans",
-        "zh-Hant",
-        "ja"
-      ],
-      "keywords": [
-        "reissue",
-        "Typst",
-        "year",
-        "weekends",
-        "planner",
-        "linear"
-      ],
-      "related": [],
-      "license": "CC-BY-4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "attribution": "Index 37 by Open Stationery (https://openstationery.com/calendars/index-37/). CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
-      "description": "Twelve aligned runs of dates. Weekends line up from January to December and the leading cells stay open.",
-      "type": "calendar",
-      "year": 2027,
-      "period": "year",
-      "sheets": 1,
-      "orientation": "landscape",
-      "href": "calendars/index-37/",
-      "cover": "index-37/original/cover.webp",
-      "capabilities": {
-        "paper": [
-          "a0",
-          "a1",
-          "a2",
-          "a3",
-          "a4",
-          "a5",
-          "letter",
-          "legal",
-          "tabloid",
-          "arch-c",
-          "arch-d"
-        ],
-        "defaultPaper": "a1",
-        "weekStarts": [
-          "mon",
-          "sun"
-        ],
-        "weekendStyles": [],
-        "formats": [
-          "pdf",
-          "pdf-bleed",
-          "svg"
-        ],
-        "customInk": true,
-        "photoSlots": 0
-      },
-      "recommendations": [
-        "double-entry",
-        "telegrid",
-        "silverprint",
-        "linefeed",
-        "folio",
-        "weekend-index"
-      ]
-    },
-    {
-      "id": "double-entry",
-      "title": "Double entry",
-      "series": "Reissues",
-      "author": {
-        "name": "Open Stationery"
-      },
-      "styles": [
-        "planner",
-        "linear"
-      ],
-      "languages": [
-        "en",
-        "es",
-        "fr",
-        "de",
-        "pt",
-        "hi",
-        "ko",
-        "zh-Hans",
-        "zh-Hant",
-        "ja"
-      ],
-      "keywords": [
-        "reissue",
-        "Typst",
-        "year",
-        "weekends",
-        "planner",
-        "linear"
-      ],
-      "related": [],
-      "license": "CC-BY-4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "attribution": "Double entry by Open Stationery (https://openstationery.com/calendars/double-entry/). CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
-      "description": "Two facing columns of weeks with seven ruled appointment spaces on each row.",
-      "type": "calendar",
-      "year": 2027,
-      "period": "year",
-      "sheets": 1,
-      "orientation": "landscape",
-      "href": "calendars/double-entry/",
-      "cover": "double-entry/original/cover.webp",
-      "capabilities": {
-        "paper": [
-          "a0",
-          "a1",
-          "a2",
-          "a3",
-          "a4",
-          "a5",
-          "letter",
-          "legal",
-          "tabloid",
-          "arch-c",
-          "arch-d"
-        ],
-        "defaultPaper": "a1",
-        "weekStarts": [
-          "mon",
-          "sun"
-        ],
-        "weekendStyles": [],
-        "formats": [
-          "pdf",
-          "pdf-bleed",
-          "svg"
-        ],
-        "customInk": true,
-        "photoSlots": 0
-      },
-      "recommendations": [
-        "day-columns",
-        "telegrid",
-        "noir-ledger-12",
-        "teletype-27",
-        "silverprint",
-        "staves"
-      ]
-    },
-    {
-      "id": "quarter-deck",
-      "title": "Quarter deck",
-      "series": "Reissues",
-      "author": {
-        "name": "Open Stationery"
-      },
-      "styles": [
-        "planner",
-        "technical"
-      ],
-      "languages": [
-        "en",
-        "es",
-        "fr",
-        "de",
-        "pt",
-        "hi",
-        "ko",
-        "zh-Hans",
-        "zh-Hant",
-        "ja"
-      ],
-      "keywords": [
-        "reissue",
-        "Typst",
-        "year",
-        "weekends",
-        "planner",
-        "technical"
-      ],
-      "related": [],
-      "license": "CC-BY-4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "attribution": "Quarter deck by Open Stationery (https://openstationery.com/calendars/quarter-deck/). CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
-      "description": "Four quarter panels with blue month tabs and weekday headings. Each row starts on the same weekday.",
-      "type": "calendar",
-      "year": 2027,
-      "period": "year",
-      "sheets": 1,
-      "orientation": "landscape",
-      "href": "calendars/quarter-deck/",
-      "cover": "quarter-deck/original/cover.webp",
-      "capabilities": {
-        "paper": [
-          "a0",
-          "a1",
-          "a2",
-          "a3",
-          "a4",
-          "a5",
-          "letter",
-          "legal",
-          "tabloid",
-          "arch-c",
-          "arch-d"
-        ],
-        "defaultPaper": "a1",
-        "weekStarts": [
-          "mon",
-          "sun"
-        ],
-        "weekendStyles": [],
-        "formats": [
-          "pdf",
-          "pdf-bleed",
-          "svg"
-        ],
-        "customInk": true,
-        "photoSlots": 0
-      },
-      "recommendations": [
-        "silverprint",
-        "two-tides",
-        "telegrid",
-        "quarter-towers-4",
-        "plan-view",
-        "weekend-index"
-      ]
-    },
-    {
-      "id": "quarto",
-      "title": "Quarto",
-      "series": "Reissues",
-      "author": {
-        "name": "Open Stationery"
-      },
-      "styles": [
-        "typography",
-        "minimal"
-      ],
-      "languages": [
-        "en",
-        "es",
-        "fr",
-        "de",
-        "pt",
-        "hi",
-        "ko",
-        "zh-Hans",
-        "zh-Hant",
-        "ja"
-      ],
-      "keywords": [
-        "reissue",
-        "Typst",
-        "year",
-        "weekends",
-        "typography",
-        "minimal"
-      ],
-      "related": [],
-      "license": "CC-BY-4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "attribution": "Quarto by Open Stationery (https://openstationery.com/calendars/quarto/). CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
-      "description": "Four seasons set as parallel rows, with large quarter numbers and a continuous band through each weekend.",
-      "type": "calendar",
-      "year": 2027,
-      "period": "year",
-      "sheets": 1,
-      "orientation": "landscape",
-      "href": "calendars/quarto/",
-      "cover": "quarto/original/cover.webp",
-      "capabilities": {
-        "paper": [
-          "a0",
-          "a1",
-          "a2",
-          "a3",
-          "a4",
-          "a5",
-          "letter",
-          "legal",
-          "tabloid",
-          "arch-c",
-          "arch-d"
-        ],
-        "defaultPaper": "a1",
-        "weekStarts": [
-          "mon",
-          "sun"
-        ],
-        "weekendStyles": [],
-        "formats": [
-          "pdf",
-          "pdf-bleed",
-          "svg"
-        ],
-        "customInk": true,
-        "photoSlots": 0
-      },
-      "recommendations": [
-        "week-scroll",
-        "fanfold",
-        "weekend-index",
-        "folio",
-        "parallel",
-        "swiss-matrix-37"
       ]
     },
     {
@@ -10408,10 +9208,10 @@
       "recommendations": [
         "teletype-27",
         "carriage",
-        "recto",
         "section-a",
         "bodoni-folio",
-        "interval"
+        "interval",
+        "seven-lines"
       ]
     },
     {
@@ -10480,7 +9280,7 @@
       "recommendations": [
         "telegrid",
         "phosphor",
-        "watermark",
+        "running-head",
         "interval",
         "silverprint",
         "noir-ledger-12"
@@ -10932,7 +9732,7 @@
         "tabs",
         "blueprint-21",
         "parallel",
-        "week-scroll"
+        "day-train"
       ]
     },
     {
@@ -11014,7 +9814,7 @@
         "supergraphic-27",
         "plan-view",
         "staves",
-        "twelve-up"
+        "long-weekend"
       ]
     },
     {
@@ -11094,8 +9894,8 @@
         "carbon-copy",
         "lined-metric",
         "lenticular-fold",
-        "fourfold",
-        "linefeed"
+        "linefeed",
+        "counterfoil"
       ]
     },
     {

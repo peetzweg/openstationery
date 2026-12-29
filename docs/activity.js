@@ -16,39 +16,57 @@ window.printRoom=(()=>{
     try{localStorage.setItem(preference,$('share').checked?'on':'off')}catch{}
   }
   window.addEventListener('storage',e=>{if(e.key===preference||!e.key)sync()})
-  const seenKey='stationery-seen'
+  const seenKey='stationery-confirmed'
   let seen=new Set()
   try{seen=new Set(JSON.parse(sessionStorage.getItem(seenKey)||'[]'))}catch{}
-  function track(design,kind){
-    if(!allowed()||!design||(kind!=='click'&&kind!=='save'&&kind!=='download'))return
-    const key=kind+':'+design
-    if(seen.has(key))return
-    seen.add(key)
-    try{sessionStorage.setItem(seenKey,JSON.stringify([...seen]))}catch{}
-    fetch(endpoint+'/events',{method:'POST',headers:{'Content-Type':'application/json'},
-      referrerPolicy:'no-referrer',credentials:'omit',keepalive:true,body:JSON.stringify({design,kind})}).catch(()=>{})
-    try{
-      const cached=JSON.parse(localStorage.getItem(scoresKey)||'{}')
-      cached[design]=(Number(cached[design])||0)+(kind==='download'?6:kind==='save'?3:1)
-      localStorage.setItem(scoresKey,JSON.stringify(cached))
-      if(kind==='download'){
-        const total=(Number(localStorage.getItem(totalDownloadsKey))||0)+1
-        localStorage.setItem(totalDownloadsKey,String(total))
-        showTotalDownloads(total)
-      }
-    }catch{}
+  const pending=new Set()
+  // Keep confirmed writes if an earlier read or another response arrives late.
+  const confirmed={}
+  let confirmedTotal=0
+  function updateTotal(total){
+    if(!Number.isFinite(total))return
+    confirmedTotal=Math.max(confirmedTotal,total)
+    try{localStorage.setItem(totalDownloadsKey,String(confirmedTotal))}catch{}
+    showTotalDownloads(confirmedTotal)
   }
-  function loadScores(){
-    if(!supported)return
-    fetch(endpoint+'/scores',{referrerPolicy:'no-referrer',credentials:'omit'}).then(res=>res.ok?res.json():null).then(data=>{
-      if(!data||!data.scores||typeof data.scores!=='object')return
-      try{localStorage.setItem(scoresKey,JSON.stringify(data.scores))}catch{}
-      applyScores(data.scores,true)
-      if(typeof data.totalDownloads==='number'){
-        try{localStorage.setItem(totalDownloadsKey,String(data.totalDownloads))}catch{}
-        showTotalDownloads(data.totalDownloads)
+  function updateScores(scores,initial){
+    for(const [id,value] of Object.entries(confirmed))scores[id]=Math.max(scores[id]||0,value)
+    try{localStorage.setItem(scoresKey,JSON.stringify(scores))}catch{}
+    applyScores(scores,initial)
+  }
+  async function track(design,kind){
+    if(!allowed()||!design||!['click','save','download'].includes(kind))return
+    const key=kind+':'+design,once=kind!=='download'
+    if(once&&(seen.has(key)||pending.has(key)))return
+    if(once)pending.add(key)
+    try{
+      const res=await fetch(endpoint+'/events',{method:'POST',headers:{'Content-Type':'application/json'},
+        referrerPolicy:'no-referrer',credentials:'omit',keepalive:true,body:JSON.stringify({design,kind})})
+      if(!res.ok)return
+      if(once){
+        seen.add(key)
+        try{sessionStorage.setItem(seenKey,JSON.stringify([...seen]))}catch{}
       }
-    }).catch(()=>{})
+      if(res.status===204)return loadScores()
+      const data=await res.json()
+      updateTotal(data.totalDownloads)
+      if(!Number.isFinite(data.score))return
+      confirmed[design]=Math.max(confirmed[design]||0,data.score)
+      let scores={}
+      try{scores=JSON.parse(localStorage.getItem(scoresKey))||{}}catch{}
+      updateScores(scores,false)
+    }catch{}finally{pending.delete(key)}
+  }
+  async function loadScores(){
+    if(!supported)return
+    try{
+      const res=await fetch(endpoint+'/scores',{cache:'no-store',referrerPolicy:'no-referrer',credentials:'omit'})
+      if(!res.ok)return
+      const data=await res.json()
+      if(!data.scores||typeof data.scores!=='object')return
+      updateScores(data.scores,true)
+      updateTotal(data.totalDownloads)
+    }catch{}
   }
   function record(data){
     if(allowed()&&$('share').checked){
@@ -122,7 +140,7 @@ window.printRoom=(()=>{
   function leaders(){
     $('rankDesigns').setAttribute('aria-pressed',!showEditions)
     $('rankSettings').setAttribute('aria-pressed',showEditions)
-    if(state)list('ranks',showEditions?state.editions:state.ranks,showEditions?'The ten most downloaded print settings will appear here.':'Designs will be ranked after the first shared download.')
+    if(state)list('ranks',showEditions?state.editions:state.ranks,showEditions?'The ten most downloaded print settings will appear here.':'Designs will be ranked after the first download.')
   }
   $('rankDesigns').onclick=()=>{showEditions=false;leaders()}
   $('rankSettings').onclick=()=>{showEditions=true;leaders()}
@@ -134,12 +152,8 @@ window.printRoom=(()=>{
       latest.hidden=false
       latest.replaceChildren(node('span',printNames[newest.design][0]+' · '+paperName(newest.size)+' · '+(inks[newest.ink]||newest.ink.toUpperCase()),fresh?'incoming':''))
     }
-    const shared=data.ranks.reduce((a,b)=>a+b.n,0)
-    const n=Math.max(shared,Number(data.totalDownloads)||0)
-    if(n>0){
-      try{localStorage.setItem(totalDownloadsKey,String(n))}catch{}
-      showTotalDownloads(n)
-    }
+    updateTotal(data.totalDownloads??data.ranks.reduce((sum,row)=>sum+row.n,0))
+    const n=confirmedTotal
     if(!room.open)return
     $('downloadTotal').textContent=n.toLocaleString()+(n===1?' download':' downloads')
     list('feed',data.recent,'No shared downloads yet. The first one will appear here automatically.')
@@ -203,7 +217,7 @@ window.printRoom=(()=>{
   wide.addEventListener('change',reconcile)
   document.addEventListener('visibilitychange',reconcile)
   window.addEventListener('pagehide',disconnect)
-  window.addEventListener('pageshow',reconcile)
+  window.addEventListener('pageshow',e=>{reconcile();if(e.persisted)loadScores()})
   reconcile()
   loadScores()
   return {record,track}

@@ -145,7 +145,19 @@ def web(site):
     shutil.copyfile(ROOT/'LICENSES/CC-BY-4.0.txt',licenses/'CC-BY-4.0.txt')
     publish_catalog(site,items,papers())
     write_pages(site,items,FAMILIES)
-    generate(site)
+    retired=generate(site)
+    for old,new in retired.items():
+        dest=site/'calendars'/old
+        dest.mkdir(exist_ok=True,parents=True)
+        (dest/'index.html').write_text(f"""<!doctype html><meta charset="utf-8">
+<meta name="robots" content="noindex,follow"><title>Open Stationery</title>
+<link rel="canonical" href="{HOST}calendars/{new}/">
+<a href="../{new}/index.html">Open the current design</a>
+<script>
+const params=new URLSearchParams(location.hash.slice(1))
+params.set('design','{new}')
+location.replace(location.hash?'../../index.html#'+params:'../{new}/index.html')
+</script>""")
     # Keep old bookmarks and saved configurations usable without indexing duplicate studies.
     (site/'archive.html').write_text("""<!doctype html><meta charset="utf-8">
 <meta name="robots" content="noindex,follow"><title>Open Stationery</title>

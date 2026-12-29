@@ -96,12 +96,6 @@
       "write": true,
       "forms": false
     },
-    "recto": {
-      "kind": "month",
-      "flex": true,
-      "write": false,
-      "forms": false
-    },
     "perforation": {
       "kind": "year",
       "flex": true,
@@ -115,12 +109,6 @@
       "forms": false
     },
     "orbit-365": {
-      "kind": "year",
-      "flex": true,
-      "write": false,
-      "forms": false
-    },
-    "side-title": {
       "kind": "year",
       "flex": true,
       "write": false,
@@ -198,20 +186,14 @@
       "write": false,
       "forms": false
     },
-    "day-slip": {
-      "kind": "month",
+    "six-pairs": {
+      "kind": "year",
       "flex": true,
       "write": false,
       "forms": false
     },
     "linefeed": {
       "kind": "month",
-      "flex": true,
-      "write": false,
-      "forms": false
-    },
-    "watermark": {
-      "kind": "year",
       "flex": true,
       "write": false,
       "forms": false
@@ -691,78 +673,6 @@
       "forms": false
     },
     "twelve-faces": {
-      "kind": "year",
-      "flex": true,
-      "write": false,
-      "forms": false
-    },
-    "small-hours": {
-      "kind": "year",
-      "flex": true,
-      "write": false,
-      "forms": false
-    },
-    "day-columns": {
-      "kind": "year",
-      "flex": true,
-      "write": false,
-      "forms": false
-    },
-    "fourfold": {
-      "kind": "year",
-      "flex": true,
-      "write": false,
-      "forms": false
-    },
-    "half-step": {
-      "kind": "year",
-      "flex": true,
-      "write": false,
-      "forms": false
-    },
-    "six-pairs": {
-      "kind": "year",
-      "flex": true,
-      "write": false,
-      "forms": false
-    },
-    "twelve-up": {
-      "kind": "year",
-      "flex": true,
-      "write": false,
-      "forms": false
-    },
-    "two-tides": {
-      "kind": "year",
-      "flex": true,
-      "write": false,
-      "forms": false
-    },
-    "week-scroll": {
-      "kind": "year",
-      "flex": true,
-      "write": false,
-      "forms": false
-    },
-    "index-37": {
-      "kind": "year",
-      "flex": true,
-      "write": false,
-      "forms": false
-    },
-    "double-entry": {
-      "kind": "year",
-      "flex": true,
-      "write": false,
-      "forms": false
-    },
-    "quarter-deck": {
-      "kind": "year",
-      "flex": true,
-      "write": false,
-      "forms": false
-    },
-    "quarto": {
       "kind": "year",
       "flex": true,
       "write": false,

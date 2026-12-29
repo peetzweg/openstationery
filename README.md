@@ -26,7 +26,7 @@ Use **Copy credit** in the editor for the original attribution. New exports from
 
 ## 2027 calendars
 
-The 148 templates include 77 annual calendars, 64 monthly sets, a 53-sheet weekly planner and six metric and imperial writing papers. Choose from A5 through A0, US Letter, Legal, Tabloid and ARCH C or D. Try the [annual specimens](docs/2027-annual.pdf), [monthly specimens](docs/2027-monthly.pdf), [A5 sampler](docs/2027-notebooks.pdf) or [writing tests](docs/in-use.pdf).
+The 133 templates include 64 annual calendars, 62 monthly sets, a 53-sheet weekly planner and six metric and imperial writing papers. Choose from A5 through A0, US Letter, Legal, Tabloid and ARCH C or D. Try the [annual specimens](docs/2027-annual.pdf), [monthly specimens](docs/2027-monthly.pdf), [A5 sampler](docs/2027-notebooks.pdf) or [writing tests](docs/in-use.pdf).
 
 - **Print language** filters the collection by the wording printed on the sheet. Try [Korean Sidenote](https://openstationery.com/calendars/sidenote/#design=sidenote&lang=ko) or [Simplified Chinese Reservoir](https://openstationery.com/calendars/reservoir/#design=reservoir&lang=zh-Hans). The site interface is in English. The reissues, white-paper terminals and Cobalt index support English, German, French, Spanish, Portuguese, Hindi, Japanese, Korean, Simplified Chinese and Traditional Chinese.
 - **All** opens the full catalogue. The gallery ranks popular templates first and uses the editorial order to break ties. Filter by style, author or series.
@@ -36,7 +36,7 @@ The 148 templates include 77 annual calendars, 64 monthly sets, a 53-sheet weekl
 - **[A5 notebooks](https://openstationery.com/#notebooks)** includes Longhand, Sidenote and Rest days. Each month has a separate notes field. Choose a month and paper size to see the smallest day box and the notes area in millimetres.
 - **Off duty** explores wide weekends, month flags, folded weekly rows and playful display lettering.
 - **Single ink** includes eight presets with [A4](docs/inks-a4.pdf) and [Letter](docs/inks-letter.pdf) print proofs.
-- **Reissues** consolidates 118 early studies into 20 current designs. [Seven lines](https://openstationery.com/calendars/seven-lines/) has a page for every week. Each [original ID](edition27/reissues.json) opens its current counterpart. Git history preserves earlier drafts.
+- **Reissues** keeps five designs from 118 early studies. The annual selection includes Running head, Six pairs, Orbit 365 and Verso. [Seven lines](https://openstationery.com/calendars/seven-lines/) has a page for every week. The [original IDs](edition27/reissues.json) and [retired reissues](edition27/retired.json) open the closest available planner. Git history preserves earlier drafts.
 - **Paper terminals** brings four white-paper ASCII layouts to the editor. Try [Carriage](https://openstationery.com/calendars/carriage/) or [Fanfold](https://openstationery.com/calendars/fanfold/).
 - Every template page offers a downloadable 1600 × 1280 PNG mockup made from the print cover and a Blender scene matched to the paper format. Rebuild the stages with `blender -b -P edition27/studio_scene.py`, followed by `make web`.
 
@@ -46,7 +46,7 @@ Drag the photograph directly on the sheet. Use the wheel, pinch with two fingers
 
 Use **Compare all 10 filters** to see your own crop in the selected ink. Try engraving for a portrait, crosshatch for architectural lines or error diffusion for gradients. Use coarse detail on small sheets and check fine marks on a physical proof. The filter, detail and negative settings apply to all frames. Each frame has its own rotation, density and crop.
 
-The browser decodes photos in memory and generates opaque vector paths. Exported files contain the visible print, with no embedded source photo, filename or camera metadata. Photo templates never report to the live feed. The site still fetches static calendar artwork as you browse and export. Use a local copy of the site for fully offline access.
+The browser decodes photos in memory and generates opaque vector paths. Exported files contain the visible print, with no embedded source photo, filename or camera metadata. Photo settings never appear in the public feed. The same aggregate design counts apply to photo templates. The site still fetches static calendar artwork as you browse and export. Use a local copy of the site for fully offline access.
 
 ## Discovery and privacy
 
@@ -56,7 +56,7 @@ Star an open design to keep the current sheet, paper, ink, week and photo adjust
 
 The [Print room](https://openstationery.com/#live) shows the latest 16 shared downloads, the all-time design ranking and the ten most popular configurations. Select a row to reopen a design. The gallery bar also shows recent prints on wide screens after your first visit to the Print room.
 
-Opening, saving and downloading a template contribute to the popularity ranking. The counter gets a design ID and action once per browser session for each combination. Do Not Track and Global Privacy Control disable these events.
+The gallery gives one point for an open, three for a save and six for each download start. Opens and saves count once per design per tab session. The Print room ranks designs by download starts alone. The aggregate counter gets only the design ID and action. Do Not Track and Global Privacy Control disable these events.
 
 Public sharing of print settings is off by default for new visitors. To share download settings for a non-photo template, enable the checkbox next to the download buttons. The choice persists locally. Global Privacy Control and Do Not Track turn sharing off. An event records only the design, ink, paper, week start, weekend treatment, file type and individual sheet when relevant. The Worker timestamps shared downloads. Favourites, form contents and files stay on the device. Counts measure initiated downloads and may include repeats.
 
@@ -80,7 +80,7 @@ Use Python 3.14, Node with npm, Typst and librsvg. Chrome is needed for the brow
 
 ```sh
 make test             # exercise the site, recommendations, mock feed and social metadata
-make test-worker      # exercise a local Worker with two WebSocket clients
+make test-worker      # test live counts with two WebSocket clients and a real browser
 make web              # update the gallery, metadata and Worker catalog from the checked-in prints
 make social           # regenerate the PNG, MP4 and individual cards with Chrome and FFmpeg
 make edition27        # rebuild the offline press library and compact site

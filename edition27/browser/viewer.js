@@ -48,7 +48,8 @@ function weekOptions(sunday){
  $('weekPage').onchange=()=>{month=Number($('weekPage').value);update()};
 }
 let view='all',subset=items,it,month=1,selected=new Set(),shown=0,mode='',overview='pen';
-try{selected=new Set(JSON.parse(localStorage.getItem(storageKey)||'[]').filter(id=>items.some(v=>v.id===id)))}catch{}
+const currentId=id=>Object.hasOwn(window.reissues,id)?window.reissues[id]:id;
+try{selected=new Set(JSON.parse(localStorage.getItem(storageKey)||'[]').map(currentId).filter(id=>items.some(v=>v.id===id)))}catch{}
 const labels={native:'Native','arch-c':'Arch C','arch-d':'Arch D',letter:'Letter',tabloid:'Tabloid',legal:'Legal',panorama:'Panorama'};
 const paperName=s=>labels[s]||s.toUpperCase();
 function artworkCover(v,ink,lang){
@@ -243,10 +244,22 @@ function validEdition(id,hash){
  return p.get('design')===id&&[...p.keys()].every(k=>['design','sheet','size','ink','week','mark','crop','lang'].includes(k))
    &&hash==='#'+p.toString()
 }
+function currentEditionHash(id,hash){
+ if(!validEdition(id,hash))return
+ if(currentId(id)===id)return hash
+ const params=new URLSearchParams(hash.slice(1))
+ params.set('design',currentId(id))
+ if(params.get('size')==='native')params.delete('size')
+ return '#'+params
+}
 function readEditions(){
  try{
   const data=JSON.parse(localStorage.getItem(editionsKey)||'{}');
-  editions=new Map(Object.entries(data).filter(([id,h])=>validEdition(id,h)))
+  editions=new Map()
+  for(const [key,value] of Object.entries(data)){
+   const id=currentId(key),hash=currentEditionHash(key,value)
+   if(hash&&(key===id||!editions.has(id)))editions.set(id,hash)
+  }
  }catch{editions=new Map()}
 }
 readEditions();
@@ -259,12 +272,8 @@ try{
    const id=window.reissues[key]
    if(!items.some(v=>v.id===id)||selected.has(id))continue
    selected.add(id)
-   if(validEdition(key,old[key])){
-    const params=new URLSearchParams(old[key].slice(1))
-    params.set('design',id)
-    if(params.get('size')==='native')params.delete('size')
-    editions.set(id,'#'+params)
-   }
+   const hash=currentEditionHash(key,old[key])
+   if(hash)editions.set(id,hash)
   }
   if(ids.length){
    localStorage.setItem(editionsKey,JSON.stringify(Object.fromEntries(editions)))
@@ -598,7 +607,7 @@ function openItem(v,fresh=false,params=null){
  $('language').replaceChildren(...langs.map(code=>new Option(languageNames[code],code)));
  $('language').value=langs.includes(preferred)?preferred:'en';
  $('position').textContent=it.no+'  /  '+(archive?'Archive':'Collection');
- if(fresh)window.printRoom?.track(v.id,'click');
+ window.printRoom?.track(v.id,'click');
  $('copyCredit').textContent='Copy credit';
  $('sheetInfo').hidden=archive;
  if(!archive)$('sheetInfo').href='calendars/'+v.id+'/'+(location.protocol==='file:'?'index.html':'');
@@ -713,7 +722,7 @@ $('exportList').onclick=()=>{
 };
 function restore(hash=location.hash){
  const params=new URLSearchParams(hash.slice(1));
- const target=items.find(v=>v.id===(params.get('design')||document.body.dataset.design));
+ const target=items.find(v=>v.id===currentId(params.get('design')||document.body.dataset.design));
  if(!target)return;
  openItem(target,true,params);
  if(target.frames&&params.has('crop'))photoDesk.apply(params.get('crop'));

@@ -1,8 +1,8 @@
 # Edition 27
 
-Open [the gallery](../docs/index.html) in a browser. The 148 designs comprise 77 annual posters, 64 twelve-page monthly sets, one weekly planner and six writing papers. Each specimen volume ([annual](../docs/2027-annual.pdf), [monthly](../docs/2027-monthly.pdf)) has one bookmarked page per design, using January for monthly sets. The gallery shows every month at full vector resolution.
+Open [the gallery](../docs/index.html) in a browser. The 133 designs comprise 64 annual posters, 62 twelve-page monthly sets, one weekly planner and six writing papers. Each specimen volume ([annual](../docs/2027-annual.pdf), [monthly](../docs/2027-monthly.pdf)) has one bookmarked page per design, using January for monthly sets. The gallery shows every month at full vector resolution.
 
-The [20 native reissues](series/reissues.py) carry the early Typst layouts into the same renderer as the main collection. Each of the [118 original IDs](reissues.json) points to a current design. The weekly planner has 53 sheets, including two partial weeks, for both Monday and Sunday starts.
+The [five native reissues](series/reissues.py) carry the early Typst layouts into the same renderer as the main collection. Each of the [118 original IDs](reissues.json) points to a current design. The weekly planner has 53 sheets, including two partial weeks, for both Monday and Sunday starts.
 
 Use `build/e27env/bin/python edition27/refresh.py console reissues` to rebuild selected series in the web package. Then run `make web` and `node edition27/browser/cards.mjs` to update the catalog, links and social cards.
 

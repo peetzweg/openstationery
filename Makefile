@@ -51,8 +51,9 @@ worker/node_modules/.ready: worker/package.json worker/package-lock.json
 	npm ci --prefix worker
 	touch $@
 
-test-worker: worker/node_modules/.ready
+test-worker: worker/node_modules/.ready edition27/browser/node_modules/.ready
 	npm --prefix worker test
+	cd worker && node --test browser.test.mjs
 
 pages: worker/node_modules/.ready
 	worker/node_modules/.bin/wrangler pages deploy docs --project-name=openstationery --branch=main

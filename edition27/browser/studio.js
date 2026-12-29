@@ -82,7 +82,7 @@ function savedElsewhere(e){
   if(e.key!==storageKey&&e.key!==editionsKey&&e.key!==null)return
   try{
     readEditions()
-    const list=JSON.parse(localStorage.getItem(storageKey)||'[]')
+    const list=JSON.parse(localStorage.getItem(storageKey)||'[]').map(currentId)
     selected=new Set(items.filter(v=>list.includes(v.id)).map(v=>v.id))
     if(view==='saved'&&!$('detail').open)grid(true)
     else updateStars()
@@ -98,7 +98,7 @@ $('fileList').onchange=async e=>{
     if(file.size>50000)throw Error()
     const ids=new Map((await file.text()).split(/\r?\n/).map(line=>{
       const id=line.split('  /  ').at(-1).trim()
-      return [id,line.match(/  (#design=\S+)  \/  /)?.[1]]
+      return [currentId(id),currentEditionHash(id,line.match(/  (#design=\S+)  \/  /)?.[1])]
     }))
     const found=items.filter(v=>ids.has(v.id))
     if(!found.length)throw Error()

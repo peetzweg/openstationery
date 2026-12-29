@@ -63,7 +63,7 @@ export default {
     const room = env.COUNTER.getByName('2027')
     if (live) return room.fetch('https://room/live',{headers:{Upgrade:'websocket'}})
     if (read) return Response.json(await room.snapshot(), {headers:reply(200,origin).headers})
-    if (scores) return Response.json(await room.scores(), {headers:reply(200,origin,'public, max-age=300').headers})
+    if (scores) return Response.json(await room.scores(), {headers:reply(200,origin).headers})
     if (!request.headers.get('Content-Type')?.toLowerCase().startsWith('application/json')) return reply(415,origin)
     if (!request.body) return reply(400,origin)
     const reader = request.body.getReader(), data = new Uint8Array(event ? 128 : 512)
@@ -81,8 +81,7 @@ export default {
     if (event) {
       const hit = normalizeEvent(body)
       if (!hit) return reply(400,origin)
-      await room.score(hit.design, hit.kind)
-      return reply(204,origin)
+      return Response.json(await room.score(hit.design, hit.kind), {headers:reply(200,origin).headers})
     }
     const job = normalize(body)
     if (!job) return reply(400,origin)
@@ -109,11 +108,10 @@ export class PrintRoom extends DurableObject {
   snapshot() {
     const recent = this.sql.exec('SELECT * FROM recent ORDER BY id DESC').toArray()
       .map(row=>({id:row.id, ts:row.ts, ...JSON.parse(row.job)}))
-    const ranks = this.sql.exec('SELECT * FROM totals ORDER BY n DESC, design').toArray()
+    const ranks = this.sql.exec('SELECT design, downloads AS n FROM engagement WHERE downloads > 0 ORDER BY downloads DESC, design').toArray()
     const editions = this.sql.exec('SELECT * FROM editions ORDER BY n DESC, job LIMIT 10').toArray()
       .map(row=>({n:row.n,...JSON.parse(row.job)}))
-    const row = this.sql.exec('SELECT COALESCE(SUM(downloads),0) AS total FROM engagement').toArray()[0]
-    const totalDownloads = row ? row.total : 0
+    const totalDownloads = ranks.reduce((sum,row)=>sum+row.n,0)
     return { recent, ranks, editions, totalDownloads }
   }
   scores() {
@@ -135,15 +133,25 @@ export class PrintRoom extends DurableObject {
     } else {
       this.sql.exec('INSERT INTO engagement(design, clicks, saves, downloads) VALUES (?,0,0,1) ON CONFLICT(design) DO UPDATE SET downloads=downloads+1', design)
     }
+    const row = this.sql.exec('SELECT clicks, saves, downloads FROM engagement WHERE design = ?',design).one()
+    const result = {score: row.clicks * WEIGHTS.click + row.saves * WEIGHTS.save + row.downloads * WEIGHTS.download}
+    if (kind === 'download') {
+      result.totalDownloads = this.sql.exec('SELECT SUM(downloads) AS n FROM engagement').one().n
+      this.broadcast()
+    }
+    return result
   }
+  // Sharing settings is independent. The event above already counted the download.
   record(job) {
     const data = JSON.stringify(job)
     this.ctx.storage.transactionSync(()=>{
       this.sql.exec('INSERT INTO recent(ts,job) VALUES (?,?)',Date.now(),data)
       this.sql.exec('DELETE FROM recent WHERE id <= (SELECT max(id) FROM recent) - 16')
-      this.sql.exec('INSERT INTO totals VALUES (?,1) ON CONFLICT(design) DO UPDATE SET n=n+1',job.design)
       this.sql.exec('INSERT INTO editions VALUES (?,1) ON CONFLICT(job) DO UPDATE SET n=n+1',data)
     })
+    this.broadcast()
+  }
+  broadcast() {
     const clients = this.ctx.getWebSockets()
     if (!clients.length) return
     const text = JSON.stringify(this.snapshot())

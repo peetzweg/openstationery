@@ -17,7 +17,7 @@ try {
   page.setDefaultTimeout(7500)
   page.on('pageerror',e=>issues.push(e.toString()))
   page.on('response',r=>{if(r.status()>=400)issues.push([r.status(),r.url()])})
-  let send
+  let send,failNext=false,downloads=128
   const room={recent:[],editions:[],ranks:[]}
   await ctx.routeWebSocket('**/live',ws=>{send=()=>ws.send(JSON.stringify(room));send()})
   await ctx.route('**/*',async route=>{
@@ -33,8 +33,11 @@ try {
     if(url.pathname==='/events'){
       assert.equal(url.origin,'https://api.openstationery.com')
       const data=route.request().postDataJSON()
+      if(failNext){failNext=false;return route.abort('failed')}
       events.push(data)
-      return route.fulfill({status:204,headers:{'Access-Control-Allow-Origin':domain}})
+      if(data.kind==='download')downloads++
+      scores[data.design]=(scores[data.design]||0)+({click:1,save:3,download:6})[data.kind]
+      return route.fulfill({json:{score:scores[data.design],totalDownloads:downloads},headers:{'Access-Control-Allow-Origin':domain}})
     }
     if(url.pathname==='/downloads'){
       assert.equal(url.origin,'https://api.openstationery.com')
@@ -93,6 +96,9 @@ try {
   await download('single')
   await page.waitForTimeout(100)
   assert.equal(log.length,1)
+  assert.equal(events.filter(e=>e.design==='blueprint-21'&&e.kind==='click').length,1)
+  assert.equal(events.filter(e=>e.design==='blueprint-21'&&e.kind==='download').length,2)
+  assert.equal(await page.textContent('#totalDownloads'),'130 downloads')
   assert.equal(log[0].ink,'#006348')
   assert.equal(log[0].week,'sun')
   assert.equal(log[0].size,'letter')
@@ -129,7 +135,7 @@ try {
   await page.waitForSelector('article:nth-child(2)')
   await noOverflow()
   await proof('shortlist')
-  await page.locator('.sheet').first().click()
+  await page.locator('article',{hasText:'Long weekend'}).locator('.sheet').click()
   await view()
   await page.locator('#relations a').first().click()
   await page.goBack()
@@ -153,6 +159,16 @@ try {
   await view()
   assert.equal(await page.locator('#relations a').count(),6)
   await noOverflow()
+  failNext=true
+  await page.evaluate(()=>printRoom.track('verso','save'))
+  assert(!await page.evaluate(()=>JSON.parse(sessionStorage.getItem('stationery-confirmed')).includes('save:verso')))
+  await page.evaluate(()=>Promise.all([printRoom.track('verso','save'),printRoom.track('verso','save')]))
+  assert.equal(events.filter(e=>e.design==='verso'&&e.kind==='save').length,1)
+  const before=events.length
+  await page.addInitScript(()=>Object.defineProperty(navigator,'globalPrivacyControl',{value:true}))
+  await page.reload()
+  await page.evaluate(()=>printRoom.track('verso','download'))
+  assert.equal(events.length,before)
   assert.deepEqual(issues,[])
   console.log('Passed film, settings, recommendations, privacy, live replay, shortlist migration, cross-tab and mobile checks.')
 } finally { await browser.close() }
