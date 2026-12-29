@@ -28,7 +28,7 @@ FACES = {
 }
 
 
-FACES.update({row[0]:HERE/'fonts'/f'noto-{row[0]}.ttf' for row in LABELS.values()})
+FACES.update({row[0]:HERE/'fonts'/f'noto-{row[0]}.ttf' for row in LABELS.values() if row[0]})
 
 
 def num(v):
@@ -58,7 +58,7 @@ def shape(font, text):
     b = hb.Buffer()
     b.add_str(text)
     b.guess_segment_properties()
-    hb.shape(f, b, {'liga': False})
+    hb.shape(f, b, {} if font == 'hi' else {'liga': False})
     glyphs = []
     x = 0
     for g, pos in zip(b.glyph_infos, b.glyph_positions):

@@ -61,7 +61,7 @@ def tide(c):
                 c.line(x,y+12,x,y+50,k,1.4)
             else:c.line(x,y+12,x,y+20,k,.68)
             c.text(x+4,y+24,d.day,13,p if d.day==1 else k,'bold',tracking=-.65)
-            c.text(x+w-4,y+23,wd(d),9,k,'mono','right')
+            c.text(x+w-4,y+23,c.weekday_label(dow,wd(d)),9,k,'mono','right')
             if dow>=5:
                 c.circle(x+w-29,y+19.5,3.8,None,k,1)
                 hatch(c,x+22,y+15,w-58,9,k,3,.65)
@@ -74,17 +74,19 @@ def tide(c):
             i+=len(g)
             X=sum(coords[i-1])
             tag=month_name[d.month].upper() if X-x>135 else ab(d)
-            width=min(X-x-1,c.width(tag,10,'bold',.42)+31)
+            text=c.month_label(d.month,f'{d.month:02}  {tag}')
+            tfont,ttrack=c.type_style(text,'bold',.42)
+            width=min(X-x-1,c.width(text,10,tfont,ttrack)+10)
             if d.day==1:
                 c.path(f'M{x} {y}h{width}l7 6 -7 6 H{x}Z' if X-x-width>=8 else f'M{x} {y}h{width}v12H{x}Z',k)
-            c.text(x+4,y+9.5,f'{d.month:02}  {tag}',10,p if d.day==1 else k,'bold',maxw=width-7,tracking=.42)
+            c.text(x+4,y+9.5,text,10,p if d.day==1 else k,'bold',maxw=width-7,tracking=.42)
             if X-x-width>14:
                 c.line(x+width+9,y+6,X-3,y+6,b,.58)
                 c.circle(X-4,y+6,1.8,k)
             c.line(x,y+12,X,y+12,k,.8)
     for i in range(3):
         x=927+i*153
-        c.text(x,934,['HOLD','CONFIRMED','AWAY'][i],9,k,'mono')
+        c.text(x,934,c.label(['HOLD','CONFIRMED','AWAY'][i]),9,k,'mono')
         c.circle(x-10,931,3.8,k if i==1 else None,k,1)
         if i==2:c.line(x-13,934,x-7,928,k,1)
         c.line(x-15,960,x+118,960,b,.7)
@@ -99,11 +101,11 @@ def counterfoil(c):
     for j in range(7):
         x=x0+w*j
         dow=c.weekday(j)
-        c.text(x,134,day_name[dow][:3].upper(),16,k,'mono')
+        c.text(x,134,c.weekday_label(dow,day_name[dow][:3].upper()),16,k,'mono')
         if dow>=5:
             for n in range(14):c.circle(x+4+n*7.9,104,2.4,k)
-    c.text(43,134,'MONTH',10,k,'mono')
-    c.text(950,134,'WK',10,k,'mono','right')
+    c.text(43,134,c.label('MONTH'),10,k,'mono')
+    c.text(950,134,c.label('WK'),10,k,'mono','right')
     for r,ds in rows(c,7):
         y=146+h*r
         mon=anchor(c)+timedelta(days=r*7+c.column(0))
@@ -112,11 +114,11 @@ def counterfoil(c):
         new=any(d.day==1 for d in ds)
         if new:
             c.rect(40,y,67,h,k,r=2)
-            c.text(45,y+16,ab(name),15,p,'bold',tracking=-.8)
+            c.text(45,y+16,c.month_label(name.month,ab(name)),15,p,'bold',maxw=38,tracking=-.8)
             c.text(101,y+15,f'{name.month:02}',10,p,'mono','right')
         else:
             c.line(41,y,41,y+h,k,.7)
-            c.text(46,y+15,ab(name),10,b,'mono')
+            c.text(46,y+15,c.month_label(name.month,ab(name)),10,b,'mono',maxw=56)
         for d in ds:
             x=x0+w*c.column(d.weekday())
             if d.weekday()>4:
@@ -127,7 +129,7 @@ def counterfoil(c):
                 c.path(''.join(f'M{x+i*4} {y}h2' for i in range(28)),None,b,.65)
             if d.day==1:
                 c.rect(x,y,23,h,k)
-                c.text(x+26,y+15,ab(d),9,k,'bold')
+                c.text(x+26,y+15,c.month_label(d.month,ab(d)),9,k,'bold',maxw=22)
             c.text(x+3,y+16,d.day,14,p if d.day==1 else k,'bold',tracking=-.7)
             c.day(d,x+w/2,y+h/2)
             u=50 if d.day==1 else 24
@@ -143,7 +145,7 @@ def twelve(c):
     for i,d in enumerate(DAYS):
         x=262+3.05*i
         c.line(x,86,x,40 if d.day==1 else 58 if d.weekday()>4 else 77,k,1.8 if d.weekday()>4 else .8)
-        if d.day==1:c.text(x+4,50,ab(d),11,k,'mono')
+        if d.day==1:c.text(x+4,50,c.month_label(d.month,ab(d)),11,k,'mono')
     top=156
     h=21.7
     for r in range(37):
@@ -151,14 +153,14 @@ def twelve(c):
         j=c.weekday(r)
         if j>=5:c.rect(37,y,1340,h,l)
         for x in (41,1347):
-            c.text(x,y+14,day_name[j][:3].upper(),10,k,'mono')
+            c.text(x,y+14,c.weekday_label(j,day_name[j][:3].upper()),10,k,'mono',maxw=30)
         c.line(37,y,1377,y,k if j==c.first else b,.9 if j==c.first else .41)
     for m in range(1,13):
         x=77+(m-1)*105
         offset=c.column(date(2027,m,1).weekday())
         n=monthrange(2027,m)[1]
         c.rect(x,113,102,37,k)
-        c.text(x+6,140,month_abbr[m],24,p,'bold',tracking=-1)
+        c.text(x+6,140,c.month_label(m,month_abbr[m]),24,p,'bold',maxw=66,tracking=-1)
         c.text(x+96,138,f'{m:02}',12,p,'mono','right')
         if offset:hatch(c,x+1,top+1,100,offset*h-2,b,5,.65)
         if 37-n-offset:hatch(c,x+1,top+h*(offset+n)+1,100,h*(37-offset-n)-2,b,5,.65)
@@ -199,13 +201,13 @@ def playbook(c):
         x=37+337*((m-1)%4)
         y=153+272*((m-1)//4)
         color=(a,b,k,a)[(m-1)//3]
-        c.text(x,y+36,month_name[m],39,color,'slab',maxw=245,tracking=-1.8)
+        c.text(x,y+36,c.month_label(m),39,color,'slab',maxw=245,tracking=-1.8)
         c.text(x+322,y+33,f'{m:02}',18,color,'bold','right')
         for j in range(7):
             x0=x+j*46.5
             dow=c.weekday(j)
             if dow>4:c.rect(x0,y+43,46.5,214,c.mix(p,l,.31))
-            c.text(x0+3,y+56,day_name[dow][:2].upper(),11,k,'bold')
+            c.text(x0+3,y+56,c.weekday_label(dow,day_name[dow][:2].upper()),11,k,'bold')
         for i,wk in enumerate(c.weeks(m)):
             for j,number in enumerate(wk):
                 if not number:continue
@@ -221,7 +223,7 @@ def long_weekend(c,m):
     slots=list(lanes(c,1323,1.91))
     ws=c.weeks(m)
     h=676/len(ws)
-    c.text(41,197,month_name[m],151,k,'cooper-i',tracking=-4,maxw=919)
+    c.text(41,197,c.month_label(m),151,k,'cooper-i',tracking=-4,maxw=919)
     c.text(1370,194,'2027',81,a,'slab','right',tracking=-5)
     for j,(u,w,dow) in enumerate(slots):
         x=45+u
@@ -233,13 +235,13 @@ def long_weekend(c,m):
             for i in range(5):c.rect(x+i*w/5,34,w/5-4,v,hue,r=min(v,w/5-4)/2)
         else:c.poly([(x,34),(x+w-4,34),(x+w-4,34+v)],hue)
         if dow>4:c.rect(x,243,w-1,39,b if dow==5 else a)
-        c.text(x+7,271,day_name[dow],23,p if dow>4 else k,'slab',tracking=-.75,maxw=w-13)
+        c.text(x+7,271,c.weekday_label(dow,day_name[dow],True),23,p if dow>4 else k,'slab',tracking=-.75,maxw=w-13)
         for r,wk in enumerate(ws):
             y=282+r*h
             c.line(x,y,x+w,y,k,1.55)
             n=wk[j]
             if not n:
-                if j==0 or wk[j-1]:c.text(x+6,y+25,'Notes',14,k,'bold')
+                if j==0 or wk[j-1]:c.text(x+6,y+25,c.label('Notes'),14,k,'bold')
                 continue
             d=date(2027,m,n)
             c.text(x+7,y+35,n,36,k,'slab',tracking=-1.8)
@@ -256,7 +258,7 @@ def long_weekend(c,m):
 def slipcase(c,m):
     p,k,a,b,l=c.colors
     weeks=c.weeks(m)
-    c.text(40,138,month_name[m],130,k,'bold',tracking=-8,maxw=665)
+    c.text(40,138,c.month_label(m),130,k,'bold',tracking=-8,maxw=665)
     c.text(947,138,'2027',66,k,'sans','right',tracking=-4)
     for j in range(len(weeks)):
         u=746+34*j
@@ -267,7 +269,7 @@ def slipcase(c,m):
     for j in range(7):
         x=69+j*123
         dow=c.weekday(j)
-        dims(c,x,x+123,220,day_name[dow][:3].upper(),15)
+        dims(c,x,x+123,220,c.weekday_label(dow,day_name[dow][:3].upper()),15)
         if dow>=5:hatch(c,x,177,122,22,k,4,.72)
     for i,wk in enumerate(weeks):
         y=266+i*h
@@ -296,7 +298,7 @@ def slipcase(c,m):
 def field_trip(c,m):
     p,k,a,b,l=c.colors
     weeks=c.weeks(m)
-    c.text(31,188,month_name[m],165,k,'bounce',maxw=720,tracking=-4)
+    c.text(31,188,c.month_label(m),165,k,'bounce',maxw=720,tracking=-4)
     c.text(950,86,f'{m:02}',51,k,'bounce','right')
     c.text(950,163,'2027',48,k,'bounce','right',tracking=-1)
     for i in range(2):blocks(c,44+456*i,266,114,m+i*2)
@@ -304,7 +306,7 @@ def field_trip(c,m):
     for j in range(7):
         x=45+130*j
         dow=c.weekday(j)
-        c.text(x+3,458,day_name[dow][:3],27,a if dow>=5 else k,'bounce')
+        c.text(x+3,458,c.weekday_label(dow,day_name[dow][:3]),27,a if dow>=5 else k,'bounce',maxw=120)
         for i,wk in enumerate(weeks):
             y=474+i*h
             n=wk[j]
@@ -321,7 +323,7 @@ def field_trip(c,m):
 
 def soundings(c,m):
     p,k,a,b,l=c.colors
-    c.text(37,156,month_name[m],136,k,'sans',tracking=-9,maxw=740)
+    c.text(37,156,c.month_label(m),136,k,'sans',tracking=-9,maxw=740)
     c.text(1368,162,'2027',114,k,'bold','right',tracking=-8)
     for i in range(68):
         points=[]
@@ -344,7 +346,7 @@ def soundings(c,m):
             if d.weekday()==c.first:
                 c.rect(x,y,42,45,k)
             c.text(x+6,y+31,f'{n:02}',24,p if d.weekday()==c.first else k,'bold',tracking=-1)
-            c.text(x+49,y+28,wd(d),14,k,'mono')
+            c.text(x+49,y+28,c.weekday_label(d.weekday(),wd(d)),14,k,'mono')
             c.line(x,y,x+455,y,k if d.weekday()==c.first else b,1.7 if d.weekday()==c.first else .66)
             c.circle(x+439,y+22,5,None,k,1)
             c.day(d,x+220,y+22.5)
@@ -352,12 +354,12 @@ def soundings(c,m):
         c.line(x,954,x+455,954,k,1)
     x=1009
     weekends=[d for d in DAYS if d.month==m and d.weekday()>=5]
-    c.text(x,222,'Weekend plans',24,k,'bold',tracking=-1)
+    c.text(x,222,c.label('Weekend plans'),24,k,'bold',maxw=355,tracking=-1)
     pitch=720/len(weekends)
     for i,d in enumerate(weekends):
         y=234+i*pitch
         c.line(x,y,1368,y,k,1)
-        c.text(x+4,y+21,f'{wd(d)}  {d.day:02}',13,k,'mono')
+        c.text(x+4,y+21,f'{c.weekday_label(d.weekday(),wd(d))}  {d.day:02}',13,k,'mono')
         dots(c,x+12,y+34,335,pitch-42,13)
     c.line(x,954,1368,954,k,1)
 

@@ -9,28 +9,68 @@
         "graphic",
         "planner"
       ],
-      "sunday": true
+      "sunday": true,
+      "languages": [
+        "en",
+        "es",
+        "fr",
+        "de",
+        "pt",
+        "hi"
+      ]
     },
     "counterfoil": {
       "styles": [
         "graphic",
         "planner"
       ],
-      "sunday": true
+      "sunday": true,
+      "languages": [
+        "en",
+        "es",
+        "fr",
+        "de",
+        "pt",
+        "hi"
+      ]
     },
     "index-twelve": {
       "styles": [
         "graphic",
         "planner"
       ],
-      "sunday": true
+      "sunday": true,
+      "languages": [
+        "en",
+        "es",
+        "fr",
+        "de",
+        "pt",
+        "hi",
+        "ko",
+        "zh-Hans",
+        "zh-Hant",
+        "ja"
+      ]
     },
     "playbook": {
       "styles": [
         "graphic",
         "planner"
       ],
-      "sunday": true
+      "sunday": true,
+      "languages": [
+        "en",
+        "es",
+        "fr",
+        "de",
+        "pt",
+        "hi",
+        "ko",
+        "zh-Hans",
+        "zh-Hant",
+        "ja"
+      ]
     },
     "long-weekend": {
       "styles": [
@@ -38,14 +78,38 @@
         "planner",
         "typography"
       ],
-      "sunday": true
+      "sunday": true,
+      "languages": [
+        "en",
+        "es",
+        "fr",
+        "de",
+        "pt",
+        "hi",
+        "ko",
+        "zh-Hans",
+        "zh-Hant",
+        "ja"
+      ]
     },
     "slipcase": {
       "styles": [
         "graphic",
         "planner"
       ],
-      "sunday": true
+      "sunday": true,
+      "languages": [
+        "en",
+        "es",
+        "fr",
+        "de",
+        "pt",
+        "hi",
+        "ko",
+        "zh-Hans",
+        "zh-Hant",
+        "ja"
+      ]
     },
     "field-trip": {
       "styles": [
@@ -53,14 +117,34 @@
         "planner",
         "typography"
       ],
-      "sunday": true
+      "sunday": true,
+      "languages": [
+        "en",
+        "es",
+        "fr",
+        "de",
+        "pt",
+        "hi",
+        "ko",
+        "zh-Hans",
+        "zh-Hant",
+        "ja"
+      ]
     },
     "soundings": {
       "styles": [
         "graphic",
         "planner"
       ],
-      "sunday": true
+      "sunday": true,
+      "languages": [
+        "en",
+        "es",
+        "fr",
+        "de",
+        "pt",
+        "hi"
+      ]
     }
   }
 }

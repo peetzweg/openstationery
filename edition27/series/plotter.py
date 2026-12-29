@@ -253,20 +253,20 @@ def copy(c,m):
 def daybook(c,m):
     p,k,a,b,l=c.colors
     c.text(38,180,f'{m:02}',192,k,'sans',tracking=-16)
-    c.text(309,96,month_name[m],80,k,'sans',tracking=-5,maxw=517)
+    c.text(309,96,c.month_label(m),80,k,'sans',tracking=-5,maxw=517)
     c.text(309,173,'2027',75,k,'bold',tracking=-5)
-    c.text(954,96,day_name[date(2027,m,1).weekday()][:3].upper(),14,k,'mono','right')
-    c.text(954,171,f'{monthrange(2027,m)[1]} DAYS',14,k,'mono','right')
+    c.text(954,96,c.weekday_label(date(2027,m,1).weekday(),day_name[date(2027,m,1).weekday()][:3].upper()),14,k,'mono','right')
+    c.text(954,171,f'{monthrange(2027,m)[1]} {c.label("DAYS")}',14,k,'mono','right')
     # Short ticks at each half-hour from 08.00 to 18.00.
     x0=536
     for j in range(21):
         x=x0+j*9
         c.line(x,243,x,227 if j%2==0 else 236,k,.85)
         if j%4==0:c.text(x,219,f'{8+j//2:02}',10,k,'mono','center')
-    c.text(50,238,'WEEK',11,k,'mono')
-    c.text(105,238,'DAY',11,k,'mono')
-    c.text(247,238,'AGENDA',11,k,'mono')
-    c.text(746,238,'REMINDER',11,k,'mono')
+    c.text(50,238,c.label('WEEK'),11,k,'mono')
+    c.text(105,238,c.label('DAY'),11,k,'mono')
+    c.text(247,238,c.label('AGENDA'),11,k,'mono')
+    c.text(746,238,c.label('REMINDER'),11,k,'mono')
     h=1124/monthrange(2027,m)[1]
     for j in range(monthrange(2027,m)[1]):
         d=date(2027,m,j+1)
@@ -281,7 +281,7 @@ def daybook(c,m):
         else:c.line(98,y,953,y,b,.59)
         fg=p if d.weekday()>=5 else k
         c.text(104,y+26,f'{d.day:02}',24,fg,'bold',tracking=-1)
-        c.text(162,y+24,wd(d),15,fg,'mono')
+        c.text(162,y+24,c.weekday_label(d.weekday(),wd(d)),15,fg,'mono')
         c.circle(944,y+h/2,4.7,None,k,.86)
         for t in range(11):c.line(x0+t*18,y,x0+t*18,y+4,b,.7)
         c.day(d,162,y+h/2)

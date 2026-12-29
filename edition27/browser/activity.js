@@ -20,7 +20,7 @@ window.printRoom=(()=>{
   let seen=new Set()
   try{seen=new Set(JSON.parse(sessionStorage.getItem(seenKey)||'[]'))}catch{}
   function track(design,kind){
-    if(!allowed()||!design||(kind!=='click'&&kind!=='download'))return
+    if(!allowed()||!design||(kind!=='click'&&kind!=='save'&&kind!=='download'))return
     const key=kind+':'+design
     if(seen.has(key))return
     seen.add(key)
@@ -29,7 +29,7 @@ window.printRoom=(()=>{
       referrerPolicy:'no-referrer',credentials:'omit',keepalive:true,body:JSON.stringify({design,kind})}).catch(()=>{})
     try{
       const cached=JSON.parse(localStorage.getItem(scoresKey)||'{}')
-      cached[design]=(Number(cached[design])||0)+(kind==='download'?6:1)
+      cached[design]=(Number(cached[design])||0)+(kind==='download'?6:kind==='save'?3:1)
       localStorage.setItem(scoresKey,JSON.stringify(cached))
       if(kind==='download'){
         const total=(Number(localStorage.getItem(totalDownloadsKey))||0)+1

@@ -24,13 +24,13 @@ function normalize(input) {
   return {design, ink:ink.toLowerCase(), size, week, mark, format, sheet}
 }
 
-const WEIGHTS = { click: 1, download: 6 }
+const WEIGHTS = { click: 1, save: 3, download: 6 }
 
 function normalizeEvent(input) {
   if (!input || typeof input !== 'object' || Array.isArray(input)) return
   const { design, kind } = input
   if (typeof design !== 'string' || !Object.hasOwn(catalog.designs, design)) return
-  if (kind !== 'click' && kind !== 'download') return
+  if (kind !== 'click' && kind !== 'save' && kind !== 'download') return
   return { design, kind }
 }
 
@@ -99,10 +99,11 @@ export class PrintRoom extends DurableObject {
     this.sql.exec('CREATE TABLE IF NOT EXISTS totals (design TEXT PRIMARY KEY, n INTEGER NOT NULL)')
     this.sql.exec('CREATE TABLE IF NOT EXISTS editions (job TEXT PRIMARY KEY, n INTEGER NOT NULL)')
     this.sql.exec('CREATE INDEX IF NOT EXISTS popular ON editions(n DESC,job)')
-    this.sql.exec('CREATE TABLE IF NOT EXISTS engagement (design TEXT PRIMARY KEY, clicks INTEGER NOT NULL DEFAULT 0, downloads INTEGER NOT NULL DEFAULT 0)')
+    this.sql.exec('CREATE TABLE IF NOT EXISTS engagement (design TEXT PRIMARY KEY, clicks INTEGER NOT NULL DEFAULT 0, saves INTEGER NOT NULL DEFAULT 0, downloads INTEGER NOT NULL DEFAULT 0)')
+    try { this.sql.exec('ALTER TABLE engagement ADD COLUMN saves INTEGER NOT NULL DEFAULT 0') } catch {}
     const hasEngagement = this.sql.exec('SELECT 1 FROM engagement LIMIT 1').toArray().length > 0
     if (!hasEngagement) {
-      this.sql.exec('INSERT OR IGNORE INTO engagement(design, clicks, downloads) SELECT design, 0, n FROM totals')
+      this.sql.exec('INSERT OR IGNORE INTO engagement(design, clicks, saves, downloads) SELECT design, 0, 0, n FROM totals')
     }
   }
   snapshot() {
@@ -116,21 +117,23 @@ export class PrintRoom extends DurableObject {
     return { recent, ranks, editions, totalDownloads }
   }
   scores() {
-    const rows = this.sql.exec('SELECT design, clicks, downloads FROM engagement').toArray()
+    const rows = this.sql.exec('SELECT design, clicks, saves, downloads FROM engagement').toArray()
     const scores = {}
     let totalDownloads = 0
     for (const row of rows) {
       totalDownloads += row.downloads
-      const value = row.clicks * WEIGHTS.click + row.downloads * WEIGHTS.download
+      const value = row.clicks * WEIGHTS.click + row.saves * WEIGHTS.save + row.downloads * WEIGHTS.download
       if (value > 0) scores[row.design] = value
     }
     return { weights: WEIGHTS, scores, totalDownloads }
   }
   score(design, kind) {
     if (kind === 'click') {
-      this.sql.exec('INSERT INTO engagement(design, clicks, downloads) VALUES (?,1,0) ON CONFLICT(design) DO UPDATE SET clicks=clicks+1', design)
+      this.sql.exec('INSERT INTO engagement(design, clicks, saves, downloads) VALUES (?,1,0,0) ON CONFLICT(design) DO UPDATE SET clicks=clicks+1', design)
+    } else if (kind === 'save') {
+      this.sql.exec('INSERT INTO engagement(design, clicks, saves, downloads) VALUES (?,0,1,0) ON CONFLICT(design) DO UPDATE SET saves=saves+1', design)
     } else {
-      this.sql.exec('INSERT INTO engagement(design, clicks, downloads) VALUES (?,0,1) ON CONFLICT(design) DO UPDATE SET downloads=downloads+1', design)
+      this.sql.exec('INSERT INTO engagement(design, clicks, saves, downloads) VALUES (?,0,0,1) ON CONFLICT(design) DO UPDATE SET downloads=downloads+1', design)
     }
   }
   record(job) {

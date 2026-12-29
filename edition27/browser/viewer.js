@@ -285,6 +285,7 @@ function star(btn,v){
  if(saved){selected.delete(v.id);editions.delete(v.id)}
  else{
   selected.add(v.id);
+  window.printRoom?.track(v.id,'save');
   if(btn===$('keep'))editions.set(v.id,currentEdition);
   else{
    const p=new URLSearchParams({design:v.id,size:filters.paper||v.wall});
@@ -629,8 +630,17 @@ function update(){
  $('layer').hidden=!it.write||!mode;
  if(!$('layer').hidden)$('layer').src=it.id+'/notes'+start+key+'-'+mode+'.svg';
  sampleButtons('sample',mode,k=>{mode=k;update()});
+ const monthShort={
+  es:['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'],
+  fr:['Jan','Fév','Mar','Avr','Mai','Jun','Jul','Aoû','Sep','Oct','Nov','Déc'],
+  de:['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'],
+  pt:['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'],
+  hi:['जन','फ़र','मार्च','अप्रै','मई','जून','जुला','अग','सित','अक्टू','नवं','दिस']
+ };
  $('months').replaceChildren(...months.map((m,i)=>{
-   const b=document.createElement('button');b.textContent=$('language').value==='en'?m.slice(0,3):(i+1)+($('language').value==='ko'?'월':'月');b.classList.toggle('on',month===i+1);
+   const lang=$('language').value,b=document.createElement('button');
+   b.textContent=lang==='en'?m.slice(0,3):monthShort[lang]?monthShort[lang][i]:(i+1)+(lang==='ko'?'월':'月');
+   b.classList.toggle('on',month===i+1);
    b.setAttribute('aria-pressed',month===i+1);b.onclick=()=>{month=i+1;update()};return b}));
  $('pdf').href=base+'-'+s+'.pdf';$('pdf').textContent=paperName(s)+' PDF  ·  '+(week?'53 pages':set?'12 pages':'1 sheet')+' ↓';
  $('digital').hidden=!it.write;

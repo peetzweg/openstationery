@@ -86,6 +86,7 @@ try {
   assert.equal(log.length,0)
   await page.waitForTimeout(50)
   assert(events.some(e=>e.design==='blueprint-21'&&e.kind==='click'))
+  assert(events.some(e=>e.design==='blueprint-21'&&e.kind==='save'))
   assert(events.some(e=>e.design==='blueprint-21'&&e.kind==='download'))
   await click('dismiss')
   await page.check('#share')

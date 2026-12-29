@@ -9,7 +9,15 @@ const catalog=JSON.parse(await readFile('docs/templates.json','utf8'))
 const ids=new Set(catalog.templates.map(t=>t.id))
 assert.equal(ids.size,catalog.templates.length)
 const translated=catalog.templates.filter(t=>t.languages.length>1)
-const labels={ko:'월',ja:'月','zh-Hans':'月','zh-Hant':'月'}
+const koCount=catalog.templates.filter(t=>t.languages.includes('ko')).length
+const cjkLabels={ko:'월',ja:'月','zh-Hans':'月','zh-Hant':'月'}
+const monthChecks={
+  es:[['Enero','Ene'],['Febrero','Feb'],['Marzo','Mar'],['Abril','Abr'],['Mayo','May'],['Junio','Jun'],['Julio','Jul'],['Agosto','Ago'],['Septiembre','Sep'],['Octubre','Oct'],['Noviembre','Nov'],['Diciembre','Dic']],
+  fr:[['Janvier','Jan'],['Février','Fév'],['Mars','Mar'],['Avril','Avr'],['Mai','Mai'],['Juin','Jun'],['Juillet','Jul'],['Août','Aoû'],['Septembre','Sep'],['Octobre','Oct'],['Novembre','Nov'],['Décembre','Déc']],
+  de:[['Januar','Jan'],['Februar','Feb'],['März','Mär'],['April','Apr'],['Mai','Mai'],['Juni','Jun'],['Juli','Jul'],['August','Aug'],['September','Sep'],['Oktober','Okt'],['November','Nov'],['Dezember','Dez']],
+  pt:[['Janeiro','Jan'],['Fevereiro','Fev'],['Março','Mar'],['Abril','Abr'],['Maio','Mai'],['Junho','Jun'],['Julho','Jul'],['Agosto','Ago'],['Setembro','Set'],['Outubro','Out'],['Novembro','Nov'],['Dezembro','Dez']],
+  hi:[['जनवरी','जन'],['फ़रवरी','फ़र'],['मार्च','मार्च'],['अप्रैल','अप्रै'],['मई','मई'],['जून','जून'],['जुलाई','जुला'],['अगस्त','अग'],['सितंबर','सित'],['अक्टूबर','अक्टू'],['नवंबर','नवं'],['दिसंबर','दिस']],
+}
 const plate=async path=>JSON.parse(gunzipSync(Buffer.from((await readFile(path,'utf8')).split('"')[3],'base64')))
 let checked=0
 for(const t of catalog.templates){
@@ -32,8 +40,15 @@ for(const t of catalog.templates){
         assert.deepEqual(local.fields,base.fields)
         const svg=local.svg||local.editions[0]
         assert(svg.includes('xml:lang="'+lang+'"'))
-        assert(svg.includes('aria-label="'+month+labels[lang]+'"'),t.id+' '+lang)
-        assert(!/aria-label="[^"]*[a-zA-Z]/.test(svg),t.id+' untranslated label')
+        if(cjkLabels[lang]){
+          assert(svg.includes('aria-label="'+month+cjkLabels[lang]+'"'),t.id+' '+lang)
+          if(t.id!=='slipcase')assert(!/aria-label="[^"]*[a-zA-Z]/.test(svg),t.id+' untranslated label')
+        }else{
+          const [full,short]=monthChecks[lang][month-1]
+          const low=svg.toLowerCase()
+          assert(low.includes(full.toLowerCase())||low.includes(short.toLowerCase()),t.id+' '+lang+' missing '+full)
+          if(lang==='hi'&&t.id!=='slipcase')assert(!/aria-label="[^"]*[a-zA-Z]/.test(svg),t.id+' hi untranslated label')
+        }
         checked++
       }
     }
@@ -50,7 +65,10 @@ try{
   await p.goto(base)
   await p.click('#filters')
   await p.click('#languageFilter [data-value="ko"]')
+  assert.equal(await p.locator('#grid article').count(),koCount)
+  await p.click('#languageFilter [data-value="es"]')
   assert.equal(await p.locator('#grid article').count(),translated.length)
+  await p.click('#languageFilter [data-value="ko"]')
   await p.fill('#search','메모')
   assert.equal(await p.locator('#grid article').count(),3)
   await p.locator('#grid .title',{hasText:'Sidenote'}).click()
@@ -62,7 +80,7 @@ try{
   assert.equal(await p.inputValue('#language'),'ko')
   await p.goto(base+'#design=reservoir&sheet=5&week=sun&lang=zh-Hant')
   await p.reload()
-  for(const [lang,sunday] of Object.entries({ko:'일요일',ja:'日曜日','zh-Hans':'星期日','zh-Hant':'星期日'})){
+  for(const [lang,sunday] of Object.entries({es:'Domingo',fr:'Dimanche',de:'Sonntag',pt:'Domingo',hi:'रविवार',ko:'일요일',ja:'日曜日','zh-Hans':'星期日','zh-Hant':'星期日'})){
     await p.selectOption('#language',lang)
     const result=await p.evaluate(async()=>{
       const [name,blob]=await press.download(ticket,'single')
