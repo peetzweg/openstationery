@@ -11,10 +11,11 @@ from pathlib import Path
 from engine import HERE,OUT
 from press import EDITIONS,catalog,variants,suffix,sheet_name,pdf
 from notes import writable
+from gallery import VOLUMES
 
-SITE=OUT.parent/'stationery-studio'
+SITE=OUT.parent/'openstationery'
 INK=re.compile(r'#[\da-fA-F]{6}(?=")')
-PROOFS=('inks-a4.pdf','inks-letter.pdf','2027-specimens.pdf','archive-specimens.pdf','in-use.pdf','proof-a4.pdf','proof-letter.pdf',
+PROOFS=('inks-a4.pdf','inks-letter.pdf',*VOLUMES,'archive-specimens.pdf','in-use.pdf','proof-a4.pdf','proof-letter.pdf',
         'writing-letter.pdf','writing-a4.pdf','fonts.txt','index.html','archive.html','press.js','credits.txt')
 
 

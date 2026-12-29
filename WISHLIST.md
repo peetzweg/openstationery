@@ -1,33 +1,40 @@
-# Open Stationery wishlist
+# Open Stationery roadmap
+
+[GitHub Issues](https://github.com/peetzweg/openstationery/issues) tracks progress and discussion. This index includes completed work.
 
 ## Next editorial pass
 
-- [ ] Print a reduced proof and a wall-size proof of every Pick. Test black pen, pencil, fountain pen, dry times and weekend emphasis. Record the smallest useful size for each template.
-- [ ] Review the remaining studies in All before promoting any to Picks. Prioritise legibility on warped annual layouts, separation of months on long grids and small type on dark stock.
-- [ ] Revisit the 118 Typst archive layouts. Consolidate close variants and bring the strongest into the configurable collection without breaking old URLs.
-- [ ] Expand the type collection with dot matrix, typewriter, narrow grotesk and optical serif studies. Explore ASCII maps that use dates as the image and a terminal layout optimised for handwriting.
-- [ ] Add further three-week planners with clearer month flags, alternating weekend widths and quieter dot grids. Compare them with Blueprint 21, Section 21 and Register using the same sample notes.
-- [ ] Make more monthly planners fillable. Explore custom weekend rules and adjustable week starts on the remaining fixed layouts.
-- [ ] Photograph physical proofs on different stocks. Explore spot colours, screen print separations and vendor-specific prepress checks.
+- [#1 · Record real handwriting and paper tests for every Pick](https://github.com/peetzweg/openstationery/issues/1)
+- [#2 · Review the remaining calendar studies for the Picks collection](https://github.com/peetzweg/openstationery/issues/2)
+- [#3 · Curate and migrate the strongest Typst archive layouts](https://github.com/peetzweg/openstationery/issues/3)
+- [#4 · Expand the type collection with ASCII, dot matrix and writing layouts](https://github.com/peetzweg/openstationery/issues/4)
+- [#5 · Compare new three-week planners with clearer month boundaries](https://github.com/peetzweg/openstationery/issues/5)
+- [#6 · Expand fillable planners, weekend treatments and week starts](https://github.com/peetzweg/openstationery/issues/6)
+- [#7 · Photograph stock proofs and test spot-colour production](https://github.com/peetzweg/openstationery/issues/7)
 
 ## Beyond calendars
 
-- [ ] Add daily and weekly to-do sheets, project checklists, letterheads, personal correspondence paper, envelopes, notebooks, dot grids and reusable undated planners.
-- [ ] Introduce a document category and page model independent of 2027, then extend the registry, editor, recommendations, PDF forms, URLs and activity validation for each format.
-- [ ] Support year selection, leap years, regional holidays, other languages, start months and fiscal calendars. Preserve the 2027 permalinks.
-- [ ] Let people save a complete configuration alongside a favourite. Consider private local drafts and optional encrypted sync only after deciding how to handle data retention.
+- [#8 · Add to-do sheets, letter paper and reusable stationery](https://github.com/peetzweg/openstationery/issues/8)
+- [#9 · Generalise the document model beyond 2027 calendars](https://github.com/peetzweg/openstationery/issues/9)
+- [#10 · Support other years, locales, fiscal calendars and holidays](https://github.com/peetzweg/openstationery/issues/10)
+- [#11 · Remember print settings with locally saved favourites](https://github.com/peetzweg/openstationery/issues/11)
 
 ## Pictures and mobile
 
-- [ ] Offer a different photograph per month. Contact strip currently carries one set of up to three photographs through the year.
-- [ ] Add drag-to-crop, pinch zoom, rotation, reordering, captions and a focal point shared between layouts. Evaluate two-ink screens, ASCII portraits, adjustable dot pitch and diffusion dithering.
-- [ ] Test very large camera files, HEIC, EXIF orientation, memory pressure and the download sheet on physical iPhones, iPads and Android devices. Include VoiceOver, TalkBack and keyboard-only checks.
-- [ ] Investigate background work for large PDF bundles and an optional offline cache for favourite templates.
+- [#12 · Let each month use its own photographs](https://github.com/peetzweg/openstationery/issues/12)
+- [#13 · Improve photo cropping, composition and print screens](https://github.com/peetzweg/openstationery/issues/13)
+- [#14 · Test camera imports, downloads and accessibility on physical phones](https://github.com/peetzweg/openstationery/issues/14)
+- [#15 · Move heavy export work off the UI thread and explore offline access](https://github.com/peetzweg/openstationery/issues/15)
 
 ## Publishing and contributions
 
-- [ ] Confirm the name, check trademarks and registrar pricing, then decide between openstationery.com, openstationery.app and a personal subdomain. Update DNS, canonical URLs, site maps, social assets and activity origins together. Preserve favourites on older origins through export and import.
-- [ ] Split the specimen book into volumes before it outgrows the Pages limit. Evaluate R2 or S3 only if larger downloads are needed.
-- [ ] Measure launch-day traffic. Load-test a separate activity service and exercise quota exhaustion, backoff, abuse prevention, batching and fan-out. Revisit Coolify with Cloudflare caching if measurements justify an origin.
-- [ ] Add automatic visual comparisons for template PRs, contributor profile pages, richer style and layout facets, and a contributor-friendly starter kit. Agree on code and artwork licensing with the owner.
-- [ ] Review privacy language and shared-activity defaults before marketing in additional regions. Check how sharing previews render on real networks and submit the final sitemap to search consoles.
+- [#16 · Choose and launch the permanent domain](https://github.com/peetzweg/openstationery/issues/16)
+- [#17 · Split the specimen book into smaller downloadable volumes](https://github.com/peetzweg/openstationery/issues/17)
+- [#18 · Measure launch demand and test live activity under load](https://github.com/peetzweg/openstationery/issues/18)
+- [#19 · Improve contributor tooling, attribution and visual review](https://github.com/peetzweg/openstationery/issues/19)
+- [#20 · Review launch privacy, link previews and search indexing](https://github.com/peetzweg/openstationery/issues/20)
+
+## Notebook series and discovery
+
+- [#21 · Create spacious A5 planners with dedicated notes and measurable writing areas](https://github.com/peetzweg/openstationery/issues/21)
+- [#22 · Help visitors find Open Stationery under either spelling](https://github.com/peetzweg/openstationery/issues/22)

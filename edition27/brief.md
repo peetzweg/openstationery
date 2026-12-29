@@ -25,6 +25,7 @@ def draw(c, i, month):
 Use `None` for no fill and nonnegative dimensions. The drawing is in logical units. An annual sheet registers 365 unique dates, and a monthly sheet registers exactly the days in its month.
 
 - `c.first` is 0 for Monday and 6 for Sunday. Use `c.weeks(month)`, `c.weekday(column)`, `c.column(weekday)` and `c.row_week(month,week)` for shifted grids. Set the Sunday flag in your series metadata for adjustable designs.
+- `c.memo = (x,y,width,height)` adds a multiline monthly notes field to a fillable design. Set the sample line pitch in `notes.annotate` and keep the rectangle clear of daily fields. See `series/pocket.py`.
 - `c.field(day,x,y,width,height)` reserves a rectangular writing zone after `c.day`. Register the design in `notes.writable`. Check the first day of a month, weekend hatching, week changes and six-row months with both preview modes.
 - `c.colors` follows the active ink edition. Gradations should use `c.mix` for consistent grayscale conversion.
 - Run `build/e27env/bin/python edition27/build.py proof MODULE` to preview a series before exporting. A complete build verifies the actual files with `audit.py`.

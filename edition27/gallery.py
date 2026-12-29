@@ -5,11 +5,11 @@ from manifest import GROUPS
 from series.darkroom import FRAMES
 
 from engine import FACES, HERE, OUT
-from press import EDITIONS, FAMILIES, catalog, flexible, inks, papers, pdf, sheet_name
+from press import EDITIONS, FAMILIES, catalog, flexible, inks, page, papers, pdf, sheet_name
 
 # Select by slug, so adding a family never silently changes the opening spread.
-PICKS=['long-weekend','blueprint-21','silverprint','quicksilver','linefeed','field-trip','register','contact-strip','phosphor','tide-21','slipcase','carbon-copy','perforation',
-       'counterfoil','day-drum','playbook','reservoir','concertina','afterimage','index-twelve','soundings',
+PICKS=['long-weekend','blueprint-21','longhand','silverprint','quicksilver','linefeed','field-trip','register','sidenote','contact-strip','phosphor','tide-21','slipcase','carbon-copy','perforation',
+       'counterfoil','day-drum','playbook','reservoir','rest-days','concertina','afterimage','index-twelve','soundings',
        'day-train','teletype-27','section-21','impeller','torsion-sheets','date-wheel','overcrank',
        'weekend-index','spore','helical-torsion',
        'fluted-refraction','molten-meridian','cantilever-study','advection','fins','relay',
@@ -35,12 +35,24 @@ def entries():
                           landscape=orientation=='L',info=note,write=writable(group,slug),flex=flexible(group,slug),
                           stocks={e:inks(tuple('#'+k.lstrip('#') for k in colors),e)[0] for e in EDITIONS},
                           wall='a2' if period=='month' else 'a1',pick=slug in PICKS))
+        if group=='pocket':
+            item=items[-1]
+            item['wall']='a5'
+            # Describe the smallest clear rectangle on the displayed sheet.
+            item['writing']={}
+            for start in [0,6]:
+                sizes=[]
+                for m in range(1,13):
+                    c=page(group,i,(slug,title,period,orientation,colors,note),'original',m,False,start)
+                    areas=list(c.fields.values())
+                    sizes.append([min(q[2] for q in areas),min(q[3] for q in areas),*c.memo[2:]])
+                item['writing']['sun' if start else 'mon']=sizes
     return sorted(items,key=lambda v:PICKS.index(v['id']) if v['pick'] else 100)
 
 
-def book(items,filename):
+def book(items,filename,title='Archive'):
     doc=pdf.Pdf.new()
-    doc.docinfo['/Title']='2027 / Wall calendars — specimen book'
+    doc.docinfo['/Title']=f'Open Stationery / 2027 / {title}'
     with doc.open_outline() as outline:
         for index,it in enumerate(items):
             name=it['id']
@@ -52,20 +64,32 @@ def book(items,filename):
     doc.save(OUT/filename,deterministic_id=True)
 
 
+VOLUMES={
+    '2027-annual.pdf': ('Annual calendars',lambda it:it['kind']=='year'),
+    '2027-monthly.pdf': ('Monthly calendars',lambda it:it['kind']=='month'),
+    '2027-notebooks.pdf': ('A5 notebook planners',lambda it:it['group']=='pocket'),
+}
+
+
+def volumes(items):
+    from compact import compact
+    for filename,(title,include) in VOLUMES.items():
+        book([it for it in items if include(it)],filename,title)
+        compact(OUT/filename)
+
+
 def gallery():
     items=entries()
     from web import web
-    from compact import compact
     web(OUT)
-    book(items,'2027-specimens.pdf')
-    compact(OUT/'2027-specimens.pdf')
+    volumes(items)
     previous=OUT/'archive/catalog.json'
     if previous.exists():
         book(json.loads(previous.read_text()),'archive-specimens.pdf')
     licences=[FACES['sans'].with_name('Inter-OFL.txt'),HERE/'fonts/ibmplexmono-OFL.txt',FACES['cooper-i'].with_name('Cooper-OFL.txt')]
     (OUT/'fonts.txt').write_text('\n\n'.join(path.read_text() for path in licences))
     print(f'{len(items)} designs in {OUT}')
-    from swatches import swatches
+    from swatches import swatches, ink_proof
     for paper in ['a4','letter']:
         swatches(paper)
         swatches(paper,writing=True)

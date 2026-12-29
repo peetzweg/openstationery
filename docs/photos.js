@@ -127,7 +127,7 @@ window.photoDesk=(()=>{
           image.height=Math.max(1,Math.round(im.naturalHeight*scale))
           image.getContext('2d').drawImage(im,0,0,image.width,image.height)
           const index=(start+j)%owner.slots.length
-          const slot=owner.slots[index]={...blank(),image}
+          const slot=owner.slots[index]={...owner.slots[index],image}
           render(slot,index)
         }finally{URL.revokeObjectURL(url)}
       }
@@ -135,5 +135,22 @@ window.photoDesk=(()=>{
     }catch{status.textContent='Could not read that photo. Try a JPEG, PNG or WebP under 32 MB.'}
     if(owner===current&&request===pending){select(start);update()}
   }
-  return {open,plates:()=>current?.slots.map(slot=>slot.paths)}
+  // Only numeric settings and the screen name can leave this tab.
+  function settings(){
+    return [current.screen,...current.slots.flatMap(slot=>options.map(k=>slot[k]))].join(',')
+  }
+  function apply(value){
+    const [screen,...nums]=value.split(',')
+    if(!['dots','lines','tiles'].includes(screen)||nums.length!==options.length*current.slots.length)return
+    if(!nums.every(n=>/^\d{1,3}$/.test(n)))return
+    current.screen=screen
+    for(const slot of current.slots)for(const key of options){
+      const input=byId(key)
+      input.value=nums.shift()
+      slot[key]=Number(input.value)
+    }
+    select(active)
+    refreshSlots()
+  }
+  return {open,settings,apply,plates:()=>current?.slots.map(slot=>slot.paths)}
 })()

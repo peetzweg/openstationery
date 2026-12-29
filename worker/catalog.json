@@ -12,6 +12,12 @@
       "write": true,
       "forms": false
     },
+    "longhand": {
+      "kind": "month",
+      "flex": true,
+      "write": true,
+      "forms": false
+    },
     "silverprint": {
       "kind": "year",
       "flex": true,
@@ -39,6 +45,12 @@
     "register": {
       "kind": "year",
       "flex": false,
+      "write": true,
+      "forms": false
+    },
+    "sidenote": {
+      "kind": "month",
+      "flex": true,
       "write": true,
       "forms": false
     },
@@ -97,6 +109,12 @@
       "forms": false
     },
     "reservoir": {
+      "kind": "month",
+      "flex": true,
+      "write": true,
+      "forms": false
+    },
+    "rest-days": {
       "kind": "month",
       "flex": true,
       "write": true,

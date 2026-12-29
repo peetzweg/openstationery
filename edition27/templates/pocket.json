@@ -1,0 +1,9 @@
+{
+  "series": "A5 notebook planners",
+  "author": {"name": "Open Stationery"},
+  "designs": {
+    "longhand": {"styles": ["notes", "planner", "typography", "linear"], "sunday": true},
+    "sidenote": {"styles": ["notes", "planner", "technical", "linear"], "sunday": true},
+    "rest-days": {"styles": ["notes", "planner", "minimal"], "sunday": true}
+  }
+}

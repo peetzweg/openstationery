@@ -13,7 +13,7 @@ STUDIES=('blueprint-21','section-21','register','day-train','weekend-index','res
 
 
 def writable(group,slug):
-    return group in ('forms','plotter','cobalt','weekend') or slug in ('relay','register')
+    return group in ('pocket','forms','plotter','cobalt','weekend') or slug in ('relay','register')
 
 
 def secondary(slug,d,rect):
@@ -37,14 +37,15 @@ def write_pdf(path,target,canvases):
             annots=Array()
             sheet.obj.Annots=annots
             for day,area in sorted(c.fields.items()):
-                for idx,box in enumerate([area,secondary(c.slug,day,area)]):
+                for idx,box in enumerate((area,secondary(c.slug,day,area),c.memo if day.day==1 else None)):
                     if not box:continue
                     x,y,dx,dy=box
                     x0=left+x*scale
                     y0=bottom+(c.h-y-dy)*scale
                     rect=Array([x0,y0,x0+dx*scale,y0+dy*scale])
-                    ident=day.isoformat()+('-b' if idx else '')
+                    ident=day.isoformat()+('','-b','-notes')[idx]
                     title=f'{day:%A, %d %B %Y}'+(' / Reminder' if idx else '')
+                    if idx==2:title=f'{day:%B %Y} notes'
                     multi=dy>=43
                     item=doc.make_indirect(Dictionary(
                         Type=Name.Annot,Subtype=Name.Widget,FT=Name.Tx,T=ident,TU=title,P=sheet.obj,
@@ -108,6 +109,11 @@ def examples(c):
 def annotate(c,mode,ink):
     pen=mode=='pen'
     font='pen' if pen else 'sans'
+    if c.memo:
+        x,y,w,h=c.memo
+        for line,text in enumerate(('Book a table for six','Call the printer')):
+            pitch={'longhand':48,'sidenote':34,'rest-days':42}[c.slug]
+            ink.text(x+4,y+(line+0.84)*pitch,text,26 if pen else 21,'#191a22',font,maxw=w-8,rotate=-1 if pen else 0)
     for d,what,when,away in examples(c):
         x,y,w,h=c.fields[d]
         j=d.timetuple().tm_yday

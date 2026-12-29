@@ -82,6 +82,7 @@ class Canvas:
         self.first, self.weekends = 0, "hatch"
         self.elements, self.labels = [], []
         self.defs, self.dates, self.fields = {}, {}, {}
+        self.memo = None
 
     def weekday(self,column):
         return (self.first+column)%7

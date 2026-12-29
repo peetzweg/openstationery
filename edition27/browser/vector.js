@@ -116,8 +116,13 @@ export class PrintDocument {
     const widgets=[]
     if(fields){
       if(!fields.length)throw Error('No form coordinates')
+      // Unproject wall-stock coordinates and use the artwork's uniform scale.
+      const [,a,b]=svg.match(/width="([.\d]+)mm" height="([.\d]+)mm"/).map(Number)
+      const [,cw,ch]=svg.match(/<clipPath id="sheet"><rect width="([.\d]+)" height="([.\d]+)"/).map(Number)
+      const k=Math.min(w/cw,h/ch)/Math.min(a/cw,b/ch)
+      const dx=(w-k*a)/2,dy=(h-k*b)/2
       for(const [id,x,y,X,Y,flags] of fields){
-        const rect=nums([w*x,h*y,w*X,h*Y])
+        const rect=nums([dx+k*a*x,dy+k*b*y,dx+k*a*X,dy+k*b*Y])
         const obj=this.add('<< /Type /Annot /Subtype /Widget /FT /Tx /P '+ref+' /F 4 /Ff '+flags+' /Rect ['+rect+'] /T ('+id+') /TU ('+id+') /DA (/Helv 0 Tf 0 g) /Border [0 0 0] >>')
         widgets.push(obj);this.fields.push(obj)
       }

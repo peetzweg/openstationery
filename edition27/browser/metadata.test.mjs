@@ -23,6 +23,8 @@ for(const url of urls){
   assert.equal(social['og:image'],social['twitter:image'])
   const image=social['og:image'].slice(domain.length)
   assert((await stat('docs/'+image)).size>5000)
+  assert.equal(html.includes('Stationery or stationary?'),!slug)
+  assert(!html.includes('peetzweg/stationery-studio'))
   if(!slug){
     assert.equal(data.mainEntity.numberOfItems,urls.length-2)
     assert.equal(data.video.contentUrl,social['og:video'])

@@ -1,6 +1,6 @@
 # Contribute a template
 
-Start with a wall calendar for 2027. We accept an annual sheet or a complete January–December set. For stationery beyond calendars, the [wishlist](WISHLIST.md) tracks the next formats.
+Start with a wall calendar for 2027. We accept an annual sheet or a complete January–December set. For stationery beyond calendars, see the [issue index](WISHLIST.md) and [open work](https://github.com/peetzweg/openstationery/issues).
 
 ## Add a series
 
@@ -52,4 +52,4 @@ Submit the series files and proof images in the pull request discussion. Maintai
 
 ## Maintainer release
 
-Review new drawing code before running it. Run `make preflight`, then `make edition27` and `make site`. Run `make social` after the covers are current, followed by `make test` and `make test-worker`. Check the specimen book size. Commit generated gallery assets and the Worker allowlist together. Deploy the Worker and Pages following the [publishing notes](README.md#publishing). Check that a new download can be generated with sharing disabled.
+Review new drawing code before running it. Run `make preflight`, then `make edition27` and `make site`. Run `make social` after the covers are current, followed by `make test` and `make test-worker`. Check the size and page count of each specimen volume. Commit generated gallery assets and the Worker allowlist together. Deploy the Worker and Pages following the [publishing notes](README.md#publishing). Check that a new download can be generated with sharing disabled.

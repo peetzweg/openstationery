@@ -1,13 +1,13 @@
 /**
  * Deterministic visual, structural, and stylistic similarity engine
- * for the 2027 wall calendar gallery (110 edition27 designs + 118 archive items).
+ * for the 2027 wall calendar gallery (edition27 designs + 118 archive items).
  *
  * Classic standalone script — exposes window.relatedDesigns(items, current, limit = 6).
  */
 (function (root) {
   'use strict';
 
-  // Hand-curated taxonomy for all 110 edition27 designs, keyed by slug.
+  // Hand-curated taxonomy for all edition27 designs, keyed by slug.
   // Fields:
   //   u: utility tier ('pen' | 'plan' | 'hybrid' | 'art')
   //   l: layout structure tags
@@ -16,6 +16,9 @@
   //   m: distinctive detail / motif tags
   //   t: hand-curated close sibling slugs (symmetric affinity boost)
   var TAXONOMY = {
+    'longhand': {u:'pen',l:['agenda'],s:['playful'],p:['earth'],m:['serif-cooper','rules'],t:['sidenote','vermilion-broadsheet','daybook','field-trip']},
+    'sidenote': {u:'pen',l:['agenda','flow'],s:['draft','swiss'],p:['cobalt'],m:['rules','dots'],t:['longhand','atelier','linefeed','daybook']},
+    'rest-days': {u:'pen',l:['7col','wide-wknd'],s:['minimal'],p:['earth'],m:['rules'],t:['long-weekend','reservoir','longhand','bodoni-folio']},
     // --- weekend (Off duty) ---
     'long-weekend': {
       u: 'pen', l: ['7col', 'wide-wknd'], s: ['playful', 'swiss'], p: ['primary', 'earth'], m: ['serif-cooper'],
@@ -851,7 +854,7 @@
     var dPeer = PEER_DIRECT[curSlug] && PEER_DIRECT[curSlug][candSlug] || 0;
     var rPeer = PEER_REVERSE[curSlug] && PEER_REVERSE[curSlug][candSlug] || 0;
     if (dPeer && rPeer) {
-      score += Math.max(dPeer, rPeer) + 0.08;
+      score += Math.max(dPeer, rPeer) + 0.24;
     } else if (dPeer || rPeer) {
       score += dPeer || rPeer;
     }

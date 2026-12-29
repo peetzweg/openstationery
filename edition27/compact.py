@@ -27,4 +27,5 @@ def compact(path):
 
 
 if __name__ == '__main__':
-    compact(Path('docs/2027-specimens.pdf'))
+    for path in Path('docs').glob('2027-*.pdf'):
+        compact(path)

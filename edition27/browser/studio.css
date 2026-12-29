@@ -235,3 +235,14 @@ h3{margin:0;font:normal 23px/56px Inter;letter-spacing:-.045em}
  nav{grid-template-columns:repeat(6,minmax(0,1fr))}
  #activity[hidden]~button{grid-column:span 3}
 }
+#books{max-width:min(94vw,480px);height:auto;margin:auto;padding:26px}
+#books::backdrop{background:#090e1977}
+#books p{margin:18px 0 25px;line-height:1.45}
+#books a{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:18px 0;gap:12px}
+#books span{color:var(--blue);font-size:12px}
+#closeBooks,#resave,#notebooks{min-height:42px}
+#notebooks,#resave{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+#resave:disabled{color:var(--muted);text-decoration:none;cursor:default}
+#editionLinks{flex-wrap:wrap}
+#spelling{margin:36px var(--pad);max-width:60ch;line-height:1.55}
+#spelling h2{font-size:20px;margin-bottom:8px}

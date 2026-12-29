@@ -6,7 +6,7 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).parent
 STYLES = {'graphic','minimal','planner','linear','technical','terminal','typography',
-          'generative','illustration','photo','sculptural'}
+          'generative','illustration','photo','sculptural','notes'}
 
 
 def require(ok, message):

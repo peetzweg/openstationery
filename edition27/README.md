@@ -1,15 +1,25 @@
 # Edition 27
 
-Open [the gallery](../docs/index.html) in a browser. The 115 designs comprise 58 single-sheet years and 57 twelve-page monthly sets. The [specimen book](../docs/2027-specimens.pdf) has one bookmarked page per design, using January for monthly sets. The gallery shows every month at full vector resolution.
+Open [the gallery](../docs/index.html) in a browser. The 118 designs comprise 58 single-sheet years and 60 twelve-page monthly sets. Each specimen volume ([annual](../docs/2027-annual.pdf), [monthly](../docs/2027-monthly.pdf)) has one bookmarked page per design, using January for monthly sets. The gallery shows every month at full vector resolution.
 
 The [Typst archive](../docs/archive.html) holds 118 earlier layouts and studies compiled for 2027. It includes the 80 editorial variations, eight linear studies, experimental grids and 53 sheets of the weekly planner. These are separate from the count of new designs. It retains the original fonts, calendar conventions and native sizes, including the two twelve-up sheets. Other sizes are uniform reductions or enlargements.
 
+## Writing on A5
+
+Print the [three January pages](../docs/2027-notebooks.pdf) at 100%. The landscape insert has its own orientation. These are individual sheets for binders or notebook inserts. For a saddle-stitched booklet, use the booklet setting in your print dialog.
+
+- **Longhand** gives each day a 46.6 × 7.0 mm writing line and reserves four ruled lines for monthly notes.
+- **Sidenote** has a continuous 31-day column and a 50.3 × 171.1 mm dot grid.
+- **Rest days** reserves 32 mm of clear width on Saturdays and Sundays. Boxes grow taller in shorter months.
+
+The measurements come from the artwork. Use the actual paper and pen to check bleed-through and dry time. The fillable edition has 365 daily fields and 12 multiline notes fields.
+
 ## Compare layouts
 
-- Start with **Write-in**. Pen and Typed show the same example appointments on the 28 fillable designs. Pen uses the Kalam typeface with small variations and hand-drawn marks. The [writing study](../docs/in-use.pdf) pairs the two treatments on nine designs.
+- Start with **Write-in**. Pen and Typed show the same example appointments on the 31 fillable designs. Pen uses the Kalam typeface with small variations and hand-drawn marks. The [writing study](../docs/in-use.pdf) pairs the two treatments on nine designs.
 - **Blueprint 21** repeats the month after every line break, and puts a heavy tab on day one. **Day train** follows a fortnight and gives each Saturday and Sunday a reservation circle. **Weekend index** and **Reservoir** double the space for weekend plans. **Relay** has a separate 1600 × 600 mm roll layout with four weeks per line.
 - **Filters** offers text search, series, orientation, ink, week flexibility, preferred download paper and designer. The paper selection sets the default print PDF. All standard sizes exist for every design. Panorama narrows the collection to Relay.
-- **Saved** stores a shortlist in the current browser when local storage is available. Export the list before moving between browsers. No account or network is required. Click the artwork to magnify it and use the arrow keys to compare adjacent designs.
+- **Saved** stores a shortlist with print settings in the current browser when local storage is available. Export the list before moving between browsers. No account or network is required. Click the artwork to magnify it and use the arrow keys to compare adjacent designs.
 - Use the **Designer** control to compare the Astra, Neon and Helium contributions with Studio work. These are art direction groups. There was no controlled same-brief comparison, and each set received different editing.
 
 ## Custom inks and exports
@@ -40,7 +50,7 @@ make edition27
 make edition27-check
 ```
 
-The compact site is `build/stationery-studio/`. The full press library stays in `build/edition27/`. Serve its contents as static files with relative paths intact, or open the HTML files directly. The build directory is ignored by Git and may be deleted after exporting.
+The compact site is `build/openstationery/`. The full press library stays in `build/edition27/`. Serve its contents as static files with relative paths intact, or open the HTML files directly. The build directory is ignored by Git and may be deleted after exporting.
 
 For smaller iterations, set up the environment with `make build/e27env/.ready edition27/browser/node_modules/.ready`, then use these commands.
 

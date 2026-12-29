@@ -23,7 +23,7 @@ Lead with a small edited selection. Show the pen test, typeface and print scale 
 
 ## New Year traffic
 
-Keep the gallery on Cloudflare Pages. The entire static site, including artwork, is independent of the Print room. [Pages static requests are free and unlimited](https://developers.cloudflare.com/pages/functions/pricing/). The [Pages limits](https://developers.cloudflare.com/pages/platform/limits/) include 20,000 files for a Free project and 25 MiB per file. The specimen PDF is close to the single-file limit.
+Keep the gallery on Cloudflare Pages. The entire static site, including artwork, is independent of the Print room. [Pages static requests are free and unlimited](https://developers.cloudflare.com/pages/functions/pricing/). The [Pages limits](https://developers.cloudflare.com/pages/platform/limits/) include 20,000 files for a Free project and 25 MiB per file. Check each specimen volume separately. The original combined PDF remains available for existing links.
 
 The activity service has a separate budget. On the Free plan, [Workers](https://developers.cloudflare.com/workers/platform/pricing/) include 100,000 requests per day. [SQLite Durable Objects](https://developers.cloudflare.com/durable-objects/platform/pricing/) include 100,000 daily requests and 100,000 written rows per day. These allowances are shared with other workloads on the same account. Each report updates several rows and an index. Crossing the row allowance is possible well before 100,000 downloads. A WebSocket connection, a CORS preflight and retries can add more requests. A single room also has to broadcast each update to every connected reader.
 

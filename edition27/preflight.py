@@ -1,5 +1,6 @@
 """Small review job for PRs. Verify every month, palette and supported start."""
 import argparse
+from itertools import combinations
 from datetime import date
 from collections import Counter
 import re
@@ -20,6 +21,15 @@ def check(modules):
                     require(set(c.dates)==expected,slug+' missing or extra days')
                     for x,y in c.dates.values():
                         require(28<=x<=c.w-28 and 28<=y<=c.h-28,slug+' date outside safe margin')
+                    if c.memo:
+                        boxes=[*c.fields.values(),c.memo]
+                        require(len(boxes)==len(expected)+1,slug+' missing writing area')
+                        for x,y,w,h in boxes:
+                            require(0<x<x+w<c.w and 0<y<y+h<c.h,slug+' writing area outside paper')
+                            if group=='pocket':
+                                require(min(w,h)*.148>=5.4 and min(x,c.w-x-w)*.148>=10,slug+' small A5 field or gutter')
+                        for (x,y,w,h),(u,v,a,b) in combinations(boxes,2):
+                            require(x+w<=u or x>=u+a or y+h<=v or y>=v+b,slug+' overlapping writing areas')
                     root=ET.fromstring(c.svg())
                     labels=Counter(int(k[1]) for g in root.iter() if
                                    (k:=re.fullmatch(r'(0?[1-9]|[12]\d|3[01])(?: [A-Z]{3})?',g.get('aria-label',''))))

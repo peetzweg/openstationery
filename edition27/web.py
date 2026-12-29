@@ -32,6 +32,8 @@ def metadata(items, archive, selected):
         annual = selected['kind'] == 'year'
         kind = 'Year Planner' if annual else 'Monthly Calendar'
         title = f"{selected['title']} · 2027 {kind} | {BRAND}"
+        if selected['group']=='pocket':
+            title = f"{selected['title']} · A5 Monthly Planner with Notes for 2027 | {BRAND}"
         desc = selected['info'] + ' Choose your ink and paper size. Download a vector PDF or SVG.'
         image, mime = HOST+f'cards/{slug}.jpg', 'image/jpeg'
         alt = f"{selected['title']}, a 2027 {kind.lower()} by {BRAND}"
@@ -74,8 +76,17 @@ def metadata(items, archive, selected):
         text += f'<img src="{slug}/original/cover.webp" width="360" alt="{escape(alt)}"><a href="./">See all calendars</a>'
     elif not archive:
         text += '<ul>'+''.join(f'<li><a href="calendars/{v["id"]}/">{escape(v["title"])}</a></li>' for v in items)+'</ul>'
-    text += '<p>Enable JavaScript to customise and download a calendar, or open the <a href="'+('archive' if archive else '2027')+'-specimens.pdf">specimen book</a>.</p>'
+    links = ('<a href="archive-specimens.pdf">Archive</a>' if archive else
+             '<a href="2027-annual.pdf">Annual</a> · <a href="2027-monthly.pdf">Monthly</a> · <a href="2027-notebooks.pdf">A5 notebooks</a>')
+    text += '<p>Enable JavaScript to customise a calendar or browse the specimen PDFs below.</p>'+links
     return '\n'.join(tags),text
+
+
+SPELLING = '''<section id="spelling">
+<h2>Stationery or stationary?</h2>
+<p>Stationery is paper for writing, from letterheads to notebook inserts. Stationary means staying still.
+If you searched for “stationary templates”, try our <a href="calendars/sidenote/">A5 planner with a dot grid</a>
+or <a href="calendars/blueprint-21/">printable year planner</a>.</p></section>'''
 
 
 def write_pages(site,items,series,archive=False):
@@ -89,6 +100,7 @@ def write_pages(site,items,series,archive=False):
         slug = v['id'] if v else ''
         metas,noscript = metadata(items,archive,v)
         html = (TEMPLATE.replace('@@ROOT@@','../../' if v else './').replace('@@DESIGN@@',slug)
+                .replace('@@SPELLING@@',SPELLING if not archive and not v else '')
                 .replace('@@META@@',metas).replace('@@STATIC@@',noscript)
                 .replace(CATALOG,'<script src="catalog.js"></script>' if v else source))
         path = site/(f'calendars/{slug}/index.html' if v else 'archive.html' if archive else 'index.html')
