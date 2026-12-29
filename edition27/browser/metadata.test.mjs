@@ -3,11 +3,11 @@ import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 import {resolve} from 'node:path'
 
-const domain='https://openstationery.pages.dev/'
+const domain='https://openstationery.com/'
 const xml=await readFile('docs/sitemap.xml','utf8')
 const urls=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1])
 const catalog=JSON.parse(await readFile('docs/templates.json','utf8'))
-assert.equal(catalog.version,'1.1')
+assert.equal(catalog.version,'1.2')
 const templates=catalog.templates
 assert.deepEqual(await readFile('LICENSE'),await readFile('docs/licenses/MIT.txt'))
 assert.deepEqual(await readFile('LICENSES/CC-BY-4.0.txt'),await readFile('docs/licenses/CC-BY-4.0.txt'))

@@ -70,12 +70,13 @@ window.printRoom=(()=>{
     return sec<60?'Now':sec<3600?Math.floor(sec/60)+'m':sec<86400?Math.floor(sec/3600)+'h':Math.floor(sec/86400)+'d'
   }
   function card(row,i){
-    const [title,kind,flex]=printNames[row.design]
+    const design=window.reissues[row.design]||row.design
+    const [title,kind,flex]=printNames[design]
     const link=node('a','','event'),art=new Image(),info=node('div','')
     const legacy=row.design.startsWith('archive/')
-    const params=new URLSearchParams({design:row.design})
+    const params=new URLSearchParams({design})
     const meta=row.format?[paperName(row.size),formats[row.format]]:[]
-    art.src=row.design+'/original/cover.webp'
+    art.src=design+'/original/cover.webp'
     art.alt=''
     art.loading='lazy'
     info.append(node('b',title))
@@ -93,9 +94,9 @@ window.printRoom=(()=>{
       if(row.mark){params.set('mark',row.mark);meta.push(row.mark+' weekends')}
     }
     const label=row.format?meta.join(' · '):({year:'Annual',week:'Weekly',month:'Monthly',sheet:'Paper'})[kind]
-    info.append(node('span',label+(legacy?' · Archive':''),'help'))
-    link.href=(legacy?'archive.html':'index.html')+'#'+params
-    if(legacy===archive)link.onclick=e=>{
+    info.append(node('span',label,'help'))
+    link.href='index.html'+'#'+params
+    link.onclick=e=>{
       if(!plainClick(e))return
       e.preventDefault();room.close()
       restore('#'+params)

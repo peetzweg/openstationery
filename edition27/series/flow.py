@@ -4,7 +4,7 @@ from datetime import date, timedelta
 from itertools import groupby
 
 DESIGNS = [
- ('relay','Relay','year','L',('ffffff','191919','ff572d','1f46cd','dfff33'),'Three weeks across. A named rail follows each month onto the next line. Weekends have a wash of ink.'),
+ ('relay','Relay','year','L',('ffffff','191919','cc3912','1f46cd','dfff33'),'Three weeks across. A named rail follows each month onto the next line. Weekends have a wash of ink.'),
  ('typecase','Typecase','year','P',('fffdf6','1b1b19','ef4022','758465','f7e272'),'Read down a fortnight, across seven columns, then down to the next shelf. A letterpress index anchors each month.'),
  ('folio','Folio','year','P',('ffffff','141414','141414','858585','eeeeee'),'Two continuous weeks per line. A second month name appears at the right whenever a row crosses a boundary.'),
  ('staves','Staves','year','L',('fffef8','14392d','f1705d','8db9ed','ffcd55'),'Each block of three months starts on the same baseline. Follow the ribbons down, with a separate column for each week.'),

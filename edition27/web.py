@@ -14,16 +14,15 @@ from engine import FACES, HERE, ROOT
 from press import FAMILIES, papers
 from swatches import INKS
 from activity_catalog import generate
-from archive import GROUPS
 from gallery import entries
 from locales import LANGUAGES
 from protocol import VERSION, publish_catalog, rights
 
-HOST = 'https://openstationery.pages.dev/'
+HOST = 'https://openstationery.com/'
 BRAND = 'Open Stationery'
 MOVIE = HOST + 'stationery-2027.mp4'
 POSTER = HOST + 'stationery-2027.png'
-ALT = 'Open Stationery 2027 wall calendars with the Quicksilver and Overcrank prints on blue'
+ALT = 'Open Stationery 2027 wall calendars with the Carriage and Overcrank prints on blue'
 TEMPLATE = (HERE/'gallery.html').read_text()
 CATALOG = '<script>\nconst {items,inkList,papers,series,months,archive,hasArchive,languageNames}=/*CATALOG*/;\n</script>'
 
@@ -47,7 +46,7 @@ def metadata(items, archive, selected, guide=None):
     elif selected:
         sheet = selected['kind'] == 'sheet'
         annual = selected['kind'] == 'year'
-        kind = 'Stationery Sheet' if sheet else ('Year Planner' if annual else 'Monthly Calendar')
+        kind = 'Stationery Sheet' if sheet else ('Year Planner' if annual else 'Weekly Planner' if selected['kind']=='week' else 'Monthly Calendar')
         title = f"{selected['title']} · Printable Stationery | {BRAND}" if sheet else f"{selected['title']} · 2027 {kind} | {BRAND}"
         if selected['group']=='pocket':
             title = f"{selected['title']} · A5 Monthly Planner with Notes for 2027 | {BRAND}"
@@ -64,7 +63,7 @@ def metadata(items, archive, selected, guide=None):
         image, mime, alt = POSTER, 'image/png', ALT
         title = ('2027 Calendar Archive · Weekly, Monthly & Annual' if archive else 'Free Printable 2027 Wall Calendars & Planners')+' | '+BRAND
         desc = (f'Explore {len(items)} Typst calendars, weekly planners and typographic studies for 2027. Download PDF or SVG files at their original size or choose standard paper.'
-                if archive else f'Browse {len(items)} free 2027 wall calendars. Choose annual or monthly layouts, photo calendars, custom inks and A5 to A0 or US paper. Download vector PDF, fillable PDF and SVG.')
+                if archive else f'Browse {len(items)} free templates for 2027 calendars and writing paper. Choose annual, monthly or weekly layouts, photo calendars, custom inks and A5 to A0 or US paper. Download vector PDF, fillable PDF and SVG.')
         entity = {'@type':'CollectionPage','isPartOf':{'@type':'WebSite','url':HOST,'name':BRAND}}
         if not archive:
             entity['mainEntity']={'@type':'ItemList','numberOfItems':len(items),'itemListElement':[
@@ -95,7 +94,7 @@ def metadata(items, archive, selected, guide=None):
     if not archive:
         text += '<ul>'+''.join(f'<li><a href="calendars/{v["id"]}/">{escape(v["title"])}</a></li>' for v in items)+'</ul>'
     links = ('<a href="archive-specimens.pdf">Archive</a>' if archive else
-             '<a href="2027-annual.pdf">Annual</a> · <a href="2027-monthly.pdf">Monthly</a> · <a href="2027-notebooks.pdf">A5 notebooks</a>')
+             '<a href="2027-annual.pdf">Annual</a> · <a href="2027-monthly.pdf">Monthly and weekly</a> · <a href="2027-notebooks.pdf">A5 notebooks</a>')
     text += '<p>Enable JavaScript to customise a calendar or browse the specimen PDFs below.</p>'+links
     return '\n'.join(tags),text
 
@@ -146,17 +145,21 @@ def web(site):
     shutil.copyfile(ROOT/'LICENSES/CC-BY-4.0.txt',licenses/'CC-BY-4.0.txt')
     publish_catalog(site,items,papers())
     write_pages(site,items,FAMILIES)
-    previous = site/'archive/catalog.json'
-    if previous.exists():
-        archived=json.loads(previous.read_text())
-        for item in archived:
-            item.update(rights(item,HOST))
-        write_pages(site,archived,GROUPS,True)
-        generate(site)
-    for name in ['viewer.js','preview.js','screens.js','photos.js','related.js','activity.js','studio.js','metrics.html','metrics.js','pages.css']:
+    generate(site)
+    # Keep old bookmarks and saved configurations usable without indexing duplicate studies.
+    (site/'archive.html').write_text("""<!doctype html><meta charset="utf-8">
+<meta name="robots" content="noindex,follow"><title>Open Stationery</title>
+<a href="index.html">Browse calendars</a><script src="names.js"></script>
+<script>
+const params=new URLSearchParams(location.hash.slice(1))
+const id=window.reissues[params.get('design')]
+if(typeof id==='string')params.set('design',id)
+location.replace('index.html'+(typeof id==='string'?'#'+params:''))
+</script>""")
+    for name in ['mockup.js','desk-letter.webp','desk-landscape.webp','desk-portrait.webp','viewer.js','preview.js','screens.js','photos.js','related.js','activity.js','studio.js','metrics.html','metrics.js','pages.css']:
         shutil.copyfile(HERE/'browser'/name,site/name)
     (site/'studio.css').write_text(stylesheet())
-    urls = [HOST]+[HOST+k+'/' for k in pages.PAGES]+([HOST+'archive'] if previous.exists() else [])+[HOST+'calendars/'+v['id']+'/' for v in items]
+    urls = [HOST]+[HOST+k+'/' for k in pages.PAGES]+[HOST+'calendars/'+v['id']+'/' for v in items]
     (site/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+HOST+'sitemap.xml\n')
     (site/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
                                     ''.join('  <url><loc>'+url+'</loc></url>\n' for url in urls)+'</urlset>\n')

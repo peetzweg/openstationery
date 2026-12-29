@@ -40,11 +40,13 @@ for(const t of catalog.templates){
         assert.deepEqual(local.fields,base.fields)
         const svg=local.svg||local.editions[0]
         assert(svg.includes('xml:lang="'+lang+'"'))
+        const firstDay=new Date(Date.UTC(2026,11,28+(month-1)*7-(start==='sun'?1:0)))
+        const expected=t.period==='week'?firstDay.getUTCFullYear()===2026?1:firstDay.getUTCMonth()+1:month
         if(cjkLabels[lang]){
-          assert(svg.includes('aria-label="'+month+cjkLabels[lang]+'"'),t.id+' '+lang)
+          assert(svg.includes('aria-label="'+expected+cjkLabels[lang]+'"'),t.id+' '+lang)
           if(t.id!=='slipcase')assert(!/aria-label="[^"]*[a-zA-Z]/.test(svg),t.id+' untranslated label')
         }else{
-          const [full,short]=monthChecks[lang][month-1]
+          const [full,short]=monthChecks[lang][expected-1]
           const low=svg.toLowerCase()
           assert(low.includes(full.toLowerCase())||low.includes(short.toLowerCase()),t.id+' '+lang+' missing '+full)
           if(lang==='hi'&&t.id!=='slipcase')assert(!/aria-label="[^"]*[a-zA-Z]/.test(svg),t.id+' hi untranslated label')
@@ -65,12 +67,12 @@ try{
   await p.goto(base)
   await p.click('#filters')
   await p.click('#languageFilter [data-value="ko"]')
-  assert.equal(await p.locator('#grid article').count(),koCount)
+  assert.equal(await p.evaluate(()=>subset.length),koCount)
   await p.click('#languageFilter [data-value="es"]')
-  assert.equal(await p.locator('#grid article').count(),translated.length)
+  assert.equal(await p.evaluate(()=>subset.length),translated.filter(t=>t.languages.includes('es')).length)
   await p.click('#languageFilter [data-value="ko"]')
   await p.fill('#search','메모')
-  assert.equal(await p.locator('#grid article').count(),3)
+  assert.equal(await p.locator('#grid article').count(),translated.filter(t=>t.keywords.includes('메모')).length)
   await p.locator('#grid .title',{hasText:'Sidenote'}).click()
   assert.equal(await p.inputValue('#language'),'ko')
   assert((await p.url()).includes('lang=ko'))

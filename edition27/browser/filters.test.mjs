@@ -158,14 +158,27 @@ try{
   assert(await mp.locator('#options').isHidden())
   await mp.close()
 
-  // Archive pill filters
+  // Legacy links use the full gallery filters after redirection.
   const ap=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true})
   ap.on('pageerror',e=>errors.push(String(e)))
+  await ap.addInitScript(()=>{
+    const id='archive/cal02-week-planner-v1'
+    localStorage.setItem('wall27-archive',JSON.stringify([id,'archive/cal06-year-linear-v2','archive/cal04-year-grid-v1']))
+    localStorage.setItem('wall27-archive-editions',JSON.stringify({[id]:'#'+new URLSearchParams({design:id,sheet:41,size:'letter'})}))
+  })
   await ap.goto(archiveBase)
   await ap.waitForSelector('#pillStrip .pill')
-  assert(await ap.locator('#colourGroup').isHidden())
-  assert(await ap.locator('#styleGroup').isHidden())
-  await ap.locator('#pillStrip [data-filter=series]').first().tap()
+  assert(ap.url().endsWith('/index.html'))
+  assert.deepEqual(await ap.evaluate(()=>[...selected]),['seven-lines','running-head'])
+  assert.equal(await ap.evaluate(()=>editions.get('seven-lines')),'#design=seven-lines&sheet=41&size=letter')
+  await ap.evaluate(()=>{selected.delete('running-head');persist()})
+  await ap.reload()
+  assert.deepEqual(await ap.evaluate(()=>[...selected]),['seven-lines'])
+  await ap.locator('#filters').tap()
+  assert(await ap.locator('#colourGroup').isVisible())
+  assert(await ap.locator('#styleGroup').isVisible())
+  await ap.locator('#doneFilters').tap()
+  await ap.locator('#pillStrip [data-filter=style]').first().tap()
   assert.equal(await ap.locator('#activeFilters .active-pill').count(),1)
   assert(await ap.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1))
   await ap.close()

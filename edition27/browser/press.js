@@ -165,7 +165,7 @@ async function download(job,kind,progress=()=>{}){
     return [name+(kind==='press'?'-bleed':'')+'.pdf',doc.save(job)]
   }
   const pack=kind==='pack',svg=kind==='single'
-  const count=job.set&&!svg?12:1
+  const count=job.set&&!svg?(job.pages||12):1
   const pages={},doc=new PrintDocument()
   const name=job.slug+'-2027-'+job.ink.replace('#','')+languageTag(job)+job.extra+'-'+job.size
   for(let i=1;i<=count;i++){

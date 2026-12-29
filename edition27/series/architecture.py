@@ -47,7 +47,7 @@ DESIGNS = [
         'Bofill Cutaway',
         'month',
         'P',
-        ('f6efe6', '162040', 'e05c4d', '26499e', 'efb856'),
+        ('f6efe6', '162040', 'b13c2e', '26499e', 'efb856'),
         'Sunlit Mediterranean isometric cutaways with arches, staircases, and plunge pools above an arcaded grid.',
     ),
     (
@@ -673,7 +673,7 @@ def _draw_monolith_axon(c, month):
     c_right = c.mix(ink, paper, 0.14)
     c_grid = c.mix(paper, ink, 0.08)
     c_rule = c.mix(paper, ink, 0.22)
-    c_dim = c.mix(paper, ink, 0.45)
+    c_dim = c.mix(paper, ink, 0.57)
     c_hatch_l = c.mix(ink, paper, 0.42)
     c_hatch_r = c.mix(paper, ink, 0.36)
     c_shad = c.mix(paper, sand, 0.55)
@@ -1015,7 +1015,7 @@ def _draw_monolith_axon(c, month):
             c.text(cx, cy + 9.5, str(dnum), 26.0, d_clr, font='bold', align='center')
             # Tiny drafting coordinate day-of-year index top-left
             doy = _day_of_year(month, dnum)
-            c.text(x0 + 8, y0 + 15, f'{doy:03d}', 8.2, c.mix(paper, ink, 0.34), font='mono', align='left')
+            c.text(x0 + 8, y0 + 15, f'{doy:03d}', 8.2, c.mix(paper, ink, 0.58), font='mono', align='left')
 
     # Bottom drafting colophon
     c.line(cal_x, 1344, cal_x + cal_w, 1344, ink, sw=1.2)

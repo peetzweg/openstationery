@@ -26,8 +26,10 @@ def check_svg(path,spec,month,size,first,module):
     for token in tags:
         iso,xy=token.split('@')
         dates[dt.date.fromisoformat(iso)]=tuple(map(float,xy.split(',')))
-    correct=[dt.date(2027,m,d) for m in ([month] if month else range(1,13))
+    correct=[dt.date(2027,m,d) for m in ([month] if month and spec[2]!='week' else range(1,13))
              for d in range(1,1+calendar.monthrange(2027,m)[1])]
+    if spec[2]=='sheet':correct=[]
+    if spec[2]=='week':correct=[d for d in correct if (d.timetuple().tm_yday-1+(4-first)%7)//7+1==month]
     assert sorted(dates)==correct and len(set(dates.values()))==len(tags)==len(correct),path
     labels=Counter()
     for element in root.iter(NS+'g'):
@@ -85,9 +87,9 @@ def check_variant(job):
     root=OUT/slug/label
     assert (root/'cover.webp').stat().st_size>1000
     prefix=sheet_name(slug,None,label)
-    monthly=spec[2]=='month'
+    monthly=spec[2] in ('month','week')
     wall='a2' if monthly else 'a1'
-    months=range(1,13) if monthly else [None]
+    months=range(1,54) if spec[2]=='week' else range(1,13) if monthly else [None]
     count=Counter()
     paths=[]
     for month in months:

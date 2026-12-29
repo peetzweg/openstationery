@@ -7,7 +7,7 @@ import subprocess
 from locales import LANGUAGES
 
 
-VERSION='1.1'
+VERSION='1.2'
 LICENSE='CC-BY-4.0'
 LICENSE_URL='https://creativecommons.org/licenses/by/4.0/'
 
@@ -26,7 +26,7 @@ def describe(item,papers):
     common={k:item[k] for k in ('id','title','series','author','styles','languages','keywords','related',
                                      'license','licenseUrl','attribution')}
     return dict(**common,description=item['info'],type='paper' if sheet else 'calendar',year=2027,period=item['kind'],
-                sheets=12 if item['kind']=='month' else 1,
+                sheets=53 if item["kind"]=="week" else 12 if item['kind']=='month' else 1,
                 orientation='landscape' if item['landscape'] else 'portrait',
                 href=f'calendars/{slug}/',cover=f'{slug}/original/cover.webp',
                 capabilities=dict(

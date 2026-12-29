@@ -258,7 +258,7 @@ def long_weekend(c,m):
 def slipcase(c,m):
     p,k,a,b,l=c.colors
     weeks=c.weeks(m)
-    c.text(40,138,c.month_label(m),130,k,'bold',tracking=-8,maxw=665)
+    c.text(40,138,c.month_label(m),119 if c.lang=='hi' else 130,k,'bold',tracking=-8,maxw=665)
     c.text(947,138,'2027',66,k,'sans','right',tracking=-4)
     for j in range(len(weeks)):
         u=746+34*j

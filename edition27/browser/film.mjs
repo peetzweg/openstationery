@@ -12,8 +12,8 @@ try {
   const page=await browser.newPage()
   await page.goto(pathToFileURL(resolve('docs/index.html')).href)
   const columns=[
-    ['quicksilver','field-trip','afterimage','impeller','carbon-copy','day-drum'],
-    ['overcrank','perforation','concertina','cantilever-study','fluted-refraction','spore']
+    ['carriage','day-train','afterimage','impeller','carbon-copy','verso'],
+    ['overcrank','perforation','fanfold','cantilever-study','fluted-refraction','spore']
   ]
   const data={}
   for(const key of columns.flat()) data[key]='data:image/webp;base64,'+(await readFile('docs/'+key+'/original/cover.webp')).toString('base64')

@@ -148,7 +148,7 @@ try {
   await noOverflow()
   await proof('pocket-room')
   await click('exitRoom')
-  await click('library')
+  await page.locator('[data-view=week]').click()
   await page.locator('.sheet').first().click()
   await view()
   assert.equal(await page.locator('#relations a').count(),6)

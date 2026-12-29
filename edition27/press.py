@@ -32,7 +32,7 @@ def catalog(modules=None):
         designs=import_module('series.'+module).DESIGNS
         require(set(GROUPS[module]['designs'])=={s[0] for s in designs},module+' metadata and renderer slugs disagree')
         for i,spec in enumerate(designs):
-            require(spec[2] in ('year','month','sheet') and spec[3] in ('P','L') and spec[1].strip()
+            require(spec[2] in ('year','month','week','sheet') and spec[3] in ('P','L') and spec[1].strip()
                     and spec[5].strip(),'Incomplete template '+spec[0])
             assert spec[0] not in seen and re.fullmatch('[a-z0-9-]+',spec[0])
             seen.add(spec[0])
@@ -62,7 +62,7 @@ def inks(colors,edition):
 
 
 def page(module,i,spec,edition,month,panorama=False,first=0,weekends="hatch",lang="en"):
-    dims=(8000/3,1000) if panorama else (papers()['letter'] if spec[0].endswith('-imperial') else papers()['a4']) if spec[2]=='sheet' else None
+    dims=(8000/3,1000) if panorama else ((215.9,279.4) if spec[0].endswith('-imperial') else (210,297)) if spec[2]=='sheet' else None
     c=Canvas(spec,month,dims)
     require(lang in GROUPS[module]['designs'][spec[0]].get('languages',['en']), 'Unsupported print language')
     c.first,c.weekends,c.lang=first,weekends,lang
@@ -144,8 +144,8 @@ def export(job):
     from build import render
     folder=OUT/slug
     folder.mkdir(exist_ok=True,parents=True)
-    months=range(1,13) if period=='month' else [None]
-    wall='a2' if period=='month' else 'a1'
+    months=range(1,54) if period=='week' else range(1,13) if period=='month' else [None]
+    wall='a2' if period in ('month','week') else 'a1'
     for edition in editions:
         label=edition+suffix(first,style)
         target=folder/label
@@ -162,7 +162,7 @@ def export(job):
             stack.append((master(c,edition),c.colors[0]))
             if month in (None,1):
                 render(c.svg(),710 if orientation=='P' else 960).save(target/'cover.webp',quality=92)
-        if period=='month':
+        if period in ('month','week'):
             with ZipFile(target/(prefix+'-svg.zip'),'w',ZIP_DEFLATED) as z:
                 for path in paths:z.write(path,path.name)
         for size in sizes:

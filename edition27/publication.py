@@ -49,7 +49,7 @@ def field_maps(path):
 def pack_design(job,translations_only=False):
     group,_,spec=job
     slug=spec[0]
-    monthly=spec[2]=='month'
+    monthly=spec[2] in ('month','week')
     result=Counter()
     for first,mark in variants(group,slug):
         extra=suffix(first,mark)
@@ -59,7 +59,7 @@ def pack_design(job,translations_only=False):
             size='panorama' if roll else 'a2' if monthly else 'a1'
             fillable=original/f'{prefix}-{size}-fillable.pdf'
             maps=list(field_maps(fillable)) if not translations_only and writable(group,slug) else []
-            for n in (range(1,13) if monthly else [0]):
+            for n in (range(1,54) if spec[2]=="week" else range(1,13) if monthly else [0]):
                 key=('-panorama' if roll else f'-{n:02}' if n else '')
                 langs=GROUPS[group]['designs'][slug].get('languages',['en'])
                 if translations_only:

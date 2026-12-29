@@ -9,21 +9,20 @@ from engine import FACES, HERE, OUT
 from press import EDITIONS, FAMILIES, catalog, flexible, inks, page, papers, pdf, sheet_name
 
 # Select by slug, so adding a family never silently changes the opening spread.
-PICKS=['long-weekend','blueprint-21','longhand','silverprint','quicksilver','linefeed','field-trip','register','sidenote','contact-strip','phosphor','tide-21','slipcase','carbon-copy','perforation',
-       'counterfoil','day-drum','playbook','reservoir','rest-days','concertina','afterimage','index-twelve','soundings',
-       'day-train','teletype-27','section-21','impeller','torsion-sheets','date-wheel','overcrank',
-       'weekend-index','spore','helical-torsion',
-       'fluted-refraction','molten-meridian','cantilever-study','advection','fins','relay',
-       'optical-section','turntable-draft','daybook','signal-wiretower','epicycle','monolith-axon','parallel','atelier-axon',
-       'signal-transit','drift','fault','penrose-foundry','section-a','interval','signal-wavefield',
-       'plan-view','folio','signal-scanline','twelve-faces','atelier','neon-ribbon-53','obsidian-punch-28',
-       'undula-wave','bauhaus-loom','monolith-31','vertical-tempo','woodcut-timberline','splices','bodoni-folio',
-       'swiss-matrix-37','glasshouse','rationalist-sheet','modular-rack','membrane','color-field','nocturne-blueprint']
+PICKS=[
+    'long-weekend','carriage','day-train','seven-lines','quicksilver','tabstop',
+    'blueprint-21','verso','date-wheel','silverprint','fanfold','longhand',
+    'section-21','telegrid','reservoir','register','recto','perforation',
+    'carbon-copy','orbit-365','side-title','sidenote','running-head','contact-strip',
+    'rest-days','impeller','advection','cantilever-study','relay','monolith-axon',
+    'overcrank','penrose-foundry','undula-wave','day-slip','linefeed','watermark',
+    'drift','woodcut-timberline','bodoni-folio','rationalist-sheet','nocturne-blueprint',
+]
 
 
 def origin(name):
     if name in ('instrument','imprint','cobalt'):return 'Astra'
-    if name in ('terminal','drafting','optics','architecture','landscapes','sculpt'):return 'Neon'
+    if name in ('console','terminal','drafting','optics','architecture','landscapes','sculpt'):return 'Neon'
     if name in ('signal','editorial','planners','volume','garden'):return 'Helium'
     return 'Studio'
 
@@ -37,7 +36,7 @@ def entries():
                           frames=FRAMES.get(slug),id=slug,title=title,kind=period,group=group,series=FAMILIES[group],
                           landscape=orientation=='L',info=note,write=writable(group,slug),flex=flexible(group,slug),
                           stocks={e:inks(tuple('#'+k.lstrip('#') for k in colors),e)[0] for e in EDITIONS},
-                          wall=('letter' if slug.endswith('-imperial') else 'a4') if period=='sheet' else ('a2' if period=='month' else 'a1'),
+                          wall=('letter' if slug.endswith('-imperial') else 'a4') if period=='sheet' else ('a2' if period in ('month','week') else 'a1'),
                           pick=slug in PICKS))
         if group=='paper':
             items[-1]['sheetSpec']={**PAPER_SPECS[slug],'colors':['#'+k.lstrip('#') for k in colors]}
@@ -72,7 +71,7 @@ def book(items,filename,title='Archive'):
 
 VOLUMES={
     '2027-annual.pdf': ('Annual calendars',lambda it:it['kind']=='year'),
-    '2027-monthly.pdf': ('Monthly calendars',lambda it:it['kind']=='month'),
+    '2027-monthly.pdf': ('Monthly and weekly calendars',lambda it:it['kind'] in ('month','week')),
     '2027-notebooks.pdf': ('A5 notebook planners',lambda it:it['group']=='pocket'),
 }
 

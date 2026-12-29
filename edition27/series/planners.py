@@ -48,7 +48,7 @@ DESIGNS = [
         'Quarterly Field Sheet',
         'year',
         'L',
-        ('f2efe6', '181c22', '1e459c', 'd97814', '466b58'),
+        ('f2efe6', '181c22', '1e459c', 'a64509', '466b58'),
         'Four equal 14-week quarter towers side by side with vertical month spines and drafting-grade cells.',
     ),
     (
@@ -56,7 +56,7 @@ DESIGNS = [
         'Continuous Spine Almanac',
         'year',
         'P',
-        ('ffffff', '101114', '5134d9', 'ef4a23', 'bec7d6'),
+        ('ffffff', '101114', '5134d9', 'b43312', 'bec7d6'),
         'Uninterrupted 53-row vertical year flow with wide single-line writing strips and tectonic month contours.',
     ),
     (
@@ -604,7 +604,7 @@ def _draw_neon_ribbon_53(c):
     c.line(ml + rail_w, gy + gh, ml + rail_w, gy + gh + wk_ftr_h, ink, 0.95)
 
     # Clean technical colophon footer
-    fy = H - mb + 4
+    fy = H - mb - 2
     c.text(ml, fy, '2027  ·  53-WEEK CONTINUOUS RIBBON  ·  ISO 8601', 6.6, muted, font='mono', tracking=0.5)
     c.text(W - mr, fy, 'JAN 1 FRI – DEC 31 FRI  ·  365 DAYS', 6.6, muted, font='mono', align='right', tracking=0.4)
 
@@ -912,7 +912,7 @@ def _draw_quarter_towers_4(c):
                     c.rect(cx, ry, cw, rh, empty_bg)
                     # Quiet dashed inner cross to signify carryover slot owned by neighbor quarter
                     c.line(cx + 5, ry + rh - 5, cx + cw - 5, ry + 5, mix(ink, paper, 0.89), 0.45)
-                    c.text(cx + cw / 2, _base_y(ry + rh / 2, 6.2), f'{d_obj.day}', 6.2, mix(ink, paper, 0.72), font='mono', align='center')
+                    c.text(cx + cw / 2, _base_y(ry + rh / 2, 6.2), f'{d_obj.day}', 6.2, mix(ink, paper, 0.48), font='mono', align='center')
                     continue
 
                 local_m = d_obj.month - m_start
@@ -1180,7 +1180,7 @@ def _draw_atelier_blocks_4x3(c):
     rule_soft = mix(ink, paper, 0.90)
     wknd_bg = mix(brass, paper, 0.88)
     sun_bg = mix(terracotta, paper, 0.90)
-    muted = mix(ink, paper, 0.45)
+    muted = mix(ink, paper, 0.34)
     note_bg = mix(forest, paper, 0.945)
 
     # Refined serif masthead
@@ -1534,7 +1534,7 @@ def _draw_obsidian_punch_28(c):
             _dotted_hline(c, sx + 10, sx + sub_w - 10, ly, rule_dot, dash=1.2, gap=2.4, sw=0.45)
 
     # Subtle colophon footer
-    fy = H - mb + 4
+    fy = H - mb - 2
     c.text(ml, fy, '2027  ·  FOUR-WEEK WRAP  ·  ISO 8601', 6.6, muted_light, font='mono', tracking=0.5)
     c.text(W - mr, fy, 'JAN 1 FRI – DEC 31 FRI  ·  365 DAYS', 6.6, muted_light, font='mono', align='right', tracking=0.4)
 

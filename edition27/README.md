@@ -1,8 +1,10 @@
 # Edition 27
 
-Open [the gallery](../docs/index.html) in a browser. The 118 designs comprise 58 single-sheet years and 60 twelve-page monthly sets. Each specimen volume ([annual](../docs/2027-annual.pdf), [monthly](../docs/2027-monthly.pdf)) has one bookmarked page per design, using January for monthly sets. The gallery shows every month at full vector resolution.
+Open [the gallery](../docs/index.html) in a browser. The 148 designs comprise 77 annual posters, 64 twelve-page monthly sets, one weekly planner and six writing papers. Each specimen volume ([annual](../docs/2027-annual.pdf), [monthly](../docs/2027-monthly.pdf)) has one bookmarked page per design, using January for monthly sets. The gallery shows every month at full vector resolution.
 
-The [Typst archive](../docs/archive.html) holds 118 earlier layouts and studies compiled for 2027. It includes the 80 editorial variations, eight linear studies, experimental grids and 53 sheets of the weekly planner. These are separate from the count of new designs. It retains the original fonts, calendar conventions and native sizes, including the two twelve-up sheets. Other sizes are uniform reductions or enlargements.
+The [20 native reissues](series/reissues.py) carry the early Typst layouts into the same renderer as the main collection. Each of the [118 original IDs](reissues.json) points to a current design. The weekly planner has 53 sheets, including two partial weeks, for both Monday and Sunday starts.
+
+Use `build/e27env/bin/python edition27/refresh.py console reissues` to rebuild selected series in the web package. Then run `make web` and `node edition27/browser/cards.mjs` to update the catalog, links and social cards.
 
 ## Writing on A5
 
@@ -36,7 +38,7 @@ Print the [A4](../docs/writing-a4.pdf) or [Letter](../docs/writing-letter.pdf) p
 - Print PDFs cover A5 through A0, US Letter, Legal, Tabloid, Arch C and Arch D. The composition is centered and scaled uniformly. Wider or narrower paper adds space in the paper color. The selected print PDF contains either the whole year or all twelve months.
 - The separate press PDFs at your selected size have 3 mm bleed on all sides and explicit TrimBox and BleedBox entries. They enlarge the artwork slightly past the trim. Roll and Typst archive PDFs use their trim size.
 - Edition 27 press artwork is vector with outlined text. Carbon PDFs use DeviceGray. Original and Iris are RGB artwork. Process conversions, vendor profiles, spot separations, overprinting and binding holes depend on the printer. Request a hard proof for fluorescent, very fine or dark-ground work.
-- The browser sizes Edition 27 SVGs to the selected stock. The archive retains native SVG sizes. Monthly ZIPs contain all twelve SVGs. Day positions are machine-readable in the SVG metadata. Preview marks are separate files and the regular downloads are clean.
+- The browser sizes Edition 27 SVGs to the selected stock. Monthly and weekly ZIPs contain 12 or 53 SVGs. Day positions are machine-readable in the SVG metadata. Preview marks are separate files and the regular downloads are clean.
 - The separate fillable PDFs use standard AcroForm text fields on the selected paper size. Open in a form-capable PDF reader, type a short entry, then save a copy. Each date has its own field. Daybook and Drawing office include a second field per date. Viewer highlighting and text sizing vary. A stylus can also annotate the ordinary PDF in a notes app.
 - 83 designs offer Monday and Sunday versions with Monday selected initially. Some designs run sequentially or use a fixed arrangement. ISO week labels refer to Monday. The ten Technical grids also offer hatching, dots and a tint for weekends.
 

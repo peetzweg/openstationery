@@ -1,6 +1,6 @@
-# Open Stationery template protocol v1.1
+# Open Stationery template protocol v1.2
 
-A client can search the collection, check supported settings and open a configured template with one static JSON file. The contract covers the main 2027 calendar collection. The separate Typst archive uses its own format.
+A client can search the collection, check supported settings and open a configured template with one static JSON file. The contract covers calendars and writing paper. A writing paper record has type `paper`, period `sheet`, one sheet and an empty `weekStarts` list. Its ruling stays at physical scale across sizes. Earlier Typst studies now resolve to native reissues. See the [mapping](edition27/reissues.json).
 
 - [Catalog](docs/templates.json) · [JSON Schema 2020-12](edition27/template.schema.json) · [Source manifest example](edition27/templates/pocket.json)
 - The catalog is at `templates.json` relative to the gallery root. HTML pages advertise it through a JSON alternate link. Resolve `href`, `cover` and `$schema` relative to the catalog URL.
@@ -10,7 +10,7 @@ A client can search the collection, check supported settings and open a configur
 ## Find a Korean monthly planner with a fillable PDF
 
 ```js
-const url = new URL("https://openstationery.pages.dev/templates.json")
+const url = new URL("https://openstationery.com/templates.json")
 const catalog = await (await fetch(url)).json()
 if (catalog.version.split(".")[0] !== "1") throw Error("Unsupported catalog")
 const options = catalog.templates.filter(t =>
@@ -29,7 +29,7 @@ for (const t of options) {
 | --- | --- |
 | `id`, `series`, `title`, `description`, `author` | Stable slug, series name, English catalog copy and public credit with optional HTTPS link |
 | `license`, `licenseUrl`, `attribution` | Template SPDX identifier, public license URL and copyable source credit. Added in v1.1. Older catalogs can omit these fields |
-| `type`, `year`, `period`, `sheets` | A Gregorian calendar has one annual sheet or twelve monthly sheets. Sheet numbers start at 1 |
+| `type`, `year`, `period`, `sheets` | A calendar has one annual sheet, twelve monthly sheets or 53 weekly sheets (period `week`, added in v1.2). Sheet 1 contains January 1. Weeks are numbered by sheet, independently of ISO numbering. Only dates inside 2027 appear |
 | `styles`, `keywords` | Controlled filters and free search terms. Terms can include native script, motifs and layout names |
 | `related`, `recommendations` | Contributor suggestions and the gallery’s ranked neighbours. Both contain IDs. Filter neighbours against requested capabilities |
 | `languages` | Supported BCP 47 print language tags. The first is the default. The top-level map gives native display names |

@@ -236,7 +236,7 @@ def draw_wiretower(c, month):
     W, H = c.w, c.h
     paper, ink, spot, mid, hair = c.colors
     faint = c.mix(hair, paper, 0.42)
-    ghost = c.mix(mid, paper, 0.72)
+    ghost = c.mix(ink, paper, 0.43)
     pale_hatch = c.mix(ink, paper, 0.88)
     cal, n_days, doy1, doye, wk_counts, workdays, weekends, iso_a, iso_b, row_isos = _month_stats(month)
     n_rows = len(cal)

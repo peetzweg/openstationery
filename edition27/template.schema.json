@@ -27,8 +27,8 @@
         "author":{"type":"object","required":["name"],"properties":{"name":{"$ref":"#/$defs/text"},"url":{"type":"string","pattern":"^https://"}}},
         "type":{"enum":["calendar","paper"]},
         "year":{"type":"integer"},
-        "period":{"enum":["month","year","sheet"]},
-        "sheets":{"enum":[1,12]},
+        "period":{"enum":["month","year","week","sheet"]},
+        "sheets":{"enum":[1,12,53]},
         "orientation":{"enum":["portrait","landscape"]},
         "languages":{"$ref":"#/$defs/list","minItems":1,"prefixItems":[{"const":"en"}]},
         "keywords":{"$ref":"#/$defs/list"},
@@ -53,7 +53,11 @@
       },
       "if":{"properties":{"period":{"const":"month"}}},
       "then":{"properties":{"sheets":{"const":12}}},
-      "else":{"properties":{"sheets":{"const":1}}}
+      "else":{
+        "if":{"properties":{"period":{"const":"week"}}},
+        "then":{"properties":{"sheets":{"const":53}}},
+        "else":{"properties":{"sheets":{"const":1}}}
+      }
     }
   }
 }

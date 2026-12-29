@@ -6,20 +6,20 @@
       "write": true,
       "forms": false
     },
-    "blueprint-21": {
-      "kind": "year",
-      "flex": true,
-      "write": true,
-      "forms": false
-    },
-    "longhand": {
+    "carriage": {
       "kind": "month",
       "flex": true,
+      "write": false,
+      "forms": false
+    },
+    "day-train": {
+      "kind": "year",
+      "flex": true,
       "write": true,
       "forms": false
     },
-    "silverprint": {
-      "kind": "year",
+    "seven-lines": {
+      "kind": "week",
       "flex": true,
       "write": false,
       "forms": false
@@ -30,145 +30,19 @@
       "write": false,
       "forms": false
     },
-    "linefeed": {
+    "tabstop": {
       "kind": "month",
       "flex": true,
       "write": false,
       "forms": false
     },
-    "field-trip": {
-      "kind": "month",
-      "flex": true,
-      "write": true,
-      "forms": false
-    },
-    "register": {
-      "kind": "year",
-      "flex": false,
-      "write": true,
-      "forms": false
-    },
-    "sidenote": {
-      "kind": "month",
-      "flex": true,
-      "write": true,
-      "forms": false
-    },
-    "contact-strip": {
-      "kind": "month",
-      "flex": true,
-      "write": false,
-      "forms": false
-    },
-    "phosphor": {
-      "kind": "month",
-      "flex": true,
-      "write": false,
-      "forms": false
-    },
-    "tide-21": {
+    "blueprint-21": {
       "kind": "year",
       "flex": true,
       "write": true,
       "forms": false
     },
-    "slipcase": {
-      "kind": "month",
-      "flex": true,
-      "write": true,
-      "forms": false
-    },
-    "carbon-copy": {
-      "kind": "month",
-      "flex": true,
-      "write": true,
-      "forms": false
-    },
-    "perforation": {
-      "kind": "year",
-      "flex": true,
-      "write": true,
-      "forms": false
-    },
-    "counterfoil": {
-      "kind": "year",
-      "flex": true,
-      "write": true,
-      "forms": false
-    },
-    "day-drum": {
-      "kind": "year",
-      "flex": true,
-      "write": false,
-      "forms": false
-    },
-    "playbook": {
-      "kind": "year",
-      "flex": true,
-      "write": true,
-      "forms": false
-    },
-    "reservoir": {
-      "kind": "month",
-      "flex": true,
-      "write": true,
-      "forms": false
-    },
-    "rest-days": {
-      "kind": "month",
-      "flex": true,
-      "write": true,
-      "forms": false
-    },
-    "concertina": {
-      "kind": "month",
-      "flex": true,
-      "write": false,
-      "forms": false
-    },
-    "afterimage": {
-      "kind": "month",
-      "flex": true,
-      "write": false,
-      "forms": false
-    },
-    "index-twelve": {
-      "kind": "year",
-      "flex": true,
-      "write": true,
-      "forms": false
-    },
-    "soundings": {
-      "kind": "month",
-      "flex": true,
-      "write": true,
-      "forms": false
-    },
-    "day-train": {
-      "kind": "year",
-      "flex": true,
-      "write": true,
-      "forms": false
-    },
-    "teletype-27": {
-      "kind": "year",
-      "flex": true,
-      "write": false,
-      "forms": false
-    },
-    "section-21": {
-      "kind": "year",
-      "flex": true,
-      "write": true,
-      "forms": true
-    },
-    "impeller": {
-      "kind": "month",
-      "flex": true,
-      "write": false,
-      "forms": false
-    },
-    "torsion-sheets": {
+    "verso": {
       "kind": "year",
       "flex": true,
       "write": false,
@@ -180,43 +54,103 @@
       "write": true,
       "forms": false
     },
-    "overcrank": {
+    "silverprint": {
       "kind": "year",
       "flex": true,
       "write": false,
       "forms": false
     },
-    "weekend-index": {
+    "fanfold": {
+      "kind": "year",
+      "flex": true,
+      "write": false,
+      "forms": false
+    },
+    "longhand": {
+      "kind": "month",
+      "flex": true,
+      "write": true,
+      "forms": false
+    },
+    "section-21": {
+      "kind": "year",
+      "flex": true,
+      "write": true,
+      "forms": true
+    },
+    "telegrid": {
+      "kind": "year",
+      "flex": true,
+      "write": false,
+      "forms": false
+    },
+    "reservoir": {
+      "kind": "month",
+      "flex": true,
+      "write": true,
+      "forms": false
+    },
+    "register": {
+      "kind": "year",
+      "flex": false,
+      "write": true,
+      "forms": false
+    },
+    "recto": {
+      "kind": "month",
+      "flex": true,
+      "write": false,
+      "forms": false
+    },
+    "perforation": {
       "kind": "year",
       "flex": true,
       "write": true,
       "forms": false
     },
-    "spore": {
+    "carbon-copy": {
       "kind": "month",
-      "flex": false,
-      "write": false,
+      "flex": true,
+      "write": true,
       "forms": false
     },
-    "helical-torsion": {
+    "orbit-365": {
       "kind": "year",
       "flex": true,
       "write": false,
       "forms": false
     },
-    "fluted-refraction": {
+    "side-title": {
       "kind": "year",
       "flex": true,
       "write": false,
       "forms": false
     },
-    "molten-meridian": {
+    "sidenote": {
+      "kind": "month",
+      "flex": true,
+      "write": true,
+      "forms": false
+    },
+    "running-head": {
       "kind": "year",
       "flex": true,
       "write": false,
       "forms": false
     },
-    "cantilever-study": {
+    "contact-strip": {
+      "kind": "month",
+      "flex": true,
+      "write": false,
+      "forms": false
+    },
+    "rest-days": {
+      "kind": "month",
+      "flex": true,
+      "write": true,
+      "forms": false
+    },
+    "impeller": {
       "kind": "month",
       "flex": true,
       "write": false,
@@ -228,46 +162,16 @@
       "write": false,
       "forms": false
     },
-    "fins": {
+    "cantilever-study": {
       "kind": "month",
       "flex": true,
-      "write": true,
-      "forms": true
+      "write": false,
+      "forms": false
     },
     "relay": {
       "kind": "year",
       "flex": true,
       "write": true,
-      "forms": false
-    },
-    "optical-section": {
-      "kind": "month",
-      "flex": true,
-      "write": false,
-      "forms": false
-    },
-    "turntable-draft": {
-      "kind": "year",
-      "flex": true,
-      "write": false,
-      "forms": false
-    },
-    "daybook": {
-      "kind": "month",
-      "flex": true,
-      "write": true,
-      "forms": false
-    },
-    "signal-wiretower": {
-      "kind": "month",
-      "flex": false,
-      "write": false,
-      "forms": false
-    },
-    "epicycle": {
-      "kind": "year",
-      "flex": false,
-      "write": false,
       "forms": false
     },
     "monolith-axon": {
@@ -276,33 +180,9 @@
       "write": false,
       "forms": false
     },
-    "parallel": {
+    "overcrank": {
       "kind": "year",
       "flex": true,
-      "write": true,
-      "forms": true
-    },
-    "atelier-axon": {
-      "kind": "year",
-      "flex": true,
-      "write": false,
-      "forms": false
-    },
-    "signal-transit": {
-      "kind": "month",
-      "flex": false,
-      "write": false,
-      "forms": false
-    },
-    "drift": {
-      "kind": "month",
-      "flex": true,
-      "write": true,
-      "forms": true
-    },
-    "fault": {
-      "kind": "year",
-      "flex": false,
       "write": false,
       "forms": false
     },
@@ -312,89 +192,35 @@
       "write": false,
       "forms": false
     },
-    "section-a": {
-      "kind": "month",
-      "flex": true,
-      "write": true,
-      "forms": true
-    },
-    "interval": {
-      "kind": "year",
-      "flex": false,
-      "write": false,
-      "forms": false
-    },
-    "signal-wavefield": {
-      "kind": "year",
-      "flex": false,
-      "write": false,
-      "forms": false
-    },
-    "plan-view": {
-      "kind": "year",
-      "flex": true,
-      "write": true,
-      "forms": true
-    },
-    "folio": {
-      "kind": "year",
-      "flex": true,
-      "write": false,
-      "forms": false
-    },
-    "signal-scanline": {
-      "kind": "month",
-      "flex": false,
-      "write": false,
-      "forms": false
-    },
-    "twelve-faces": {
-      "kind": "year",
-      "flex": true,
-      "write": false,
-      "forms": false
-    },
-    "atelier": {
-      "kind": "month",
-      "flex": true,
-      "write": true,
-      "forms": true
-    },
-    "neon-ribbon-53": {
-      "kind": "year",
-      "flex": false,
-      "write": false,
-      "forms": false
-    },
-    "obsidian-punch-28": {
-      "kind": "year",
-      "flex": false,
-      "write": false,
-      "forms": false
-    },
     "undula-wave": {
       "kind": "month",
       "flex": true,
       "write": false,
       "forms": false
     },
-    "bauhaus-loom": {
+    "day-slip": {
       "kind": "month",
       "flex": true,
       "write": false,
       "forms": false
     },
-    "monolith-31": {
+    "linefeed": {
       "kind": "month",
       "flex": true,
       "write": false,
       "forms": false
     },
-    "vertical-tempo": {
-      "kind": "month",
+    "watermark": {
+      "kind": "year",
       "flex": true,
       "write": false,
       "forms": false
+    },
+    "drift": {
+      "kind": "month",
+      "flex": true,
+      "write": true,
+      "forms": true
     },
     "woodcut-timberline": {
       "kind": "month",
@@ -402,49 +228,13 @@
       "write": false,
       "forms": false
     },
-    "splices": {
-      "kind": "year",
-      "flex": true,
-      "write": true,
-      "forms": true
-    },
     "bodoni-folio": {
       "kind": "month",
       "flex": true,
       "write": false,
       "forms": false
     },
-    "swiss-matrix-37": {
-      "kind": "year",
-      "flex": false,
-      "write": false,
-      "forms": false
-    },
-    "glasshouse": {
-      "kind": "year",
-      "flex": true,
-      "write": false,
-      "forms": false
-    },
     "rationalist-sheet": {
-      "kind": "month",
-      "flex": true,
-      "write": false,
-      "forms": false
-    },
-    "modular-rack": {
-      "kind": "month",
-      "flex": true,
-      "write": false,
-      "forms": false
-    },
-    "membrane": {
-      "kind": "month",
-      "flex": true,
-      "write": false,
-      "forms": false
-    },
-    "color-field": {
       "kind": "month",
       "flex": true,
       "write": false,
@@ -486,6 +276,36 @@
       "write": false,
       "forms": false
     },
+    "modular-rack": {
+      "kind": "month",
+      "flex": true,
+      "write": false,
+      "forms": false
+    },
+    "optical-section": {
+      "kind": "month",
+      "flex": true,
+      "write": false,
+      "forms": false
+    },
+    "atelier-axon": {
+      "kind": "year",
+      "flex": true,
+      "write": false,
+      "forms": false
+    },
+    "turntable-draft": {
+      "kind": "year",
+      "flex": true,
+      "write": false,
+      "forms": false
+    },
+    "monolith-31": {
+      "kind": "month",
+      "flex": true,
+      "write": false,
+      "forms": false
+    },
     "chronicle-31": {
       "kind": "month",
       "flex": false,
@@ -504,7 +324,25 @@
       "write": false,
       "forms": false
     },
+    "vertical-tempo": {
+      "kind": "month",
+      "flex": true,
+      "write": false,
+      "forms": false
+    },
+    "color-field": {
+      "kind": "month",
+      "flex": true,
+      "write": false,
+      "forms": false
+    },
     "typecase": {
+      "kind": "year",
+      "flex": true,
+      "write": false,
+      "forms": false
+    },
+    "folio": {
       "kind": "year",
       "flex": true,
       "write": false,
@@ -539,6 +377,42 @@
       "flex": true,
       "write": false,
       "forms": false
+    },
+    "parallel": {
+      "kind": "year",
+      "flex": true,
+      "write": true,
+      "forms": true
+    },
+    "splices": {
+      "kind": "year",
+      "flex": true,
+      "write": true,
+      "forms": true
+    },
+    "plan-view": {
+      "kind": "year",
+      "flex": true,
+      "write": true,
+      "forms": true
+    },
+    "section-a": {
+      "kind": "month",
+      "flex": true,
+      "write": true,
+      "forms": true
+    },
+    "fins": {
+      "kind": "month",
+      "flex": true,
+      "write": true,
+      "forms": true
+    },
+    "atelier": {
+      "kind": "month",
+      "flex": true,
+      "write": true,
+      "forms": true
     },
     "marginalia": {
       "kind": "month",
@@ -588,6 +462,18 @@
       "write": false,
       "forms": false
     },
+    "concertina": {
+      "kind": "month",
+      "flex": true,
+      "write": false,
+      "forms": false
+    },
+    "day-drum": {
+      "kind": "year",
+      "flex": true,
+      "write": false,
+      "forms": false
+    },
     "shin-hanga-vista": {
       "kind": "month",
       "flex": true,
@@ -618,8 +504,38 @@
       "write": false,
       "forms": false
     },
+    "afterimage": {
+      "kind": "month",
+      "flex": true,
+      "write": false,
+      "forms": false
+    },
+    "spore": {
+      "kind": "month",
+      "flex": false,
+      "write": false,
+      "forms": false
+    },
+    "membrane": {
+      "kind": "month",
+      "flex": true,
+      "write": false,
+      "forms": false
+    },
     "silica": {
       "kind": "year",
+      "flex": true,
+      "write": false,
+      "forms": false
+    },
+    "glasshouse": {
+      "kind": "year",
+      "flex": true,
+      "write": false,
+      "forms": false
+    },
+    "bauhaus-loom": {
+      "kind": "month",
       "flex": true,
       "write": false,
       "forms": false
@@ -696,6 +612,18 @@
       "write": false,
       "forms": false
     },
+    "swiss-matrix-37": {
+      "kind": "year",
+      "flex": false,
+      "write": false,
+      "forms": false
+    },
+    "neon-ribbon-53": {
+      "kind": "year",
+      "flex": false,
+      "write": false,
+      "forms": false
+    },
     "noir-ledger-12": {
       "kind": "year",
       "flex": false,
@@ -720,7 +648,163 @@
       "write": false,
       "forms": false
     },
+    "obsidian-punch-28": {
+      "kind": "year",
+      "flex": false,
+      "write": false,
+      "forms": false
+    },
     "bauhaus-ledger-2x6": {
+      "kind": "year",
+      "flex": false,
+      "write": false,
+      "forms": false
+    },
+    "weekend-index": {
+      "kind": "year",
+      "flex": true,
+      "write": true,
+      "forms": false
+    },
+    "daybook": {
+      "kind": "month",
+      "flex": true,
+      "write": true,
+      "forms": false
+    },
+    "fault": {
+      "kind": "year",
+      "flex": false,
+      "write": false,
+      "forms": false
+    },
+    "epicycle": {
+      "kind": "year",
+      "flex": false,
+      "write": false,
+      "forms": false
+    },
+    "interval": {
+      "kind": "year",
+      "flex": false,
+      "write": false,
+      "forms": false
+    },
+    "twelve-faces": {
+      "kind": "year",
+      "flex": true,
+      "write": false,
+      "forms": false
+    },
+    "small-hours": {
+      "kind": "year",
+      "flex": true,
+      "write": false,
+      "forms": false
+    },
+    "day-columns": {
+      "kind": "year",
+      "flex": true,
+      "write": false,
+      "forms": false
+    },
+    "fourfold": {
+      "kind": "year",
+      "flex": true,
+      "write": false,
+      "forms": false
+    },
+    "half-step": {
+      "kind": "year",
+      "flex": true,
+      "write": false,
+      "forms": false
+    },
+    "six-pairs": {
+      "kind": "year",
+      "flex": true,
+      "write": false,
+      "forms": false
+    },
+    "twelve-up": {
+      "kind": "year",
+      "flex": true,
+      "write": false,
+      "forms": false
+    },
+    "two-tides": {
+      "kind": "year",
+      "flex": true,
+      "write": false,
+      "forms": false
+    },
+    "week-scroll": {
+      "kind": "year",
+      "flex": true,
+      "write": false,
+      "forms": false
+    },
+    "index-37": {
+      "kind": "year",
+      "flex": true,
+      "write": false,
+      "forms": false
+    },
+    "double-entry": {
+      "kind": "year",
+      "flex": true,
+      "write": false,
+      "forms": false
+    },
+    "quarter-deck": {
+      "kind": "year",
+      "flex": true,
+      "write": false,
+      "forms": false
+    },
+    "quarto": {
+      "kind": "year",
+      "flex": true,
+      "write": false,
+      "forms": false
+    },
+    "torsion-sheets": {
+      "kind": "year",
+      "flex": true,
+      "write": false,
+      "forms": false
+    },
+    "fluted-refraction": {
+      "kind": "year",
+      "flex": true,
+      "write": false,
+      "forms": false
+    },
+    "molten-meridian": {
+      "kind": "year",
+      "flex": true,
+      "write": false,
+      "forms": false
+    },
+    "signal-wiretower": {
+      "kind": "month",
+      "flex": false,
+      "write": false,
+      "forms": false
+    },
+    "signal-transit": {
+      "kind": "month",
+      "flex": false,
+      "write": false,
+      "forms": false
+    },
+    "signal-scanline": {
+      "kind": "month",
+      "flex": false,
+      "write": false,
+      "forms": false
+    },
+    "signal-wavefield": {
       "kind": "year",
       "flex": false,
       "write": false,
@@ -729,6 +813,24 @@
     "signal-circuit": {
       "kind": "year",
       "flex": false,
+      "write": false,
+      "forms": false
+    },
+    "phosphor": {
+      "kind": "month",
+      "flex": true,
+      "write": false,
+      "forms": false
+    },
+    "teletype-27": {
+      "kind": "year",
+      "flex": true,
+      "write": false,
+      "forms": false
+    },
+    "helical-torsion": {
+      "kind": "year",
+      "flex": true,
       "write": false,
       "forms": false
     },
@@ -742,6 +844,48 @@
       "kind": "month",
       "flex": true,
       "write": false,
+      "forms": false
+    },
+    "tide-21": {
+      "kind": "year",
+      "flex": true,
+      "write": true,
+      "forms": false
+    },
+    "counterfoil": {
+      "kind": "year",
+      "flex": true,
+      "write": true,
+      "forms": false
+    },
+    "index-twelve": {
+      "kind": "year",
+      "flex": true,
+      "write": true,
+      "forms": false
+    },
+    "playbook": {
+      "kind": "year",
+      "flex": true,
+      "write": true,
+      "forms": false
+    },
+    "slipcase": {
+      "kind": "month",
+      "flex": true,
+      "write": true,
+      "forms": false
+    },
+    "field-trip": {
+      "kind": "month",
+      "flex": true,
+      "write": true,
+      "forms": false
+    },
+    "soundings": {
+      "kind": "month",
+      "flex": true,
+      "write": true,
       "forms": false
     },
     "archive/cal01-month-grid-v1": {

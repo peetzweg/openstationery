@@ -181,7 +181,7 @@ def index(c):
 def reservoir(c,m):
     p,k,a,b,l=c.colors
     name=c.month_label(m)
-    c.text(35,145,name,139,k,'sans',maxw=719,tracking=-9)
+    c.text(35,145,name,126 if c.lang=='hi' else 139,k,'sans',maxw=719,tracking=-9)
     c.text(1372,82,'2027',48,k,'bold','right',tracking=-3.6)
     c.text(1372,143,f'{m:02} / 12',17,k,'mono','right')
     # A section through a periodic corrugated surface, drawn in one ink.
@@ -253,7 +253,7 @@ def copy(c,m):
 def daybook(c,m):
     p,k,a,b,l=c.colors
     c.text(38,180,f'{m:02}',192,k,'sans',tracking=-16)
-    c.text(309,96,c.month_label(m),80,k,'sans',tracking=-5,maxw=517)
+    c.text(309,96,c.month_label(m),73 if c.lang=='hi' else 80,k,'sans',tracking=-5,maxw=517)
     c.text(309,173,'2027',75,k,'bold',tracking=-5)
     c.text(954,96,c.weekday_label(date(2027,m,1).weekday(),day_name[date(2027,m,1).weekday()][:3].upper()),14,k,'mono','right')
     c.text(954,171,f'{monthrange(2027,m)[1]} {c.label("DAYS")}',14,k,'mono','right')

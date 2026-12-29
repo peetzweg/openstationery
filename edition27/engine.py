@@ -115,12 +115,17 @@ class Canvas(Labels):
         assert min(x, y, width, height) > 0 and x+width < self.w and y+height < self.h
         self.fields[date] = (x, y, width, height)
 
+    def week_start(self):
+        return dt.date(2026,12,28) + dt.timedelta(7*(self.month-1)-int(self.first==6))
+
     def verify(self):
         if self.kind == 'sheet': return
         if self.fields:
             assert self.fields.keys() == self.dates.keys(), self.slug
         dates = [dt.date(2027,1,1) + dt.timedelta(i) for i in range(365)]
         expected = {d for d in dates if not self.month or d.month == self.month}
+        if self.kind=='week':
+            expected={d for d in dates if 0 <= (d-self.week_start()).days < 7}
         assert self.dates.keys() == expected, (self.slug, self.dates.keys() ^ expected)
         assert len(set(self.dates.values())) == len(expected), self.slug
 
@@ -186,7 +191,7 @@ class Canvas(Labels):
         dx,dy = (W/scale-self.w)/2,(H/scale-self.h)/2
         defs = ''.join(f'<path id="{k}" d="{v}"/>' for k,v in self.defs.items())
         meta = ' '.join(f'{d.isoformat()}@{x},{y}' for d,(x,y) in sorted(self.dates.items()))
-        name = self.title if self.kind=='sheet' else f'{self.title} · {self.month_label(self.month)+" " if self.month else ""}2027'
+        name = self.title if self.kind=='sheet' else f'{self.title} · 2027 / W{self.month:02}' if self.kind=='week' else f'{self.title} · {self.month_label(self.month)+" " if self.month else ""}2027'
         box = f'{num(-dx)} {num(-dy)} {num(W/scale)} {num(H/scale)}'
         bg = '' if transparent else f'<rect x="{num(-dx)}" y="{num(-dy)}" width="{num(W/scale)}" height="{num(H/scale)}" fill="{self.colors[0]}"/>'
         lang = '' if self.lang=='en' else f' xml:lang="{self.lang}"'

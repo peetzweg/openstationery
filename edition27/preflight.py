@@ -13,11 +13,15 @@ def check(modules):
     for group,i,spec in catalog(modules):
         slug=spec[0]
         for first,style in variants(group,slug):
-            for m in (range(1,13) if spec[2]=='month' else [None]):
+            for m in (range(1,54) if spec[2]=='week' else range(1,13) if spec[2]=='month' else [None]):
                 for ink,lang in product(EDITIONS,GROUPS[group]['designs'][slug].get('languages',['en'])):
                     c=page(group,i,spec,ink,m,False,first,style,lang)
                     expected={date.fromordinal(date(2027,1,1).toordinal()+j) for j in range(365)}
-                    if m:expected={d for d in expected if d.month==m}
+                    if spec[2]=='sheet':expected=set()
+                    elif spec[2]=='week':
+                        offset=(date(2027,1,1).weekday()-first)%7
+                        expected={d for d in expected if (d.timetuple().tm_yday-1+offset)//7+1==m}
+                    elif m:expected={d for d in expected if d.month==m}
                     require(set(c.dates)==expected,slug+' missing or extra days')
                     for x,y in c.dates.values():
                         require(28<=x<=c.w-28 and 28<=y<=c.h-28,slug+' date outside safe margin')

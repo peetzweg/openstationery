@@ -29,7 +29,7 @@ try{
       const col=v.landscape?462:567
       print('Open Stationery','37px Cooper',52,80,-1.7)
       c.fillRect(54,111,col,1.3)
-      print(v.section||(v.kind==='sheet'?'STATIONERY PAPER':v.kind==='year'?'ANNUAL':'MONTHLY')+(v.write?'    /    FILLABLE PDF':''),'17px Plex',54,149,.4)
+      print(v.section||(v.kind==='sheet'?'STATIONERY PAPER':v.kind==='year'?'ANNUAL':v.kind==='week'?'WEEKLY':'MONTHLY')+(v.write?'    /    FILLABLE PDF':''),'17px Plex',54,149,.4)
       c.save()
       c.translate(54,305)
       for(let j=0;j<53;j++){
@@ -78,9 +78,9 @@ try{
   })
   const guides = [
     ['about','About the project','FREE PRINTABLE STATIONERY','sidenote'],
-    ['protocol','Template protocol','DEVELOPER GUIDE    /    V1.1','blueprint-21'],
+    ['protocol','Template protocol','DEVELOPER GUIDE    /    V1.2','blueprint-21'],
     ['privacy','Privacy','PHOTOS    /    FILES    /    DATA','contact-strip'],
-    ['calendars','Calendar index','2027    /    ANNUAL & MONTHLY','long-weekend']
+    ['calendars','Calendar index','2027    /    ANNUAL / MONTHLY / WEEKLY','long-weekend']
   ].map(([id,title,section,source])=>({...list.find(v=>v.id===source),id,title,section,source}))
   for(const v of process.argv.includes('--guides')?guides:[...list,...guides]){
     const source='data:image/webp;base64,'+(await readFile('docs/'+(v.source||v.id)+'/original/cover.webp')).toString('base64')

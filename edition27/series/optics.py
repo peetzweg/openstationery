@@ -789,7 +789,7 @@ def _draw_moire(c, month):
     c.line(gx, gy, gx + gw, gy, c.mix(ink, paper, 0.60), sw=1.5)
     for ci, lbl in enumerate(c.headings(WD_SHORT)):
         cx = gx + (ci + 0.5) * col_w
-        col = b if c.weekday(ci) == 6 else (a if c.weekday(ci) == 5 else c.mix(ink, paper, 0.35))
+        col = b if c.weekday(ci) == 6 else (c.mix(a, ink, 0.26) if c.weekday(ci) == 5 else c.mix(ink, paper, 0.35))
         c.text(cx, _baseline(gy + hdr_h * 0.5, 13), lbl, 13, col, font='mono', align='center', tracking=2.0)
 
     c.line(gx, grid_top, gx + gw, grid_top, c.mix(ink, paper, 0.72), sw=1.0)
@@ -809,7 +809,7 @@ def _draw_moire(c, month):
                     continue
                 cx = gx + (ci + 0.5) * col_w
                 c.day(date(YEAR, month, day_num), cx, cy)
-                col = b if c.weekday(ci) == 6 else (a if c.weekday(ci) == 5 else ink)
+                col = b if c.weekday(ci) == 6 else (c.mix(a, ink, 0.26) if c.weekday(ci) == 5 else ink)
                 c.text(cx, _baseline(cy, 26), str(day_num), 26, col, font='bold', align='center')
 
     c.line(gx, grid_bot, gx + gw, grid_bot, c.mix(ink, paper, 0.65), sw=1.2)
@@ -1538,7 +1538,7 @@ def _draw_solar_horizon(c):
     for col in range(37):
         wd = c.weekday(col)
         cx = grid_x + (col + 0.5) * col_w
-        wcol = a if wd == 6 else (d if wd == 5 else ink)
+        wcol = c.mix(a, ink, 0.3) if wd == 6 else (d if wd == 5 else ink)
         c.text(cx, _baseline(cy_top + hdr_h * 0.5, 11.5), WD_ONE[wd], 11.5, wcol, font='mono', align='center')
 
     c.line(M, rows_top, W - M, rows_top, ink, sw=1.4)
@@ -1570,7 +1570,7 @@ def _draw_solar_horizon(c):
             if 1 <= day_num <= ndays:
                 c.day(date(YEAR, m, day_num), cx, cy)
                 wd = c.weekday(col)
-                dcol = a if wd == 6 else (d if wd == 5 else ink)
+                dcol = c.mix(a, ink, 0.3) if wd == 6 else (d if wd == 5 else ink)
                 c.text(cx, _baseline(cy, 14.5), str(day_num), 14.5, dcol, font='bold', align='center')
             else:
                 c.circle(cx, cy, 1.5, dot_empty)

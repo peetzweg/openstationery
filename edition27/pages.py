@@ -15,7 +15,7 @@ PAGES={
              'Read the free stationery catalog as JSON. Find template IDs, print languages, supported paper sizes and file formats, then link to a configured edition.','TechArticle'),
  'privacy':('Privacy and local printing',
             'See how Open Stationery processes photos, builds files locally, stores favourites and handles optional sharing and site statistics.','WebPage'),
- 'calendars':('2027 printable calendar index · Annual and monthly',
+ 'calendars':('Printable 2027 calendars, planners and writing paper',
               'Find a free 2027 calendar by name. Browse annual wall planners, monthly sets, A5 notebook inserts and photo calendars with PDF and SVG downloads.','CollectionPage')
 }
 
@@ -57,7 +57,7 @@ def detail(t,templates,index):
     slug=t['id']
     sheet=t['period']=='sheet'
     annual=t['period']=='year'
-    kind='Stationery sheet' if sheet else ('Annual planner' if annual else 'Monthly calendar')
+    kind='Stationery sheet' if sheet else ('Annual planner' if annual else 'Weekly planner' if t['period']=='week' else 'Monthly calendar')
     name=e(t['title'])
     author=e(t['author']['name'])
     if 'url' in t['author']:
@@ -75,7 +75,7 @@ def detail(t,templates,index):
         extra=f'Add {slots} and try a halftone or engraving. Photos stay on your device.'
     elif 'pdf-fillable' in cap['formats']:
         extra='Write by hand or open the fillable PDF to type your plans.'
-    date='1:1 scale' if sheet else ('2027' if annual else 'January 2027')
+    date='1:1 scale' if sheet else ('2027' if annual else 'Week 01' if t['period']=='week' else 'January 2027')
     proofs='2027-annual.pdf' if annual else '2027-notebooks.pdf' if size=='A5' else '2027-monthly.pdf'
     advice=('Print at 100% scale (no fit-to-page) so the physical spacing stays exact on every paper size.' if sheet
             else 'Print a test page at 100% and check the writing space before binding.' if size=='A5'
@@ -99,6 +99,11 @@ def detail(t,templates,index):
 <p class="fine">{advice}{'' if sheet else f' <a href="{proofs}">Browse the specimen book ↗</a>'}</p>
 <noscript><p>Custom downloads need JavaScript. You can still view the print above or open the specimen book.</p></noscript>
 </article></div>
+<figure class="inprint">
+<a href="{edit}" class="desk {t['orientation']}" data-paper="{size}"><img loading="lazy" src="{t['cover']}" alt="{name} on a desk beside a ruler and pencil"></a>
+<figcaption>{name} / Studio mockup · {date} · Original inks
+<button id="mockup" data-slug="{slug}" hidden>Download mockup PNG ↓</button></figcaption></figure>
+<script defer src="mockup.js"></script>
 <section class="more"><h2>More like {name}</h2><div class="specimens">
 {''.join(thumbnail(templates[r]) for r in t['recommendations'])}</div></section>'''
 
@@ -117,12 +122,12 @@ def coil(offset):
 def article(key,templates):
     if key=='calendars':
         sections=[]
-        for period,title in [('year','Annual planners'),('month','Monthly calendars'),('sheet','Stationery paper')]:
+        for period,title in [('year','Annual planners'),('month','Monthly calendars'),('week','Weekly planners'),('sheet','Stationery paper')]:
             group=sorted((v for v in templates.values() if v['period']==period),key=lambda t:t['title'].casefold())
             rows=''.join(f'<a href="{v["href"]}">{e(v["title"])} <span>{e(v["series"])}</span></a>' for v in group)
             sections.append(f'<section><h2>{title} <small>({len(group)})</small></h2>{rows}</section>')
         return f'''<div class="booktop"><div><div class="eyebrow">Design index / {len(templates)} templates</div>
-<h1>2027 calendars</h1><p>Pick a design by name or <a href="index.html">browse by image</a>. Each calendar is free to customise and print.</p></div>{coil(0)}</div>
+<h1>2027 calendars and paper</h1><p>Pick a design by name or <a href="index.html">browse by image</a>. Each template is free to customise and print.</p></div>{coil(0)}</div>
 <div class="directory">{''.join(sections)}</div>'''
     if key=='about':
         heading='Open Stationery'
@@ -146,7 +151,7 @@ def article(key,templates):
         heading='Template protocol'
         lead='One catalog for finding designs, checking print options and opening an exact edition.'
         copy=f'''<h2>Read the catalog</h2>
-<p>Version {VERSION} describes {len(templates)} calendars. Each record has a permanent ID, a cover, an author and a set of print capabilities. For reuse, read <code>license</code>, <code>licenseUrl</code> and <code>attribution</code>. Credit the original design and describe any changes. Read the static JSON without an API key. The earlier Typst archive is separate.</p>
+<p>Version {VERSION} describes {len(templates)} templates. Each record has a permanent ID, a cover, an author and a set of print capabilities. For reuse, read <code>license</code>, <code>licenseUrl</code> and <code>attribution</code>. Credit the original design and describe any changes. Read the static JSON without an API key. The earlier Typst archive is separate.</p>
 <div class="resources"><a href="templates.json">Catalog JSON ↗</a><a href="template.schema.json">JSON Schema ↗</a><a href="{REPO}/blob/main/PROTOCOL.md">Full specification ↗</a></div>
 <h2>Find a printable planner</h2>
 <p>Say you need Korean month names and a fillable PDF for an A5 notebook. Check the template’s print languages and capabilities together. The catalog’s language map gives native names and <code>paperMM</code> gives the short and long edges in millimetres.</p>
@@ -162,6 +167,9 @@ const matches = catalog.templates.filter(t =&gt;
 <p>Resolve each <code>href</code> relative to the catalog. Add the design ID, language, sheet number and paper size to the fragment. This example opens May in Korean.</p>
 <pre><code>calendars/sidenote/#design=sidenote&amp;lang=ko&amp;sheet=5&amp;size=a5</code></pre>
 <a class="primary" href="calendars/sidenote/#design=sidenote&amp;lang=ko&amp;sheet=5&amp;size=a5">Open Sidenote in Korean <span>↗</span></a>
+<h2>Choose a sheet</h2>
+<p>Check <code>type</code> and <code>period</code> before building a selector. Annual calendars have one sheet, monthly calendars have twelve and weekly planners have 53. Sheet 1 includes January 1 for both week starts. The last sheet ends on December 31. The sheet number can differ from the ISO week number.</p>
+<p>Writing paper has type <code>paper</code> and period <code>sheet</code>. It has one page and no week start. Change the paper size to add or remove lines while keeping their physical spacing.</p>
 <h2>Connect a new design</h2>
 <p>Use <code>styles</code> for shared filters and <code>keywords</code> for details like a dot grid or a typeface. Add up to six sibling IDs under <code>related</code>. The gallery combines those suggestions with layout, use and visual similarity to build <code>recommendations</code>.</p>
 <p>Keep IDs stable. Declare only languages you have checked on the actual print. Clients should skip unknown fields in the same major version. <a href="{CONTRIBUTE}">Read the contributor guide ↗</a></p>'''

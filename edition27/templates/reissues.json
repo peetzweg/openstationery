@@ -1,0 +1,548 @@
+{
+  "series": "Reissues",
+  "author": {
+    "name": "Open Stationery"
+  },
+  "designs": {
+    "recto": {
+      "styles": [
+        "planner",
+        "notes"
+      ],
+      "sunday": true,
+      "languages": [
+        "en",
+        "es",
+        "fr",
+        "de",
+        "pt",
+        "hi",
+        "ko",
+        "zh-Hans",
+        "zh-Hant",
+        "ja"
+      ],
+      "keywords": [
+        "reissue",
+        "Typst",
+        "month",
+        "weekends",
+        "planner",
+        "notes"
+      ]
+    },
+    "seven-lines": {
+      "styles": [
+        "planner",
+        "notes"
+      ],
+      "sunday": true,
+      "languages": [
+        "en",
+        "es",
+        "fr",
+        "de",
+        "pt",
+        "hi",
+        "ko",
+        "zh-Hans",
+        "zh-Hant",
+        "ja"
+      ],
+      "keywords": [
+        "reissue",
+        "Typst",
+        "week",
+        "weekends",
+        "planner",
+        "notes"
+      ]
+    },
+    "small-hours": {
+      "styles": [
+        "typography",
+        "minimal"
+      ],
+      "sunday": true,
+      "languages": [
+        "en",
+        "es",
+        "fr",
+        "de",
+        "pt",
+        "hi",
+        "ko",
+        "zh-Hans",
+        "zh-Hant",
+        "ja"
+      ],
+      "keywords": [
+        "reissue",
+        "Typst",
+        "year",
+        "weekends",
+        "typography",
+        "minimal"
+      ]
+    },
+    "running-head": {
+      "styles": [
+        "planner",
+        "linear"
+      ],
+      "sunday": true,
+      "languages": [
+        "en",
+        "es",
+        "fr",
+        "de",
+        "pt",
+        "hi",
+        "ko",
+        "zh-Hans",
+        "zh-Hant",
+        "ja"
+      ],
+      "keywords": [
+        "reissue",
+        "Typst",
+        "year",
+        "weekends",
+        "planner",
+        "linear"
+      ]
+    },
+    "day-columns": {
+      "styles": [
+        "planner",
+        "linear"
+      ],
+      "sunday": true,
+      "languages": [
+        "en",
+        "es",
+        "fr",
+        "de",
+        "pt",
+        "hi",
+        "ko",
+        "zh-Hans",
+        "zh-Hant",
+        "ja"
+      ],
+      "keywords": [
+        "reissue",
+        "Typst",
+        "year",
+        "weekends",
+        "planner",
+        "linear"
+      ]
+    },
+    "fourfold": {
+      "styles": [
+        "planner",
+        "linear"
+      ],
+      "sunday": true,
+      "languages": [
+        "en",
+        "es",
+        "fr",
+        "de",
+        "pt",
+        "hi",
+        "ko",
+        "zh-Hans",
+        "zh-Hant",
+        "ja"
+      ],
+      "keywords": [
+        "reissue",
+        "Typst",
+        "year",
+        "weekends",
+        "planner",
+        "linear"
+      ]
+    },
+    "half-step": {
+      "styles": [
+        "planner",
+        "linear"
+      ],
+      "sunday": true,
+      "languages": [
+        "en",
+        "es",
+        "fr",
+        "de",
+        "pt",
+        "hi",
+        "ko",
+        "zh-Hans",
+        "zh-Hant",
+        "ja"
+      ],
+      "keywords": [
+        "reissue",
+        "Typst",
+        "year",
+        "weekends",
+        "planner",
+        "linear"
+      ]
+    },
+    "six-pairs": {
+      "styles": [
+        "planner",
+        "linear"
+      ],
+      "sunday": true,
+      "languages": [
+        "en",
+        "es",
+        "fr",
+        "de",
+        "pt",
+        "hi",
+        "ko",
+        "zh-Hans",
+        "zh-Hant",
+        "ja"
+      ],
+      "keywords": [
+        "reissue",
+        "Typst",
+        "year",
+        "weekends",
+        "planner",
+        "linear"
+      ]
+    },
+    "day-slip": {
+      "styles": [
+        "planner",
+        "notes"
+      ],
+      "sunday": true,
+      "languages": [
+        "en",
+        "es",
+        "fr",
+        "de",
+        "pt",
+        "hi",
+        "ko",
+        "zh-Hans",
+        "zh-Hant",
+        "ja"
+      ],
+      "keywords": [
+        "reissue",
+        "Typst",
+        "month",
+        "weekends",
+        "planner",
+        "notes"
+      ]
+    },
+    "twelve-up": {
+      "styles": [
+        "planner",
+        "linear"
+      ],
+      "sunday": true,
+      "languages": [
+        "en",
+        "es",
+        "fr",
+        "de",
+        "pt",
+        "hi",
+        "ko",
+        "zh-Hans",
+        "zh-Hant",
+        "ja"
+      ],
+      "keywords": [
+        "reissue",
+        "Typst",
+        "year",
+        "weekends",
+        "planner",
+        "linear"
+      ]
+    },
+    "two-tides": {
+      "styles": [
+        "planner",
+        "linear"
+      ],
+      "sunday": true,
+      "languages": [
+        "en",
+        "es",
+        "fr",
+        "de",
+        "pt",
+        "hi",
+        "ko",
+        "zh-Hans",
+        "zh-Hant",
+        "ja"
+      ],
+      "keywords": [
+        "reissue",
+        "Typst",
+        "year",
+        "weekends",
+        "planner",
+        "linear"
+      ]
+    },
+    "week-scroll": {
+      "styles": [
+        "planner",
+        "linear"
+      ],
+      "sunday": true,
+      "languages": [
+        "en",
+        "es",
+        "fr",
+        "de",
+        "pt",
+        "hi",
+        "ko",
+        "zh-Hans",
+        "zh-Hant",
+        "ja"
+      ],
+      "keywords": [
+        "reissue",
+        "Typst",
+        "year",
+        "weekends",
+        "planner",
+        "linear"
+      ]
+    },
+    "orbit-365": {
+      "styles": [
+        "graphic",
+        "technical"
+      ],
+      "sunday": true,
+      "languages": [
+        "en",
+        "es",
+        "fr",
+        "de",
+        "pt",
+        "hi",
+        "ko",
+        "zh-Hans",
+        "zh-Hant",
+        "ja"
+      ],
+      "keywords": [
+        "reissue",
+        "Typst",
+        "year",
+        "weekends",
+        "graphic",
+        "technical"
+      ]
+    },
+    "index-37": {
+      "styles": [
+        "planner",
+        "linear"
+      ],
+      "sunday": true,
+      "languages": [
+        "en",
+        "es",
+        "fr",
+        "de",
+        "pt",
+        "hi",
+        "ko",
+        "zh-Hans",
+        "zh-Hant",
+        "ja"
+      ],
+      "keywords": [
+        "reissue",
+        "Typst",
+        "year",
+        "weekends",
+        "planner",
+        "linear"
+      ]
+    },
+    "double-entry": {
+      "styles": [
+        "planner",
+        "linear"
+      ],
+      "sunday": true,
+      "languages": [
+        "en",
+        "es",
+        "fr",
+        "de",
+        "pt",
+        "hi",
+        "ko",
+        "zh-Hans",
+        "zh-Hant",
+        "ja"
+      ],
+      "keywords": [
+        "reissue",
+        "Typst",
+        "year",
+        "weekends",
+        "planner",
+        "linear"
+      ]
+    },
+    "quarter-deck": {
+      "styles": [
+        "planner",
+        "technical"
+      ],
+      "sunday": true,
+      "languages": [
+        "en",
+        "es",
+        "fr",
+        "de",
+        "pt",
+        "hi",
+        "ko",
+        "zh-Hans",
+        "zh-Hant",
+        "ja"
+      ],
+      "keywords": [
+        "reissue",
+        "Typst",
+        "year",
+        "weekends",
+        "planner",
+        "technical"
+      ]
+    },
+    "verso": {
+      "styles": [
+        "typography",
+        "minimal"
+      ],
+      "sunday": true,
+      "languages": [
+        "en",
+        "es",
+        "fr",
+        "de",
+        "pt",
+        "hi",
+        "ko",
+        "zh-Hans",
+        "zh-Hant",
+        "ja"
+      ],
+      "keywords": [
+        "reissue",
+        "Typst",
+        "year",
+        "weekends",
+        "typography",
+        "minimal"
+      ]
+    },
+    "watermark": {
+      "styles": [
+        "typography",
+        "minimal"
+      ],
+      "sunday": true,
+      "languages": [
+        "en",
+        "es",
+        "fr",
+        "de",
+        "pt",
+        "hi",
+        "ko",
+        "zh-Hans",
+        "zh-Hant",
+        "ja"
+      ],
+      "keywords": [
+        "reissue",
+        "Typst",
+        "year",
+        "weekends",
+        "typography",
+        "minimal"
+      ]
+    },
+    "side-title": {
+      "styles": [
+        "typography",
+        "minimal"
+      ],
+      "sunday": true,
+      "languages": [
+        "en",
+        "es",
+        "fr",
+        "de",
+        "pt",
+        "hi",
+        "ko",
+        "zh-Hans",
+        "zh-Hant",
+        "ja"
+      ],
+      "keywords": [
+        "reissue",
+        "Typst",
+        "year",
+        "weekends",
+        "typography",
+        "minimal"
+      ]
+    },
+    "quarto": {
+      "styles": [
+        "typography",
+        "minimal"
+      ],
+      "sunday": true,
+      "languages": [
+        "en",
+        "es",
+        "fr",
+        "de",
+        "pt",
+        "hi",
+        "ko",
+        "zh-Hans",
+        "zh-Hant",
+        "ja"
+      ],
+      "keywords": [
+        "reissue",
+        "Typst",
+        "year",
+        "weekends",
+        "typography",
+        "minimal"
+      ]
+    }
+  }
+}

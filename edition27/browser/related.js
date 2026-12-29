@@ -157,9 +157,9 @@
       t: ['torsion-sheets', 'molten-meridian', 'silica', 'supergraphic-27', 'fault']
     },
 
-    // --- cobalt (Clockwork) ---
+    // --- cobalt (Cobalt index) ---
     'day-train': {
-      u: 'pen', l: ['2wk', 'radial', 'wide-wknd'], s: ['mech', 'draft'], p: ['cobalt'], m: ['dots', 'rules'],
+      u: 'pen', l: ['2wk', 'flow'], s: ['swiss', 'draft'], p: ['cobalt'], m: ['dots', 'rules'],
       t: ['perforation', 'counterfoil', 'epicycle', 'splices', 'date-wheel', 'day-drum']
     },
     'date-wheel': {
@@ -864,7 +864,7 @@
     var dPeer = PEER_DIRECT[curSlug] && PEER_DIRECT[curSlug][candSlug] || 0;
     var rPeer = PEER_REVERSE[curSlug] && PEER_REVERSE[curSlug][candSlug] || 0;
     if (dPeer && rPeer) {
-      score += Math.max(dPeer, rPeer) + 0.24;
+      score += Math.max(dPeer, rPeer) + 0.52;
     } else if (dPeer || rPeer) {
       score += dPeer || rPeer;
     }

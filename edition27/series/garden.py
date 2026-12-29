@@ -1349,7 +1349,7 @@ def _draw_orchard(c, month):
     # Masthead: luminous italic serif month + refined botanical subtitle
     c.text(rx, 100, f'{month:02d}  /  {YEAR}', 14.5, orange, font='mono', tracking=2.6)
     c.text(rx, 188, mname, 88, ink, font='italic', maxw=rw)
-    c.text(rx, 224, ORCHARD_TITLES[month], 20, green, font='italic')
+    c.text(rx, 232, ORCHARD_TITLES[month], 20, green, font='italic')
 
     # Delicate sprig divider
     dy = 250
@@ -1857,6 +1857,7 @@ def _draw_almanac(c):
         bx = gx + col * (cell_w + gap_x)
         by = gy + row * (cell_h + gap_y)
         scol, stint, sacc = season_palette(m)
+        scol = _mix(c, scol, ink, 0.31)
 
         # Crisp rounded season header capsule + tiny botanical icon
         c.rect(bx, by, cell_w, 34, stint, r=12)
@@ -2044,7 +2045,7 @@ def _draw_tapestry(c):
         dw = (cw_block - 20) / 7.0
         for ci, d1 in enumerate(c.headings(DOW_ONE)):
             cx = bx + 10 + (ci + 0.5) * dw
-            c.text(cx, by + 64, d1, 10.5, bcol if c.weekday(ci) >= 5 else muted, font='bold', align='center')
+            c.text(cx, by + 64, d1, 10.5, _mix(c, bcol, ink, 0.42) if c.weekday(ci) >= 5 else muted, font='bold', align='center')
         c.line(bx + 12, by + 72, bx + cw_block - 12, by + 72, rule_col, 0.8)
 
         weeks = c.weeks(m)

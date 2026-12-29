@@ -2,13 +2,13 @@
 
 Free printable stationery, made in your browser. Pick a template, choose paper and ink, then download a PDF to print or an SVG to edit. No account or file upload is required.
 
-[Browse the collection](https://openstationery.pages.dev/) · [Calendar index](https://openstationery.pages.dev/calendars/) · [Template protocol](https://openstationery.pages.dev/protocol/) · [Contribute on GitHub](https://github.com/peetzweg/openstationery/blob/main/CONTRIBUTING.md)
+[Browse the collection](https://openstationery.com/) · [Calendar index](https://openstationery.com/calendars/) · [Template protocol](https://openstationery.com/protocol/) · [Contribute on GitHub](https://github.com/peetzweg/openstationery/blob/main/CONTRIBUTING.md)
 
 ## The project
 
-Open Stationery is an open-source library of free print and stationery templates in all shapes and sizes. The first collection ranges from an A5 notebook insert to a continuous wall planner. We want to grow it with letter paper, to-do lists and everyday forms. [Read about Open Stationery](https://openstationery.pages.dev/about/).
+Open Stationery is an open-source library of free print and stationery templates in all shapes and sizes. The first collection ranges from an A5 notebook insert to a continuous wall planner. We want to grow it with letter paper, to-do lists and everyday forms. [Read about Open Stationery](https://openstationery.com/about/).
 
-Contributions can be as small as a print proof or a correction to a weekday label. To add a design, pair its renderer with a [series manifest](edition27/templates/pocket.json). The manifest credits the author and describes styles, keywords, print languages and related templates. The [v1 protocol](PROTOCOL.md) explains how to use the [public catalog](https://openstationery.pages.dev/templates.json) and [JSON Schema](https://openstationery.pages.dev/template.schema.json) in another application.
+Contributions can be as small as a print proof or a correction to a weekday label. To add a design, pair its renderer with a [series manifest](edition27/templates/pocket.json). The manifest credits the author and describes styles, keywords, print languages and related templates. The [v1 protocol](PROTOCOL.md) explains how to use the [public catalog](https://openstationery.com/templates.json) and [JSON Schema](https://openstationery.com/template.schema.json) in another application.
 
 ## Licensing
 
@@ -20,23 +20,25 @@ When sharing or selling a design, credit the named creator, link to the source a
 
 Example for an adapted design
 
-> [Blueprint 21](https://openstationery.pages.dev/calendars/blueprint-21/) by Open Stationery, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changed the ink and added a logo.
+> [Blueprint 21](https://openstationery.com/calendars/blueprint-21/) by Open Stationery, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changed the ink and added a logo.
 
 Use **Copy credit** in the editor for the original attribution. New exports from the main browser editor also carry the credit in PDF and SVG metadata.
 
 ## 2027 calendars
 
-The collection has 58 annual calendars and 60 monthly sets. Choose from A5 through A0, US Letter, Legal, Tabloid and ARCH C or D. Try the [annual specimens](docs/2027-annual.pdf), [monthly specimens](docs/2027-monthly.pdf), [A5 sampler](docs/2027-notebooks.pdf) or [writing tests](docs/in-use.pdf).
+The 148 templates include 77 annual calendars, 64 monthly sets, a 53-sheet weekly planner and six metric and imperial writing papers. Choose from A5 through A0, US Letter, Legal, Tabloid and ARCH C or D. Try the [annual specimens](docs/2027-annual.pdf), [monthly specimens](docs/2027-monthly.pdf), [A5 sampler](docs/2027-notebooks.pdf) or [writing tests](docs/in-use.pdf).
 
-- **Print language** filters the collection by the wording printed on the sheet. Try [Korean Sidenote](https://openstationery.pages.dev/calendars/sidenote/#design=sidenote&lang=ko) or [Simplified Chinese Reservoir](https://openstationery.pages.dev/calendars/reservoir/#design=reservoir&lang=zh-Hans). The site interface is in English.
-- **Picks** opens the reviewed selection. All shows the entire catalogue. Filter by style, author or series.
-- **Photos** turns your images into one of ten vector print treatments on this device. Try [Silverprint](https://openstationery.pages.dev/calendars/silverprint/) or [Contact strip](https://openstationery.pages.dev/calendars/contact-strip/).
-- **Terminal** uses IBM Plex Mono, character shading and weekend strips. Start with [Linefeed](https://openstationery.pages.dev/calendars/linefeed/).
+- **Print language** filters the collection by the wording printed on the sheet. Try [Korean Sidenote](https://openstationery.com/calendars/sidenote/#design=sidenote&lang=ko) or [Simplified Chinese Reservoir](https://openstationery.com/calendars/reservoir/#design=reservoir&lang=zh-Hans). The site interface is in English. The reissues, white-paper terminals and Cobalt index support English, German, French, Spanish, Portuguese, Hindi, Japanese, Korean, Simplified Chinese and Traditional Chinese.
+- **All** opens the full catalogue. The gallery ranks popular templates first and uses the editorial order to break ties. Filter by style, author or series.
+- **Photos** turns your images into one of ten vector print treatments on this device. Try [Silverprint](https://openstationery.com/calendars/silverprint/) or [Contact strip](https://openstationery.com/calendars/contact-strip/).
+- **Terminal** uses IBM Plex Mono, character shading and weekend strips. Start with [Linefeed](https://openstationery.com/calendars/linefeed/).
 - **Write-in** shows 31 planners with handwriting and typed examples. Download the blank editable PDF to enter your own dates.
-- **[A5 notebooks](https://openstationery.pages.dev/#notebooks)** includes Longhand, Sidenote and Rest days. Each month has a separate notes field. Choose a month and paper size to see the smallest day box and the notes area in millimetres.
+- **[A5 notebooks](https://openstationery.com/#notebooks)** includes Longhand, Sidenote and Rest days. Each month has a separate notes field. Choose a month and paper size to see the smallest day box and the notes area in millimetres.
 - **Off duty** explores wide weekends, month flags, folded weekly rows and playful display lettering.
 - **Single ink** includes eight presets with [A4](docs/inks-a4.pdf) and [Letter](docs/inks-letter.pdf) print proofs.
-- **Archive** includes an additional 118 earlier Typst templates and studies at their native sizes and on standard paper.
+- **Reissues** consolidates 118 early studies into 20 current designs. [Seven lines](https://openstationery.com/calendars/seven-lines/) has a page for every week. Each [original ID](edition27/reissues.json) opens its current counterpart. Git history preserves earlier drafts.
+- **Paper terminals** brings four white-paper ASCII layouts to the editor. Try [Carriage](https://openstationery.com/calendars/carriage/) or [Fanfold](https://openstationery.com/calendars/fanfold/).
+- Every template page offers a downloadable 1600 × 1280 PNG mockup made from the print cover and a Blender scene matched to the paper format. Rebuild the stages with `blender -b -P edition27/studio_scene.py`, followed by `make web`.
 
 ## Position and print photos
 
@@ -48,15 +50,17 @@ The browser decodes photos in memory and generates opaque vector paths. Exported
 
 ## Discovery and privacy
 
-Each design has six related calendars selected by layout, use, typography, colour and hand-picked pairings. Try [Blueprint 21](https://openstationery.pages.dev/calendars/blueprint-21/) to start. Following a recommendation keeps compatible ink, month, size and week settings. The edition link includes your changes.
+Each design has six related calendars selected by layout, use, typography, colour and hand-picked pairings. Try [Blueprint 21](https://openstationery.com/calendars/blueprint-21/) to start. Following a recommendation keeps compatible ink, month, size and week settings. The edition link includes your changes.
 
-Star an open design to keep the current sheet, paper, ink, week and photo adjustments. Choose **Update saved settings** to replace them. Photos and text entered in a PDF stay out of the list. Stars live in this browser and sync between tabs. Open **Saved** to transfer a shortlist as a text file between devices or domains. The main collection and Typst archive have separate shortlists.
+Star an open design to keep the current sheet, paper, ink, week and photo adjustments. Choose **Update saved settings** to replace them. Photos and text entered in a PDF stay out of the list. Stars live in this browser and sync between tabs. Open **Saved** to transfer a shortlist as a text file between devices or domains. On first use, the gallery also imports earlier Typst favourites saved on the same origin. When several drafts share a successor, the gallery keeps one bookmark.
 
-The [Print room](https://openstationery.pages.dev/#live) shows the latest 16 shared downloads, the all-time design ranking and the ten most popular configurations. Select a row to reopen a design. The gallery bar also shows recent prints on wide screens after your first visit to the Print room.
+The [Print room](https://openstationery.com/#live) shows the latest 16 shared downloads, the all-time design ranking and the ten most popular configurations. Select a row to reopen a design. The gallery bar also shows recent prints on wide screens after your first visit to the Print room.
 
-Public sharing is off by default for new visitors. To share download settings for a non-photo template, enable the checkbox next to the download buttons. The choice persists locally. Global Privacy Control and Do Not Track turn sharing off. An event records only the design, ink, paper, week start, weekend treatment, file type and individual sheet when relevant. The Worker timestamps shared downloads. Favourites, form contents and files stay on the device. Counts measure initiated downloads and may include repeats.
+Opening, saving and downloading a template contribute to the popularity ranking. The counter gets a design ID and action once per browser session for each combination. Do Not Track and Global Privacy Control disable these events.
 
-On openstationery.com and www.openstationery.com, the [Plausible integration](edition27/browser/metrics.html) runs inside a sandboxed frame. It counts public page paths, outbound links and clicks on static files. WebKit uses the same service’s Events API when sandbox restrictions prevent updating the frame path. Query strings, edition fragments, generated files and shortlist exports stay out of analytics. Do Not Track and Global Privacy Control disable analytics. Local copies and the Pages mirrors skip analytics entirely. [Privacy details](https://openstationery.pages.dev/privacy/).
+Public sharing of print settings is off by default for new visitors. To share download settings for a non-photo template, enable the checkbox next to the download buttons. The choice persists locally. Global Privacy Control and Do Not Track turn sharing off. An event records only the design, ink, paper, week start, weekend treatment, file type and individual sheet when relevant. The Worker timestamps shared downloads. Favourites, form contents and files stay on the device. Counts measure initiated downloads and may include repeats.
+
+On openstationery.com and www.openstationery.com, the [Plausible integration](edition27/browser/metrics.html) runs inside a sandboxed frame. It counts public page paths, outbound links and clicks on static files. WebKit uses the same service’s Events API when sandbox restrictions prevent updating the frame path. Query strings, edition fragments, generated files and shortlist exports stay out of analytics. Do Not Track and Global Privacy Control disable analytics. Local copies and the Pages mirrors skip analytics entirely. [Privacy details](https://openstationery.com/privacy/).
 
 [Collection film](docs/stationery-2027.mp4) · [Social cover](docs/stationery-2027.png) · [Support the project on Ko-fi](https://ko-fi.com/peetzweg)
 
@@ -88,7 +92,7 @@ The previous Typst archive is a rendered snapshot in `docs/archive/`. The standa
 
 ## Static pages and link previews
 
-[The page generator](edition27/pages.py) builds the project, privacy, protocol and directory pages and one permanent HTML page per main calendar. A clean URL such as [Blueprint 21](https://openstationery.pages.dev/calendars/blueprint-21/) contains the preview, print options, credits and six related links. Adding an edition fragment opens the interactive editor. The directory, sitemap and canonical links use clean URLs.
+[The page generator](edition27/pages.py) builds the project, privacy, protocol and directory pages and one permanent HTML page per main calendar. A clean URL such as [Blueprint 21](https://openstationery.com/calendars/blueprint-21/) contains the preview, print options, credits and six related links. Adding an edition fragment opens the interactive editor. The directory, sitemap and canonical links use clean URLs.
 
 Run `make web` after editing content and `node edition27/browser/cards.mjs` to regenerate the 1200 × 630 social images. The pages and cards are static assets, so a link preview needs no application server. Check `make test` before deployment.
 

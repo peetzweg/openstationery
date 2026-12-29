@@ -23,7 +23,7 @@ function applyScores(map,rerender=false){
 }
 try{applyScores(JSON.parse(localStorage.getItem(scoresKey)||'null'))}catch{}
 try{showTotalDownloads(localStorage.getItem(totalDownloadsKey))}catch{}
-$('library').hidden=!hasArchive;
+
 const filters={
  search:'',orientation:'',flex:false,colour:'original',language:'',paper:'',
  styles:new Set(),series:new Set(),origins:new Set()
@@ -37,18 +37,10 @@ if(!archive){
    view='write';clearFilters(false);filters.series.add('pocket');filters.paper='a5';grid()
  };
 }
-if(archive){
- document.title='Open Stationery — 2027 Archive';$('masthead').textContent='Typst archive';
- $('library').textContent='Wall calendars ↗';$('library').href='index.html';
- $('specimens').href='archive-specimens.pdf';$('weekly').hidden=false;
- $('uses').hidden=$('switch').hidden=$('pressInks').hidden=true;
- $('formatHelp').textContent='The archive keeps native SVG dimensions. Print PDFs fit the selected paper.';
- document.body.dataset.archive='';
- for(const k of ['write','photo','sheet'])document.querySelector('[data-view="'+k+'"]').hidden=true;
- for(const id of ['flexGroup','colourGroup','languageGroup','styleGroup','originGroup'])$(id).hidden=true;
- $('paperLabel').innerHTML='Paper <small class="group-hint">native by default</small>';
+function weekOptions(sunday){
+ $('weekPage').replaceChildren()
  for(let i=0;i<53;i++){
-  const first=new Date(Date.UTC(2026,11,28+i*7));
+  const first=new Date(Date.UTC(2026,11,28+i*7-Number(sunday)));
   const last=new Date(first.getTime()+6*86400000);
   const pretty=d=>months[d.getUTCMonth()].slice(0,3)+' '+d.getUTCDate();
   $('weekPage').add(new Option(pretty(first)+' – '+pretty(last),i+1));
@@ -258,6 +250,29 @@ function readEditions(){
  }catch{editions=new Map()}
 }
 readEditions();
+// Only import once so removing a saved reissue stays permanent.
+try{
+ if(!localStorage.getItem('wall27-reissues')){
+  const ids=JSON.parse(localStorage.getItem('wall27-archive')||'[]')
+  const old=JSON.parse(localStorage.getItem('wall27-archive-editions')||'{}')
+  for(const key of ids){
+   const id=window.reissues[key]
+   if(!items.some(v=>v.id===id)||selected.has(id))continue
+   selected.add(id)
+   if(validEdition(key,old[key])){
+    const params=new URLSearchParams(old[key].slice(1))
+    params.set('design',id)
+    if(params.get('size')==='native')params.delete('size')
+    editions.set(id,'#'+params)
+   }
+  }
+  if(ids.length){
+   localStorage.setItem(editionsKey,JSON.stringify(Object.fromEntries(editions)))
+   localStorage.setItem(storageKey,JSON.stringify([...selected]))
+  }
+  localStorage.setItem('wall27-reissues','1')
+ }
+}catch{}
 function persist(){
  try{
   localStorage.setItem(editionsKey,JSON.stringify(Object.fromEntries(editions)));
@@ -618,11 +633,11 @@ function update(){
  const dims=s==='native'?it.native:it.landscape?[...papers[s]].reverse():papers[s];
  sheetView.layout(dims);
  $('art').style.backgroundColor='white';
- if(week)$('weekPage').value=month;
+ if(week){weekOptions(Boolean(start));$('weekPage').value=month}
  const pageName=week?$('weekPage').selectedOptions[0].text:months[month-1];
  if(archive)$('large').src=svg;
  else{
-  ticket={attribution:it.attribution,author:it.author.name,lang:$('language').value,photos:photoDesk.plates(),sheetSpec:it.sheetSpec||null,slug:it.id,title:it.title,dims,size:s,set,roll,page:month,extra:start+(it.group==='forms'?$('weekend').value:''),ink:inkPanel()};
+  ticket={attribution:it.attribution,author:it.author.name,lang:$('language').value,photos:photoDesk.plates(),sheetSpec:it.sheetSpec||null,slug:it.id,title:it.title,dims,size:s,set,pages:week?53:12,roll,page:month,extra:start+(it.group==='forms'?$('weekend').value:''),ink:inkPanel()};
   if(!printing)message();
   renderSheet(ticket);
  }

@@ -19,13 +19,13 @@
 <header>
 <h1>2027<span class="sr"> Wall calendars</span><button id="watch" aria-label="Play the 12-second collection film" title="Play the collection film"><svg id="coil" aria-hidden="true" viewBox="0 0 222 100" fill="none" stroke="currentColor" stroke-width=".84"></svg><span>▶ 00:12</span></button></h1>
 <div class="head"><div><h2 id="masthead">Open<br>Stationery</h2><div class="sub mono"><span id="counts"></span><span id="totalDownloads" hidden></span></div></div>
-<div class="side"><a id="specimens" href="2027-monthly.pdf" target="_blank">Specimen books ↗</a><a id="library" href="archive.html">Typst archive ↗</a><a id="uses" href="in-use.pdf" target="_blank">Writing tests ↗</a>
+<div class="side"><a id="specimens" href="2027-monthly.pdf" target="_blank">Specimen books ↗</a><a id="library" href="calendars/">Design index ↗</a><a id="uses" href="in-use.pdf" target="_blank">Writing tests ↗</a>
 <div class="sub mono"><span>1:1 proof</span><a target="_blank" href="proof-a4.pdf">A4</a><a target="_blank" href="proof-letter.pdf">Letter</a></div></div></div>
 </header>
 <div class="sticky">
 <nav aria-label="Collection">
 <button data-view="all">All</button><button data-view="year">Annual</button><button data-view="month">Monthly</button>
-<button data-view="write">Write-in</button><button data-view="photo">Photos</button><button data-view="sheet">Paper</button><button data-view="week" id="weekly" hidden>Weekly</button><span class="count" id="total" aria-live="polite"></span>
+<button data-view="write">Write-in</button><button data-view="photo">Photos</button><button data-view="sheet">Paper</button><button data-view="week" id="weekly">Weekly</button><span class="count" id="total" aria-live="polite"></span>
 <button id="activity" aria-haspopup="dialog"><span id="lastPrint" hidden></span><i></i>Live</button>
 <button id="filters" aria-expanded="false" aria-controls="options">Filters +</button>
 <button id="saved" data-view="saved"></button>
@@ -58,7 +58,7 @@
 <div class="row"><h2 id="bookTitle">Specimen books</h2><button id="closeBooks">Close ×</button></div>
 <p>Print one page at actual size to check the type and writing space.</p>
 <a href="2027-notebooks.pdf" target="_blank">A5 notebooks <span>Three January inserts ↗</span></a>
-<a href="2027-monthly.pdf" target="_blank">Monthly calendars <span>January sheets ↗</span></a>
+<a href="2027-monthly.pdf" target="_blank">Monthly &amp; weekly <span>First sheets ↗</span></a>
 <a href="2027-annual.pdf" target="_blank">Annual calendars <span>Full years ↗</span></a>
 </dialog>
 <footer><div class="guideLinks"><a href="calendars/">Calendar index</a><a href="about/">About Open Stationery</a><a href="protocol/">Template protocol</a><a href="about/#licensing">Licensing</a><a href="privacy/">Privacy</a></div><a href="https://github.com/peetzweg/openstationery/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contribute a template ↗</a>　<a href="stationery-2027.mp4" id="playFilm">Collection film ↗</a>　 <span id="ending" class="mono"></span><button id="top">Back to top ↑</button>　 <a href="fonts.txt">Type credits</a>　 <a href="credits.txt">Software credits</a></footer>
@@ -79,7 +79,7 @@
 </div>
 <aside>
 <div class="row"><button id="prev" class="navkey" aria-label="Previous design">←</button><span class="mono" id="position"></span><button id="next" class="navkey" aria-label="Next design">→</button><button id="close">Close ×</button></div>
-<div><div class="row"><h2 id="name" tabindex="-1" autofocus></h2><button class="save keep-btn" id="keep"></button></div><p id="desc"></p><div id="byline" class="help"></div><a id="sheetInfo" target="_blank" rel="noopener" class="help" hidden>Print details &amp; similar calendars ↗</a></div>
+<div><div class="row"><h2 id="name" tabindex="-1" autofocus></h2><button class="save keep-btn" id="keep"></button></div><p id="desc"></p><div id="byline" class="help"></div><a id="sheetInfo" target="_blank" rel="noopener" class="help" hidden>Studio mockup &amp; print details ↗</a></div>
 <div class="block" id="photoDesk" hidden>
 <div class="row"><small>Your photos</small><button id="focusCrop" aria-pressed="false" hidden>Close-up</button><button id="choose">Add photo</button></div>
 <div class="modes" id="frames"></div>
@@ -135,7 +135,7 @@
 <section><h3>Latest downloads</h3><div id="feed" aria-live="polite"></div></section>
 <section><div class="row"><h3>All time</h3><div class="toggles"><button id="rankDesigns" aria-pressed="true">Designs</button><button id="rankSettings" aria-pressed="false">Editions</button></div></div><div id="ranks"></div></section>
 </div>
-<p class="help">Counts include downloads people choose to share, from both collections. A download is counted when it starts. Only the design and print settings appear here. Favourites and anything you type on the sheets stay private.</p>
+<p class="help">Counts include downloads people choose to share, across all templates. A download is counted when it starts. Only the design and print settings appear here. Favourites and anything you type on the sheets stay private.</p>
 </dialog>
 <script src="press.js"></script>
 <script src="related.js"></script>

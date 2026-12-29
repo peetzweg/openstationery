@@ -19,7 +19,7 @@ def proof(name, month=1):
     sheet = Image.new('RGB',(4*480,((len(series.DESIGNS)+3)//4)*660),'#e3e1dd')
     font = ImageFont.truetype(str(FACES['mono']),17)
     for i, spec in enumerate(series.DESIGNS):
-        c = Canvas(spec,month if spec[2]=='month' else None)
+        c = Canvas(spec,month if spec[2] in ('month','week') else None)
         series.draw(c,i,c.month)
         c.verify()
         im = render(c.svg(),1100)

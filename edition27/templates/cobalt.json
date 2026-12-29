@@ -1,5 +1,5 @@
 {
-  "series": "Clockwork",
+  "series": "Cobalt index",
   "author": {
     "name": "Open Stationery"
   },
@@ -7,17 +7,71 @@
     "day-train": {
       "styles": [
         "linear",
+        "minimal",
         "planner",
         "technical"
       ],
-      "sunday": true
+      "sunday": true,
+      "languages": [
+        "en",
+        "es",
+        "fr",
+        "de",
+        "pt",
+        "hi",
+        "ko",
+        "zh-Hans",
+        "zh-Hant",
+        "ja"
+      ],
+      "keywords": [
+        "fortnight",
+        "micro-calendar",
+        "annual",
+        "blue ink",
+        "파란색",
+        "蓝色",
+        "藍色",
+        "青"
+      ],
+      "related": [
+        "perforation",
+        "date-wheel"
+      ]
     },
     "date-wheel": {
       "styles": [
-        "linear",
+        "minimal",
+        "planner",
         "technical"
       ],
-      "sunday": true
+      "sunday": true,
+      "languages": [
+        "en",
+        "es",
+        "fr",
+        "de",
+        "pt",
+        "hi",
+        "ko",
+        "zh-Hans",
+        "zh-Hant",
+        "ja"
+      ],
+      "keywords": [
+        "radial",
+        "month grid",
+        "mini calendar",
+        "blue ink",
+        "파란색",
+        "蓝色",
+        "藍色",
+        "青"
+      ],
+      "related": [
+        "day-train",
+        "reservoir"
+      ]
     }
   }
 }

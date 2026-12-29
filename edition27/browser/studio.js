@@ -64,7 +64,7 @@ function relatedShelf(design){
         if(other.flex&&current.extra.includes('-sun'))$('start').value='-sun'
         if(other.group==='forms')$('weekend').value=current.extra.replace('-sun','')
         if(current.size!=='panorama')$('size').value=current.size
-        if(current.set&&other.kind==='month')month=current.page
+        if(current.set&&current.pages===12&&other.kind==='month')month=current.page
         update()
       }
       $('close').focus({preventScroll:true})

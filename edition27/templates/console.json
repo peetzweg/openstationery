@@ -1,0 +1,154 @@
+{
+  "series": "Paper terminals",
+  "author": {
+    "name": "Open Stationery"
+  },
+  "designs": {
+    "carriage": {
+      "styles": [
+        "terminal",
+        "typography",
+        "planner",
+        "notes"
+      ],
+      "sunday": true,
+      "languages": [
+        "en",
+        "es",
+        "fr",
+        "de",
+        "pt",
+        "hi",
+        "ko",
+        "zh-Hans",
+        "zh-Hant",
+        "ja"
+      ],
+      "keywords": [
+        "ASCII",
+        "monospace",
+        "cobalt",
+        "writing grid",
+        "notes",
+        "파란색",
+        "蓝色",
+        "藍色",
+        "青"
+      ],
+      "related": [
+        "tabstop",
+        "fanfold",
+        "linefeed",
+        "reservoir"
+      ]
+    },
+    "tabstop": {
+      "styles": [
+        "terminal",
+        "linear",
+        "planner",
+        "notes"
+      ],
+      "sunday": true,
+      "languages": [
+        "en",
+        "es",
+        "fr",
+        "de",
+        "pt",
+        "hi",
+        "ko",
+        "zh-Hans",
+        "zh-Hant",
+        "ja"
+      ],
+      "keywords": [
+        "ASCII",
+        "monospace",
+        "typewriter",
+        "dot grid",
+        "agenda",
+        "메모",
+        "笔记",
+        "筆記",
+        "メモ"
+      ],
+      "related": [
+        "carriage",
+        "telegrid",
+        "sidenote",
+        "longhand"
+      ]
+    },
+    "fanfold": {
+      "styles": [
+        "terminal",
+        "minimal",
+        "linear",
+        "technical"
+      ],
+      "sunday": true,
+      "languages": [
+        "en",
+        "es",
+        "fr",
+        "de",
+        "pt",
+        "hi",
+        "ko",
+        "zh-Hans",
+        "zh-Hant",
+        "ja"
+      ],
+      "keywords": [
+        "ASCII",
+        "monospace",
+        "annual",
+        "black ink",
+        "ledger",
+        "columns"
+      ],
+      "related": [
+        "telegrid",
+        "carriage",
+        "teletype-27",
+        "blueprint-21"
+      ]
+    },
+    "telegrid": {
+      "styles": [
+        "terminal",
+        "minimal",
+        "planner",
+        "technical"
+      ],
+      "sunday": true,
+      "languages": [
+        "en",
+        "es",
+        "fr",
+        "de",
+        "pt",
+        "hi",
+        "ko",
+        "zh-Hans",
+        "zh-Hant",
+        "ja"
+      ],
+      "keywords": [
+        "ASCII",
+        "monospace",
+        "annual",
+        "black ink",
+        "windows",
+        "writing grid"
+      ],
+      "related": [
+        "fanfold",
+        "tabstop",
+        "teletype-27",
+        "linefeed"
+      ]
+    }
+  }
+}

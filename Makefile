@@ -30,6 +30,7 @@ test: edition27/browser/node_modules/.ready
 	node edition27/browser/preview.test.mjs
 	node edition27/browser/notebook.test.mjs
 	node edition27/browser/metadata.test.mjs
+	node edition27/browser/mockup.test.mjs
 	node edition27/browser/public.test.mjs
 	node edition27/browser/language.test.mjs
 	node edition27/browser/filters.test.mjs
