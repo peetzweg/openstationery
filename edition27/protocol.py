@@ -7,9 +7,23 @@ import subprocess
 from locales import LANGUAGES
 
 
+VERSION='1.1'
+LICENSE='CC-BY-4.0'
+LICENSE_URL='https://creativecommons.org/licenses/by/4.0/'
+
+
+def rights(item,host):
+    author=item.get('author',{}).get('name','Open Stationery')
+    slug=item['id']
+    source=host+('archive.html#design='+slug if slug.startswith('archive/') else f'calendars/{slug}/')
+    credit=f"{item['title']} by {author} ({source}). CC BY 4.0 ({LICENSE_URL})."
+    return dict(license=LICENSE,licenseUrl=LICENSE_URL,attribution=credit)
+
+
 def describe(item,papers):
     slug=item['id']
-    common={k:item[k] for k in ('id','title','series','author','styles','languages','keywords','related')}
+    common={k:item[k] for k in ('id','title','series','author','styles','languages','keywords','related',
+                                     'license','licenseUrl','attribution')}
     return dict(**common,description=item['info'],type='calendar',year=2027,period=item['kind'],
                 sheets=12 if item['kind']=='month' else 1,
                 orientation='landscape' if item['landscape'] else 'portrait',
@@ -35,7 +49,7 @@ def publish_catalog(site,items,papers):
         }))))
     """
     links=json.loads(subprocess.check_output(['node','-e',program],input=json.dumps(items).encode(),cwd=schema.parent))
-    data={'$schema':schema.name,'version':'1.0','languages':LANGUAGES,'paperMM':{k:list(v) for k,v in papers.items()},
+    data={'$schema':schema.name,'version':VERSION,'languages':LANGUAGES,'paperMM':{k:list(v) for k,v in papers.items()},
           'templates':[describe(item,papers) for item in items]}
     for template,signals in zip(data['templates'],links,strict=True):
         template['recommendations']=signals['recommendations']

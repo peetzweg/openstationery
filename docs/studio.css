@@ -193,7 +193,8 @@ h3{margin:0;font:normal 23px/56px Inter;letter-spacing:-.045em}
 #frames button{min-height:42px}
 #frames [aria-pressed=true]{background:var(--ink);color:var(--stock)}
 #byline{margin-top:8px}
-#byline a{color:var(--blue)}
+#byline a,#copyCredit{color:var(--blue)}
+#copyCredit{min-height:32px;text-decoration:underline;text-underline-offset:3px}
 #options label{flex:1 1 155px}
 @media(min-width:851px) and (max-width:1270px){#lastPrint{display:none}}
 @media(max-width:850px){

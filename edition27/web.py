@@ -17,7 +17,7 @@ from activity_catalog import generate
 from archive import GROUPS
 from gallery import entries
 from locales import LANGUAGES
-from protocol import publish_catalog
+from protocol import VERSION, publish_catalog, rights
 
 HOST = 'https://openstationery.pages.dev/'
 BRAND = 'Open Stationery'
@@ -41,7 +41,7 @@ def metadata(items, archive, selected, guide=None):
             entity['mainEntity']={'@type':'ItemList','numberOfItems':len(items),'itemListElement':[
                 {'@type':'ListItem','position':i,'name':v['title'],'url':HOST+'calendars/'+v['id']+'/'} for i,v in enumerate(items,1)]}
         if guide=='protocol':
-            entity['version']='1.0'
+            entity['version']=VERSION
             entity['hasPart']=[{'@type':'DigitalDocument','url':HOST+file,'encodingFormat':'application/json'}
                                for file in ('templates.json','template.schema.json')]
     elif selected:
@@ -54,6 +54,7 @@ def metadata(items, archive, selected, guide=None):
         image, mime = HOST+f'cards/{slug}.jpg', 'image/jpeg'
         alt = f"{selected['title']}, a 2027 {kind.lower()} by {BRAND}"
         entity = {'@type':'CreativeWork','identifier':slug,'isAccessibleForFree':True,'image':image,'genre':selected['series'],
+                  'license':selected['licenseUrl'],'creditText':selected['attribution'],
                   'creator':({'@type':'Organization','name':BRAND,'url':HOST} if selected['author']['name']==BRAND
                              else {'@type':'Person',**selected['author']}),
                   'keywords':selected['styles']+selected['keywords'],
@@ -86,6 +87,7 @@ def metadata(items, archive, selected, guide=None):
         tags.extend(f'<meta {attr}="{key}" content="{escape(str(value))}">' for key,value in rows.items())
     tags.append('<script type="application/ld+json">'+json.dumps(entity,ensure_ascii=False).replace('<','\\u003c')+'</script>')
     if selected:
+        tags.append(f'<link rel="license" href="{selected["licenseUrl"]}">')
         tags.append(f'<link rel="preload" as="image" href="{slug}/original/cover.webp">')
     if selected or guide:return '\n'.join(tags)
     text = f'<h2>{escape(title)}</h2><p>{escape(desc)}</p>'
@@ -135,11 +137,20 @@ def stylesheet():
 def web(site):
     site = Path(site)
     items = entries()
+    for item in items:
+        item.update(rights(item,HOST))
+    licenses=site/'licenses'
+    licenses.mkdir(exist_ok=True)
+    shutil.copyfile(ROOT/'LICENSE',licenses/'MIT.txt')
+    shutil.copyfile(ROOT/'LICENSES/CC-BY-4.0.txt',licenses/'CC-BY-4.0.txt')
     publish_catalog(site,items,papers())
     write_pages(site,items,FAMILIES)
     previous = site/'archive/catalog.json'
     if previous.exists():
-        write_pages(site,json.loads(previous.read_text()),GROUPS,True)
+        archived=json.loads(previous.read_text())
+        for item in archived:
+            item.update(rights(item,HOST))
+        write_pages(site,archived,GROUPS,True)
         generate(site)
     for name in ['viewer.js','preview.js','screens.js','photos.js','related.js','activity.js','studio.js','metrics.html','metrics.js','pages.css']:
         shutil.copyfile(HERE/'browser'/name,site/name)

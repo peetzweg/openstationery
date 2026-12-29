@@ -76,7 +76,10 @@ function id(job,page){
   return job.slug+'/art'+languageTag(job)+job.extra+(job.roll?'-panorama':job.set?'-'+String(page).padStart(2,'0'):'')
 }
 function finished(plate,job){
-  const svg=recolor(plate,job.ink)
+  // Keep the date coordinates in <metadata> intact for existing readers.
+  const credit=job.attribution?.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+  const original=recolor(plate,job.ink)
+  const svg=credit?original.replace('</title>',()=>'</title><desc>Template design: '+credit+'</desc>'):original
   if(!job.photos?.some(Boolean))return svg
   job.paperColor=svg.match(/<\/defs><rect [^>]+? fill="(#[0-9a-f]{6})"/i)?.[1]
   job.photoColor=svg.match(/<g data-window="0" fill="(#[0-9a-f]{6})"/i)?.[1]
@@ -108,6 +111,6 @@ async function download(job,kind,progress=()=>{}){
     }else doc.sheet(recolor(plate,job.ink),job.dims,kind==='press'?3:0,kind==='digital'?plate.fields:null,job.photos)
   }
   if(pack)return [name+'-svg.zip',new Blob([zipSync(pages,{level:5})],{type:'application/zip'})]
-  return [name+(kind==='press'?'-bleed':kind==='digital'?'-fillable':'')+'.pdf',doc.save()]
+  return [name+(kind==='press'?'-bleed':kind==='digital'?'-fillable':'')+'.pdf',doc.save(job)]
 }
 window.Stationery={register,preview,download,contrast}

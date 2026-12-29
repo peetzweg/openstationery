@@ -3,13 +3,14 @@ from html import escape as e
 import json
 from math import sin, pi
 from locales import LANGUAGES
+from protocol import VERSION, LICENSE_URL
 
 REPO='https://github.com/peetzweg/openstationery'
 CONTRIBUTE=REPO+'/blob/main/CONTRIBUTING.md'
 PAGES={
  'about':('About Open Stationery · Free printable templates',
           'An open workshop for printable stationery, from 2027 wall planners to A5 notebook inserts. Learn how to share a template, translation or print proof.','AboutPage'),
- 'protocol':('Open Stationery template protocol v1.0',
+ 'protocol':(f'Open Stationery template protocol v{VERSION}',
              'Read the free stationery catalog as JSON. Find template IDs, print languages, supported paper sizes and file formats, then link to a configured edition.','TechArticle'),
  'privacy':('Privacy and local printing',
             'See how Open Stationery processes photos, builds files locally, stores favourites and handles optional sharing and site statistics.','WebPage'),
@@ -87,7 +88,8 @@ def detail(t,templates,index):
 <dl><dt>Files</dt><dd>{fmt}</dd><dt>Paper</dt><dd>{paper}</dd>
 <dt>Orientation</dt><dd>{t['orientation'].capitalize()}</dd>
 <dt>First day</dt><dd>{starts}</dd><dt>Language</dt><dd>{langs}</dd>
-<dt>Design</dt><dd>{credits}</dd></dl>
+<dt>Design</dt><dd>{credits}</dd>
+<dt>License</dt><dd><a rel="license" href="{t['licenseUrl']}">CC BY 4.0</a> · <a href="about/#licensing">How to give credit</a></dd></dl>
 <p class="fine">{advice} <a href="{proofs}">Browse the specimen book ↗</a></p>
 <noscript><p>Custom downloads need JavaScript. You can still view the print above or open the specimen book.</p></noscript>
 </article></div>
@@ -124,15 +126,21 @@ def article(key,templates):
 <div class="specimens">{''.join(thumbnail(templates[k]) for k in ('blueprint-21','sidenote','contact-strip'))}</div>
 <p>Choose a design, adjust the ink and paper, then download a PDF to print or an SVG to edit. No account is required. The files are made in your browser. <a href="privacy/">How your data is handled</a>.</p>
 <h2>Beyond calendars</h2>
-<p>Our goal is an open-source library of free print and stationery templates in all shapes and sizes. The first collection is <a href="calendars/">2027 calendars</a>. We want to grow it into a home for letter paper, to-do lists, notebook inserts and other everyday forms.</p>
+<p>Open Stationery is an open-source library of free print and stationery templates in all shapes and sizes. The first collection is <a href="calendars/">2027 calendars</a>. We want to grow it into a home for letter paper, to-do lists, notebook inserts and other everyday forms.</p>
 <h2>Make something together</h2>
-<p>The source is public on <a href="{REPO}">GitHub</a>. A project-wide reuse license has yet to be selected. Share a layout, check a translation or send a proof that shows how a design works in print. The <a href="protocol/">template protocol</a> connects designs, lists their print options and credits their authors.</p>
-<a class="primary" href="{CONTRIBUTE}">Contribute on GitHub <span>↗</span></a>'''
+<p>The source is public on <a href="{REPO}">GitHub</a>. Share a layout, check a translation or send a proof that shows how a design works in print. The <a href="protocol/">template protocol</a> connects designs, lists their print options and credits their authors.</p>
+<a class="primary" href="{CONTRIBUTE}">Contribute on GitHub <span>↗</span></a>
+<h2 id="licensing">Print, adapt and sell</h2>
+<p>Original templates and artwork are available under <a href="{LICENSE_URL}">Creative Commons Attribution 4.0 International</a>. You can use them commercially. When sharing or selling, credit the creator, link to the design and license, keep supplied notices and indicate any changes. Keep previous modifications credited too.</p>
+<p>Choose <strong>Copy credit</strong> in the editor. Add a description of your edits if needed. A credit can go in a listing, on packaging or in a colophon, as appropriate for the medium.</p>
+<blockquote><a href="calendars/blueprint-21/">Blueprint 21</a> by Open Stationery, <a href="{LICENSE_URL}">CC BY 4.0</a>. Changed the ink and added a logo.</blockquote>
+<p>The software is available under the <a href="licenses/MIT.txt">MIT License</a>. Keep its copyright and permission notice with copies or substantial portions of the code. <a href="fonts.txt">Fonts</a> and <a href="credits.txt">libraries</a> keep their own terms. The template license excludes third-party material and your own photos and notes.</p>
+<p><a href="licenses/CC-BY-4.0.txt">Read the full CC BY 4.0 license ↗</a></p>'''
     elif key=='protocol':
         heading='Template protocol'
         lead='One catalog for finding designs, checking print options and opening an exact edition.'
         copy=f'''<h2>Read the catalog</h2>
-<p>Version 1.0 describes {len(templates)} calendars. Each record has a permanent ID, a cover, an author and a set of print capabilities. Read the static JSON without an API key. The earlier Typst archive is separate.</p>
+<p>Version {VERSION} describes {len(templates)} calendars. Each record has a permanent ID, a cover, an author and a set of print capabilities. For reuse, read <code>license</code>, <code>licenseUrl</code> and <code>attribution</code>. Credit the original design and describe any changes. Read the static JSON without an API key. The earlier Typst archive is separate.</p>
 <div class="resources"><a href="templates.json">Catalog JSON ↗</a><a href="template.schema.json">JSON Schema ↗</a><a href="{REPO}/blob/main/PROTOCOL.md">Full specification ↗</a></div>
 <h2>Find a printable planner</h2>
 <p>Say you need Korean month names and a fillable PDF for an A5 notebook. Check the template’s print languages and capabilities together. The catalog’s language map gives native names and <code>paperMM</code> gives the short and long edges in millimetres.</p>

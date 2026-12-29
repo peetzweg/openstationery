@@ -127,6 +127,13 @@ function setLink(){
  window.dispatchEvent(new Event('stationery:navigate'));
  $('copyLink').textContent='Copy link to this edition'
 }
+$('copyCredit').onclick=async()=>{
+ const design=it;
+ try{
+  await navigator.clipboard.writeText(design.attribution);
+  if(it===design)$('copyCredit').textContent='Credit copied';
+ }catch{window.prompt('Copy the template credit',design.attribution)}
+};
 $('copyLink').onclick=async()=>{
  try{await navigator.clipboard.writeText(location.href);$('copyLink').textContent='Copied'}
  catch{window.prompt('Copy this link',location.href)}
@@ -292,6 +299,7 @@ function openItem(v,fresh=false,params=null){
  $('language').replaceChildren(...langs.map(code=>new Option(languageNames[code],code)));
  $('language').value=langs.includes(preferred)?preferred:'en';
  $('position').textContent=it.no+'  /  '+(archive?'Archive':it.pick?'Selected':'Collection');
+ $('copyCredit').textContent='Copy credit';
  $('sheetInfo').hidden=archive;
  if(!archive)$('sheetInfo').href='calendars/'+v.id+'/'+(location.protocol==='file:'?'index.html':'');
  $('byline').replaceChildren()
@@ -329,7 +337,7 @@ function update(){
  const pageName=week?$('weekPage').selectedOptions[0].text:months[month-1];
  if(archive)$('large').src=svg;
  else{
-  ticket={lang:$('language').value,photos:photoDesk.plates(),slug:it.id,title:it.title,dims,size:s,set,roll,page:month,extra:start+(it.group==='forms'?$('weekend').value:''),ink:inkPanel()};
+  ticket={attribution:it.attribution,author:it.author.name,lang:$('language').value,photos:photoDesk.plates(),slug:it.id,title:it.title,dims,size:s,set,roll,page:month,extra:start+(it.group==='forms'?$('weekend').value:''),ink:inkPanel()};
   if(!printing)message();
   renderSheet(ticket);
  }

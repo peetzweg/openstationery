@@ -12,6 +12,7 @@ Describe the layout, intended paper size and the main design decision.
 
 ## Proofs and checks
 
+- [ ] I can contribute the code under [MIT](../LICENSE) and original template artwork under [CC BY 4.0](../LICENSES/CC-BY-4.0.txt). I have listed any prior credits, modifications and third-party terms.
 - [ ] The renderer and matching JSON manifest agree.
 - [ ] I ran preflight and checked the supported week starts and ink editions.
 - [ ] I checked date alignment, long month names, weekends and handwriting space where applicable.

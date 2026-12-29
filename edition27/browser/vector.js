@@ -99,6 +99,13 @@ function artwork(svg,w,h,pad,photo) {
   return zlibSync(strToU8(out.join('\n')),{level:5})
 }
 
+// A UTF-16BE hex string handles author names in any script and PDF delimiters.
+function pdfText(value){
+  let hex='feff'
+  for(let i=0;i<value.length;i++)hex+=value.charCodeAt(i).toString(16).padStart(4,'0')
+  return '<'+hex+'>'
+}
+
 // Emit one compressed content stream per sheet. Widgets use the normalized
 // rectangles of the original wall PDF so they stay aligned on every size.
 export class PrintDocument {
@@ -153,7 +160,9 @@ export class PrintDocument {
       ' /TrimBox ['+nums([pad,pad,w-pad,h-pad])+'] /BleedBox '+media+' /Contents '+content+
       (widgets.length?' /Annots ['+widgets.join(' ')+']':'')+' >>']
   }
-  save() {
+  save({title,author,attribution}={}) {
+    const info=attribution?this.add('<< /Title '+pdfText(title)+' /Author '+pdfText(author)+
+      ' /Subject '+pdfText('Template design: '+attribution)+' >>'):null
     const form=this.fields.length?this.add('<< /Fields ['+this.fields.join(' ')+'] /NeedAppearances true /DA (/Helv 0 Tf 0 g) /DR << /Font << /Helv << /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >> >> >> >>'):null
     this.objects[1]=['<< /Type /Catalog /Pages 2 0 R '+(form?'/AcroForm '+form:'')+' >>']
     this.objects[2]=['<< /Type /Pages /Count '+this.pages.length+' /Kids ['+this.pages.join(' ')+'] >>']
@@ -166,7 +175,7 @@ export class PrintDocument {
       offsets.push(String(length).padStart(10,'0')+' 00000 n ')
       push(i+' 0 obj\n');parts.forEach(push);push('\nendobj\n')
     })
-    push('xref\n0 '+offsets.length+'\n'+offsets.join('\n')+'\ntrailer\n<< /Size '+offsets.length+' /Root 1 0 R >>\nstartxref\n'+length+'\n%%EOF\n')
+    push('xref\n0 '+offsets.length+'\n'+offsets.join('\n')+'\ntrailer\n<< /Size '+offsets.length+' /Root 1 0 R '+(info?'/Info '+info:'')+' >>\nstartxref\n'+length+'\n%%EOF\n')
     return new Blob(chunks,{type:'application/pdf'})
   }
 }

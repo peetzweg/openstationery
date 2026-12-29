@@ -13,6 +13,7 @@ const folder=await mkdtemp(join(tmpdir(),'stationery-'))
 const errors=[]
 try{
   const page=await browser.newPage({viewport:{width:1366,height:960}})
+  await page.addInitScript(()=>Object.defineProperty(navigator,'clipboard',{value:{writeText:async s=>window.copied=s}}))
   await page.addInitScript(()=>localStorage.setItem('stationery-share','off'))
   page.on('pageerror',e=>errors.push(String(e)))
   page.on('response',resp=>{if(resp.status()>=400)errors.push(resp.url())})
@@ -44,7 +45,13 @@ try{
     await dl.saveAs(path)
     return readFile(path)
   }
+  await page.click('#copyCredit')
+  const credit=await page.evaluate(()=>window.copied)
+  assert(credit.includes('Long weekend by Open Stationery'))
+  assert(credit.includes('https://creativecommons.org/licenses/by/4.0/'))
+  assert(!credit.includes('006348'))
   const svg=(await save('single')).toString()
+  assert(svg.includes('<desc>Template design: '+credit+'</desc>'))
   assert.match(svg,/width="279.4mm" height="215.9mm"/)
   assert.match(svg,/#006348/)
   assert.match(svg,/May 2027/)
@@ -55,6 +62,9 @@ try{
   for(const kind of ['pdf','press','digital']){
     const pdf=(await save(kind)).toString('latin1')
     assert(pdf.startsWith('%PDF-1.7'))
+    assert.match(pdf,/\/Info \d+ 0 R/)
+    const subject=pdf.match(/\/Subject <feff([a-f0-9]+)>/)[1]
+    assert.equal(Buffer.from(subject,'hex').swap16().toString('utf16le'),'Template design: '+credit)
     assert.equal(pdf.match(/\/Type \/Page /g).length,12)
     assert.equal((pdf.match(/\/Subtype \/Widget/g)||[]).length,kind==='digital'?365:0)
     assert.equal(pdf.includes('/TrimBox [0 0'),kind!=='press')
@@ -73,6 +83,9 @@ try{
   await page.click('.sheet')
   await page.selectOption('#weekPage','53')
   await page.locator('#large').evaluate(n=>n.decode())
+  await page.click('#copyCredit')
+  const archived=await page.evaluate(()=>window.copied)
+  assert(archived.includes('archive.html#design=archive/')&&archived.includes('CC BY 4.0'))
   const archivePDF=await page.locator('#pdf').evaluate(a=>a.href)
   const data=base.startsWith('file:')?await readFile(new URL(archivePDF)):await save('pdf')
   assert.equal(data.subarray(0,5).toString(),'%PDF-')

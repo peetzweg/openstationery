@@ -6,7 +6,11 @@ import {resolve} from 'node:path'
 const domain='https://openstationery.pages.dev/'
 const xml=await readFile('docs/sitemap.xml','utf8')
 const urls=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1])
-const templates=JSON.parse(await readFile('docs/templates.json','utf8')).templates
+const catalog=JSON.parse(await readFile('docs/templates.json','utf8'))
+assert.equal(catalog.version,'1.1')
+const templates=catalog.templates
+assert.deepEqual(await readFile('LICENSE'),await readFile('docs/licenses/MIT.txt'))
+assert.deepEqual(await readFile('LICENSES/CC-BY-4.0.txt'),await readFile('docs/licenses/CC-BY-4.0.txt'))
 const cards=new Set(),titles=new Set(),fingerprints=new Set()
 for(const path of ['about/','privacy/','protocol/','calendars/'])assert(urls.includes(domain+path))
 const directory=await readFile('docs/calendars/index.html','utf8')
@@ -46,6 +50,12 @@ for(const url of urls){
     assert.equal(image,'cards/'+slug.split('/')[1]+'.jpg')
     const t=templates.find(t=>t.href===slug)
     assert(t&&data.identifier===t.id)
+    assert.equal(t.license,'CC-BY-4.0')
+    assert.equal(t.licenseUrl,'https://creativecommons.org/licenses/by/4.0/')
+    assert.equal(data.license,t.licenseUrl)
+    assert.equal(data.creditText,t.attribution)
+    assert(t.attribution.includes(url)&&t.attribution.includes(t.author.name)&&t.attribution.includes(t.licenseUrl))
+    assert(html.includes('rel="license" href="'+t.licenseUrl+'"'))
     assert(html.includes('<h1>')&&html.includes('class="primary"')&&html.includes('src="'+t.cover+'"'))
     assert(!html.includes('id="grid"'))
     assert(html.includes('href="index.html#design='+t.id+'"'))

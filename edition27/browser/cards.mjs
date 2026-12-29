@@ -78,7 +78,7 @@ try{
   })
   const guides = [
     ['about','About the project','FREE PRINTABLE STATIONERY','sidenote'],
-    ['protocol','Template protocol','DEVELOPER GUIDE    /    V1.0','blueprint-21'],
+    ['protocol','Template protocol','DEVELOPER GUIDE    /    V1.1','blueprint-21'],
     ['privacy','Privacy','PHOTOS    /    FILES    /    DATA','contact-strip'],
     ['calendars','Calendar index','2027    /    ANNUAL & MONTHLY','long-weekend']
   ].map(([id,title,section,source])=>({...list.find(v=>v.id===source),id,title,section,source}))

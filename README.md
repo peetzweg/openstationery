@@ -6,11 +6,23 @@ Free printable stationery, made in your browser. Pick a template, choose paper a
 
 ## The project
 
-Our goal is an open-source library of free print and stationery templates in all shapes and sizes. The first collection ranges from an A5 notebook insert to a continuous wall planner. We want to grow it with letter paper, to-do lists and everyday forms. [Read about Open Stationery](https://openstationery.pages.dev/about/).
+Open Stationery is an open-source library of free print and stationery templates in all shapes and sizes. The first collection ranges from an A5 notebook insert to a continuous wall planner. We want to grow it with letter paper, to-do lists and everyday forms. [Read about Open Stationery](https://openstationery.pages.dev/about/).
 
 Contributions can be as small as a print proof or a correction to a weekday label. To add a design, pair its renderer with a [series manifest](edition27/templates/pocket.json). The manifest credits the author and describes styles, keywords, print languages and related templates. The [v1 protocol](PROTOCOL.md) explains how to use the [public catalog](https://openstationery.pages.dev/templates.json) and [JSON Schema](https://openstationery.pages.dev/template.schema.json) in another application.
 
-The source is public. A project-wide reuse license has yet to be selected. Fonts and dependencies retain their respective licenses.
+## Licensing
+
+- **Code** is available under the [MIT License](LICENSE). Keep the copyright and permission notice with copies or substantial portions of the software. This includes the code that renders templates.
+- **Original templates** are available under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) ([legal text](LICENSES/CC-BY-4.0.txt)). This covers the original layouts, illustrations and other template artwork, including the original designs in the archive and their rendered forms. You may print, adapt, redistribute and sell them.
+- **Other material** keeps its own terms. See the [font notices](docs/fonts.txt) and [library notices](docs/credits.txt). The template license does not apply to third-party material, personal photos or notes added by users.
+
+When sharing or selling a design, credit the named creator, link to the source and license, retain supplied notices and identify any changes, including previous modifications. Give credit in a way that suits the medium, such as a product listing or a printed colophon. Avoid implying endorsement or imposing further restrictions on the licensed material.
+
+Example for an adapted design
+
+> [Blueprint 21](https://openstationery.pages.dev/calendars/blueprint-21/) by Open Stationery, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changed the ink and added a logo.
+
+Use **Copy credit** in the editor for the original attribution. New exports from the main browser editor also carry the credit in PDF and SVG metadata.
 
 ## 2027 calendars
 

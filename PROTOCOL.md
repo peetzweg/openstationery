@@ -1,4 +1,4 @@
-# Open Stationery template protocol v1.0
+# Open Stationery template protocol v1.1
 
 A client can search the collection, check supported settings and open a configured template with one static JSON file. The contract covers the main 2027 calendar collection. The separate Typst archive uses its own format.
 
@@ -28,6 +28,7 @@ for (const t of options) {
 | Field | Meaning |
 | --- | --- |
 | `id`, `series`, `title`, `description`, `author` | Stable slug, series name, English catalog copy and public credit with optional HTTPS link |
+| `license`, `licenseUrl`, `attribution` | Template SPDX identifier, public license URL and copyable source credit. Added in v1.1. Older catalogs can omit these fields |
 | `type`, `year`, `period`, `sheets` | A Gregorian calendar has one annual sheet or twelve monthly sheets. Sheet numbers start at 1 |
 | `styles`, `keywords` | Controlled filters and free search terms. Terms can include native script, motifs and layout names |
 | `related`, `recommendations` | Contributor suggestions and the gallery’s ranked neighbours. Both contain IDs. Filter neighbours against requested capabilities |
@@ -35,6 +36,8 @@ for (const t of options) {
 | `orientation`, `capabilities.paper`, `defaultPaper` | Read allowed paper IDs from capabilities. Look up short and long edges in `paperMM` and reverse for landscape |
 | `weekStarts`, `weekendStyles` | Choices in capabilities. An empty style list means the treatment is fixed |
 | `formats`, `customInk`, `photoSlots` | Capabilities for PDF, bleed PDF, fillable PDF, SVG, custom single ink and the number of replaceable images |
+
+The current collection uses `CC-BY-4.0` for original template designs. When sharing an adaptation, include the credit and describe any changes. Keep prior notices. These terms apply to the design, separate from the [MIT-licensed code](LICENSE), fonts, third-party assets and user content. If a catalog omits the licensing fields, check with its publisher before reuse.
 
 The clean template URL opens its static print details. To go straight to the editor, set the fragment on the template page with `URLSearchParams`. Include `design` and optionally `lang`, `sheet`, `size`, `week=sun`, `mark=tint` or `mark=dot`, and `ink` (original, carbon, iris or an encoded hex colour). Only choose supported settings. English and Monday are the defaults. Keep photos and private notes out of links. Language is saved with personal favourites and omitted from public activity.
 
