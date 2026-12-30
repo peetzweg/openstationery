@@ -174,7 +174,7 @@ def article(key,templates):
         heading='Template protocol'
         lead='One catalog for finding designs, checking print options and opening an exact edition.'
         copy=f'''<h2>Read the catalog</h2>
-<p>Version {VERSION} describes {len(templates)} templates. Each record has a permanent ID, a cover, an author and a set of print capabilities. For reuse, read <code>license</code>, <code>licenseUrl</code> and <code>attribution</code>. Credit the original design and describe any changes. Read the static JSON without an API key. The earlier Typst archive is separate.</p>
+<p>Version {VERSION} describes {len(templates)} templates. Each record has a permanent ID, a cover, an author and a set of print capabilities. For reuse, read <code>license</code>, <code>licenseUrl</code> and <code>attribution</code>. Credit the original design and describe any changes. Read the static JSON without an API key.</p>
 <div class="resources"><a href="templates.json">Catalog JSON ↗</a><a href="template.schema.json">JSON Schema ↗</a><a href="{REPO}/blob/main/PROTOCOL.md">Full specification ↗</a></div>
 <h2>Find a printable planner</h2>
 <p>Say you need Korean month names and a fillable PDF for an A5 notebook. Check the template’s print languages and capabilities together. The catalog’s language map gives native names and <code>paperMM</code> gives the short and long edges in millimetres.</p>
@@ -222,9 +222,9 @@ def publish(site,items,metadata):
         t=templates[slug]
         dest=site/t['href']
         dest.mkdir(exist_ok=True,parents=True)
-        meta=metadata(items,False,item)
+        meta=metadata(items,item)
         (dest/'index.html').write_text(frame(meta,detail(t,templates,index),slug))
     for key in PAGES:
         dest=site/key
         dest.mkdir(exist_ok=True)
-        (dest/'index.html').write_text(frame(metadata(items,False,None,key),article(key,templates)))
+        (dest/'index.html').write_text(frame(metadata(items,None,key),article(key,templates)))

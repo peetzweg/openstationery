@@ -36,7 +36,7 @@ def main():
     from concurrent.futures import ProcessPoolExecutor
     from press import catalog, export, PAPERS, EDITIONS, variants
     p=argparse.ArgumentParser()
-    p.add_argument('action',choices=['proof','export','gallery','all','check','notes','archive'])
+    p.add_argument('action',choices=['proof','export','gallery','all','check','notes'])
     p.add_argument('modules',nargs='*')
     p.add_argument('--month',type=int,default=1)
     p.add_argument('--jobs',type=int,default=5)
@@ -61,10 +61,7 @@ def main():
     if args.action in ('notes','all'):
         from notes import build_notes
         build_notes(args.jobs)
-    if args.action in ('archive','all'):
-        from archive import archive
-        archive(args.jobs)
-    if args.action in ('gallery','all','archive'):
+    if args.action in ('gallery','all'):
         from gallery import gallery
         from publication import pack,publish
         gallery()

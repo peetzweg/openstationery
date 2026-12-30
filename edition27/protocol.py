@@ -15,7 +15,7 @@ LICENSE_URL='https://creativecommons.org/licenses/by/4.0/'
 def rights(item,host):
     author=item.get('author',{}).get('name','Open Stationery')
     slug=item['id']
-    source=host+('archive.html#design='+slug if slug.startswith('archive/') else f'calendars/{slug}/')
+    source=host+f'calendars/{slug}/'
     credit=f"{item['title']} by {author} ({source}). CC BY 4.0 ({LICENSE_URL})."
     return dict(license=LICENSE,licenseUrl=LICENSE_URL,attribution=credit)
 

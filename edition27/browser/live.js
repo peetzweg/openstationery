@@ -29,7 +29,6 @@
     const design=window.reissues[row.design]||row.design
     const [title,kind,flex]=printNames[design]
     const link=node('a','','event'),art=new Image(),info=node('div','')
-    const legacy=row.design.startsWith('archive/')
     const params=new URLSearchParams({design})
     const meta=row.format?[paperNames[row.size]||row.size.toUpperCase(),formats[row.format]]:[]
     art.src=design+'/original/cover.webp'
@@ -38,13 +37,11 @@
     info.append(node('b',title))
     if(row.format){
       params.set('size',row.size)
-      if(!legacy){
-        params.set('ink',row.ink)
-        const dot=node('i','','chip')
-        dot.style.background=({original:'conic-gradient(#1544d2,#ffcc25,#fb3012,#1544d2)',iris:'#7541bd',carbon:'#191919'})[row.ink]||row.ink
-        const ink=node('span',inks[row.ink]||row.ink.toUpperCase(),'job-ink')
-        ink.prepend(dot);info.append(ink)
-      }
+      params.set('ink',row.ink)
+      const dot=node('i','','chip')
+      dot.style.background=({original:'conic-gradient(#1544d2,#ffcc25,#fb3012,#1544d2)',iris:'#7541bd',carbon:'#191919'})[row.ink]||row.ink
+      const ink=node('span',inks[row.ink]||row.ink.toUpperCase(),'job-ink')
+      ink.prepend(dot);info.append(ink)
       if(row.sheet){params.set('sheet',row.sheet);meta.push(kind==='week'?'Week '+row.sheet:months[row.sheet-1])}
       if(flex){params.set('week',row.week);meta.push(row.week==='sun'?'Sun first':'Mon first')}
       if(row.mark){params.set('mark',row.mark);meta.push(row.mark+' weekends')}

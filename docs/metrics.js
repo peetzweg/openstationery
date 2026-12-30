@@ -26,7 +26,7 @@
   }
   function page(){
     const path=location.pathname.replace(/index\.html$/,'')
-    if(!/^\/(?:(?:about|protocol|privacy|live|calendars(?:\/[a-z0-9-]+)?)\/|archive(?:\.html)?)?$/.test(path)||last===path)return
+    if(!/^\/(?:(?:about|protocol|privacy|live|calendars(?:\/[a-z0-9-]+)?)\/)?$/.test(path)||last===path)return
     if(ready)last=path
     send({path})
   }

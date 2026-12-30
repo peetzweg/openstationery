@@ -3,7 +3,7 @@ const nn=n=>String(n).padStart(2,'0');
 items.forEach((v,i)=>{v._base=i;v.no=nn(i+1)});
 const baseURL=new URL(document.baseURI);
 document.querySelector('base').href=baseURL.href;
-const storageKey=archive?'wall27-archive':'wall27';
+const storageKey='wall27';
 const scoresKey=storageKey+'-scores';
 const totalDownloadsKey='wall27-total-downloads';
 let interacted=false;
@@ -30,13 +30,11 @@ const filters={
 };
 const inkEditions=[['original','Original inks'],['carbon','Carbon · B/W'],['iris','Iris · Colour']];
 const inkShort={original:'Original',carbon:'Carbon · B/W',iris:'Iris · Colour'};
-if(!archive){
- $('specimens').onclick=e=>{if(plainClick(e)){e.preventDefault();$('books').showModal()}};
- $('closeBooks').onclick=()=>$('books').close();
- $('notebooks').onclick=()=>{
-   view='write';clearFilters(false);filters.series.add('pocket');filters.paper='a5';grid()
- };
-}
+$('specimens').onclick=e=>{if(plainClick(e)){e.preventDefault();$('books').showModal()}};
+$('closeBooks').onclick=()=>$('books').close();
+$('notebooks').onclick=()=>{
+  view='write';clearFilters(false);filters.series.add('pocket');filters.paper='a5';grid()
+};
 function weekOptions(sunday){
  $('weekPage').replaceChildren()
  for(let i=0;i<53;i++){
@@ -59,11 +57,11 @@ function artworkCover(v,ink,lang){
 for(const v of items){
  v._haystack=[v.title,v.no,v.info,v.series,v.id,v.author?.name,v.kind==='year'?'annual yearly':v.kind==='month'?'monthly':v.kind==='sheet'?'paper stationery grid lined dot':'weekly',...(v.styles||[]),...(v.keywords||[]),...window.designKeywords(v),...(v.languages||[]).map(l=>languageNames[l]),v.landscape?'landscape':'portrait'].join(' ').toLowerCase();
 }
-const allStyles=archive?[]:[...new Set(items.flatMap(v=>v.styles||[]))].sort();
+const allStyles=[...new Set(items.flatMap(v=>v.styles||[]))].sort();
 const styleCounts=Object.fromEntries(allStyles.map(s=>[s,items.filter(v=>v.styles?.includes(s)).length]));
-const allAuthors=archive?[]:[...new Set(items.map(v=>v.author?.name).filter(Boolean))].sort();
+const allAuthors=[...new Set(items.map(v=>v.author?.name).filter(Boolean))].sort();
 const allSeries=Object.entries(series).sort((a,b)=>a[1].localeCompare(b[1]));
-const allPapers=Object.keys(papers).filter(key=>!archive||key!=='panorama');
+const allPapers=Object.keys(papers);
 function makePill(kind,value,label,opts={}){
  const b=document.createElement('button');
  b.type='button';b.className='pill';b.dataset.filter=kind;b.dataset.value=value;
@@ -107,39 +105,32 @@ function buildPills(){
  $('orientation').replaceChildren(...['Portrait','Landscape'].map(v=>makePill('orientation',v,v,{count:true})));
  $('paper').replaceChildren(...allPapers.map(k=>makePill('paper',k,paperName(k))));
  $('series').replaceChildren(...allSeries.map(([k,label])=>makePill('series',k,label,{count:true})));
- if(!archive){
-  $('flex').replaceChildren(makePill('flex','yes','Mon / Sun',{count:true}));
-  $('colour').replaceChildren(...inkEditions.map(([k])=>makePill('colour',k,inkShort[k],{dot:k})));
-  $('languageFilter').replaceChildren(...Object.entries(languageNames).map(([k,label])=>makePill('language',k,label,{count:true})));
-  $('style').replaceChildren(...allStyles.map(s=>makePill('style',s,s[0].toUpperCase()+s.slice(1),{count:true})));
-  if(allAuthors.length>1){
-   $('originGroup').hidden=false;
-   $('origin').replaceChildren(...allAuthors.map(name=>makePill('origin',name,name,{count:true})));
-  }
+ $('flex').replaceChildren(makePill('flex','yes','Mon / Sun',{count:true}));
+ $('colour').replaceChildren(...inkEditions.map(([k])=>makePill('colour',k,inkShort[k],{dot:k})));
+ $('languageFilter').replaceChildren(...Object.entries(languageNames).map(([k,label])=>makePill('language',k,label,{count:true})));
+ $('style').replaceChildren(...allStyles.map(s=>makePill('style',s,s[0].toUpperCase()+s.slice(1),{count:true})));
+ if(allAuthors.length>1){
+  $('originGroup').hidden=false;
+  $('origin').replaceChildren(...allAuthors.map(name=>makePill('origin',name,name,{count:true})));
  }
  const quick=[];
  quick.push(makePill('orientation','Portrait','Portrait'),makePill('orientation','Landscape','Landscape'));
- if(!archive){
-  quick.push(makePill('flex','yes','Mon / Sun'));
-  quick.push(makePill('colour','carbon',inkShort.carbon,{dot:'carbon'}),makePill('colour','iris',inkShort.iris,{dot:'iris'}));
-  for(const s of [...allStyles].sort((a,b)=>styleCounts[b]-styleCounts[a]||a.localeCompare(b)))
-   quick.push(makePill('style',s,s[0].toUpperCase()+s.slice(1)));
-  for(const [k,label] of Object.entries(languageNames))if(k!=='en')quick.push(makePill('language',k,label));
-  for(const k of ['a5','a4','letter'])if(allPapers.includes(k))quick.push(makePill('paper',k,paperName(k)));
- }else{
-  for(const [k,label] of allSeries)quick.push(makePill('series',k,label));
-  for(const k of ['a4','a3','letter'])if(allPapers.includes(k))quick.push(makePill('paper',k,paperName(k)));
- }
+ quick.push(makePill('flex','yes','Mon / Sun'));
+ quick.push(makePill('colour','carbon',inkShort.carbon,{dot:'carbon'}),makePill('colour','iris',inkShort.iris,{dot:'iris'}));
+ for(const s of [...allStyles].sort((a,b)=>styleCounts[b]-styleCounts[a]||a.localeCompare(b)))
+  quick.push(makePill('style',s,s[0].toUpperCase()+s.slice(1)));
+ for(const [k,label] of Object.entries(languageNames))if(k!=='en')quick.push(makePill('language',k,label));
+ for(const k of ['a5','a4','letter'])if(allPapers.includes(k))quick.push(makePill('paper',k,paperName(k)));
  const more=document.createElement('button');
  more.type='button';more.className='pill pill-more';
- more.textContent=archive?'+ Search & papers':'+ All filters';
+ more.textContent='+ All filters';
  more.onclick=()=>{setOptionsOpen(true);if(innerWidth>850)$('search').focus()};
  quick.push(more);
  $('pillStrip').replaceChildren(...quick);
 }
 buildPills();
 for(const [value,text] of inkEditions)$('ink').add(new Option(text,value));
-$('counts').textContent=(archive?'Archive':'Wall calendars')+' / '+items.length+' designs';
+$('counts').textContent='Wall calendars / '+items.length+' designs';
 const press=window.Stationery;
 let ticket,previewId=0,url='',printing=false;
 $('ink').add(new Option('Single ink','mono'));
@@ -179,7 +170,6 @@ async function renderSheet(job){
  }catch(e){if(version===previewId){$('large').removeAttribute('src');message('Unable to load artwork. Reopen this sheet to retry.');console.error(e)}}
 }
 async function exportFile(e){
- if(archive){afterDownload(it,$('size').value==='native'||e.currentTarget.id!=='pdf'?'native':$('size').value,month,'original','','',e.currentTarget.id);return}
  e.preventDefault();
  if(printing)return;
  const link=e.currentTarget,job=ticket,design=it;
@@ -200,8 +190,8 @@ function setLink(){
  if(!it)return;
  const attrs=new URLSearchParams({design:it.id});
  if(it.kind==='month'||it.kind==='week')attrs.set('sheet',month);
- if(!archive&&ticket.lang!=='en')attrs.set('lang',ticket.lang);
- if(!archive&&ticket.ink!=='original')attrs.set('ink',ticket.ink);
+ if(ticket.lang!=='en')attrs.set('lang',ticket.lang);
+ if(ticket.ink!=='original')attrs.set('ink',ticket.ink);
  if(it.flex&&$('start').value)attrs.set('week','sun');
  if(it.group==='forms'&&$('weekend').value)attrs.set('mark',$('weekend').value.slice(1));
  if($('size').value!==it.wall)attrs.set('size',$('size').value);
@@ -209,11 +199,11 @@ function setLink(){
  const savedParams=new URLSearchParams({design:it.id});
  savedParams.set('size',$('size').value);
  for(const key of ['sheet','week','mark','lang'])if(attrs.has(key))savedParams.set(key,attrs.get(key));
- if(!archive)savedParams.set('ink',ticket.ink);
+ savedParams.set('ink',ticket.ink);
  if(it.frames)savedParams.set('crop',photoDesk.settings());
  currentEdition='#'+savedParams.toString();
  savedButton();
- const path=location.protocol==='file:'?location.pathname:archive?baseURL.pathname+'archive.html':baseURL.pathname+'calendars/'+it.id+'/';
+ const path=location.protocol==='file:'?location.pathname:baseURL.pathname+'calendars/'+it.id+'/';
  try{history.replaceState({depth:history.state?.depth||0,trail},'',path+hash)}catch{}
  document.title=it.kind==='sheet'?it.title+' · Printable Stationery | Open Stationery':it.group==='pocket'?it.title+' · A5 Monthly Planner with Notes for 2027 | Open Stationery':it.title+' · 2027 '+(it.kind==='year'?'Year Planner':it.kind==='month'?'Monthly Calendar':'Weekly Planner')+' | Open Stationery'
  window.dispatchEvent(new Event('stationery:navigate'));
@@ -263,25 +253,6 @@ function readEditions(){
  }catch{editions=new Map()}
 }
 readEditions();
-// Only import once so removing a saved reissue stays permanent.
-try{
- if(!localStorage.getItem('wall27-reissues')){
-  const ids=JSON.parse(localStorage.getItem('wall27-archive')||'[]')
-  const old=JSON.parse(localStorage.getItem('wall27-archive-editions')||'{}')
-  for(const key of ids){
-   const id=window.reissues[key]
-   if(!items.some(v=>v.id===id)||selected.has(id))continue
-   selected.add(id)
-   const hash=currentEditionHash(key,old[key])
-   if(hash)editions.set(id,hash)
-  }
-  if(ids.length){
-   localStorage.setItem(editionsKey,JSON.stringify(Object.fromEntries(editions)))
-   localStorage.setItem(storageKey,JSON.stringify([...selected]))
-  }
-  localStorage.setItem('wall27-reissues','1')
- }
-}catch{}
 function persist(){
  try{
   localStorage.setItem(editionsKey,JSON.stringify(Object.fromEntries(editions)));
@@ -315,7 +286,7 @@ function star(btn,v){
    const p=new URLSearchParams({design:v.id,size:filters.paper||v.wall});
    if(v.kind==='month'||v.kind==='week')p.set('sheet','1');
    if(filters.language&&filters.language!=='en')p.set('lang',filters.language);
-   if(!archive)p.set('ink',filters.colour);
+   p.set('ink',filters.colour);
    editions.set(v.id,'#'+p.toString())
   }
  }
@@ -606,12 +577,12 @@ function openItem(v,fresh=false,params=null){
  $('languageLabel').hidden=langs.length<2;
  $('language').replaceChildren(...langs.map(code=>new Option(languageNames[code],code)));
  $('language').value=langs.includes(preferred)?preferred:'en';
- $('position').textContent=it.no+'  /  '+(archive?'Archive':'Collection');
+ $('position').textContent=it.no+'  /  Collection';
  $('receipt').hidden=true;
  window.printRoom?.track(v.id,'click');
  $('copyCredit').textContent='Copy credit';
- $('sheetInfo').hidden=archive;
- if(!archive)$('sheetInfo').href='calendars/'+v.id+'/'+(location.protocol==='file:'?'index.html':'');
+ $('sheetInfo').hidden=false;
+ $('sheetInfo').href='calendars/'+v.id+'/'+(location.protocol==='file:'?'index.html':'');
  $('byline').replaceChildren()
  if(v.author){
    const credit=document.createElement(v.author.url?'a':'span')
@@ -645,12 +616,9 @@ function update(){
  $('art').style.backgroundColor='white';
  if(week){weekOptions(Boolean(start));$('weekPage').value=month}
  const pageName=week?$('weekPage').selectedOptions[0].text:months[month-1];
- if(archive)$('large').src=svg;
- else{
-  ticket={attribution:it.attribution,author:it.author.name,lang:$('language').value,photos:photoDesk.plates(),sheetSpec:it.sheetSpec||null,slug:it.id,title:it.title,dims,size:s,set,pages:week?53:12,roll,page:month,extra:start+(it.group==='forms'?$('weekend').value:''),ink:inkPanel()};
-  if(!printing)message();
-  renderSheet(ticket);
- }
+ ticket={attribution:it.attribution,author:it.author.name,lang:$('language').value,photos:photoDesk.plates(),sheetSpec:it.sheetSpec||null,slug:it.id,title:it.title,dims,size:s,set,pages:week?53:12,roll,page:month,extra:start+(it.group==='forms'?$('weekend').value:''),ink:inkPanel()};
+ if(!printing)message();
+ renderSheet(ticket);
  setLink();$('large').alt=it.kind==='sheet'?it.title:it.title+(set?' / '+pageName:'')+' 2027';
  $('layer').hidden=!it.write||!mode;
  if(!$('layer').hidden)$('layer').src=it.id+'/notes'+start+key+'-'+mode+'.svg';
@@ -672,13 +640,11 @@ function update(){
  if(it.write){$('digital').href=base+'-'+stock+'-fillable.pdf';$('digital').textContent='Fillable PDF  ·  '+paperName(stock)+' ↓'}
  $('single').href=svg;$('single').textContent=(set?pageName+' ':'')+'SVG ↓';
  $('pack').hidden=!set;$('pack').textContent=week?'All 53 SVGs ↓':'All twelve SVGs ↓';$('pack').href=base+'-svg.zip';
- $('press').hidden=roll||archive;$('press').href=base+'-'+it.wall+'-bleed.pdf';$('press').textContent=paperName(it.wall)+' PDF  ·  3 mm bleed ↓';
- if(!archive){
-  for(const node of document.querySelectorAll('#downloads a'))node.href='#download-'+node.id;
-  $('digital').textContent='Fillable PDF  ·  '+paperName(s)+' ↓';
-  $('single').textContent=(set?pageName+' · ':'')+paperName(s)+' SVG ↓';
-  $('press').textContent=paperName(s)+' PDF  ·  3 mm bleed ↓';
- }
+ $('press').hidden=roll;$('press').href=base+'-'+it.wall+'-bleed.pdf';$('press').textContent=paperName(it.wall)+' PDF  ·  3 mm bleed ↓';
+ for(const node of document.querySelectorAll('#downloads a'))node.href='#download-'+node.id;
+ $('digital').textContent='Fillable PDF  ·  '+paperName(s)+' ↓';
+ $('single').textContent=(set?pageName+' · ':'')+paperName(s)+' SVG ↓';
+ $('press').textContent=paperName(s)+' PDF  ·  3 mm bleed ↓';
  $('sizes').textContent=(!set&&it.kind!=='sheet'&&s!=='native'&&Math.min(...dims)<594?'Fine print. '+(it.write?'Use A1 or larger for handwriting. ':'Check at actual size. '):set&&s!=='native'&&Math.min(...dims)<297?'Small format. Check at actual size. ':'')+
  (roll?'Reflowed to four weeks across. ':'')+'Vector artwork. No fonts needed.';
  if(it.sheetSpec){
@@ -730,8 +696,8 @@ function restore(hash=location.hash){
  const page=Number(params.get('sheet'));
  if((it.kind==='month'||it.kind==='week')&&Number.isInteger(page)&&page>=1&&page<=(it.kind==='week'?53:12))month=page;
  const ink=params.get('ink')||'';
- if(!archive&&/^#[a-f0-9]{6}$/i.test(ink)){$('custom').value=ink;$('hex').value=ink.toUpperCase();$('ink').value='mono'}
- else if(!archive&&['iris','original','carbon'].includes(ink))$('ink').value=ink;
+ if(/^#[a-f0-9]{6}$/i.test(ink)){$('custom').value=ink;$('hex').value=ink.toUpperCase();$('ink').value='mono'}
+ else if(['iris','original','carbon'].includes(ink))$('ink').value=ink;
  if(it.flex&&params.get('week')==='sun')$('start').value='-sun';
  if(it.group==='forms'&&['dot','tint'].includes(params.get('mark')))$('weekend').value='-'+params.get('mark');
  if(Array.from($('size').options).some(o=>o.value===params.get('size')))$('size').value=params.get('size');

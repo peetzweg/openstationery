@@ -18,8 +18,8 @@ from build import render
 
 SITE=OUT.parent/'openstationery'
 INK=re.compile(r'#[\da-fA-F]{6}(?=")')
-PROOFS=('inks-a4.pdf','inks-letter.pdf',*VOLUMES,'archive-specimens.pdf','in-use.pdf','proof-a4.pdf','proof-letter.pdf',
-        'writing-letter.pdf','writing-a4.pdf','fonts.txt','index.html','archive.html','press.js','credits.txt')
+PROOFS=('inks-a4.pdf','inks-letter.pdf',*VOLUMES,'in-use.pdf','proof-a4.pdf','proof-letter.pdf',
+        'writing-letter.pdf','writing-a4.pdf','fonts.txt','index.html','press.js','credits.txt')
 
 
 def artwork(sources,fields):
@@ -121,12 +121,6 @@ def publish():
             for path in (folder/edition).glob('cover*.webp'):copy(path)
         for pattern in ['art*.js','notes*.svg']:
             for path in folder.glob(pattern):copy(path)
-    copy(OUT/'archive/catalog.json')
-    for it in json.loads((OUT/'archive/catalog.json').read_text()):
-        folder=OUT/it['id']/'original'
-        copy(folder/'cover.webp')
-        for path in folder.glob(it['slug']+'-2027-original*'):
-            if path.suffix in ('.pdf','.zip','.svg'):copy(path)
     from web import web
     web(site)
     (site/'.nojekyll').touch()

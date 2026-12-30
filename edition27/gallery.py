@@ -88,9 +88,6 @@ def gallery():
     from web import web
     web(OUT)
     volumes(items)
-    previous=OUT/'archive/catalog.json'
-    if previous.exists():
-        book(json.loads(previous.read_text()),'archive-specimens.pdf')
     licences=[FACES['sans'].with_name('Inter-OFL.txt'),HERE/'fonts/ibmplexmono-OFL.txt',FACES['cooper-i'].with_name('Cooper-OFL.txt'),HERE/'fonts/noto-OFL.txt']
     (OUT/'fonts.txt').write_text('\n\n'.join(path.read_text() for path in licences))
     print(f'{len(items)} designs in {OUT}')

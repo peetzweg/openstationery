@@ -6,10 +6,10 @@ function visit(){
   try{history.pushState({depth:(history.state?.depth||0)+1},'',location.href)}catch{}
 }
 function returnToGrid(){
-  const home=location.protocol==='file:'?location.pathname:baseURL.pathname+(archive?'archive.html':'')
+  const home=location.protocol==='file:'?location.pathname:baseURL.pathname
   try{history.replaceState(null,'',home)}catch{}
   window.dispatchEvent(new Event('stationery:navigate'))
-  document.title=archive?'Open Stationery — 2027 Archive':'Open-Source Printable 2027 Wall Calendars & Planners | Open Stationery'
+  document.title='Open-Source Printable 2027 Wall Calendars & Planners | Open Stationery'
 }
 function closeDesign(){
   trail.length=0
@@ -32,7 +32,7 @@ const plainClick=e=>!(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button)
 function designURL(design,lang){
   if(lang&&lang!=='en'&&design.languages?.includes(lang))
     return designURL(design).split('#')[0]+'#design='+design.id+'&lang='+lang
-  if(archive||location.protocol==='file:')return (archive?'archive':'index')+'.html#design='+encodeURIComponent(design.id)
+  if(location.protocol==='file:')return 'index.html#design='+encodeURIComponent(design.id)
   return 'calendars/'+design.id+'/'
 }
 function relatedShelf(design){
@@ -57,7 +57,7 @@ function relatedShelf(design){
       if(trail.length>100)trail.shift()
       const current=ticket
       openItem(other,true)
-      if(!archive&&current){
+      if(current){
         if(other.languages?.includes(current.lang)){$('language').value=current.lang;relatedShelf(other)}
         if(current.ink.startsWith('#'))useInk(current.ink)
         else $('ink').value=current.ink

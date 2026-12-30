@@ -1,9 +1,0 @@
-<!doctype html><meta charset="utf-8">
-<meta name="robots" content="noindex,follow"><title>Open Stationery</title>
-<a href="index.html">Browse calendars</a><script src="names.js"></script>
-<script>
-const params=new URLSearchParams(location.hash.slice(1))
-const id=window.reissues[params.get('design')]
-if(typeof id==='string')params.set('design',id)
-location.replace('index.html'+(typeof id==='string'?'#'+params:''))
-</script>

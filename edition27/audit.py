@@ -140,9 +140,6 @@ def audit(jobs,modules=None):
     with ProcessPoolExecutor(jobs) as pool:
         for report in pool.map(check_variant,work):
             total.update(report)
-    if not modules and (OUT/'archive/catalog.json').exists():
-        from archive import verify_archive
-        total.update(verify_archive())
     print(dict(total))
     if not modules:
         (OUT/'preflight.json').write_text(json.dumps(total,indent=2)+'\n')

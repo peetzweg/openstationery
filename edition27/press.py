@@ -17,13 +17,25 @@ from engine import Canvas, ROOT, OUT, HERE, rgb, hexcolor, num
 EDITIONS = ('original','carbon','iris')
 PAPERS = ('a5','a4','a3','a2','a1','a0','letter','legal','tabloid','arch-c','arch-d')
 FAMILIES = {k:v['series'] for k,v in GROUPS.items()}
+FORMATS = {
+    'a0': (841.0, 1189.0),
+    'a1': (594.0, 841.0),
+    'a2': (420.0, 594.0),
+    'a3': (297.0, 420.0),
+    'a4': (210.0, 297.0),
+    'a5': (148.0, 210.0),
+    'letter': (215.9, 279.4),
+    'legal': (215.9, 355.6),
+    'tabloid': (279.4, 431.8),
+    'arch-c': (457.2, 609.6),
+    'arch-d': (609.6, 914.4),
+    'panorama': (600.0, 1600.0),
+}
 
 
 @lru_cache(None)
 def papers():
-    expr = '{ import "lib/formats.typ": formats; formats.pairs().map(((n,s)) => (n,s.width/1mm,s.height/1mm)) }'
-    response = subprocess.check_output(['typst','eval','--root','.','--format','json',expr],cwd=ROOT)
-    return {n:(w,h) for n,w,h in json.loads(response) if n in (*PAPERS,'panorama')}
+    return dict(FORMATS)
 
 
 def catalog(modules=None):

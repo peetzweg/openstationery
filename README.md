@@ -52,9 +52,9 @@ The browser decodes photos in memory and generates opaque vector paths. Exported
 
 Each design has six related calendars selected by layout, use, typography, colour and hand-picked pairings. Try [Blueprint 21](https://openstationery.com/calendars/blueprint-21/) to start. Following a recommendation keeps compatible ink, month, size and week settings. The edition link includes your changes.
 
-Star an open design to keep the current sheet, paper, ink, week and photo adjustments. Choose **Update saved settings** to replace them. Photos and text entered in a PDF stay out of the list. Stars live in this browser and sync between tabs. Open **Saved** to transfer a shortlist as a text file between devices or domains. On first use, the gallery also imports earlier Typst favourites saved on the same origin. When several drafts share a successor, the gallery keeps one bookmark.
+Save an open design to keep the current sheet, paper, ink, week and photo adjustments. Choose **Update saved settings** to replace them. Photos and text entered in a PDF stay out of the list. Saved bookmarks live in this browser and sync between tabs. Open **Saved** to transfer a shortlist as a text file between devices or domains.
 
-The [Print room](https://openstationery.com/#live) shows the last 100 counted downloads, the last 100 shared prints, all-time design totals and the ten most popular shared configurations. Choose a row to open the design. The gallery shows a live total and the latest template on desktop and mobile. A download without shared settings contributes only its template ID to the ordered history, without a timestamp.
+The [Print room](https://openstationery.com/live/) shows the last 100 counted downloads, the last 100 shared prints, live saves, all-time design and saved rankings, and the ten most popular shared configurations. Choose a row to open the design. The gallery shows a live total and the latest template on desktop and mobile. A download without shared settings contributes only its template ID to the ordered history, without a timestamp.
 
 The gallery gives one point for an open, three for a save and six for each download start. Opens and saves count once per design per tab session. The Print room ranks designs by download starts alone. By default the counter gets only the design ID and action. Do Not Track and Global Privacy Control disable these events.
 
@@ -76,7 +76,7 @@ Open `docs/index.html` in a browser. The gallery, sample layers, paper sizes and
 
 The [production guide](edition27/README.md) covers the vector renderer, forms, print specifications and requirements. Art lives in [edition27/series](edition27/series). The [drawing guide](edition27/brief.md) explains how to add a series. Browser code is under [edition27/browser](edition27/browser).
 
-Use Python 3.14, Node with npm, Typst and librsvg. Chrome is needed for the browser checks. Set `CHROME` to an installed Chromium executable if needed.
+Use Python 3.14, Node with npm and librsvg. Chrome is needed for the browser checks. Set `CHROME` to an installed Chromium executable if needed.
 
 ```sh
 make test             # exercise the site, recommendations, mock feed and social metadata
@@ -84,11 +84,11 @@ make test-worker      # test live counts with two WebSocket clients and a real b
 make web              # update the gallery, metadata and Worker catalog from the checked-in prints
 make social           # regenerate the PNG, MP4 and individual cards with Chrome and FFmpeg
 make edition27        # rebuild the offline press library and compact site
-make edition27-check  # verify PDF geometry, fields, SVGs and archives
+make edition27-check  # verify PDF geometry, fields and SVGs
 make site             # refresh docs/ from the press library
 ```
 
-The previous Typst archive is a rendered snapshot in `docs/archive/`. The standalone build reads that snapshot directly. The generated full-size production library stays outside version control.
+The generated full-size production library stays outside version control.
 
 ## Static pages and link previews
 

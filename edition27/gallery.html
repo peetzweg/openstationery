@@ -140,17 +140,17 @@
 <script src="related.js"></script>
 <script src="names.js"></script>
 <script>
-const {items,inkList,papers,series,months,archive,hasArchive,languageNames}=/*CATALOG*/;
+const {items,inkList,papers,series,months,languageNames}=/*CATALOG*/;
 </script>
 <script src="screens.js"></script><script src="photos.js"></script>
-<script src="viewer.js?live=2"></script>
+<script src="viewer.js?live=3"></script>
 <script src="preview.js"></script>
-<script src="studio.js?live=2"></script>
+<script src="studio.js?live=3"></script>
 <script src="activity.js?live=4"></script>
 <script>
 grid()
 if(location.hash==='#live'&&!$('activity').hidden)location.replace('live/')
-else if(!archive&&location.hash==='#notebooks')$('notebooks').click()
+else if(location.hash==='#notebooks')$('notebooks').click()
 else if(location.hash==='#saved')$('saved').click()
 else restore()
 </script>

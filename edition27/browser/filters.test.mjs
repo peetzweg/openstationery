@@ -1,11 +1,10 @@
-/** Test Pinterest-style pill filters across desktop, mobile and archive views. */
+/** Test Pinterest-style pill filters across desktop, mobile and retired redirects. */
 import assert from 'node:assert/strict'
 import {resolve} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import {chromium} from 'playwright-core'
 
 const base=process.argv[2]||pathToFileURL(resolve('docs/index.html')).href
-const archiveBase=pathToFileURL(resolve('docs/archive.html')).href
 const browser=await chromium.launch(process.env.CHROME?{executablePath:process.env.CHROME}:{channel:'chrome'})
 const errors=[]
 
@@ -158,34 +157,16 @@ try{
   assert(await mp.locator('#options').isHidden())
   await mp.close()
 
-  // Legacy links use the full gallery filters after redirection.
+  // Retired template links redirect cleanly and migrate saved entries.
   const ap=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true})
   ap.on('pageerror',e=>errors.push(String(e)))
-  await ap.addInitScript(()=>{
-    const id='archive/cal02-week-planner-v1'
-    localStorage.setItem('wall27-archive',JSON.stringify([id,'archive/cal06-year-linear-v2','archive/cal04-year-grid-v1']))
-    localStorage.setItem('wall27-archive-editions',JSON.stringify({[id]:'#'+new URLSearchParams({design:id,sheet:41,size:'letter'})}))
-  })
-  await ap.goto(archiveBase)
+  await ap.goto(base)
   await ap.waitForSelector('#pillStrip .pill')
-  assert(ap.url().endsWith('/index.html'))
-  assert.deepEqual(await ap.evaluate(()=>[...selected]),['seven-lines','running-head'])
-  assert.equal(await ap.evaluate(()=>editions.get('seven-lines')),'#design=seven-lines&sheet=41&size=letter')
-  await ap.evaluate(()=>{selected.delete('running-head');persist()})
-  await ap.reload()
-  assert.deepEqual(await ap.evaluate(()=>[...selected]),['seven-lines'])
-  await ap.locator('#filters').tap()
-  assert(await ap.locator('#colourGroup').isVisible())
-  assert(await ap.locator('#styleGroup').isVisible())
-  await ap.locator('#doneFilters').tap()
-  await ap.locator('#pillStrip [data-filter=style]').first().tap()
-  assert.equal(await ap.locator('#activeFilters .active-pill').count(),1)
-  assert(await ap.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1))
   await ap.evaluate(()=>{
     localStorage.setItem('wall27',JSON.stringify(['day-slip','watermark','verso']))
     localStorage.setItem('wall27-editions',JSON.stringify({'day-slip':'#design=day-slip&sheet=6&lang=ja',verso:'#design=verso&ink=carbon',watermark:'#design=watermark&ink=iris'}))
   })
-  await ap.goto(new URL('calendars/day-slip/index.html#design=day-slip&size=letter&sheet=6&lang=ja',archiveBase).href)
+  await ap.goto(new URL('calendars/day-slip/index.html#design=day-slip&size=letter&sheet=6&lang=ja',base).href)
   await ap.waitForSelector('#detail[open]')
   assert.deepEqual(await ap.evaluate(()=>[...selected]),['sidenote','verso'])
   assert.equal(await ap.evaluate(()=>editions.get('sidenote')),'#design=sidenote&sheet=6&lang=ja')
@@ -194,7 +175,7 @@ try{
   await ap.close()
 
   assert.deepEqual(errors,[])
-  console.log('Passed pill filter strip, multi-select styles/series, active pill tray, mobile and archive checks.')
+  console.log('Passed pill filter strip, multi-select styles/series, active pill tray, mobile and redirect checks.')
 }finally{
   await browser.close()
 }

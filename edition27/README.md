@@ -2,7 +2,7 @@
 
 Open [the gallery](../docs/index.html) in a browser. The 133 designs comprise 64 annual posters, 62 twelve-page monthly sets, one weekly planner and six writing papers. Each specimen volume ([annual](../docs/2027-annual.pdf), [monthly](../docs/2027-monthly.pdf)) has one bookmarked page per design, using January for monthly sets. The gallery shows every month at full vector resolution.
 
-The [five native reissues](series/reissues.py) carry the early Typst layouts into the same renderer as the main collection. Each of the [118 original IDs](reissues.json) points to a current design. The weekly planner has 53 sheets, including two partial weeks, for both Monday and Sunday starts.
+The [five reissues](series/reissues.py) bring classic grid layouts into the same native renderer as the main collection. The weekly planner has 53 sheets, including two partial weeks, for both Monday and Sunday starts.
 
 Use `build/e27env/bin/python edition27/refresh.py console reissues` to rebuild selected series in the web package. Then run `make web` and `node edition27/browser/cards.mjs` to update the catalog, links and social cards.
 
@@ -28,7 +28,7 @@ The measurements come from the artwork. Use the actual paper and pen to check bl
 
 Choose any of the eight swatches in the detail view, use the color well or type a six-digit hex value. The darkest tone becomes the new ink and the lightest becomes white. A warning appears for faint inks. The [A4](../docs/inks-a4.pdf) and [Letter](../docs/inks-letter.pdf) proofs show the same month boundary, fine rules, tint steps and reversed type in each preset. Single-ink colors are RGB simulations. A printer can use the grayscale edition to make a one-color plate.
 
-The browser loads one compressed sheet at a time. Ink and size selections are applied locally to the same vector paths for SVG, PDF, PDF forms and ZIPs. Links preserve the design, page, color, size, week start and weekend treatment. The earlier Typst archive serves its original editions separately.
+The browser loads one compressed sheet at a time. Ink and size selections are applied locally to the same vector paths for SVG, PDF, PDF forms and ZIPs. Links preserve the design, page, color, size, week start and weekend treatment.
 
 ## Print and screen
 
@@ -36,7 +36,7 @@ Print the [A4](../docs/writing-a4.pdf) or [Letter](../docs/writing-letter.pdf) p
 
 - For handwriting, start at A1 or larger for a full year and A3 or larger for a month. A5 is useful as a reference. Check dense designs at final size before a print run.
 - Print PDFs cover A5 through A0, US Letter, Legal, Tabloid, Arch C and Arch D. The composition is centered and scaled uniformly. Wider or narrower paper adds space in the paper color. The selected print PDF contains either the whole year or all twelve months.
-- The separate press PDFs at your selected size have 3 mm bleed on all sides and explicit TrimBox and BleedBox entries. They enlarge the artwork slightly past the trim. Roll and Typst archive PDFs use their trim size.
+- The separate press PDFs at your selected size have 3 mm bleed on all sides and explicit TrimBox and BleedBox entries. They enlarge the artwork slightly past the trim. Roll PDFs use their trim size.
 - Edition 27 press artwork is vector with outlined text. Carbon PDFs use DeviceGray. Original and Iris are RGB artwork. Process conversions, vendor profiles, spot separations, overprinting and binding holes depend on the printer. Request a hard proof for fluorescent, very fine or dark-ground work.
 - The browser sizes Edition 27 SVGs to the selected stock. Monthly and weekly ZIPs contain 12 or 53 SVGs. Day positions are machine-readable in the SVG metadata. Preview marks are separate files and the regular downloads are clean.
 - The separate fillable PDFs use standard AcroForm text fields on the selected paper size. Open in a form-capable PDF reader, type a short entry, then save a copy. Each date has its own field. Daybook and Drawing office include a second field per date. Viewer highlighting and text sizing vary. A stylus can also annotate the ordinary PDF in a notes app.
@@ -44,10 +44,10 @@ Print the [A4](../docs/writing-a4.pdf) or [Letter](../docs/writing-letter.pdf) p
 
 ## Build
 
-Run from the repository root. The full collection takes about 7 GB. It uses Typst, librsvg and the Python packages in [requirements.txt](requirements.txt). The current build was tested with Python 3.14 and Typst 0.15 on macOS. The legacy archive uses the typefaces requested by the original Typst files, including system fonts such as Avenir Next and Helvetica Neue. Check Typst warnings when rebuilding on another machine.
+Run from the repository root. The full collection takes about 7 GB. It uses librsvg and the Python packages in [requirements.txt](requirements.txt). The current build was tested with Python 3.14 on macOS.
 
 ```sh
-brew install python@3.14 typst librsvg poppler node
+brew install python@3.14 librsvg poppler node
 make edition27
 make edition27-check
 ```
@@ -65,9 +65,9 @@ $PY edition27/build.py gallery
 $PY edition27/build.py check --jobs 6
 ```
 
-A partial export updates the selected masters. Run the notes and gallery steps after changing art. They expect a populated build. The separate `archive` action compiles the older Typst sources where present, or imports the previously published archive from `docs/archive/` in the standalone site repo. The [drawing interface](brief.md) describes the calendar API.
+A partial export updates the selected masters. Run the notes and gallery steps after changing art. They expect a populated build. The [drawing interface](brief.md) describes the calendar API.
 
-The preflight report in `build/edition27/preflight.json` counts dates, dimensions, vector content, month ZIPs, fillable fields and sample overlays. The check compares all original-ink SVGs with fresh renders. It independently checks weekday positions on supported regular grids. Typst archive checks cover file integrity, dimensions and page counts. These checks do not replace physical proofing.
+The preflight report in `build/edition27/preflight.json` counts dates, dimensions, vector content, month ZIPs, fillable fields and sample overlays. The check compares all original-ink SVGs with fresh renders. It independently checks weekday positions on supported regular grids. These checks do not replace physical proofing.
 
 PDF and SVG have no intrinsic raster resolution. For a print service requesting a TIFF, use Poppler through the optional raster exporter. The gallery build does not require TIFFs.
 

@@ -8,13 +8,11 @@ function normalize(input) {
   const { design, ink, size, week, mark, format, sheet } = input
   if (typeof design !== 'string' || !Object.hasOwn(catalog.designs, design)) return
   const { kind, flex, write, forms } = catalog.designs[design]
-  const archive = design.startsWith('archive/')
   if (!['pdf','press','digital','single','pack'].includes(format)) return
   if (format === 'digital' && !write || format === 'pack' && (kind === 'year' || kind === 'sheet')) return
-  if (format === 'press' && (archive || size === 'panorama')) return
+  if (format === 'press' && size === 'panorama') return
   if (typeof ink !== 'string' || (!['carbon','original','iris'].includes(ink) && !/^#[0-9a-f]{6}$/i.test(ink))) return
-  if (archive && ink !== 'original') return
-  if (size === 'native' ? !archive : !catalog.sizes.includes(size)) return
+  if (!catalog.sizes.includes(size)) return
   if (size === 'panorama' && design !== 'relay') return
   if (week !== 'mon' && !(flex && week === 'sun')) return
   if (forms ? !['dot','tint','hatch'].includes(mark) : mark !== '') return

@@ -24,12 +24,12 @@ MOVIE = HOST + 'stationery-2027.mp4'
 POSTER = HOST + 'stationery-2027.png'
 ALT = 'Open Stationery 2027 wall calendars with the Carriage and Overcrank prints on blue'
 TEMPLATE = (HERE/'gallery.html').read_text()
-CATALOG = '<script>\nconst {items,inkList,papers,series,months,archive,hasArchive,languageNames}=/*CATALOG*/;\n</script>'
+CATALOG = '<script>\nconst {items,inkList,papers,series,months,languageNames}=/*CATALOG*/;\n</script>'
 
 
-def metadata(items, archive, selected, guide=None):
+def metadata(items, selected=None, guide=None):
     slug = selected['id'] if selected else ''
-    url = HOST + (f'calendars/{slug}/' if slug else 'archive' if archive else '')
+    url = HOST + (f'calendars/{slug}/' if slug else '')
     if guide:
         title,desc,kind=pages.PAGES[guide]
         if guide!='about':title+=' | '+BRAND
@@ -63,21 +63,19 @@ def metadata(items, archive, selected, guide=None):
                   'isPartOf':{'@type':'CollectionPage','url':HOST}}
     else:
         image, mime, alt = POSTER, 'image/png', ALT
-        title = ('2027 Calendar Archive · Weekly, Monthly & Annual' if archive else 'Open-Source Printable 2027 Wall Calendars & Planners')+' | '+BRAND
-        desc = (f'Explore {len(items)} Typst calendars, weekly planners and typographic studies for 2027. Download PDF or SVG files at their original size or choose standard paper.'
-                if archive else f'Browse {len(items)} open-source printable 2027 calendars, planners and writing paper. Customise inks, languages and A5–A0 or US paper, then download vector PDF or SVG.')
-        entity = {'@type':'CollectionPage','isPartOf':{'@type':'WebSite','url':HOST,'name':BRAND}}
-        if not archive:
-            entity['mainEntity']={'@type':'ItemList','numberOfItems':len(items),'itemListElement':[
-                {'@type':'ListItem','position':i,'name':v['title'],'url':HOST+'calendars/'+v['id']+'/'} for i,v in enumerate(items,1)]}
-            entity['video']={'@type':'VideoObject','name':BRAND+' · 2027 wall calendars',
-                'description':'Twelve printed calendar designs pass through two moving columns alongside a rotating wire coil.',
-                'thumbnailUrl':[POSTER],'uploadDate':'2026-12-29T02:15:00+01:00','duration':'PT12S','contentUrl':MOVIE}
+        title = 'Open-Source Printable 2027 Wall Calendars & Planners | '+BRAND
+        desc = f'Browse {len(items)} open-source printable 2027 calendars, planners and writing paper. Customise inks, languages and A5–A0 or US paper, then download vector PDF or SVG.'
+        entity = {'@type':'CollectionPage','isPartOf':{'@type':'WebSite','url':HOST,'name':BRAND},
+                  'mainEntity':{'@type':'ItemList','numberOfItems':len(items),'itemListElement':[
+                      {'@type':'ListItem','position':i,'name':v['title'],'url':HOST+'calendars/'+v['id']+'/'} for i,v in enumerate(items,1)]},
+                  'video':{'@type':'VideoObject','name':BRAND+' · 2027 wall calendars',
+                           'description':'Twelve printed calendar designs pass through two moving columns alongside a rotating wire coil.',
+                           'thumbnailUrl':[POSTER],'uploadDate':'2026-12-29T02:15:00+01:00','duration':'PT12S','contentUrl':MOVIE}}
     entity.update({'@context':'https://schema.org','url':url,'name':title,'description':desc,'inLanguage':selected['languages'] if selected else 'en'})
     props = {'og:site_name':BRAND,'og:type':'website','og:locale':'en_US','og:title':title,'og:description':desc,
              'og:url':url,'og:image':image,'og:image:secure_url':image,'og:image:type':mime,'og:image:width':1200,
              'og:image:height':630,'og:image:alt':alt}
-    if not selected and not archive and not guide:
+    if not selected and not guide:
         props.update({'og:video':MOVIE,'og:video:secure_url':MOVIE,'og:video:type':'video/mp4',
                       'og:video:width':1440,'og:video:height':756})
     names = {'description':desc,'author':BRAND,'theme-color':'#073fce',
@@ -94,10 +92,8 @@ def metadata(items, archive, selected, guide=None):
         tags.append(f'<link rel="preload" as="image" href="{slug}/original/cover.webp">')
     if selected or guide:return '\n'.join(tags)
     text = f'<h2>{escape(title)}</h2><p>{escape(desc)}</p>'
-    if not archive:
-        text += '<ul>'+''.join(f'<li><a href="calendars/{v["id"]}/">{escape(v["title"])}</a></li>' for v in items)+'</ul>'
-    links = ('<a href="archive-specimens.pdf">Archive</a>' if archive else
-             '<a href="2027-annual.pdf">Annual</a> · <a href="2027-monthly.pdf">Monthly and weekly</a> · <a href="2027-notebooks.pdf">A5 notebooks</a>')
+    text += '<ul>'+''.join(f'<li><a href="calendars/{v["id"]}/">{escape(v["title"])}</a></li>' for v in items)+'</ul>'
+    links = '<a href="2027-annual.pdf">Annual</a> · <a href="2027-monthly.pdf">Monthly and weekly</a> · <a href="2027-notebooks.pdf">A5 notebooks</a>'
     text += '<p>Enable JavaScript to customise a calendar or browse the specimen PDFs below.</p>'+links
     return '\n'.join(tags),text
 
@@ -109,19 +105,17 @@ If you searched for “stationary templates”, try our <a href="calendars/siden
 or <a href="calendars/blueprint-21/">printable year planner</a>.</p></section>'''
 
 
-def write_pages(site,items,series,archive=False):
-    data = dict(languageNames=LANGUAGES,items=items,inkList=INKS,papers=papers(),series=series,months=list(calendar.month_name)[1:],
-                archive=archive,hasArchive=(site/'archive/catalog.json').exists())
+def write_pages(site,items,series):
+    data = dict(languageNames=LANGUAGES,items=items,inkList=INKS,papers=papers(),series=series,months=list(calendar.month_name)[1:])
     source = CATALOG.replace('/*CATALOG*/',json.dumps(data,ensure_ascii=False).replace('<','\\u003c'))
     assert CATALOG in TEMPLATE
-    metas,noscript=metadata(items,archive,None)
+    metas,noscript=metadata(items)
     html = (TEMPLATE.replace('@@ROOT@@','./').replace('@@DESIGN@@','')
-            .replace('@@SPELLING@@',SPELLING if not archive else '')
+            .replace('@@SPELLING@@',SPELLING)
             .replace('@@META@@',metas).replace('@@STATIC@@',noscript)
             .replace(CATALOG,source))
-    (site/('archive.html' if archive else 'index.html')).write_text(html)
-    if not archive:
-        pages.publish(site,items,metadata)
+    (site/'index.html').write_text(html)
+    pages.publish(site,items,metadata)
 
 
 @lru_cache(maxsize=1)
@@ -160,16 +154,6 @@ def web(site):
 const params=new URLSearchParams(location.hash.slice(1))
 params.set('design','{new}')
 location.replace(location.hash?'../../index.html#'+params:'../{new}/index.html')
-</script>""")
-    # Keep old bookmarks and saved configurations usable without indexing duplicate studies.
-    (site/'archive.html').write_text("""<!doctype html><meta charset="utf-8">
-<meta name="robots" content="noindex,follow"><title>Open Stationery</title>
-<a href="index.html">Browse calendars</a><script src="names.js"></script>
-<script>
-const params=new URLSearchParams(location.hash.slice(1))
-const id=window.reissues[params.get('design')]
-if(typeof id==='string')params.set('design',id)
-location.replace('index.html'+(typeof id==='string'?'#'+params:''))
 </script>""")
     for name in ['favicon.svg','favicon.ico','apple-touch-icon.png','live.js','mockup.js','desk-letter.webp','desk-landscape.webp','desk-portrait.webp','viewer.js','preview.js','screens.js','photos.js','related.js','activity.js','studio.js','metrics.html','metrics.js','pages.css']:
         shutil.copyfile(HERE/'browser'/name,site/name)

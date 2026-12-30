@@ -269,8 +269,6 @@ h3{margin:0;font:normal 23px/56px Inter;letter-spacing:-.045em}
   nav [data-view=write]{letter-spacing:-.05em}
   #weekly,#activity,#filters,#saved{grid-column:span 3;border-top:1px solid var(--line);margin:0}
   nav:has(#activity[hidden]) :is(#weekly,#filters,#saved){grid-column:span 4}
-  body[data-archive] nav{display:flex;justify-content:space-between}
-  body[data-archive] nav button{border:0!important}
   #activity{margin-left:0}
   header{padding:16px 0}
 }

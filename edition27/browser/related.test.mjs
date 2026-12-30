@@ -1,7 +1,6 @@
 /**
  * Comprehensive verification suite for edition27/browser/related.js.
- * Tests all main gallery designs (extracted from docs/index.html)
- * and all 118 archive items (from docs/archive/catalog.json).
+ * Tests all main gallery designs (extracted from docs/index.html).
  */
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
@@ -34,10 +33,6 @@ assert(match, 'Could not extract catalog JSON from docs/index.html');
 const mainData = JSON.parse(match[1]);
 const mainItems = mainData.items;
 assert(mainItems.length>=110);
-
-// 3. Load real 118 archive items from docs/archive/catalog.json
-const archiveItems = JSON.parse(await readFile(resolve(repoRoot, 'docs/archive/catalog.json'), 'utf8'));
-assert.equal(archiveItems.length, 118, 'Expected 118 archive items');
 
 // Helper: deterministic Fisher-Yates shuffle
 function shuffled(arr, seed = 42) {
@@ -143,55 +138,6 @@ for (const [slug, mustInclude] of Object.entries(expectedCloseSiblings)) {
   }
 }
 
-// 7. Exhaustive test over ALL 118 archive items
-const archiveShuffled = shuffled(archiveItems, 9001);
-const archiveRecSets = new Map();
-const archiveFreq = new Map();
-
-for (const item of archiveItems) {
-  const recs = relatedDesigns(archiveItems, item, 6);
-  assert.equal(recs.length, 6, `${item.id}: expected 6 archive recommendations`);
-
-  const seen = new Set();
-  const groupCounts = new Map();
-  for (const r of recs) {
-    assert(archiveItems.includes(r), `${item.id}: archive item not original reference`);
-    assert.notEqual(r, item, `${item.id}: archive self-inclusion`);
-    assert.notEqual(r.id, item.id, `${item.id}: archive self id`);
-    assert(!seen.has(r.id), `${item.id}: archive duplicate ${r.id}`);
-    seen.add(r.id);
-    groupCounts.set(r.group, (groupCounts.get(r.group) || 0) + 1);
-    archiveFreq.set(r.id, (archiveFreq.get(r.id) || 0) + 1);
-  }
-
-  // With 4 archive groups and limit=6, no group should appear more than twice
-  for (const [g, count] of groupCounts.entries()) {
-    assert(count <= 2, `${item.id}: archive group ${g} repeated ${count} times (>2)`);
-  }
-  assert(groupCounts.size >= 3, `${item.id}: expected at least 3 distinct archive groups, got ${groupCounts.size}`);
-
-  // Stability under shuffle
-  const recsShuffled = relatedDesigns(archiveShuffled, item, 6);
-  assert.deepEqual(recsShuffled.map(r => r.id), recs.map(r => r.id), `${item.id}: archive order changed when shuffled`);
-
-  archiveRecSets.set(item.id, recs.map(r => r.id));
-}
-
-// Check that archive recommendations are personalized (especially across the 80 editorial studies)
-const editorialLists = new Set(
-  archiveItems.filter(it => it.group === 'type').map(it => archiveRecSets.get(it.id).join(','))
-);
-assert(editorialLists.size >= 70, `Expected personalized archive editorial lists (>=70/80 distinct), got ${editorialLists.size}`);
-
-// 8. Combined catalog test + small filtered subset test
-const combined = [...mainItems, ...archiveItems];
-for (const slug of ['blueprint-21', 'shin-hanga-vista', 'cal01-month-grid-v1', 'prototype-year-editorial-variants-42']) {
-  const cur = combined.find(x => x.id === slug || x.slug === slug);
-  const recs = relatedDesigns(combined, cur, 6);
-  assert.equal(recs.length, 6);
-  assert.equal(new Set(recs.map(r => r.group)).size, 6, `${slug}: expected 6 distinct groups in combined catalog`);
-}
-
 // Single-family subset gracefully relaxes cap without dropping results
 const formsOnly = mainItems.filter(x => x.group === 'forms');
 const formsRecs = relatedDesigns(formsOnly, formsOnly[0], 6);
@@ -201,11 +147,9 @@ assert(!formsRecs.includes(formsOnly[0]), 'Single-family subset must exclude cur
 // Performance check (all catalog calls)
 const t0 = performance.now();
 for (const it of mainItems) relatedDesigns(mainItems, it, 6);
-for (const it of archiveItems) relatedDesigns(archiveItems, it, 6);
 const elapsedMs = performance.now() - t0;
 
 console.log('\n--- Summary Metrics ---');
 console.log(`Main catalog: 100% 6/6 distinct families, ${uniqueMainLists.size} unique lists, coverage=${mainFreq.size}, maxFreq=${maxMainFreq}, avgSameFamily=${(totalSameGroup / mainItems.length).toFixed(2)}`);
-console.log(`Archive catalog (118): 100% <=2/group & >=3 groups, editorialUnique=${editorialLists.size}/80, coverage=${archiveFreq.size}/118`);
-console.log(`Combined benchmark: ${elapsedMs.toFixed(1)} ms`);
+console.log(`Benchmark: ${elapsedMs.toFixed(1)} ms`);
 console.log('ALL TESTS PASSED');

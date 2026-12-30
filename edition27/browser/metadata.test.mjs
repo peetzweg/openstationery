@@ -25,7 +25,7 @@ assert.equal(new Set(urls).size,urls.length)
 for(const url of urls){
   assert(url.startsWith(domain))
   const slug=url.slice(domain.length)
-  const html=await readFile('docs/'+(slug==='archive'?'archive.html':slug+'index.html'),'utf8')
+  const html=await readFile('docs/'+slug+'index.html','utf8')
   assert(!html.includes('@@')&&!html.includes('/*CATALOG*/'))
   const social=Object.fromEntries([...html.matchAll(/<meta (?:name|property)="(.*?)" content="(.*?)">/g)].map(m=>[m[1],m[2]]))
   const data=JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1])
