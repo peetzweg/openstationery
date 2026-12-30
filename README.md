@@ -1,12 +1,12 @@
 # Open Stationery
 
-Free printable stationery, made in your browser. Pick a template, choose paper and ink, then download a PDF to print or an SVG to edit. No account or file upload is required.
+Open-source printable stationery, made in your browser. Pick a template, choose paper and ink, then download a PDF to print or an SVG to edit. No account or file upload is required.
 
 [Browse the collection](https://openstationery.com/) · [Calendar index](https://openstationery.com/calendars/) · [Template protocol](https://openstationery.com/protocol/) · [Contribute on GitHub](https://github.com/peetzweg/openstationery/blob/main/CONTRIBUTING.md)
 
 ## The project
 
-Open Stationery is an open-source library of free print and stationery templates in all shapes and sizes. The first collection ranges from an A5 notebook insert to a continuous wall planner. We want to grow it with letter paper, to-do lists and everyday forms. [Read about Open Stationery](https://openstationery.com/about/).
+Open Stationery is an open-source library of print and stationery templates in all shapes and sizes. The first collection ranges from an A5 notebook insert to a continuous wall planner. We want to grow it with letter paper, to-do lists and everyday forms. [Read about Open Stationery](https://openstationery.com/about/).
 
 Contributions can be as small as a print proof or a correction to a weekday label. To add a design, pair its renderer with a [series manifest](edition27/templates/pocket.json). The manifest credits the author and describes styles, keywords, print languages and related templates. The [v1 protocol](PROTOCOL.md) explains how to use the [public catalog](https://openstationery.com/templates.json) and [JSON Schema](https://openstationery.com/template.schema.json) in another application.
 

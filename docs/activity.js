@@ -101,7 +101,7 @@ window.printRoom=(()=>{
       : 'Count unconfirmed · Check Print room ↗'
   }
 
-  let state,showEditions=false,sharedOnly=false
+  let state,rankMode='designs',feedMode='all'
   const formats={pdf:'PDF',digital:'Fillable PDF',pack:'SVG set',single:'SVG',press:'Bleed PDF'}
   const inks={original:'Original',iris:'Iris',carbon:'Carbon'}
   const node=(name,text,cls='')=>{
@@ -148,7 +148,8 @@ window.printRoom=(()=>{
     link.dataset.key=row.id!=null?'event-'+row.id:JSON.stringify({...row,n:undefined})
     if(row.n){
       link.append(node('span',nn(i+1),'code'))
-      const max=(showEditions?state.editions:state.ranks)[0]?.n||1
+      const pool=rankMode==='editions'?state.editions:rankMode==='saved'?state.savedRanks:state.ranks
+      const max=pool[0]?.n||1
       link.style.setProperty('--share',100*row.n/max+'%')
     }
     link.append(art,info)
@@ -173,21 +174,30 @@ window.printRoom=(()=>{
     if(top>0&&anchor)box.scrollTop=top+anchor.offsetTop-children[0].offsetTop
   }
   function historyRows(fresh=false){
-    $('allPrints').setAttribute('aria-pressed',!sharedOnly)
-    $('sharedPrints').setAttribute('aria-pressed',sharedOnly)
+    $('allPrints').setAttribute('aria-pressed',feedMode==='all')
+    $('sharedPrints').setAttribute('aria-pressed',feedMode==='shared')
+    $('liveSaves').setAttribute('aria-pressed',feedMode==='saved')
     if(!state)return
-    list('feed',sharedOnly?state.recent:state.history,sharedOnly?'No one has shared print settings yet.':'New downloads will appear here.')
+    const rows=feedMode==='shared'?state.recent:feedMode==='saved'?state.savedHistory:state.history
+    const empty=feedMode==='shared'?'No one has shared print settings yet.':feedMode==='saved'?'New saves will appear here.':'New downloads will appear here.'
+    list('feed',rows,empty)
     if(fresh)$('feed').firstElementChild?.classList.add('incoming')
   }
-  $('allPrints').onclick=()=>{sharedOnly=false;$('feed').scrollTop=0;historyRows()}
-  $('sharedPrints').onclick=()=>{sharedOnly=true;$('feed').scrollTop=0;historyRows()}
+  $('allPrints').onclick=()=>{feedMode='all';$('feed').scrollTop=0;historyRows()}
+  $('sharedPrints').onclick=()=>{feedMode='shared';$('feed').scrollTop=0;historyRows()}
+  $('liveSaves').onclick=()=>{feedMode='saved';$('feed').scrollTop=0;historyRows()}
   function leaders(){
-    $('rankDesigns').setAttribute('aria-pressed',!showEditions)
-    $('rankSettings').setAttribute('aria-pressed',showEditions)
-    if(state)list('ranks',showEditions?state.editions:state.ranks,showEditions?'The ten most downloaded print settings will appear here.':'Designs will be ranked after the first download.')
+    $('rankDesigns').setAttribute('aria-pressed',rankMode==='designs')
+    $('rankSaved').setAttribute('aria-pressed',rankMode==='saved')
+    $('rankSettings').setAttribute('aria-pressed',rankMode==='editions')
+    if(!state)return
+    const rows=rankMode==='editions'?state.editions:rankMode==='saved'?state.savedRanks:state.ranks
+    const empty=rankMode==='editions'?'The ten most downloaded print settings will appear here.':rankMode==='saved'?'Designs will be ranked after the first save.':'Designs will be ranked after the first download.'
+    list('ranks',rows,empty)
   }
-  $('rankDesigns').onclick=()=>{showEditions=false;$('ranks').scrollTop=0;leaders()}
-  $('rankSettings').onclick=()=>{showEditions=true;$('ranks').scrollTop=0;leaders()}
+  $('rankDesigns').onclick=()=>{rankMode='designs';$('ranks').scrollTop=0;leaders()}
+  $('rankSaved').onclick=()=>{rankMode='saved';$('ranks').scrollTop=0;leaders()}
+  $('rankSettings').onclick=()=>{rankMode='editions';$('ranks').scrollTop=0;leaders()}
   let latestId=0
   function draw(data){
     const total=data.totalDownloads??data.ranks?.reduce((sum,row)=>sum+row.n,0)
@@ -205,11 +215,12 @@ window.printRoom=(()=>{
     }
     if(!data.ranks||!room.open)return
     const previous=state
-    state={...data,history:data.history??data.recent}
-    const key=sharedOnly?'recent':'history'
+    state={...data,history:data.history??data.recent,savedHistory:data.savedHistory??[],savedRanks:data.savedRanks??[]}
+    const key=feedMode==='shared'?'recent':feedMode==='saved'?'savedHistory':'history'
     const fresh=previous&&state[key][0]?.id>(previous[key][0]?.id||0)
     const n=data.ranks.length
-    $('designTotal').textContent='across '+n.toLocaleString()+(n===1?' design':' designs')
+    const s=data.totalSaves??state.savedRanks.reduce((sum,row)=>sum+row.n,0)
+    $('designTotal').textContent='across '+n.toLocaleString()+(n===1?' design':' designs')+(s?' · '+s.toLocaleString()+(s===1?' save':' saves'):'')
     historyRows(fresh)
     leaders()
   }

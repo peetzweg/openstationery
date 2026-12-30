@@ -140,16 +140,16 @@
 <div class="row"><div class="mono" id="signal" role="status">Connecting…</div><button id="refreshRoom">Refresh</button><button id="exitRoom" autofocus>Close ×</button></div>
 <div class="roomTitle">
 <div><h2 id="roomHeading">Print room</h2>
-<p class="intro">Explore the last 100 downloads. Pick a template to open it. Shared prints also let you try the same paper and ink.</p></div>
+<p class="intro">Explore the last 100 downloads and saves. Pick a template to open it. Shared prints also let you try the same paper and ink.</p></div>
 <div class="roomTotals"><strong id="downloadTotal" aria-live="polite">—</strong><span id="designTotal"></span></div>
 </div>
 <p class="help" id="trackingInfo"></p>
 <div id="streams">
-<section><div class="row"><h3>Latest</h3><div class="toggles"><button id="allPrints" aria-pressed="true">All prints</button><button id="sharedPrints" aria-pressed="false">Shared settings</button></div></div>
-<div id="feed" aria-label="Latest downloads" role="region"><p class="empty">Loading print history…</p></div></section>
-<section><div class="row"><h3>All time</h3><div class="toggles"><button id="rankDesigns" aria-pressed="true">Designs</button><button id="rankSettings" aria-pressed="false">Editions</button></div></div><div id="ranks"><p class="empty">Loading rankings…</p></div></section>
+<section><div class="row"><h3>Latest</h3><div class="toggles"><button id="allPrints" aria-pressed="true">All prints</button><button id="sharedPrints" aria-pressed="false">Shared settings</button><button id="liveSaves" aria-pressed="false">Saved</button></div></div>
+<div id="feed" aria-label="Latest activity" role="region"><p class="empty">Loading print history…</p></div></section>
+<section><div class="row"><h3>All time</h3><div class="toggles"><button id="rankDesigns" aria-pressed="true">Designs</button><button id="rankSaved" aria-pressed="false">Saved</button><button id="rankSettings" aria-pressed="false">Editions</button></div></div><div id="ranks"><p class="empty">Loading rankings…</p></div></section>
 </div>
-<p class="help">Each counted download start adds one to the design total. The Editions list shows the ten most popular shared configurations. The main gallery also weighs opens and saves. <a href="privacy/">Privacy ↗</a></p>
+<p class="help">Each counted download or save adds one to the design total. The Editions list shows the ten most popular shared configurations. The main gallery also weighs opens and saves. <a href="privacy/">Privacy ↗</a></p>
 </dialog>
 <script src="press.js"></script>
 <script src="related.js"></script>
@@ -161,7 +161,7 @@ const {items,inkList,papers,series,months,archive,hasArchive,languageNames}=/*CA
 <script src="viewer.js?live=2"></script>
 <script src="preview.js"></script>
 <script src="studio.js?live=2"></script>
-<script src="activity.js?live=2"></script>
+<script src="activity.js?live=3"></script>
 <script>
 grid()
 if(location.hash==='#live'&&!$('activity').hidden)$('activity').click()

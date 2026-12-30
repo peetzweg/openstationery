@@ -9,7 +9,7 @@ function returnToGrid(){
   const home=location.protocol==='file:'?location.pathname:baseURL.pathname+(archive?'archive.html':'')
   try{history.replaceState(null,'',home)}catch{}
   window.dispatchEvent(new Event('stationery:navigate'))
-  document.title=archive?'Open Stationery — 2027 Archive':'Free Printable 2027 Wall Calendars & Planners | Open Stationery'
+  document.title=archive?'Open Stationery — 2027 Archive':'Open-Source Printable 2027 Wall Calendars & Planners | Open Stationery'
 }
 function closeDesign(){
   trail.length=0

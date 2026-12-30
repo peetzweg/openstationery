@@ -103,6 +103,7 @@ export class PrintRoom extends DurableObject {
     // Keep only the template ID for an anonymous print. A shared print can
     // also point to a timestamped edition. Import only the existing public rows.
     this.sql.exec('CREATE TABLE IF NOT EXISTS history (id INTEGER PRIMARY KEY, design TEXT NOT NULL, shared INTEGER)')
+    this.sql.exec('CREATE TABLE IF NOT EXISTS save_history (id INTEGER PRIMARY KEY, ts INTEGER NOT NULL, design TEXT NOT NULL)')
     this.sql.exec(`INSERT INTO history(design, shared)
       SELECT json_extract(job, '$.design'), id FROM recent
       WHERE NOT EXISTS (SELECT 1 FROM history) ORDER BY id`)
@@ -120,13 +121,16 @@ export class PrintRoom extends DurableObject {
     const recent = this.sql.exec('SELECT * FROM recent ORDER BY id DESC').toArray()
       .map(row=>({id:row.id, ts:row.ts, ...JSON.parse(row.job)}))
     const ranks = this.sql.exec('SELECT design, downloads AS n FROM engagement WHERE downloads > 0 ORDER BY downloads DESC, design').toArray()
+    const savedRanks = this.sql.exec('SELECT design, saves AS n FROM engagement WHERE saves > 0 ORDER BY saves DESC, design').toArray()
     const editions = this.sql.exec('SELECT * FROM editions ORDER BY n DESC, job LIMIT 10').toArray()
       .map(row=>({n:row.n,...JSON.parse(row.job)}))
     const totalDownloads = ranks.reduce((sum,row)=>sum+row.n,0)
+    const totalSaves = savedRanks.reduce((sum,row)=>sum+row.n,0)
     const jobs = new Map(recent.map(row=>[row.id,row]))
     const history = this.sql.exec('SELECT * FROM history ORDER BY id DESC LIMIT 100').toArray()
       .map(row=>({...jobs.get(row.shared),id:row.id,design:row.design}))
-    return { recent, history, ranks, editions, totalDownloads }
+    const savedHistory = this.sql.exec('SELECT id, ts, design FROM save_history ORDER BY id DESC LIMIT 100').toArray()
+    return { recent, history, savedHistory, ranks, savedRanks, editions, totalDownloads, totalSaves }
   }
   ticker() {
     const totalDownloads = this.sql.exec('SELECT COALESCE(SUM(downloads),0) AS n FROM engagement').one().n
@@ -148,7 +152,11 @@ export class PrintRoom extends DurableObject {
     if (kind === 'click') {
       this.sql.exec('INSERT INTO engagement(design, clicks, saves, downloads) VALUES (?,1,0,0) ON CONFLICT(design) DO UPDATE SET clicks=clicks+1', design)
     } else if (kind === 'save') {
-      this.sql.exec('INSERT INTO engagement(design, clicks, saves, downloads) VALUES (?,0,1,0) ON CONFLICT(design) DO UPDATE SET saves=saves+1', design)
+      this.ctx.storage.transactionSync(()=>{
+        this.sql.exec('INSERT INTO engagement(design, clicks, saves, downloads) VALUES (?,0,1,0) ON CONFLICT(design) DO UPDATE SET saves=saves+1', design)
+        this.sql.exec('INSERT INTO save_history(ts, design) VALUES (?,?)', Date.now(), design)
+        this.sql.exec('DELETE FROM save_history WHERE id <= (SELECT max(id) FROM save_history) - 100')
+      })
     } else {
       this.ctx.storage.transactionSync(()=>{
         this.sql.exec('INSERT INTO engagement(design, clicks, saves, downloads) VALUES (?,0,0,1) ON CONFLICT(design) DO UPDATE SET downloads=downloads+1', design)
@@ -159,9 +167,12 @@ export class PrintRoom extends DurableObject {
     }
     const row = this.sql.exec('SELECT clicks, saves, downloads FROM engagement WHERE design = ?',design).one()
     const result = {score: row.clicks * WEIGHTS.click + row.saves * WEIGHTS.save + row.downloads * WEIGHTS.download}
-    if (kind === 'download') {
+    if (kind === 'save') {
+      result.totalSaves = this.sql.exec('SELECT SUM(saves) AS n FROM engagement').one().n
+      this.broadcast(false)
+    } else if (kind === 'download') {
       result.totalDownloads = this.sql.exec('SELECT SUM(downloads) AS n FROM engagement').one().n
-      this.broadcast()
+      this.broadcast(true)
     }
     return result
   }
@@ -177,12 +188,13 @@ export class PrintRoom extends DurableObject {
     this.ctx.storage.transactionSync(()=>this.saveEdition(job))
     this.broadcast()
   }
-  broadcast() {
+  broadcast(includeTicker = true) {
     let full, compact
     for (const ws of this.ctx.getWebSockets()) {
       try {
-        if (this.ctx.getTags(ws).includes('ticker')) ws.send(compact ??= JSON.stringify(this.ticker()))
-        else ws.send(full ??= JSON.stringify(this.snapshot()))
+        if (this.ctx.getTags(ws).includes('ticker')) {
+          if (includeTicker) ws.send(compact ??= JSON.stringify(this.ticker()))
+        } else ws.send(full ??= JSON.stringify(this.snapshot()))
       } catch { try { ws.close(1011,'Reconnect') } catch {} }
     }
   }

@@ -20,7 +20,7 @@ test('two concurrent readers, aggregation, validation and private data boundarie
   const connect = async ()=>{
     const socket=new WebSocket('ws://'+app.address+':'+app.port+'/live',{headers})
     const [initial]=await once(socket,'message')
-    assert.deepEqual(JSON.parse(initial),{recent:[],history:[],editions:[],ranks:[],totalDownloads:0})
+    assert.deepEqual(JSON.parse(initial),{recent:[],history:[],savedHistory:[],editions:[],ranks:[],savedRanks:[],totalDownloads:0,totalSaves:0})
     t.after(()=>socket.terminate())
     return socket
   }
@@ -32,7 +32,7 @@ test('two concurrent readers, aggregation, validation and private data boundarie
   const privateUpdates = Promise.all([once(left,'message'),once(right,'message')])
   assert.deepEqual(await (await count('sidenote')).json(),{score:6,totalDownloads:1})
   for(const [text] of await privateUpdates){
-    assert.deepEqual(JSON.parse(text),{recent:[],history:[{id:1,design:'sidenote'}],editions:[],ranks:[{design:'sidenote',n:1}],totalDownloads:1})
+    assert.deepEqual(JSON.parse(text),{recent:[],history:[{id:1,design:'sidenote'}],savedHistory:[],editions:[],ranks:[{design:'sidenote',n:1}],savedRanks:[],totalDownloads:1,totalSaves:0})
   }
   const both = Promise.all([once(left,'message'),once(right,'message')])
   await count()
@@ -107,4 +107,31 @@ test('latest 100 designs, opt-in settings, compact gallery stream and lifetime t
   assert.equal(state.history[1].ink,sample.ink)
   assert.equal(state.history.at(-1).id,4)
   assert(!JSON.stringify(state).includes('secret'))
+})
+
+test('live saved stream, all-time saved rankings and 100-item save history cap',async t=>{
+  const app = await unstable_dev('index.js',{local:true,persist:false,port:0,logLevel:'error',experimental:{disableExperimentalWarning:true}})
+  t.after(()=>app.stop())
+  const headers = {Origin:'https://openstationery.com','Content-Type':'application/json'}
+  const live = new WebSocket('ws://'+app.address+':'+app.port+'/live',{headers})
+  t.after(()=>live.terminate())
+  await once(live,'message')
+  const save = (i,design)=>app.fetch('/events',{method:'POST',headers:{...headers,'CF-Connecting-IP':'198.51.100.'+i},body:JSON.stringify({design,kind:'save'})})
+  const firstUpdate = once(live,'message')
+  assert.deepEqual(await (await save(1,'sidenote')).json(),{score:3,totalSaves:1})
+  const liveMsg = JSON.parse((await firstUpdate)[0])
+  assert.equal(liveMsg.totalSaves,1)
+  assert.deepEqual(liveMsg.savedRanks,[{design:'sidenote',n:1}])
+  assert.equal(liveMsg.savedHistory.length,1)
+  assert.equal(liveMsg.savedHistory[0].design,'sidenote')
+  assert.equal(typeof liveMsg.savedHistory[0].ts,'number')
+  live.terminate()
+  for(let i=2;i<=102;i++)assert.equal((await save(i,i===102?'blueprint-21':'sidenote')).status,200)
+  const state = await (await app.fetch('/snapshot',{headers})).json()
+  assert.equal(state.totalSaves,102)
+  assert.equal(state.savedHistory.length,100)
+  assert.equal(state.savedHistory[0].design,'blueprint-21')
+  assert.equal(state.savedHistory[0].id,102)
+  assert.equal(state.savedHistory.at(-1).id,3)
+  assert.deepEqual(state.savedRanks,[{design:'sidenote',n:101},{design:'blueprint-21',n:1}])
 })

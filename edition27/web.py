@@ -63,9 +63,9 @@ def metadata(items, archive, selected, guide=None):
                   'isPartOf':{'@type':'CollectionPage','url':HOST}}
     else:
         image, mime, alt = POSTER, 'image/png', ALT
-        title = ('2027 Calendar Archive · Weekly, Monthly & Annual' if archive else 'Free Printable 2027 Wall Calendars & Planners')+' | '+BRAND
+        title = ('2027 Calendar Archive · Weekly, Monthly & Annual' if archive else 'Open-Source Printable 2027 Wall Calendars & Planners')+' | '+BRAND
         desc = (f'Explore {len(items)} Typst calendars, weekly planners and typographic studies for 2027. Download PDF or SVG files at their original size or choose standard paper.'
-                if archive else f'Browse {len(items)} free printable 2027 calendars, planners and writing paper. Customise inks, languages and A5–A0 or US paper, then download vector PDF, fillable PDF or SVG.')
+                if archive else f'Browse {len(items)} open-source printable 2027 calendars, planners and writing paper. Customise inks, languages and A5–A0 or US paper, then download vector PDF or SVG.')
         entity = {'@type':'CollectionPage','isPartOf':{'@type':'WebSite','url':HOST,'name':BRAND}}
         if not archive:
             entity['mainEntity']={'@type':'ItemList','numberOfItems':len(items),'itemListElement':[

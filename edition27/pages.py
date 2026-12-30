@@ -9,14 +9,14 @@ REPO='https://github.com/peetzweg/openstationery'
 DONATE='https://ko-fi.com/peetzweg'
 CONTRIBUTE=REPO+'/blob/main/CONTRIBUTING.md'
 PAGES={
- 'about':('About Open Stationery · Free printable templates',
+ 'about':('About Open Stationery · Open-source printable templates',
           'An open workshop for printable stationery, from 2027 wall planners to A5 notebook inserts. Learn how to share a template, translation or print proof.','AboutPage'),
  'protocol':(f'Open Stationery template protocol v{VERSION}',
-             'Read the free stationery catalog as JSON. Find template IDs, print languages, supported paper sizes and file formats, then link to a configured edition.','TechArticle'),
+             'Read the open-source stationery catalog as JSON. Find template IDs, print languages, supported paper sizes and file formats, then link to a configured edition.','TechArticle'),
  'privacy':('Privacy and local printing',
             'See how Open Stationery processes photos, builds files locally, stores favourites and handles optional sharing and site statistics.','WebPage'),
  'calendars':('Printable 2027 calendars, planners and writing paper',
-              'Find a free 2027 calendar by name. Browse annual wall planners, monthly sets, A5 notebook inserts and photo calendars with PDF and SVG downloads.','CollectionPage')
+              'Find an open-source 2027 calendar by name. Browse annual wall planners, monthly sets, A5 notebook inserts and photo calendars with PDF and SVG downloads.','CollectionPage')
 }
 
 
@@ -93,7 +93,7 @@ def detail(t,templates,index):
 <h1>{name}</h1>
 <p class="subtitle">{subtitle}</p>
 <p>{e(t['description'])} {extra}</p>
-<a class="primary" href="{edit}">Customise &amp; download free <span>↗</span></a>
+<a class="primary" href="{edit}">Customise &amp; download <span>↗</span></a>
 <dl><dt>Files</dt><dd>{fmt}</dd><dt>Paper</dt><dd>{paper}</dd>
 <dt>Orientation</dt><dd>{t['orientation'].capitalize()}</dd>
 {extra_rows}
@@ -130,17 +130,17 @@ def article(key,templates):
             rows=''.join(f'<a href="{v["href"]}">{e(v["title"])} <span>{e(v["series"])}</span></a>' for v in group)
             sections.append(f'<section><h2>{title} <small>({len(group)})</small></h2>{rows}</section>')
         return f'''<div class="booktop"><div><div class="eyebrow">Design index / {len(templates)} templates</div>
-<h1>2027 calendars and paper</h1><p>Pick a design by name or <a href="index.html">browse by image</a>. Each template is free to customise and print.</p></div>{coil(0)}</div>
+<h1>2027 calendars and paper</h1><p>Pick a design by name or <a href="index.html">browse by image</a>. Each template is open source to customise and print.</p></div>{coil(0)}</div>
 <div class="directory">{''.join(sections)}</div>'''
     if key=='about':
         heading='Open Stationery'
-        lead='Free templates for the things you put on paper.'
+        lead='Open-source templates for the things you put on paper.'
         copy=f'''<h2>Start with a sheet</h2>
 <p>A year can run across a wall in a single line of weeks. A month can sit on the left of an A5 page and leave the right side for notes. We make both, because a good place to write depends on how you plan.</p>
 <div class="specimens">{''.join(thumbnail(templates[k]) for k in ('blueprint-21','sidenote','contact-strip'))}</div>
 <p>Choose a design, adjust the ink and paper, then download a PDF to print or an SVG to edit. No account is required. The files are made in your browser. <a href="privacy/">How your data is handled</a>.</p>
 <h2>Beyond calendars</h2>
-<p>Open Stationery is an open-source library of free print and stationery templates in all shapes and sizes. The first collection is <a href="calendars/">2027 calendars</a>. We want to grow it into a home for letter paper, to-do lists, notebook inserts and other everyday forms.</p>
+<p>Open Stationery is an open-source library of print and stationery templates in all shapes and sizes. The first collection is <a href="calendars/">2027 calendars</a>. We want to grow it into a home for letter paper, to-do lists, notebook inserts and other everyday forms.</p>
 <h2>Make something together</h2>
 <p>The source is public on <a href="{REPO}">GitHub</a>. Share a layout, check a translation or send a proof that shows how a design works in print. The <a href="protocol/">template protocol</a> connects designs, lists their print options and credits their authors.</p>
 <a class="primary" href="{CONTRIBUTE}">Contribute on GitHub <span>↗</span></a>

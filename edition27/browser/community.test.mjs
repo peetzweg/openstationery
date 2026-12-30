@@ -17,8 +17,8 @@ try {
   page.setDefaultTimeout(7500)
   page.on('pageerror',e=>issues.push(e.toString()))
   page.on('response',r=>{if(r.status()>=400)issues.push([r.status(),r.url()])})
-  let send,failNext=false,downloads=128
-  const room={recent:[],editions:[],ranks:[],history:[],totalDownloads:128}
+  let send,failNext=false,downloads=128,saves=12
+  const room={recent:[],editions:[],ranks:[],history:[],savedHistory:[{id:12,ts:Date.now()-120000,design:'sidenote'}],savedRanks:[{design:'sidenote',n:9},{design:'quicksilver',n:3}],totalDownloads:128,totalSaves:12}
   let connection
   await ctx.routeWebSocket('**/ticker',ws=>ws.send(JSON.stringify({totalDownloads:downloads,latest:room.history[0]})))
   await ctx.routeWebSocket('**/live',ws=>{connection=ws;send=()=>ws.send(JSON.stringify(room));send()})
@@ -52,8 +52,16 @@ try {
         if(rank)rank.n++
         else room.ranks.push({design:row.design,n:1})
       }
+      if(data.kind==='save'){
+        room.totalSaves=++saves
+        room.savedHistory.unshift({id:saves,ts:Date.now(),design:data.design})
+        const srank=room.savedRanks.find(r=>r.design===data.design)
+        if(srank)srank.n++
+        else room.savedRanks.push({design:data.design,n:1})
+        room.savedRanks.sort((a,b)=>b.n-a.n||a.design.localeCompare(b.design))
+      }
       scores[data.design]=(scores[data.design]||0)+({click:1,save:3,download:6})[data.kind]
-      return route.fulfill({json:{score:scores[data.design],totalDownloads:downloads},headers:{'Access-Control-Allow-Origin':domain}})
+      return route.fulfill({json:{score:scores[data.design],totalDownloads:downloads,totalSaves:saves},headers:{'Access-Control-Allow-Origin':domain}})
     }
     assert.equal(url.origin,domain)
     const file=path.resolve('docs','.'+url.pathname+(url.pathname.endsWith('/')?'index.html':''))
@@ -123,6 +131,19 @@ try {
   assert.equal(await page.locator('#feed .event').count(),2)
   await click('sharedPrints')
   assert.equal(await page.locator('#feed .event').count(),1)
+  await click('liveSaves')
+  assert.equal(await page.locator('#feed .event').count(),2)
+  assert.match(await page.textContent('#feed'),/Blueprint 21/)
+  room.totalSaves=++saves
+  room.savedHistory.unshift({id:saves,ts:Date.now(),design:'long-weekend'})
+  room.savedRanks.push({design:'long-weekend',n:1})
+  send()
+  await page.waitForSelector('#feed .incoming')
+  assert.match(await page.locator('#feed .event').first().textContent(),/Long weekend/)
+  await click('rankSaved')
+  assert.match(await page.locator('#ranks .event').first().textContent(),/Sidenote/)
+  assert.match(await page.textContent('#designTotal'),/14 saves/)
+  await click('rankDesigns')
   await click('allPrints')
   room.totalDownloads=++downloads
   room.recent.unshift({...addition,ts:Date.now(),id:downloads})

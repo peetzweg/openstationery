@@ -77,7 +77,7 @@ try{
     return items
   })
   const guides = [
-    ['about','About the project','FREE PRINTABLE STATIONERY','sidenote'],
+    ['about','About the project','OPEN-SOURCE PRINTABLE STATIONERY','sidenote'],
     ['protocol','Template protocol','DEVELOPER GUIDE    /    V1.2','blueprint-21'],
     ['privacy','Privacy','PHOTOS    /    FILES    /    DATA','contact-strip'],
     ['calendars','Calendar index','2027    /    ANNUAL / MONTHLY / WEEKLY','long-weekend']
