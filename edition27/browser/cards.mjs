@@ -80,7 +80,8 @@ try{
     ['about','About the project','OPEN-SOURCE PRINTABLE STATIONERY','sidenote'],
     ['protocol','Template protocol','DEVELOPER GUIDE    /    V1.2','blueprint-21'],
     ['privacy','Privacy','PHOTOS    /    FILES    /    DATA','contact-strip'],
-    ['calendars','Calendar index','2027    /    ANNUAL / MONTHLY / WEEKLY','long-weekend']
+    ['calendars','Calendar index','2027    /    ANNUAL / MONTHLY / WEEKLY','long-weekend'],
+    ['live','Print room','LIVE DOWNLOADS    /    SAVES','carriage']
   ].map(([id,title,section,source])=>({...list.find(v=>v.id===source),id,title,section,source}))
   for(const v of process.argv.includes('--guides')?guides:[...list,...guides]){
     const source='data:image/webp;base64,'+(await readFile('docs/'+(v.source||v.id)+'/original/cover.webp')).toString('base64')

@@ -16,7 +16,9 @@ PAGES={
  'privacy':('Privacy and local printing',
             'See how Open Stationery processes photos, builds files locally, stores favourites and handles optional sharing and site statistics.','WebPage'),
  'calendars':('Printable 2027 calendars, planners and writing paper',
-              'Find an open-source 2027 calendar by name. Browse annual wall planners, monthly sets, A5 notebook inserts and photo calendars with PDF and SVG downloads.','CollectionPage')
+              'Find an open-source 2027 calendar by name. Browse annual wall planners, monthly sets, A5 notebook inserts and photo calendars with PDF and SVG downloads.','CollectionPage'),
+ 'live':('Print room · Live downloads & saves',
+         'Watch the latest 100 downloads and saves across Open Stationery, plus all-time most downloaded designs, saved templates and shared editions.','WebPage')
 }
 
 
@@ -41,7 +43,7 @@ if(location.hash.startsWith('#design='))location.replace(new URL('index.html'+lo
 <script defer src="metrics.js"></script>
 </head><body class="publication">
 <div class="pubbar"><a class="wordmark" href="index.html">Open Stationery</a>
-<div><a href="calendars/">Calendars</a><a href="about/">About</a><a href="protocol/">Protocol</a><a href="{REPO}" target="_blank" rel="noopener">GitHub ↗</a><a href="{DONATE}" target="_blank" rel="noopener noreferrer">Donate ↗</a></div></div>
+<div><a href="calendars/">Calendars</a><a href="live/">Live</a><a href="about/">About</a><a href="protocol/">Protocol</a><a href="{REPO}" target="_blank" rel="noopener">GitHub ↗</a><a href="{DONATE}" target="_blank" rel="noopener noreferrer">Donate ↗</a></div></div>
 <main>{body}</main>
 <div class="pubfoot"><a href="index.html">Browse the collection ↗</a><a href="privacy/">Privacy</a>
 <a href="{CONTRIBUTE}">Contribute a template ↗</a><a href="{REPO}">GitHub ↗</a></div>
@@ -123,6 +125,24 @@ def coil(offset):
 
 
 def article(key,templates):
+    if key=='live':
+        return '''<section id="room" class="live-page" aria-labelledby="roomHeading">
+<div class="row live-status-bar"><div class="mono" id="signal" role="status">Connecting…</div><button id="refreshRoom" type="button">Refresh</button><a class="back-gallery" href="index.html">← Browse gallery</a></div>
+<div class="roomTitle">
+<div><h1 id="roomHeading">Print room</h1>
+<p class="intro">Explore the last 100 downloads and saves. Pick a template to open it. Shared prints also let you try the same paper and ink.</p></div>
+<div class="roomTotals"><strong id="downloadTotal" aria-live="polite">—</strong><span id="designTotal"></span></div>
+</div>
+<p class="help" id="trackingInfo"></p>
+<div id="streams">
+<section><div class="row"><h2>Latest</h2><div class="toggles"><button type="button" id="allPrints" aria-pressed="true">All prints</button><button type="button" id="sharedPrints" aria-pressed="false">Shared settings</button><button type="button" id="liveSaves" aria-pressed="false">Saved</button></div></div>
+<div id="feed" aria-label="Latest activity" role="region"><p class="empty">Loading print history…</p></div></section>
+<section><div class="row"><h2>All time</h2><div class="toggles"><button type="button" id="rankDesigns" aria-pressed="true">Designs</button><button type="button" id="rankSaved" aria-pressed="false">Saved</button><button type="button" id="rankSettings" aria-pressed="false">Editions</button></div></div><div id="ranks"><p class="empty">Loading rankings…</p></div></section>
+</div>
+<p class="help">Each counted download or save adds one to the design total. The Editions list shows the ten most popular shared configurations. The main gallery also weighs opens and saves. <a href="privacy/">Privacy ↗</a></p>
+</section>
+<script src="names.js"></script>
+<script src="live.js?live=1"></script>'''
     if key=='calendars':
         sections=[]
         for period,title in [('year','Annual planners'),('month','Monthly calendars'),('week','Weekly planners'),('sheet','Stationery paper')]:

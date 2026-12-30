@@ -84,4 +84,8 @@
 .inprint figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px}
 .inprint button{color:var(--blue);text-decoration:underline;text-underline-offset:3px;padding:8px 0}
 .desk[data-paper="LETTER"]{background-image:url(desk-letter.webp)}
-.desk[data-paper="LETTER"] img{height:64.921875%;top:17.5390625%}
+.publication .desk[data-paper="LETTER"] img{height:64.921875%;top:17.5390625%}
+.publication #roomHeading{font:clamp(42px,6vw,86px)/1 Cooper,serif;letter-spacing:-.05em;color:var(--blue);margin:0;font-weight:400}
+.publication .live-page .event{display:flex;text-decoration:none}
+.publication .live-page #streams h2{font:400 23px/56px Inter,Arial,sans-serif;letter-spacing:-.045em;margin:0}
+@media(max-width:590px){.publication .live-page #streams h2{font-size:20px}}

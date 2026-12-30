@@ -13,7 +13,7 @@ assert.deepEqual(await readFile('LICENSE'),await readFile('docs/licenses/MIT.txt
 assert.deepEqual(await readFile('LICENSES/CC-BY-4.0.txt'),await readFile('docs/licenses/CC-BY-4.0.txt'))
 for(const icon of ['favicon.svg','favicon.ico','apple-touch-icon.png'])assert((await stat('docs/'+icon)).size>200)
 const cards=new Set(),titles=new Set(),fingerprints=new Set()
-for(const path of ['about/','privacy/','protocol/','calendars/'])assert(urls.includes(domain+path))
+for(const path of ['about/','privacy/','protocol/','calendars/','live/'])assert(urls.includes(domain+path))
 const directory=await readFile('docs/calendars/index.html','utf8')
 for(const t of templates){
   assert(urls.includes(domain+t.href))

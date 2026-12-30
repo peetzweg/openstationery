@@ -19,8 +19,8 @@ try {
   page.on('response',r=>{if(r.status()>=400)issues.push([r.status(),r.url()])})
   let send,failNext=false,downloads=128,saves=12
   const room={recent:[],editions:[],ranks:[],history:[],savedHistory:[{id:12,ts:Date.now()-120000,design:'sidenote'}],savedRanks:[{design:'sidenote',n:9},{design:'quicksilver',n:3}],totalDownloads:128,totalSaves:12}
-  let connection
-  await ctx.routeWebSocket('**/ticker',ws=>ws.send(JSON.stringify({totalDownloads:downloads,latest:room.history[0]})))
+  let connection,tickerSend
+  await ctx.routeWebSocket('**/ticker',ws=>{tickerSend=()=>ws.send(JSON.stringify({totalDownloads:downloads,latest:room.history[0]}));tickerSend()})
   await ctx.routeWebSocket('**/live',ws=>{connection=ws;send=()=>ws.send(JSON.stringify(room));send()})
   await ctx.route('**/*',async route=>{
     const url=new URL(route.request().url())
@@ -51,6 +51,7 @@ try {
         const rank=room.ranks.find(r=>r.design===row.design)
         if(rank)rank.n++
         else room.ranks.push({design:row.design,n:1})
+        tickerSend?.()
       }
       if(data.kind==='save'){
         room.totalSaves=++saves
@@ -70,7 +71,7 @@ try {
   })
   const click=id=>page.click('#'+id)
   const download=async id=>{const [dl]=await Promise.all([page.waitForEvent('download'),click(id)]);assert.equal(await dl.failure(),null)}
-  const view=async()=>{await page.waitForSelector('#detail[open]');await page.locator('#large').evaluate(im=>im.decode())}
+  const view=async()=>{await page.waitForSelector('#detail[open] #large[src]');await page.locator('#large').evaluate(im=>im.decode())}
   const noOverflow=()=>page.waitForFunction(()=>[document.documentElement,...document.querySelectorAll('dialog[open]')].every(el=>el.scrollWidth<=el.clientWidth+1))
   await page.goto(domain)
   await page.waitForFunction(()=>document.querySelector('#grid article .title')?.textContent==='Sidenote')
@@ -121,9 +122,10 @@ try {
   assert.equal(log[0].sheet,0)
   assert(!await page.isVisible('#thanks'))
   await click('close')
-  await click('liveStrip')
   await page.waitForSelector('#lastPrint span')
   assert.match(await page.textContent('#lastPrint'),/Blueprint 21/)
+  await click('liveStrip')
+  await page.waitForURL(domain+'/live/')
   await page.waitForSelector('#feed .event')
   assert.match(await page.textContent('#feed'),/Letter/)
   const addition={design:'long-weekend',ink:'iris',format:'single',size:'a1',mark:'',week:'sun',sheet:5}
@@ -189,15 +191,21 @@ try {
   await page.waitForFunction(()=>document.querySelectorAll('article').length===1)
   await other.close()
   await click('activity')
+  await page.waitForURL(domain+'/live/')
   await page.waitForSelector('#feed .event')
   await noOverflow()
   await proof('pocket-room')
   for(const width of [320,375,430,768,1024]){
     await page.setViewportSize({width,height:820})
     await noOverflow()
+  }
+  await page.goBack()
+  await page.waitForSelector('#grid article')
+  for(const width of [320,375,430,768,1024]){
+    await page.setViewportSize({width,height:820})
+    await noOverflow()
     assert.equal(await page.evaluate(()=>$('weekly').offsetTop===$('saved').offsetTop),true)
   }
-  await click('exitRoom')
   await page.locator('[data-view=week]').click()
   await page.locator('.sheet').first().click()
   await view()

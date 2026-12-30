@@ -54,17 +54,17 @@
 <div class="side"><a id="specimens" href="2027-monthly.pdf" target="_blank">Specimen books ↗</a><a id="library" href="calendars/">Design index ↗</a><a id="uses" href="in-use.pdf" target="_blank">Writing tests ↗</a>
 <div class="sub mono"><span>1:1 proof</span><a target="_blank" href="proof-a4.pdf">A4</a><a target="_blank" href="proof-letter.pdf">Letter</a></div></div></div>
 </header>
-<button id="liveStrip" hidden aria-haspopup="dialog">
+<a id="liveStrip" href="live/" hidden>
 <span class="liveLabel mono"><i></i>Print room</span>
 <span id="totalDownloads" hidden></span>
 <span id="lastPrint" hidden></span>
 <span class="liveLink">History &amp; rankings <span aria-hidden="true">↗</span></span>
-</button>
+</a>
 <div class="sticky">
 <nav aria-label="Collection">
 <button data-view="all">All</button><button data-view="year">Annual</button><button data-view="month">Monthly</button>
 <button data-view="write">Write-in</button><button data-view="photo">Photos</button><button data-view="sheet">Paper</button><button data-view="week" id="weekly">Weekly</button><span class="count" id="total" aria-live="polite"></span>
-<button id="activity" aria-haspopup="dialog"><i></i>Live prints</button>
+<a id="activity" href="live/" hidden><i></i>Live prints</a>
 <button id="filters" aria-expanded="false" aria-controls="options">Filters +</button>
 <button id="saved" data-view="saved"></button>
 </nav>
@@ -159,7 +159,7 @@ or <a href="calendars/blueprint-21/">printable year planner</a>.</p></section>
 <div class="block"><label>Paper<select id="size"></select></label><p id="sizes"></p></div>
 <div><label id="shareChoice" class="help" hidden><input type="checkbox" id="share">Show my download settings in the public live feed</label>
 <p class="help" id="counterNotice" hidden></p>
-<p role="status" id="pressMessage" class="help" hidden></p><div id="downloads"><a id="pdf" download></a><a id="digital" download></a><a id="single" download></a><a id="pack" download>All twelve SVGs ↓</a><a id="press" download></a></div><button id="receipt" aria-haspopup="dialog" aria-live="polite" hidden></button><div id="thanks" hidden><div>Enjoy your calendar. <a target="_blank" rel="noopener noreferrer" href="https://ko-fi.com/peetzweg">Support the project on Ko-fi ↗</a></div><button id="dismiss" aria-label="Dismiss support hint">×</button></div><div id="editionLinks"><button id="resave" hidden>Update saved settings</button><button id="copyLink">Copy link to this edition</button></div></div>
+<p role="status" id="pressMessage" class="help" hidden></p><div id="downloads"><a id="pdf" download></a><a id="digital" download></a><a id="single" download></a><a id="pack" download>All twelve SVGs ↓</a><a id="press" download></a></div><a id="receipt" href="live/" aria-live="polite" hidden></a><div id="thanks" hidden><div>Enjoy your calendar. <a target="_blank" rel="noopener noreferrer" href="https://ko-fi.com/peetzweg">Support the project on Ko-fi ↗</a></div><button id="dismiss" aria-label="Dismiss support hint">×</button></div><div id="editionLinks"><button id="resave" hidden>Update saved settings</button><button id="copyLink">Copy link to this edition</button></div></div>
 <div class="row help" id="templateLicense"><span>Template · <a id="licenseLink" target="_blank" rel="noopener" href="about/#licensing">CC BY 4.0</a></span><button id="copyCredit" aria-live="polite">Copy credit</button></div>
 <p class="help"><span id="gestureHelp">Drag to pan. Pinch, scroll or double-tap to zoom. Use + and − or the arrow keys in the preview. Press 0 to reset.</span> <span id="formatHelp">PDF and SVG fit your selected paper. For color, proof the ink on your stock.</span> Print at actual size.</p>
 </aside>
@@ -170,21 +170,6 @@ or <a href="calendars/blueprint-21/">printable year planner</a>.</p></section>
 <div id="proofs"></div></dialog>
 <dialog id="film" aria-label="2027 collection film"><button id="stopFilm">Close ×</button>
 <video id="reel" muted playsinline controls loop preload="none" poster="stationery-2027.png" src="stationery-2027.mp4" aria-label="A silent twelve-second loop of calendars from the collection"></video></dialog>
-<dialog id="room" aria-labelledby="roomHeading">
-<div class="row"><div class="mono" id="signal" role="status">Connecting…</div><button id="refreshRoom">Refresh</button><button id="exitRoom" autofocus>Close ×</button></div>
-<div class="roomTitle">
-<div><h2 id="roomHeading">Print room</h2>
-<p class="intro">Explore the last 100 downloads and saves. Pick a template to open it. Shared prints also let you try the same paper and ink.</p></div>
-<div class="roomTotals"><strong id="downloadTotal" aria-live="polite">—</strong><span id="designTotal"></span></div>
-</div>
-<p class="help" id="trackingInfo"></p>
-<div id="streams">
-<section><div class="row"><h3>Latest</h3><div class="toggles"><button id="allPrints" aria-pressed="true">All prints</button><button id="sharedPrints" aria-pressed="false">Shared settings</button><button id="liveSaves" aria-pressed="false">Saved</button></div></div>
-<div id="feed" aria-label="Latest activity" role="region"><p class="empty">Loading print history…</p></div></section>
-<section><div class="row"><h3>All time</h3><div class="toggles"><button id="rankDesigns" aria-pressed="true">Designs</button><button id="rankSaved" aria-pressed="false">Saved</button><button id="rankSettings" aria-pressed="false">Editions</button></div></div><div id="ranks"><p class="empty">Loading rankings…</p></div></section>
-</div>
-<p class="help">Each counted download or save adds one to the design total. The Editions list shows the ten most popular shared configurations. The main gallery also weighs opens and saves. <a href="privacy/">Privacy ↗</a></p>
-</dialog>
 <script src="press.js"></script>
 <script src="related.js"></script>
 <script src="names.js"></script>
@@ -195,10 +180,10 @@ const {items,inkList,papers,series,months,archive,hasArchive,languageNames}={"la
 <script src="viewer.js?live=2"></script>
 <script src="preview.js"></script>
 <script src="studio.js?live=2"></script>
-<script src="activity.js?live=3"></script>
+<script src="activity.js?live=4"></script>
 <script>
 grid()
-if(location.hash==='#live'&&!$('activity').hidden)$('activity').click()
+if(location.hash==='#live'&&!$('activity').hidden)location.replace('live/')
 else if(!archive&&location.hash==='#notebooks')$('notebooks').click()
 else if(location.hash==='#saved')$('saved').click()
 else restore()

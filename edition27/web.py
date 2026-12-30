@@ -171,7 +171,7 @@ const id=window.reissues[params.get('design')]
 if(typeof id==='string')params.set('design',id)
 location.replace('index.html'+(typeof id==='string'?'#'+params:''))
 </script>""")
-    for name in ['favicon.svg','favicon.ico','apple-touch-icon.png','mockup.js','desk-letter.webp','desk-landscape.webp','desk-portrait.webp','viewer.js','preview.js','screens.js','photos.js','related.js','activity.js','studio.js','metrics.html','metrics.js','pages.css']:
+    for name in ['favicon.svg','favicon.ico','apple-touch-icon.png','live.js','mockup.js','desk-letter.webp','desk-landscape.webp','desk-portrait.webp','viewer.js','preview.js','screens.js','photos.js','related.js','activity.js','studio.js','metrics.html','metrics.js','pages.css']:
         shutil.copyfile(HERE/'browser'/name,site/name)
     (site/'studio.css').write_text(stylesheet())
     urls = [HOST]+[HOST+k+'/' for k in pages.PAGES]+[HOST+'calendars/'+v['id']+'/' for v in items]

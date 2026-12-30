@@ -9,6 +9,7 @@ let embeds=0
 try{
   const ctx=await browser.newContext({viewport:{width:375,height:820},hasTouch:true,isMobile:true})
   await ctx.routeWebSocket('**/ticker',ws=>ws.send('{"totalDownloads":0}'))
+  await ctx.routeWebSocket('**/live',ws=>ws.send('{"recent":[],"history":[],"savedHistory":[],"ranks":[],"savedRanks":[],"editions":[],"totalDownloads":0,"totalSaves":0}'))
   const p=await ctx.newPage()
   p.setDefaultTimeout(7500)
   p.on('pageerror',err=>errors.push(err.message))
@@ -46,7 +47,7 @@ try{
     }
     assert.fail('No isolated pageview for '+path)
   }
-  for(const path of ['/about/','/protocol/','/privacy/','/calendars/','/calendars/sidenote/']){
+  for(const path of ['/about/','/protocol/','/privacy/','/calendars/','/live/','/calendars/sidenote/']){
     await p.goto(origin+path+'?hidden=PRIVATE#secret=PRIVATE')
     await wait(path)
     assert.equal(await p.locator('h1').count(),1)
