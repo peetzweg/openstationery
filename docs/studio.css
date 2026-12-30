@@ -25,7 +25,9 @@ nav{display:flex;align-items:center;gap:23px;padding:8px 0;border-block:1px soli
 nav button,nav a{min-height:36px;display:inline-flex;align-items:center;gap:6px;position:relative}
 nav [data-view].on:after{content:'';position:absolute;bottom:-9px;width:100%;height:2px;background:var(--blue)}
 #filters{margin-left:auto}nav .count{color:var(--muted)}
-select,input{font:14px Inter,sans-serif;letter-spacing:-.024em;max-width:100%;min-height:36px;padding:5px 8px;border:1px solid var(--line);border-radius:0;text-transform:none}
+select,input{font:14px Inter,sans-serif;letter-spacing:-.024em;max-width:100%;min-height:36px;padding:6px 10px;border:1px solid var(--line);border-radius:0;text-transform:none}
+select{appearance:none;-webkit-appearance:none;padding:6px 34px 6px 10px;background:var(--stock) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%23131414' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.75 6 6.25l4.5-4.5'/%3E%3C/svg%3E") no-repeat right 12px center/12px 8px;text-overflow:ellipsis;transition:border-color .14s}
+select:hover{border-color:var(--ink)}
 input{cursor:text;width:151px}input::placeholder{color:var(--muted)}
 label{display:block;flex:1;min-width:0}label select{display:block;width:100%;margin-top:5px}
 #grid{position:relative;margin:22px var(--pad) 0}

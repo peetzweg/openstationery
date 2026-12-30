@@ -9,7 +9,7 @@ function returnToGrid(){
   const home=location.protocol==='file:'?location.pathname:baseURL.pathname
   try{history.replaceState(null,'',home)}catch{}
   window.dispatchEvent(new Event('stationery:navigate'))
-  document.title='Open-Source Printable 2027 Wall Calendars & Planners | Open Stationery'
+  document.title='Open Stationery — Open-Source 2027 Calendars, Planners & Paper'
 }
 function closeDesign(){
   trail.length=0

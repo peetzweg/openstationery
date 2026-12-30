@@ -9,15 +9,15 @@ REPO='https://github.com/peetzweg/openstationery'
 DONATE='https://ko-fi.com/peetzweg'
 CONTRIBUTE=REPO+'/blob/main/CONTRIBUTING.md'
 PAGES={
- 'about':('About Open Stationery · Open-source printable templates',
-          'An open workshop for printable stationery, from 2027 wall planners to A5 notebook inserts. Learn how to share a template, translation or print proof.','AboutPage'),
- 'protocol':(f'Open Stationery template protocol v{VERSION}',
+ 'about':('About Open Stationery · Open-Source Print Library',
+          'An open-source workshop for printable stationery, from 2027 wall planners to A5 notebook inserts and writing paper. Learn how to contribute a template, translation or print proof.','AboutPage'),
+ 'protocol':(f'Template Protocol v{VERSION}',
              'Read the open-source stationery catalog as JSON. Find template IDs, print languages, supported paper sizes and file formats, then link to a configured edition.','TechArticle'),
- 'privacy':('Privacy and local printing',
-            'See how Open Stationery processes photos, builds files locally, stores favourites and handles optional sharing and site statistics.','WebPage'),
- 'calendars':('Printable 2027 calendars, planners and writing paper',
-              'Find an open-source 2027 calendar by name. Browse annual wall planners, monthly sets, A5 notebook inserts and photo calendars with PDF and SVG downloads.','CollectionPage'),
- 'live':('Print room · Live downloads & saves',
+ 'privacy':('Privacy & Local Printing',
+            'See how Open Stationery processes photos, builds files locally, stores bookmarks and handles optional sharing and site statistics.','WebPage'),
+ 'calendars':('2027 Calendar & Paper Index',
+              'Browse open-source 2027 calendars, planners and writing paper by name. Annual wall sheets, monthly sets, A5 notebook inserts and photo templates in vector PDF and SVG.','CollectionPage'),
+ 'live':('Print Room · Live Downloads & Saves',
          'Watch the latest 100 downloads and saves across Open Stationery, plus all-time most downloaded designs, saved templates and shared editions.','WebPage')
 }
 
@@ -150,7 +150,7 @@ def article(key,templates):
             rows=''.join(f'<a href="{v["href"]}">{e(v["title"])} <span>{e(v["series"])}</span></a>' for v in group)
             sections.append(f'<section><h2>{title} <small>({len(group)})</small></h2>{rows}</section>')
         return f'''<div class="booktop"><div><div class="eyebrow">Design index / {len(templates)} templates</div>
-<h1>2027 calendars and paper</h1><p>Pick a design by name or <a href="index.html">browse by image</a>. Each template is open source to customise and print.</p></div>{coil(0)}</div>
+<h1>2027 calendars &amp; paper</h1><p>Pick a design by name or <a href="index.html">browse by image</a>. Every template is open source—customise, print, or remix under CC BY 4.0.</p></div>{coil(0)}</div>
 <div class="directory">{''.join(sections)}</div>'''
     if key=='about':
         heading='Open Stationery'

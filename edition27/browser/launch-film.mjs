@@ -283,7 +283,7 @@ try{
       c.font='500 23px Plex'
       c.letterSpacing='1.1px'
       c.fillStyle=CREAM
-      c.fillText('124 FREE TEMPLATES',84,924)
+      c.fillText('133 OPEN-SOURCE TEMPLATES',84,924)
       c.fillStyle='rgba(255,253,244,0.78)'
       c.fillText('CALENDARS · PLANNERS · PAPER',84,962)
       c.fillStyle=CREAM
@@ -340,7 +340,7 @@ try{
       for(let i=0;i<cats.length;i++){
         px+=drawPill(px,H-76,cats[i],i===activeIdx)+12
       }
-      drawHud('01 / THE COLLECTION','','124 DESIGNS · ALL FREE',false,1)
+      drawHud('01 / THE COLLECTION','','133 DESIGNS · OPEN SOURCE',false,1)
     }
 
     // Scene 3: Macro close-up of print details, handwritten notes & 10 print languages!

@@ -130,7 +130,7 @@ function buildPills(){
 }
 buildPills();
 for(const [value,text] of inkEditions)$('ink').add(new Option(text,value));
-$('counts').textContent='Wall calendars / '+items.length+' designs';
+$('counts').textContent='Open source / '+items.length+' designs';
 const press=window.Stationery;
 let ticket,previewId=0,url='',printing=false;
 $('ink').add(new Option('Single ink','mono'));

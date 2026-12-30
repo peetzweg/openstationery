@@ -63,8 +63,8 @@ def metadata(items, selected=None, guide=None):
                   'isPartOf':{'@type':'CollectionPage','url':HOST}}
     else:
         image, mime, alt = POSTER, 'image/png', ALT
-        title = 'Open-Source Printable 2027 Wall Calendars & Planners | '+BRAND
-        desc = f'Browse {len(items)} open-source printable 2027 calendars, planners and writing paper. Customise inks, languages and A5–A0 or US paper, then download vector PDF or SVG.'
+        title = f"{BRAND} — Open-Source 2027 Calendars, Planners & Paper"
+        desc = f'Open-source library of {len(items)} printable 2027 calendars, planners and stationery paper. Customise inks, languages and A5–A0 or US sizes in your browser, then export vector PDF or SVG.'
         entity = {'@type':'CollectionPage','isPartOf':{'@type':'WebSite','url':HOST,'name':BRAND},
                   'mainEntity':{'@type':'ItemList','numberOfItems':len(items),'itemListElement':[
                       {'@type':'ListItem','position':i,'name':v['title'],'url':HOST+'calendars/'+v['id']+'/'} for i,v in enumerate(items,1)]},

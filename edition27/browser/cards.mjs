@@ -77,10 +77,10 @@ try{
     return items
   })
   const guides = [
-    ['about','About the project','OPEN-SOURCE PRINTABLE STATIONERY','sidenote'],
-    ['protocol','Template protocol','DEVELOPER GUIDE    /    V1.2','blueprint-21'],
-    ['privacy','Privacy','PHOTOS    /    FILES    /    DATA','contact-strip'],
-    ['calendars','Calendar index','2027    /    ANNUAL / MONTHLY / WEEKLY','long-weekend'],
+    ['about','About the project','OPEN-SOURCE PRINT LIBRARY','sidenote'],
+    ['protocol','Template protocol','OPEN CATALOG SPEC    /    V1.2','blueprint-21'],
+    ['privacy','Privacy','LOCAL PRINTING    /    NO ACCOUNTS','contact-strip'],
+    ['calendars','2027 index','OPEN-SOURCE CALENDARS · PLANNERS · PAPER','long-weekend'],
     ['live','Print room','LIVE DOWNLOADS    /    SAVES','carriage']
   ].map(([id,title,section,source])=>({...list.find(v=>v.id===source),id,title,section,source}))
   for(const v of process.argv.includes('--guides')?guides:[...list,...guides]){
