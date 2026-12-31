@@ -47,7 +47,7 @@ try{
     }
     assert.fail('No isolated pageview for '+path)
   }
-  for(const path of ['/about/','/protocol/','/privacy/','/calendars/','/live/','/calendars/sidenote/']){
+  for(const path of ['/about/','/brand/','/protocol/','/privacy/','/calendars/','/live/','/calendars/sidenote/']){
     await p.goto(origin+path+'?hidden=PRIVATE#secret=PRIVATE')
     await wait(path)
     assert.equal(await p.locator('h1').count(),1)

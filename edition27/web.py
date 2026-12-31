@@ -22,7 +22,7 @@ HOST = 'https://openstationery.com/'
 BRAND = 'Open Stationery'
 MOVIE = HOST + 'stationery-2027.mp4'
 POSTER = HOST + 'stationery-2027.png'
-ALT = 'Open Stationery 2027 wall calendars with the Carriage and Overcrank prints on blue'
+ALT = 'Open Stationery 2027 — open-source calendars, planners and stationery templates with the Open Helix mark on cobalt blue'
 TEMPLATE = (HERE/'gallery.html').read_text()
 CATALOG = '<script>\nconst {items,inkList,papers,series,months,languageNames}=/*CATALOG*/;\n</script>'
 
@@ -43,6 +43,14 @@ def metadata(items, selected=None, guide=None):
             entity['version']=VERSION
             entity['hasPart']=[{'@type':'DigitalDocument','url':HOST+file,'encodingFormat':'application/json'}
                                for file in ('templates.json','template.schema.json')]
+        if guide=='brand':
+            brand_movie=HOST+'brand/brand-morph.mp4'
+            entity['keywords']='Open Stationery brand kit, press kit, adaptive logo, vector SVG, open-source stationery, media assets, 60fps reels'
+            entity['video']={'@type':'VideoObject','name':BRAND+' · Adaptive Brand Morph',
+                             'description':'Ten optically-locked Open Stationery logo styles morphing at 60 fps across open-source typefaces.',
+                             'thumbnailUrl':[image],'uploadDate':'2026-12-31T17:30:00+01:00','duration':'PT10S','contentUrl':brand_movie}
+            entity['hasPart']=[{'@type':'DataDownload','name':'Open Stationery Brand & Press Kit ZIP',
+                                'contentUrl':HOST+'brand/openstationery-brand-kit.zip','encodingFormat':'application/zip'}]
     elif selected:
         sheet = selected['kind'] == 'sheet'
         annual = selected['kind'] == 'year'
@@ -77,6 +85,10 @@ def metadata(items, selected=None, guide=None):
              'og:image:height':630,'og:image:alt':alt}
     if not selected and not guide:
         props.update({'og:video':MOVIE,'og:video:secure_url':MOVIE,'og:video:type':'video/mp4',
+                      'og:video:width':1440,'og:video:height':756})
+    elif guide=='brand':
+        brand_movie=HOST+'brand/brand-morph.mp4'
+        props.update({'og:video':brand_movie,'og:video:secure_url':brand_movie,'og:video:type':'video/mp4',
                       'og:video:width':1440,'og:video:height':756})
     names = {'description':desc,'author':BRAND,'theme-color':'#073fce',
              'robots':'index,follow,max-image-preview:large,max-video-preview:-1',
@@ -155,7 +167,7 @@ const params=new URLSearchParams(location.hash.slice(1))
 params.set('design','{new}')
 location.replace(location.hash?'../../index.html#'+params:'../{new}/index.html')
 </script>""")
-    for name in ['favicon.svg','favicon.ico','apple-touch-icon.png','live.js','mockup.js','desk-letter.webp','desk-landscape.webp','desk-portrait.webp','viewer.js','preview.js','screens.js','photos.js','related.js','activity.js','studio.js','metrics.html','metrics.js','pages.css']:
+    for name in ['favicon.svg','favicon.ico','apple-touch-icon.png','mark-light.svg','mark-dark.svg','brand.css','brand-fonts.css','brand.js','live.js','mockup.js','desk-letter.webp','desk-landscape.webp','desk-portrait.webp','viewer.js','preview.js','screens.js','photos.js','related.js','activity.js','studio.js','metrics.html','metrics.js','pages.css']:
         shutil.copyfile(HERE/'browser'/name,site/name)
     (site/'studio.css').write_text(stylesheet())
     urls = [HOST]+[HOST+k+'/' for k in pages.PAGES]+[HOST+'calendars/'+v['id']+'/' for v in items]
@@ -167,6 +179,7 @@ location.replace(location.hash?'../../index.html#'+params:'../{new}/index.html')
         for name in ['stationery-2027.png','stationery-2027.mp4']:
             shutil.copyfile(ROOT/'docs'/name,site/name)
         shutil.copytree(ROOT/'docs/cards',site/'cards',dirs_exist_ok=True)
+        shutil.copytree(ROOT/'docs/brand',site/'brand',dirs_exist_ok=True)
 
 
 if __name__ == '__main__':

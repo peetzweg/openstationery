@@ -1,8 +1,16 @@
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/mark-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/mark-light.svg">
+    <img alt="Open Stationery" src="docs/mark-light.svg" width="56">
+  </picture>
+</p>
+
 # Open Stationery
 
 Open-source printable stationery, made in your browser. Pick a template, choose paper and ink, then download a PDF to print or an SVG to edit. No account or file upload is required.
 
-[Browse the collection](https://openstationery.com/) · [Calendar index](https://openstationery.com/calendars/) · [Template protocol](https://openstationery.com/protocol/) · [Contribute on GitHub](https://github.com/peetzweg/openstationery/blob/main/CONTRIBUTING.md)
+[Browse the collection](https://openstationery.com/) · [Calendar index](https://openstationery.com/calendars/) · [Brand & press kit](https://openstationery.com/brand/) · [Template protocol](https://openstationery.com/protocol/) · [Contribute on GitHub](https://github.com/peetzweg/openstationery/blob/main/CONTRIBUTING.md)
 
 ## The project
 

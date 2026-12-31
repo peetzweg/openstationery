@@ -1,103 +1,200 @@
-/** Draw the jacket and looping title sequence from the published cover proofs. */
+/** Draw the Cobalt Editorial social cover and looping title sequence from live templates. */
 import {chromium} from 'playwright-core'
 import {resolve} from 'node:path'
 import {pathToFileURL} from 'node:url'
-import {readFile,writeFile,mkdir} from 'node:fs/promises'
+import {writeFile,mkdir} from 'node:fs/promises'
 import {spawn} from 'node:child_process'
 import {once} from 'node:events'
 
 const browser=await chromium.launch(process.env.CHROME?{executablePath:process.env.CHROME}:{channel:'chrome'})
 const preview=process.argv.includes('--still')
 try {
-  const page=await browser.newPage()
+  const page=await browser.newPage({viewport:{width:1200,height:630}})
   await page.goto(pathToFileURL(resolve('docs/index.html')).href)
-  const columns=[
-    ['carriage','day-train','afterimage','impeller','carbon-copy','verso'],
-    ['overcrank','perforation','fanfold','cantilever-study','fluted-refraction','spore']
-  ]
-  const data={}
-  for(const key of columns.flat()) data[key]='data:image/webp;base64,'+(await readFile('docs/'+key+'/original/cover.webp')).toString('base64')
-  await page.evaluate(async({columns,data})=>{
-    const images={}
-    await Promise.all(columns.flat().map(async key=>{
-      const im=new Image()
-      im.src=data[key]
-      await im.decode()
-      images[key]=im
-    }))
-    await Promise.all(['bold 100px Inter','48px Cooper','14px Plex','16px Inter'].map(s=>document.fonts.load(s)))
+  await page.waitForSelector('#grid article')
+  await page.evaluate(async()=>{
+    await Promise.all([
+      '700 162px Inter','68px Cooper','600 18px Plex','500 17px Plex','500 15px Plex','500 14px Plex'
+    ].map(s=>document.fonts.load(s)))
+
+    const loadImg=async src=>{const im=new Image();im.src=src;await im.decode();return im}
+    const renderPlate=async(slug,targetW,opts={})=>{
+      const item=items.find(v=>v.id===slug)
+      const size=opts.size||item.wall
+      const dims=item.landscape?[...papers[size]].reverse():papers[size]
+      const job={
+        attribution:item.attribution,author:item.author.name,
+        lang:opts.lang||'en',photos:null,sheetSpec:item.sheetSpec||null,
+        slug:item.id,title:item.title,dims,size,
+        set:item.kind==='month'||item.kind==='week',
+        pages:item.kind==='week'?53:12,roll:false,page:1,
+        extra:opts.extra||'',ink:opts.ink||'original'
+      }
+      const svg=await window.Stationery.preview(job)
+      const blob=new Blob([svg],{type:'image/svg+xml'})
+      const url=URL.createObjectURL(blob)
+      try{
+        const im=await loadImg(url)
+        const h=Math.round(targetW*dims[1]/dims[0])
+        const c=document.createElement('canvas')
+        c.width=targetW;c.height=h
+        const ctx=c.getContext('2d',{alpha:false})
+        ctx.fillStyle='#ffffff';ctx.fillRect(0,0,targetW,h)
+        ctx.drawImage(im,0,0,targetW,h)
+        return c
+      }finally{URL.revokeObjectURL(url)}
+    }
+
+    const landSpecs=[
+      ['blueprint-21',1020,{}],
+      ['date-wheel',1020,{}],
+      ['daybook',1020,{}],
+      ['parallel',1020,{}],
+    ]
+    const portSpecs=[
+      ['sidenote',765,{size:'a5'}],
+      ['carriage',765,{}],
+      ['slipcase',765,{}],
+      ['day-train',765,{}],
+    ]
+    const landPlates=await Promise.all(landSpecs.map(([s,w,o])=>renderPlate(s,w,o)))
+    const portPlates=await Promise.all(portSpecs.map(([s,w,o])=>renderPlate(s,w,o)))
+
+    const BLUE='#073fce',CREAM='#fffdf4',GOLD='#ffd24c'
     const canvas=document.createElement('canvas'),c=canvas.getContext('2d',{alpha:false})
-    const tau=Math.PI*2,stock='#fffdf2'
+
+    function drawOpenHelix(ctx,x,y,scale,color){
+      const ellipses=[[6.4,7.4],[11.2,10.37],[16.0,11.6],[20.8,10.37],[25.6,7.4]]
+      ctx.save()
+      ctx.translate(x,y)
+      ctx.scale(scale,scale)
+      ctx.strokeStyle=color
+      ctx.lineWidth=1.85
+      ctx.fillStyle='none'
+      const rot=20*Math.PI/180
+      for(const [cx,ry] of ellipses){
+        ctx.beginPath()
+        ctx.ellipse(cx,16,3.7,ry,rot,0,Math.PI*2)
+        ctx.stroke()
+      }
+      ctx.restore()
+    }
+
+    function drawSheet(ctx,im,x,y,w,h,ratio){
+      ctx.save()
+      ctx.shadowBlur=34*ratio
+      ctx.shadowOffsetX=6*ratio
+      ctx.shadowOffsetY=14*ratio
+      ctx.shadowColor='rgba(2,10,48,0.44)'
+      ctx.fillStyle='#ffffff'
+      ctx.fillRect(x,y,w,h)
+      ctx.shadowColor='transparent'
+      ctx.drawImage(im,x,y,w,h)
+      const sheen=ctx.createLinearGradient(x,y+h,x+w,y)
+      sheen.addColorStop(0,'rgba(22,16,8,0.055)')
+      sheen.addColorStop(0.45,'rgba(255,255,255,0)')
+      sheen.addColorStop(1,'rgba(255,255,255,0.055)')
+      ctx.fillStyle=sheen
+      ctx.fillRect(x,y,w,h)
+      ctx.restore()
+    }
+
     window.frame=(t,ratio,still=false)=>{
       canvas.width=1200*ratio;canvas.height=630*ratio
       c.scale(ratio,ratio)
       c.imageSmoothingQuality='high'
-      c.fillStyle='#073fce';c.fillRect(0,0,1200,630)
-      const print=(s,font,x,y,spacing=0)=>{
-        c.font=font;c.letterSpacing=spacing+'px';c.fillStyle=stock;c.fillText(s,x,y)
-      }
-      print('Open','95px Cooper',47,120,-4.5)
-      print('Stationery','95px Cooper',47,199,-4.5)
+      c.fillStyle=BLUE;c.fillRect(0,0,1200,630)
+
+      // Right side: tightly packed pure-white angled columns (landscape lane + portrait lane)
       c.save()
-      c.translate(60,305)
-      c.scale(.95,.74)
-      c.strokeStyle=stock;c.lineWidth=1.45
-      for(let j=0;j<53;j++){
-        const a=j/52
-        const phase=t*tau*2+a*tau*.7
-        const y=20*Math.sin(phase)
-        const r=42+39*Math.sin(a*Math.PI)+9*Math.cos(phase)
-        c.beginPath()
-        c.ellipse(32+402*a,y,21,r,Math.PI*(a*1.35-.13)+tau*t,0,tau)
-        c.stroke()
-      }
-      c.restore()
-      print('2027','bold 203px Inter',39,544,-18)
-      print('WALL CALENDARS','20px Plex',54,589,.6)
-      print('PDF + SVG','20px Plex',369,589,.6)
-      const paper=345,h=paper*1.414,gap=20,pitch=h+gap
-      c.save()
-      c.translate(802,312)
-      c.rotate(.237)
-      for(let column=0;column<2;column++){
-        const entries=columns[column]
-        const pos=t*entries.length
-        const step=Math.floor(pos),phase=pos-step
-        const easing=phase<.22?0:phase>.96?1:.5-.5*Math.cos((phase-.22)/.74*Math.PI)
-        const shift=(step+.06*phase+.94*easing)*(column?-1:1)
-        for(let i=Math.floor(shift)-1;i<=Math.floor(shift)+2;i++){
-          const index=(i+entries.length*2)%entries.length
-          const x=column*(paper+gap)-paper/2,y=(i-shift)*pitch-h/2-(column?131:0)
-          if(y>540||y+h< -580)continue
-          c.save()
-          c.translate(x,y)
-          c.shadowBlur=27*ratio;c.shadowOffsetX=5*ratio;c.shadowOffsetY=12*ratio;c.shadowColor='rgba(0,12,65,.56)'
-          c.fillStyle='#ddd';c.fillRect(0,0,paper,h+1.6)
-          c.shadowColor='transparent'
-          c.drawImage(images[entries[index]],0,0,paper,h)
-          const light=c.createLinearGradient(0,h,paper,0)
-          light.addColorStop(0,'rgba(28,20,6,.085)');light.addColorStop(.42,'rgba(255,255,255,0)');light.addColorStop(1,'rgba(255,255,255,.07)')
-          c.fillStyle=light;c.fillRect(0,0,paper,h)
-          c.restore()
+      c.translate(658,315)
+      c.rotate(0.14)
+      const vGap=16,hGap=18
+
+      const drawLane=(plates,x,w,startY,dir)=>{
+        const heights=plates.map(im=>Math.round(w*im.height/im.width))
+        const cycle=heights.reduce((s,h)=>s+h+vGap,0)
+        const offset=((t*cycle*dir)%cycle+cycle)%cycle
+        for(let rep=-1;rep<=1;rep++){
+          let y=startY+rep*cycle-offset
+          for(let i=0;i<plates.length;i++){
+            const h=heights[i]
+            if(y<560&&y+h>-560)drawSheet(c,plates[i],x,y,w,h,ratio)
+            y+=h+vGap
+          }
         }
       }
+
+      drawLane(landPlates,0,340,-360,1)
+      drawLane(portPlates,340+hGap,255,-440,-1)
       c.restore()
-      if(still) {
+
+      // Left cobalt mask
+      const mask=c.createLinearGradient(0,0,650,0)
+      mask.addColorStop(0,BLUE)
+      mask.addColorStop(0.84,BLUE)
+      mask.addColorStop(0.95,'rgba(7,63,206,0.92)')
+      mask.addColorStop(1,'rgba(7,63,206,0)')
+      c.fillStyle=mask
+      c.fillRect(0,0,650,630)
+
+      // Top bar
+      c.fillStyle='rgba(255,253,244,0.78)'
+      c.font='500 14px Plex'
+      c.letterSpacing='1.4px'
+      c.fillText('OPENSTATIONERY.COM',54,52)
+      c.fillStyle='rgba(255,253,244,0.22)'
+      c.fillRect(54,68,515,1.2)
+
+      // Open Helix mark before "Open Stationery"
+      drawOpenHelix(c,48,102,4.15,CREAM)
+      c.fillStyle=CREAM
+      c.font='68px Cooper'
+      c.letterSpacing='-3.2px'
+      c.fillText('Open',194,166)
+      c.fillText('Stationery',194,228)
+
+      // Bold 2027 display anchor
+      c.font='700 162px Inter'
+      c.letterSpacing='-14px'
+      c.fillStyle=CREAM
+      c.fillText('2027',46,444)
+
+      // Open-source feature strip
+      c.fillStyle='rgba(255,253,244,0.24)'
+      c.fillRect(54,486,515,1.2)
+
+      c.fillStyle=GOLD
+      c.font='600 18px Plex'
+      c.letterSpacing='1.2px'
+      c.fillText('OPEN-SOURCE TEMPLATES',54,526)
+
+      c.fillStyle=CREAM
+      c.font='500 17px Plex'
+      c.letterSpacing='0.8px'
+      c.fillText('CALENDARS · PLANNERS · PAPER',54,558)
+
+      c.fillStyle='rgba(255,253,244,0.76)'
+      c.font='500 15px Plex'
+      c.letterSpacing='0.9px'
+      c.fillText('10 LANGUAGES · PDF + SVG · CC BY 4.0',54,588)
+
+      if(still){
         const jacket=document.createElement('canvas')
         jacket.width=1200;jacket.height=630
-        const ctx=jacket.getContext('2d')
+        const ctx=jacket.getContext('2d',{alpha:false})
         ctx.imageSmoothingQuality='high'
         ctx.drawImage(canvas,0,0,1200,630)
         return jacket.toDataURL('image/png').split(',')[1]
       }
       return canvas.toDataURL('image/png').split(',')[1]
     }
-  },{columns,data})
+  })
   const frame=async(t,r,still=false)=>Buffer.from(await page.evaluate(a=>window.frame(...a),[t,r,still]),'base64')
   await mkdir('build',{recursive:true})
-  await writeFile('docs/stationery-2027.png',await frame(0,3,true))
-  if (!preview){
-    const fps=30,frames=360
+  await writeFile('docs/stationery-2027.png',await frame(0,2,true))
+  if(!preview){
+    const fps=60,frames=720
     const encoder=spawn('ffmpeg',['-hide_banner','-loglevel','error','-y','-f','image2pipe','-framerate',String(fps),'-vcodec','png','-i','-','-vf','scale=1440:756:flags=lanczos:out_color_matrix=bt709,format=yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-vcodec','libx264','-preset','slow','-crf','21','-an','-movflags','+faststart','docs/stationery-2027.mp4'],{stdio:['pipe','ignore','inherit']})
     const closed=once(encoder,'close')
     for(let i=0;i<frames;i++)if(!encoder.stdin.write(await frame(i/frames,2)))await once(encoder.stdin,'drain')
