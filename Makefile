@@ -38,10 +38,12 @@ test: edition27/browser/node_modules/.ready
 site: $(OUT)/e27env/.ready edition27/browser/node_modules/.ready
 	$(E27_PYTHON) edition27/build.py gallery
 	cp -R build/openstationery/. docs/
+	node edition27/browser/cards.mjs
 
 .PHONY: web social test-worker pages
-web: $(OUT)/e27env/.ready
+web: $(OUT)/e27env/.ready edition27/browser/node_modules/.ready
 	$(E27_PYTHON) edition27/web.py
+	node edition27/browser/cards.mjs
 
 social: edition27/browser/node_modules/.ready
 	node edition27/browser/cards.mjs

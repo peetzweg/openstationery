@@ -205,7 +205,7 @@ function setLink(){
  savedButton();
  const path=location.protocol==='file:'?location.pathname:baseURL.pathname+'calendars/'+it.id+'/';
  try{history.replaceState({depth:history.state?.depth||0,trail},'',path+hash)}catch{}
- document.title=it.kind==='sheet'?it.title+' · Printable Stationery | Open Stationery':it.group==='pocket'?it.title+' · A5 Monthly Planner with Notes for 2027 | Open Stationery':it.title+' · 2027 '+(it.kind==='year'?'Year Planner':it.kind==='month'?'Monthly Calendar':'Weekly Planner')+' | Open Stationery'
+ document.title=it.pageTitle
  window.dispatchEvent(new Event('stationery:navigate'));
  $('copyLink').textContent='Copy link to this edition'
 }
@@ -217,8 +217,10 @@ $('copyCredit').onclick=async()=>{
  }catch{window.prompt('Copy the template credit',design.attribution)}
 };
 $('copyLink').onclick=async()=>{
- try{await navigator.clipboard.writeText(location.href);$('copyLink').textContent='Copied'}
- catch{window.prompt('Copy this link',location.href)}
+ const url=new URL('calendars/'+it.id+'/',document.querySelector('link[rel="canonical"]').href);
+ url.hash=location.hash;
+ try{await navigator.clipboard.writeText(url.href);$('copyLink').textContent='Copied'}
+ catch{window.prompt('Copy this link',url.href)}
 };
 for(let j=0;j<53;j++){
  const t=j/52,angle=Math.PI*(t*1.35-.13),x=26+170*t;

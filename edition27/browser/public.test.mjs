@@ -60,9 +60,17 @@ try{
     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
     assert(await p.locator('article').evaluateAll(nodes=>nodes.every(el=>getComputedStyle(el).position!=='absolute')))
   }
+  await p.evaluate(()=>Object.defineProperty(navigator,'share',{value:async data=>window.shareResult=data}))
+  await p.click('#shareTemplate')
+  assert.equal(await p.evaluate(()=>window.shareResult.url),origin+'/calendars/sidenote/')
+  await ctx.addInitScript(()=>Object.defineProperty(navigator,'clipboard',{value:{writeText:async text=>window.copied=text}}))
   await p.click('.datablock .primary')
   await p.waitForSelector('#detail[open]')
   await p.selectOption('#language','ko')
+  await p.click('#copyLink')
+  const edition=new URL(await p.evaluate(()=>window.copied))
+  assert.equal(edition.pathname,'/calendars/sidenote/')
+  assert.equal(new URLSearchParams(edition.hash.slice(1)).get('lang'),'ko')
   await p.evaluate(()=>{history.replaceState(null,'',location.pathname+'#ink=PRIVATE')})
   const click=href=>p.evaluate(url=>{
     const a=document.createElement('a')

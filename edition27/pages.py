@@ -34,7 +34,11 @@ PAGES={
 def frame(meta,body,slug='',stars=None):
     root='../../' if slug else '../'
     redirect='''<script>
-if(location.hash.startsWith('#design='))location.replace(new URL('index.html'+location.hash,document.baseURI))
+function openEdition(){
+  if(location.hash.startsWith('#design='))location.replace(new URL('index.html'+location.hash,document.baseURI))
+}
+openEdition()
+addEventListener('hashchange',openEdition)
 </script>''' if slug else ''
     return f'''<!doctype html>
 <html lang="en"><head>
@@ -62,7 +66,7 @@ if(location.hash.startsWith('#design='))location.replace(new URL('index.html'+lo
 
 
 def thumbnail(t):
-    label='Paper' if t['period']=='sheet' else ('Annual' if t['period']=='year' else 'Monthly')
+    label={'sheet':'Paper','year':'Annual','month':'Monthly','week':'Weekly'}[t['period']]
     return f'''<a class="specimen" href="{t['href']}"><span><img loading="lazy" src="{t['cover']}" alt=""></span>
 <strong>{e(t['title'])}</strong><small>{label} · {e(t['series'])}</small></a>'''
 
@@ -81,7 +85,7 @@ def detail(t,templates,index):
     fmt='PDF · SVG'+(' · Fillable PDF' if 'pdf-fillable' in cap['formats'] else '')
     paper='A5–A0 · Letter · Legal · Tabloid · ARCH C / D'+(' · Panorama' if 'panorama' in cap['paper'] else '')
     starts='Monday or Sunday' if 'sun' in cap['weekStarts'] else 'Monday'
-    edit='index.html#design='+slug
+    edit=t['href']+'#design='+slug
     langs=' · '.join(f'<a lang="{l}" href="{edit}&amp;lang={l}">{LANGUAGES[l]}</a>' for l in t['languages'])
     credits=f'{e(t["series"])} / {author}'
     extra=''
@@ -101,7 +105,8 @@ def detail(t,templates,index):
 <div class="plate"><a href="{edit}"><img fetchpriority="high" src="{t['cover']}" alt="{name} · {date} · {t['orientation']} print"></a>
 <small>{date} / Original inks</small></div>
 <article class="datablock">
-<div class="eyebrow"><a href="calendars/">Templates</a> / {index:03d}</div>
+<div class="eyebrow"><span><a href="calendars/">Templates</a> / {index:03d}</span>
+<button id="shareTemplate" hidden aria-live="polite">Copy page link</button></div>
 <h1>{name}</h1>
 <p class="subtitle">{subtitle}</p>
 <p>{e(t['description'])} {extra}</p>
@@ -118,7 +123,7 @@ def detail(t,templates,index):
 <a href="{edit}" class="desk {t['orientation']}" data-paper="{size}"><img loading="lazy" src="{t['cover']}" alt="{name} on a desk beside a ruler and pencil"></a>
 <figcaption>{name} / Studio mockup · {date} · Original inks
 <button id="mockup" data-slug="{slug}" hidden>Download mockup PNG ↓</button></figcaption></figure>
-<script defer src="mockup.js"></script>
+<script defer src="share.js"></script><script defer src="mockup.js"></script>
 <section class="more"><h2>More like {name}</h2><div class="specimens">
 {''.join(thumbnail(templates[r]) for r in t['recommendations'])}</div></section>'''
 

@@ -29,6 +29,34 @@ TEMPLATE = (HERE/'gallery.html').read_text()
 CATALOG = '<script>\nconst {items,inkList,papers,series,months,languageNames}=/*CATALOG*/;\n</script>'
 
 
+def template_title(item):
+    kind = item['kind']
+    if kind == 'sheet':
+        label = 'Free Printable Paper'
+    elif item['group'] == 'pocket':
+        label = 'A5 Monthly Planner with Notes for 2027'
+    elif item['frames']:
+        label = 'Free 2027 Photo Calendar'
+    elif item['id'] == 'big-year':
+        label = 'Free 2027 A3 Year Planner PDF'
+    else:
+        format_name = {'year':'Year Planner' if item['write'] else 'Wall Calendar',
+                       'week':'Weekly Planner','month':'Monthly Calendar'}[kind]
+        label = 'Free 2027 ' + format_name
+    return f"{item['title']} · {label} | {BRAND}"
+
+
+def template_description(item):
+    if item['id'] == 'big-year':
+        return ('Print Big year, a free 2027 A3 landscape calendar with three weeks per row, shaded weekends and 365 writable days. Choose a Monday or Sunday start and export PDF or SVG.')
+    info = item['info'].strip()
+    formats = 'a fillable PDF or SVG' if item['write'] else 'PDF or SVG'
+    suffix = f" Download {formats} for free."
+    if item['frames']:
+        suffix = ' Add your photos locally and download a free PDF or SVG.'
+    return info + suffix if len(info + suffix) <= 180 else info
+
+
 def metadata(items, selected=None, guide=None):
     slug = selected['id'] if selected else ''
     url = HOST + (f'calendars/{slug}/' if slug else '')
@@ -54,23 +82,29 @@ def metadata(items, selected=None, guide=None):
             entity['hasPart']=[{'@type':'DataDownload','name':'Open Stationery Brand & Press Kit ZIP',
                                 'contentUrl':HOST+'brand/openstationery-brand-kit.zip','encodingFormat':'application/zip'}]
     elif selected:
-        sheet = selected['kind'] == 'sheet'
-        annual = selected['kind'] == 'year'
-        kind = 'Stationery Sheet' if sheet else ('Year Planner' if annual else 'Weekly Planner' if selected['kind']=='week' else 'Monthly Calendar')
-        title = f"{selected['title']} · Printable Stationery | {BRAND}" if sheet else f"{selected['title']} · 2027 {kind} | {BRAND}"
-        if selected['group']=='pocket':
-            title = f"{selected['title']} · A5 Monthly Planner with Notes for 2027 | {BRAND}"
-        desc = selected['info'] + ' Choose ink and paper. Download vector PDF or SVG.'
-        if len(desc) > 200:
-            desc = selected['info']
-        image, mime = HOST+f'cards/{slug}.jpg', 'image/jpeg'
-        alt = f"{selected['title']}, printable stationery by {BRAND}" if sheet else f"{selected['title']}, a 2027 {kind.lower()} by {BRAND}"
-        entity = {'@type':'CreativeWork','identifier':slug,'isAccessibleForFree':True,'image':image,'genre':selected['series'],
-                  'license':selected['licenseUrl'],'creditText':selected['attribution'],
-                  'creator':({'@type':'Organization','name':BRAND,'url':HOST} if selected['author']['name']==BRAND
-                             else {'@type':'Person',**selected['author']}),
-                  'keywords':selected['styles']+selected['keywords'],
-                  'isPartOf':{'@type':'CollectionPage','url':HOST}}
+        title = template_title(selected)
+        desc = template_description(selected)
+        image, mime = HOST+f'cards/{slug}.jpg?v=2', 'image/jpeg'
+        name = selected['title']
+        orientation = 'landscape' if selected['landscape'] else 'portrait'
+        kind = {'year':'2027 year planner' if selected['write'] else '2027 wall calendar',
+                'month':'January 2027 calendar','week':'2027 weekly planner','sheet':'writing paper'}[selected['kind']]
+        alt = f"{name}, {kind} in {orientation} format by {selected['author']['name']}"
+        if slug == 'big-year':
+            alt = 'Big year, a landscape 2027 planner with a close-up of the August tab and shaded Sunday column.'
+        creator = ({'@type':'Organization','name':BRAND,'url':HOST} if selected['author']['name']==BRAND
+                   else {'@type':'Person',**selected['author']})
+        rights_data = {'license':selected['licenseUrl'],'creditText':selected['attribution'],'creator':creator}
+        cover = HOST+slug+'/original/cover.webp'
+        breadcrumb = {'@type':'BreadcrumbList','itemListElement':[
+            {'@type':'ListItem','position':i,'name':label,'item':href} for i,(label,href) in enumerate(
+                [(BRAND,HOST),('Templates',HOST+'calendars/'),(name,url)],1)]}
+        entity = {'@type':'CreativeWork','@id':url+'#template','identifier':slug,'isAccessibleForFree':True,
+                  'image':{'@type':'ImageObject','contentUrl':cover,'name':name,'encodingFormat':'image/webp',**rights_data},
+                  'thumbnailUrl':cover,'genre':selected['series'],'encodingFormat':['application/pdf','image/svg+xml'],
+                  'mainEntityOfPage':{'@type':'WebPage','@id':url,'name':title,'inLanguage':'en','breadcrumb':breadcrumb},
+                  'keywords':list(dict.fromkeys(selected['styles']+selected['keywords'])),
+                  'isPartOf':{'@type':'CollectionPage','url':HOST+'calendars/'},**rights_data}
     else:
         image, mime, alt = POSTER, 'image/png', ALT
         title = f"{BRAND} — Open-Source 2027 Calendars, Planners & Paper"
@@ -81,7 +115,7 @@ def metadata(items, selected=None, guide=None):
                   'video':{'@type':'VideoObject','name':BRAND+' · 2027 wall calendars',
                            'description':'Twelve printed calendar designs pass through two moving columns alongside a rotating wire coil.',
                            'thumbnailUrl':[POSTER],'uploadDate':'2026-12-29T02:15:00+01:00','duration':'PT12S','contentUrl':MOVIE}}
-    entity.update({'@context':'https://schema.org','url':url,'name':title,'description':desc,'inLanguage':selected['languages'] if selected else 'en'})
+    entity.update({'@context':'https://schema.org','url':url,'name':selected['title'] if selected else title,'description':desc,'inLanguage':selected['languages'] if selected else 'en'})
     props = {'og:site_name':BRAND,'og:type':'website','og:locale':'en_US','og:title':title,'og:description':desc,
              'og:url':url,'og:image':image,'og:image:secure_url':image,'og:image:type':mime,'og:image:width':1200,
              'og:image:height':630,'og:image:alt':alt}
@@ -92,7 +126,7 @@ def metadata(items, selected=None, guide=None):
         brand_movie=HOST+'brand/brand-morph.mp4'
         props.update({'og:video':brand_movie,'og:video:secure_url':brand_movie,'og:video:type':'video/mp4',
                       'og:video:width':1440,'og:video:height':756})
-    names = {'description':desc,'author':BRAND,'theme-color':'#073fce',
+    names = {'description':desc,'author':selected['author']['name'] if selected else BRAND,'theme-color':'#073fce',
              'robots':'index,follow,max-image-preview:large,max-video-preview:-1',
              'twitter:card':'summary_large_image','twitter:domain':'openstationery.com','twitter:url':url,
              'twitter:title':title,'twitter:description':desc,
@@ -139,7 +173,8 @@ def github_stars():
 
 
 def write_pages(site,items,series,stars=None):
-    data = dict(languageNames=LANGUAGES,items=items,inkList=INKS,papers=papers(),series=series,months=list(calendar.month_name)[1:])
+    gallery_items = [dict(item,pageTitle=template_title(item)) for item in items]
+    data = dict(languageNames=LANGUAGES,items=gallery_items,inkList=INKS,papers=papers(),series=series,months=list(calendar.month_name)[1:])
     source = CATALOG.replace('/*CATALOG*/',json.dumps(data,ensure_ascii=False).replace('<','\\u003c'))
     assert CATALOG in TEMPLATE
     metas,noscript=metadata(items)
@@ -188,13 +223,19 @@ const params=new URLSearchParams(location.hash.slice(1))
 params.set('design','{new}')
 location.replace(location.hash?'../../index.html#'+params:'../{new}/index.html')
 </script>""")
-    for name in ['favicon.svg','favicon.ico','apple-touch-icon.png','mark-light.svg','mark-dark.svg','brand.css','brand-fonts.css','brand.js','live.js','mockup.js','desk-letter.webp','desk-landscape.webp','desk-portrait.webp','viewer.js','preview.js','screens.js','photos.js','related.js','activity.js','studio.js','metrics.html','metrics.js','stars.js','pages.css']:
+    for name in ['favicon.svg','favicon.ico','apple-touch-icon.png','mark-light.svg','mark-dark.svg','brand.css','brand-fonts.css','brand.js','live.js','share.js','mockup.js','desk-letter.webp','desk-landscape.webp','desk-portrait.webp','viewer.js','preview.js','screens.js','photos.js','related.js','activity.js','studio.js','metrics.html','metrics.js','stars.js','pages.css']:
         shutil.copyfile(HERE/'browser'/name,site/name)
     (site/'studio.css').write_text(stylesheet())
-    urls = [HOST]+[HOST+k+'/' for k in pages.PAGES]+[HOST+'calendars/'+v['id']+'/' for v in items]
+    urls = [f'<url><loc>{HOST}{path}</loc></url>' for path in ['',*(k+'/' for k in pages.PAGES)]]
+    for item in items:
+        slug=item['id']
+        urls.append(f'<url><loc>{HOST}calendars/{slug}/</loc>'
+                    f'<image:image><image:loc>{HOST}{slug}/original/cover.webp</image:loc></image:image></url>')
     (site/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+HOST+'sitemap.xml\n')
-    (site/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
-                                    ''.join('  <url><loc>'+url+'</loc></url>\n' for url in urls)+'</urlset>\n')
+    (site/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+        'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n  '+
+        '\n  '.join(urls)+'\n</urlset>\n')
     (site/'_headers').write_text('/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n/templates.json\n  Access-Control-Allow-Origin: *\n/template.schema.json\n  Access-Control-Allow-Origin: *\n')
     if site != ROOT/'docs':
         for name in ['stationery-2027.png','stationery-2027.mp4']:

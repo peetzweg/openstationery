@@ -102,7 +102,7 @@ The generated full-size production library stays outside version control.
 
 [The page generator](edition27/pages.py) builds the project, privacy, protocol and directory pages and one permanent HTML page per main calendar. A clean URL such as [Blueprint 21](https://openstationery.com/calendars/blueprint-21/) contains the preview, print options, credits and six related links. Adding an edition fragment opens the interactive editor. The directory, sitemap and canonical links use clean URLs.
 
-Run `make web` after editing content and `node edition27/browser/cards.mjs` to regenerate the 1200 × 630 social images. The pages and cards are static assets, so a link preview needs no application server. Check `make test` before deployment.
+Run `make web` after editing content. It rebuilds each template’s canonical HTML page, search metadata, image sitemap entry and 1200 × 630 sharing card from the original artwork. The print language and paper settings travel in the URL fragment. All editions share the public template preview. For example, [Big year](https://openstationery.com/calendars/big-year/) and its [Sunday edition](https://openstationery.com/calendars/big-year/#design=big-year&week=sun) use the same [card](https://openstationery.com/cards/big-year.jpg?v=2). Check `make test` before deployment.
 
 ## Publishing
 

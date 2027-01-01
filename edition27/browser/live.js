@@ -48,7 +48,7 @@
     }
     const label=row.format?meta.join(' · '):({year:'Annual',week:'Weekly',month:'Monthly',sheet:'Paper'})[kind]
     info.append(node('span',label,'help'))
-    link.href='index.html#'+params
+    link.href='calendars/'+design+'/#'+params
     link.dataset.key=row.id!=null?'event-'+row.id:JSON.stringify({...row,n:undefined})
     if(row.n){
       link.append(node('span',nn(i+1),'code'))

@@ -166,6 +166,7 @@ try {
   assert.equal(await page.textContent('#downloadTotal'),'131 downloads')
   await click('rankSettings')
   await proof('live')
+  assert.match(await page.locator('#ranks a').first().getAttribute('href'),/^calendars\/long-weekend\/#design=long-weekend&/)
   await page.locator('#ranks a').first().click()
   await view()
   assert.equal(await page.inputValue('#ink'),'iris')

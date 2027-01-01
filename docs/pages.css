@@ -91,3 +91,5 @@
 .publication .live-page .event{display:flex;text-decoration:none}
 .publication .live-page #streams h2{font:400 23px/56px Inter,Arial,sans-serif;letter-spacing:-.045em;margin:0}
 @media(max-width:590px){.publication .live-page #streams h2{font-size:20px}}
+.datablock .eyebrow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#shareTemplate{color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;padding:12px 0;text-decoration:underline;text-underline-offset:3px}

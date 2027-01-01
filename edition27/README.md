@@ -4,7 +4,7 @@ Open [the gallery](../docs/index.html) in a browser. The 134 designs comprise 65
 
 The [six reissues](series/reissues.py) bring classic grid layouts into the same native renderer as the main collection. The weekly planner has 53 sheets, including two partial weeks, for both Monday and Sunday starts.
 
-Use `build/e27env/bin/python edition27/refresh.py console reissues` to rebuild selected series in the web package. Then run `make web` and `node edition27/browser/cards.mjs` to update the catalog, links and social cards.
+Use `build/e27env/bin/python edition27/refresh.py console reissues` to rebuild selected series in the web package. Then run `make web` to update the catalog, links and social cards.
 
 ## Writing on A5
 
