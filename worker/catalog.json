@@ -24,6 +24,12 @@
       "write": false,
       "forms": false
     },
+    "big-year": {
+      "kind": "year",
+      "flex": true,
+      "write": true,
+      "forms": false
+    },
     "quicksilver": {
       "kind": "month",
       "flex": false,

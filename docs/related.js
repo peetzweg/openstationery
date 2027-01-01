@@ -60,6 +60,10 @@
     },
 
     // --- plotter (Blue ink) ---
+    'big-year': {
+      u: 'pen', l: ['3wk', 'flow'], s: ['minimal', 'swiss'], p: ['mono'], m: ['rules'],
+      t: ['section-21', 'blueprint-21', 'running-head', 'day-train']
+    },
     'blueprint-21': {
       u: 'pen', l: ['3wk', 'flow'], s: ['draft', 'swiss'], p: ['cobalt'], m: ['dots', 'rules'],
       t: ['section-21', 'tide-21', 'relay', 'register', 'quarter-towers-4', 'day-train']

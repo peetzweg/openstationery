@@ -328,8 +328,8 @@
         "date-wheel",
         "splices",
         "counterfoil",
-        "sidenote",
-        "folio"
+        "big-year",
+        "sidenote"
       ]
     },
     {
@@ -410,6 +410,103 @@
         "contact-strip",
         "chronicle-31",
         "daybook"
+      ]
+    },
+    {
+      "id": "big-year",
+      "title": "Big year",
+      "series": "Reissues",
+      "author": {
+        "name": "Open Stationery"
+      },
+      "styles": [
+        "planner",
+        "linear",
+        "minimal"
+      ],
+      "languages": [
+        "en",
+        "es",
+        "fr",
+        "de",
+        "pt",
+        "hi",
+        "ko",
+        "zh-Hans",
+        "zh-Hant",
+        "ja"
+      ],
+      "keywords": [
+        "Typst",
+        "cal04",
+        "year grid",
+        "three weeks",
+        "21 days",
+        "weekends",
+        "month flags",
+        "A3",
+        "handwriting",
+        "monochrome",
+        "3wk",
+        "flow",
+        "minimal",
+        "swiss",
+        "mono",
+        "rules"
+      ],
+      "related": [
+        "running-head",
+        "section-21",
+        "blueprint-21",
+        "day-train"
+      ],
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Big year by Open Stationery (https://openstationery.com/calendars/big-year/). CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "description": "Three weeks per row on a single landscape sheet. Grey weekends and dark month flags guide the eye. Each day leaves room for a handwritten or typed note.",
+      "type": "calendar",
+      "year": 2027,
+      "period": "year",
+      "sheets": 1,
+      "orientation": "landscape",
+      "href": "calendars/big-year/",
+      "cover": "big-year/original/cover.webp",
+      "capabilities": {
+        "paper": [
+          "a0",
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "letter",
+          "legal",
+          "tabloid",
+          "arch-c",
+          "arch-d"
+        ],
+        "defaultPaper": "a3",
+        "weekStarts": [
+          "mon",
+          "sun"
+        ],
+        "weekendStyles": [],
+        "formats": [
+          "pdf",
+          "pdf-bleed",
+          "svg",
+          "pdf-fillable"
+        ],
+        "customInk": true,
+        "photoSlots": 0
+      },
+      "recommendations": [
+        "section-21",
+        "blueprint-21",
+        "day-train",
+        "running-head",
+        "relay",
+        "telegrid"
       ]
     },
     {
@@ -662,9 +759,9 @@
         "section-21",
         "tide-21",
         "relay",
+        "big-year",
         "register",
-        "day-train",
-        "perforation"
+        "day-train"
       ]
     },
     {
@@ -1172,11 +1269,11 @@
       },
       "recommendations": [
         "blueprint-21",
+        "big-year",
         "register",
         "tide-21",
         "relay",
-        "swiss-matrix-37",
-        "square-grid-metric"
+        "swiss-matrix-37"
       ]
     },
     {
@@ -2330,7 +2427,7 @@
         "section-21",
         "tide-21",
         "register",
-        "railway"
+        "big-year"
       ]
     },
     {

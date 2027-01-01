@@ -105,6 +105,31 @@ try{
   await p.reload()
   assert(await p.locator('#languageLabel').isHidden())
   assert.equal(await p.evaluate(()=>ticket.lang),'en')
+  await p.goto(base+'#design=big-year')
+  await p.reload()
+  assert.equal(await p.inputValue('#size'),'a3')
+  assert.match(await p.textContent('#sizes'),/19\.5 × 15\.9 mm/)
+  for(const [start,offset] of [['',4],['-sun',5]]){
+    await p.selectOption('#start',start)
+    await p.selectOption('#language',start?'ko':'en')
+    const [dates,fields]=await p.evaluate(async()=>{
+      const doc=new DOMParser().parseFromString(await press.preview(ticket),'image/svg+xml')
+      const [,pdf]=await press.download(ticket,'digital')
+      const names=Array.from((await pdf.text()).matchAll(/\/T \((2027-\d\d-\d\d)\)/g),m=>m[1])
+      return [doc.querySelector('metadata').textContent.split(' '),names]
+    })
+    assert.equal(dates.length,365)
+    assert.equal(fields.length,365)
+    // Measure against the original A3 sheet, including the unruled opening days.
+    for(const [i,entry] of dates.entries()){
+      const [iso,xy]=entry.split('@')
+      assert.equal(iso,new Date(Date.UTC(2027,0,i+1)).toISOString().slice(0,10))
+      assert.equal(fields[i],iso)
+      const [x,y]=xy.split(',').map(n=>Number(n)*297/1000)
+      assert(Math.abs(x-(5+((i+offset)%21+.5)*410/21))<.05,iso)
+      assert(Math.abs(y-(5+(Math.floor((i+offset)/21)+.5)*287/18))<.05,iso)
+    }
+  }
   assert.deepEqual(errors,[])
   console.log(checked,'translated plates, links, related sheets, saved language, SVG and fillable PDF passed.')
 }finally{await browser.close()}

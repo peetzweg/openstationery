@@ -12,6 +12,8 @@ DESIGNS=[
  ('six-pairs','Six pairs','year','P',VERM,'Two rows of six daily lists. Oversized italic month initials and red weekend dates keep a long plan easy to scan.'),
  ('orbit-365','Orbit 365','year','P',VERM,'A polar year chart. Follow each spoke outwards through one week. Month bands run around the rim, weekends in red.'),
  ('verso','Verso','year','P',INK,'A black typographic masthead over twelve compact calendars. The first of each month is set in reverse.'),
+ ('big-year','Big year','year','L',('ffffff','1a1a1a','4d4d4d','b3b3b3','ebebeb'),
+  'Three weeks per row on a single landscape sheet. Grey weekends and dark month flags guide the eye. Each day leaves room for a handwritten or typed note.'),
 ]
 JAN=date(2027,1,1)
 DAY=timedelta(days=1)
@@ -23,7 +25,7 @@ def weekday(c,j):
     return c.weekday_label(j,day_abbr[j].upper())
 
 def draw(c,i,m):
-    (weekly,running_head,six_pairs,orbit,verso)[i](c)
+    (weekly,running_head,six_pairs,orbit,verso,big_year)[i](c)
 
 def weekly(c):
     p,k,a,s,t=c.colors
@@ -192,3 +194,43 @@ def verso(c):
                     col=p
                 c.text(xx,yy+6,n,19,col,'sans','center')
                 c.day(date(2027,m,n),xx,yy)
+
+
+def big_year(c):
+    """Continuous three-week rows. Measurements are from the A3 master."""
+    paper,number,flag,rule,weekend=c.colors
+    mm=c.h/297
+    pt=mm*25.4/72
+    edge=5*mm
+    offset=c.column(JAN.weekday())
+    cols=21
+    dx=(c.w-2*edge)/cols
+    dy=(c.h-2*edge)/ceil((365+offset)/cols)
+    size=16*pt/3
+    bold='avenir-bold'
+    # The original year sits in the unused days before 1 January.
+    tracking=31*pt-c.width('2',48*pt,bold)
+    c.text(edge+offset*dx/2,edge+dy/2+15*pt,JAN.year,48*pt,
+           c.mix(paper,number,8/9),bold,'center',tracking=tracking)
+    for i in range(365):
+        d=JAN+i*DAY
+        row,col=divmod(i+offset,cols)
+        x,y=edge+col*dx,edge+row*dy
+        wd=d.weekday()
+        c.rect(x,y,dx,dy,weekend if wd>=5 else None,rule,.2*mm)
+        c.day(d,x+dx/2,y+dy/2)
+        c.field(d,x+2*pt,y+12*pt,dx-4*pt,dy-14*pt)
+        baseline=y+size+2*pt
+        if d.day==1:
+            label=month(c,d.month)
+            face=c.type_style(label,bold)[0]
+            width=min(dx*.4,c.width(label,size,face))
+            c.rect(x-.25*mm,y+.1*mm,.5*mm,dy-.2*mm,flag)
+            c.rect(x,y+.1*mm,width+3.2*pt,10.516*pt,flag)
+            c.text(x+1.6*pt,baseline,label,size,paper,bold,maxw=width)
+        right=x+dx-2*pt
+        digits=str(d.day)
+        tracking=3*pt-c.width('0',size,bold)
+        c.text(right,baseline,digits,size,number,bold,'right',tracking=tracking)
+        c.text(right-(3*len(digits)+1)*pt,baseline,weekday(c,wd),size,
+               c.mix(paper,number,2/3),'avenir','right',dx*.38)

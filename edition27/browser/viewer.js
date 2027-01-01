@@ -647,6 +647,11 @@ function update(){
  $('press').textContent=paperName(s)+' PDF  ·  3 mm bleed ↓';
  $('sizes').textContent=(!set&&it.kind!=='sheet'&&s!=='native'&&Math.min(...dims)<594?'Fine print. '+(it.write?'Use A1 or larger for handwriting. ':'Check at actual size. '):set&&s!=='native'&&Math.min(...dims)<297?'Small format. Check at actual size. ':'')+
  (roll?'Reflowed to four weeks across. ':'')+'Vector artwork. No fonts needed.';
+ if(it.id==='big-year'){
+  const scale=Math.min(dims[0]/420,dims[1]/297);
+  $('sizes').textContent='Day boxes '+(scale*410/21).toFixed(1)+' × '+(scale*287/18).toFixed(1)+' mm. '+
+    (scale<.98?'Small type. Try A3 or larger for handwriting. ':'')+'Print at 100%.';
+ }
  if(it.sheetSpec){
   const [W,H]=dims,sp=it.sheetSpec,step=sp.step;
   if(sp.pattern==='lines'){

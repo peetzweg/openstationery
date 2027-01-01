@@ -50,7 +50,7 @@ def check_svg(path,spec,month,size,first,module):
                 assert x==xs[col],(path,d,x,col)
                 after=d+dt.timedelta(days=7)
                 if after in slots:assert slots[after][1]>y,(path,d)
-    if slug in ('relay','day-train','tide-21','weekend-index','perforation','blueprint-21','section-21','folio','splices','railway','staves','new-wave','plan-view','typecase'):
+    if slug in ('big-year','relay','day-train','tide-21','weekend-index','perforation','blueprint-21','section-21','folio','splices','railway','staves','new-wave','plan-view','typecase'):
         axis=int(slug in ('railway','staves','new-wave','plan-view','typecase'))
         slots=sorted({xy[axis] for xy in dates.values()})
         for d,xy in dates.items():

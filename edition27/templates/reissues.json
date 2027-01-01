@@ -138,6 +138,44 @@
         "typography",
         "minimal"
       ]
+    },
+    "big-year": {
+      "styles": [
+        "planner",
+        "linear",
+        "minimal"
+      ],
+      "sunday": true,
+      "languages": [
+        "en",
+        "es",
+        "fr",
+        "de",
+        "pt",
+        "hi",
+        "ko",
+        "zh-Hans",
+        "zh-Hant",
+        "ja"
+      ],
+      "keywords": [
+        "Typst",
+        "cal04",
+        "year grid",
+        "three weeks",
+        "21 days",
+        "weekends",
+        "month flags",
+        "A3",
+        "handwriting",
+        "monochrome"
+      ],
+      "related": [
+        "running-head",
+        "section-21",
+        "blueprint-21",
+        "day-train"
+      ]
     }
   }
 }

@@ -34,17 +34,17 @@ Use **Copy credit** in the editor for the original attribution. New exports from
 
 ## 2027 calendars
 
-The 133 templates include 64 annual calendars, 62 monthly sets, a 53-sheet weekly planner and six metric and imperial writing papers. Choose from A5 through A0, US Letter, Legal, Tabloid and ARCH C or D. Try the [annual specimens](docs/2027-annual.pdf), [monthly specimens](docs/2027-monthly.pdf), [A5 sampler](docs/2027-notebooks.pdf) or [writing tests](docs/in-use.pdf).
+The 134 templates include 65 annual calendars, 62 monthly sets, a 53-sheet weekly planner and six metric and imperial writing papers. Choose from A5 through A0, US Letter, Legal, Tabloid and ARCH C or D. Try the [annual specimens](docs/2027-annual.pdf), [monthly specimens](docs/2027-monthly.pdf), [A5 sampler](docs/2027-notebooks.pdf) or [writing tests](docs/in-use.pdf).
 
 - **Print language** filters the collection by the wording printed on the sheet. Try [Korean Sidenote](https://openstationery.com/calendars/sidenote/#design=sidenote&lang=ko) or [Simplified Chinese Reservoir](https://openstationery.com/calendars/reservoir/#design=reservoir&lang=zh-Hans). The site interface is in English. The reissues, white-paper terminals and Cobalt index support English, German, French, Spanish, Portuguese, Hindi, Japanese, Korean, Simplified Chinese and Traditional Chinese.
 - **All** opens the full catalogue. The gallery ranks popular templates first and uses the editorial order to break ties. Filter by style, author or series.
 - **Photos** turns your images into one of ten vector print treatments on this device. Try [Silverprint](https://openstationery.com/calendars/silverprint/) or [Contact strip](https://openstationery.com/calendars/contact-strip/).
 - **Terminal** uses IBM Plex Mono, character shading and weekend strips. Start with [Linefeed](https://openstationery.com/calendars/linefeed/).
-- **Write-in** shows 31 planners with handwriting and typed examples. Download the blank editable PDF to enter your own dates.
+- **Write-in** shows 32 planners with handwriting and typed examples. Download the blank editable PDF to enter your own dates.
 - **[A5 notebooks](https://openstationery.com/#notebooks)** includes Longhand, Sidenote and Rest days. Each month has a separate notes field. Choose a month and paper size to see the smallest day box and the notes area in millimetres.
 - **Off duty** explores wide weekends, month flags, folded weekly rows and playful display lettering.
 - **Single ink** includes eight presets with [A4](docs/inks-a4.pdf) and [Letter](docs/inks-letter.pdf) print proofs.
-- **Reissues** keeps five designs from 118 early studies. The annual selection includes Running head, Six pairs, Orbit 365 and Verso. [Seven lines](https://openstationery.com/calendars/seven-lines/) has a page for every week. The [original IDs](edition27/reissues.json) and [retired reissues](edition27/retired.json) open the closest available planner. Git history preserves earlier drafts.
+- **Reissues** brings six early layouts to the editor. [Big year](https://openstationery.com/calendars/big-year/) restores the landscape three-week grid on A3 with shaded weekends and 365 fillable fields. Running head, Six pairs, Orbit 365 and Verso are annual sheets. [Seven lines](https://openstationery.com/calendars/seven-lines/) has a page for every week.
 - **Paper terminals** brings four white-paper ASCII layouts to the editor. Try [Carriage](https://openstationery.com/calendars/carriage/) or [Fanfold](https://openstationery.com/calendars/fanfold/).
 - Every template page offers a downloadable 1600 × 1280 PNG mockup made from the print cover and a Blender scene matched to the paper format. Rebuild the stages with `blender -b -P edition27/studio_scene.py`, followed by `make web`.
 

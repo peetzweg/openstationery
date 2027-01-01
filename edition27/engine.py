@@ -38,6 +38,19 @@ def num(v):
 
 @lru_cache(None)
 def face(font):
+    # Big year uses the system's Avenir Next outlines where available.
+    # No system font files are copied into the browser or repository.
+    if font in ('avenir','avenir-bold'):
+        collection = Path('/System/Library/Fonts/Avenir Next.ttc')
+        if collection.is_file():
+            from fontTools.ttLib import TTCollection
+            name = 'AvenirNext-Bold' if font=='avenir-bold' else 'AvenirNext-Regular'
+            data = collection.read_bytes()
+            from io import BytesIO
+            for index,tt in enumerate(TTCollection(BytesIO(data),lazy=True).fonts):
+                if tt['name'].getDebugName(6)==name:
+                    return hb.Font(hb.Face(data,index)), tt.getGlyphSet(), tt.getGlyphOrder()
+        return face('bold' if font=='avenir-bold' else 'sans')
     path = FACES[font]
     tt = TTFont(path)
     f = hb.Font(hb.Face(path.read_bytes()))

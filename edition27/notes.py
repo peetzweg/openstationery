@@ -13,7 +13,7 @@ STUDIES=('blueprint-21','section-21','register','day-train','weekend-index','res
 
 
 def writable(group,slug):
-    return group in ('pocket','forms','plotter','cobalt','weekend') or slug in ('relay','register')
+    return group in ('pocket','forms','plotter','cobalt','weekend') or slug in ('relay','register','big-year')
 
 
 def secondary(slug,d,rect):

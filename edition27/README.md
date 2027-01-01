@@ -1,8 +1,8 @@
 # Edition 27
 
-Open [the gallery](../docs/index.html) in a browser. The 133 designs comprise 64 annual posters, 62 twelve-page monthly sets, one weekly planner and six writing papers. Each specimen volume ([annual](../docs/2027-annual.pdf), [monthly](../docs/2027-monthly.pdf)) has one bookmarked page per design, using January for monthly sets. The gallery shows every month at full vector resolution.
+Open [the gallery](../docs/index.html) in a browser. The 134 designs comprise 65 annual posters, 62 twelve-page monthly sets, one weekly planner and six writing papers. Each specimen volume ([annual](../docs/2027-annual.pdf), [monthly](../docs/2027-monthly.pdf)) has one bookmarked page per design, using January for monthly sets. The gallery shows every month at full vector resolution.
 
-The [five reissues](series/reissues.py) bring classic grid layouts into the same native renderer as the main collection. The weekly planner has 53 sheets, including two partial weeks, for both Monday and Sunday starts.
+The [six reissues](series/reissues.py) bring classic grid layouts into the same native renderer as the main collection. The weekly planner has 53 sheets, including two partial weeks, for both Monday and Sunday starts.
 
 Use `build/e27env/bin/python edition27/refresh.py console reissues` to rebuild selected series in the web package. Then run `make web` and `node edition27/browser/cards.mjs` to update the catalog, links and social cards.
 
@@ -18,7 +18,8 @@ The measurements come from the artwork. Use the actual paper and pen to check bl
 
 ## Compare layouts
 
-- Start with **Write-in**. Pen and Typed show the same example appointments on the 31 fillable designs. Pen uses the Kalam typeface with small variations and hand-drawn marks. The [writing study](../docs/in-use.pdf) pairs the two treatments on nine designs.
+- Start with **Write-in**. Pen and Typed show the same example appointments on the fillable designs. Pen uses the Kalam typeface with small variations and hand-drawn marks. The [writing study](../docs/in-use.pdf) pairs the two treatments on nine designs.
+- **Big year** follows the A3 landscape reference with 21 days per row, 5 mm margins and 19.5 × 15.9 mm day boxes. Rendering uses Avenir Next on macOS and falls back to Inter elsewhere. The published PDF and SVG use vector outlines.
 - **Blueprint 21** repeats the month after every line break, and puts a heavy tab on day one. **Day train** follows a fortnight and gives each Saturday and Sunday a reservation circle. **Weekend index** and **Reservoir** double the space for weekend plans. **Relay** has a separate 1600 × 600 mm roll layout with four weeks per line.
 - **Filters** offers text search, series, orientation, ink, week flexibility, preferred download paper and designer. The paper selection sets the default print PDF. All standard sizes exist for every design. Panorama narrows the collection to Relay.
 - **Saved** stores a shortlist with print settings in the current browser when local storage is available. Export the list before moving between browsers. No account or network is required. Click the artwork to magnify it and use the arrow keys to compare adjacent designs.

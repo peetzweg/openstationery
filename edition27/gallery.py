@@ -10,7 +10,7 @@ from press import EDITIONS, FAMILIES, catalog, flexible, inks, page, papers, pdf
 
 # Select by slug, so adding a family never silently changes the opening spread.
 PICKS=[
-    'long-weekend','carriage','day-train','seven-lines','quicksilver','tabstop',
+    'long-weekend','carriage','day-train','seven-lines','big-year','quicksilver','tabstop',
     'blueprint-21','verso','date-wheel','silverprint','fanfold','longhand',
     'section-21','telegrid','reservoir','register','perforation',
     'carbon-copy','orbit-365','sidenote','running-head','contact-strip',
@@ -38,6 +38,8 @@ def entries():
                           stocks={e:inks(tuple('#'+k.lstrip('#') for k in colors),e)[0] for e in EDITIONS},
                           wall=('letter' if slug.endswith('-imperial') else 'a4') if period=='sheet' else ('a2' if period in ('month','week') else 'a1'),
                           pick=slug in PICKS))
+        if slug=='big-year':
+            items[-1]['wall']='a3'
         if group=='paper':
             items[-1]['sheetSpec']={**PAPER_SPECS[slug],'colors':['#'+k.lstrip('#') for k in colors]}
         if group=='pocket':
