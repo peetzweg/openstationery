@@ -1,97 +1,141 @@
-/* Interactive Amo-style morphing brand showcase & one-click copy helpers for /brand/. */
+/* Opinionated Amo-style eased hero & single-ink specimen showcase for /brand/. */
 ;(() => {
-  const HELIX = [[6.4,7.4],[11.2,10.37],[16.0,11.6],[20.8,10.37],[25.6,7.4]]
-  const rot = (cx, a = 20) => `rotate(${a} ${cx} 16)`
-  function helixSvg(mode, useAcc = false) {
-    if (mode === 'classic') return `<svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.85">${HELIX.map(([cx,ry]) => `<ellipse cx="${cx}" cy="16" rx="3.7" ry="${ry}" transform="${rot(cx)}"/>`).join('')}</g></svg>`
-    if (mode === 'swiss') return `<svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.05">${HELIX.map(([cx,ry]) => `<ellipse cx="${cx}" cy="16" rx="3.55" ry="${ry}" transform="${rot(cx,14)}"/>`).join('')}</g></svg>`
-    if (mode === 'terminal') return `<svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="0.4 2.25">${HELIX.map(([cx,ry]) => `<ellipse cx="${cx}" cy="16" rx="3.7" ry="${ry}" transform="${rot(cx)}"/>`).join('')}</g></svg>`
-    if (mode === 'didone') return `<svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="0.9">${HELIX.map(([cx,ry]) => `<ellipse cx="${cx}" cy="16" rx="3.8" ry="${ry}" transform="${rot(cx,22)}"/>`).join('')}</g><g fill="none" stroke="currentColor" stroke-width="2.15" stroke-dasharray="14 28" stroke-dashoffset="4">${HELIX.map(([cx,ry]) => `<ellipse cx="${cx}" cy="16" rx="3.5" ry="${ry-0.4}" transform="${rot(cx,22)}"/>`).join('')}</g></svg>`
-    if (mode === 'heavy') return `<svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.55">${HELIX.map(([cx,ry]) => `<ellipse cx="${cx}" cy="16" rx="3.6" ry="${ry-0.3}" transform="${rot(cx,18)}"/>`).join('')}</g></svg>`
-    if (mode === 'timetable') return `<svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.95">${HELIX.map(([cx,ry]) => `<ellipse cx="${cx}" cy="16" rx="2.75" ry="${ry*1.03}" transform="${rot(cx,11)}"/>`).join('')}</g></svg>`
-    if (mode === 'sticker') return `<svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3.45">${HELIX.map(([cx,ry]) => `<ellipse cx="${cx}" cy="16" rx="3.7" ry="${ry-0.5}" transform="${rot(cx,21)}"/>`).join('')}</g><g fill="none" stroke="var(--cutout,#fff)" stroke-width="1.05">${HELIX.map(([cx,ry]) => `<ellipse cx="${cx}" cy="16" rx="3.7" ry="${ry-0.5}" transform="${rot(cx,21)}"/>`).join('')}</g></svg>`
-    if (mode === 'pen') {
-      const jit = [[6.3,7.6,22],[11.1,10.1,18],[16.2,11.7,21],[20.7,10.5,19],[25.4,7.2,23]]
-      return `<svg viewBox="0 0 34 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"><path d="M1.5 22.5 Q3.8 19.2 5.4 16.4"/>${jit.map(([cx,ry,a]) => `<ellipse cx="${cx}" cy="16" rx="3.6" ry="${ry}" transform="rotate(${a} ${cx} 16)"/>`).join('')}<path d="M27.6 15.2 Q30.2 12.2 32.5 11.4"/></g></svg>`
+  const TAU = Math.PI * 2
+  function buildHelixPath(opts = {}) {
+    const {samples = 220, rx = 3.55, ryBase = 7.4, ryAmp = 4.1, angleDeg = 20, wobble = 0} = opts
+    const rot = angleDeg * Math.PI / 180, cosR = Math.cos(rot), sinR = Math.sin(rot)
+    let d = ''
+    for (let i = 0; i <= samples; i++) {
+      const s = i / samples
+      const theta = s * 4.62 * TAU + Math.PI * 0.72
+      let cx = 6.6 + 18.6 * s
+      let ry = ryBase + ryAmp * Math.sin(Math.PI * s)
+      if (wobble) {
+        ry += wobble * Math.sin(s * 17.3)
+        cx += wobble * 0.35 * Math.cos(s * 11.7)
+      }
+      const lx = rx * Math.cos(theta), ly = ry * Math.sin(theta)
+      const px = cx + lx * cosR - ly * sinR
+      const py = 16 + lx * sinR + ly * cosR
+      d += (i === 0 ? 'M' : 'L') + px.toFixed(2) + ' ' + py.toFixed(2)
     }
-    if (mode === 'blueprint') return `<svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-opacity="0.35" stroke-width="0.6" stroke-dasharray="1.5 1.5"><line x1="0" y1="16" x2="32" y2="16"/><line x1="16" y1="1" x2="16" y2="31"/></g><g fill="none" stroke="currentColor" stroke-width="1.05">${HELIX.map(([cx,ry]) => `<ellipse cx="${cx}" cy="16" rx="3.7" ry="${ry}" transform="${rot(cx)}"/>`).join('')}</g></svg>`
-    if (mode === 'riso') {
-      const c2 = useAcc ? 'var(--accent2,currentColor)' : 'currentColor'
-      const op = useAcc ? '0.82' : '0.32'
-      return `<svg viewBox="0 0 34 34" aria-hidden="true"><g fill="none" stroke="${c2}" stroke-opacity="${op}" stroke-width="2.1" transform="translate(1.7,1.0)">${HELIX.map(([cx,ry]) => `<ellipse cx="${cx}" cy="16" rx="3.7" ry="${ry}" transform="${rot(cx)}"/>`).join('')}</g><g fill="none" stroke="currentColor" stroke-width="2.1">${HELIX.map(([cx,ry]) => `<ellipse cx="${cx}" cy="16" rx="3.7" ry="${ry}" transform="${rot(cx)}"/>`).join('')}</g></svg>`
-    }
+    return d
+  }
+
+  const PATHS = {
+    classic:   buildHelixPath(),
+    swiss:     buildHelixPath({rx: 3.45, angleDeg: 14}),
+    terminal:  buildHelixPath(),
+    didone:    buildHelixPath({rx: 3.7, angleDeg: 22}),
+    heavy:     buildHelixPath({rx: 3.55, ryBase: 7.3, ryAmp: 3.8, angleDeg: 18}),
+    timetable: buildHelixPath({rx: 2.7, ryBase: 7.8, ryAmp: 4.2, angleDeg: 11}),
+    sticker:   buildHelixPath({rx: 3.6, ryBase: 7.2, ryAmp: 3.7, angleDeg: 21}),
+    pen:       buildHelixPath({rx: 3.55, angleDeg: 21, wobble: 0.55}),
+    blueprint: buildHelixPath(),
+    riso:      buildHelixPath(),
+  }
+
+  function helixSvg(mode) {
+    const base = 'fill="none" stroke-linecap="round" stroke-linejoin="round"'
+    const d = PATHS[mode]
+    if (mode === 'classic') return `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="${d}" ${base} stroke="currentColor" stroke-width="1.9"/></svg>`
+    if (mode === 'swiss') return `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="${d}" ${base} stroke="currentColor" stroke-width="2.05"/></svg>`
+    if (mode === 'terminal') return `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="${d}" ${base} stroke="currentColor" stroke-width="1.75" stroke-dasharray="0.45 2.4"/></svg>`
+    if (mode === 'didone') return `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="${d}" ${base} stroke="currentColor" stroke-width="0.92"/><path d="${d}" ${base} stroke="currentColor" stroke-width="2.15" stroke-dasharray="13 29" stroke-dashoffset="4"/></svg>`
+    if (mode === 'heavy') return `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="${d}" ${base} stroke="currentColor" stroke-width="2.55"/></svg>`
+    if (mode === 'timetable') return `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="${d}" ${base} stroke="currentColor" stroke-width="1.95"/></svg>`
+    if (mode === 'sticker') return `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="${d}" ${base} stroke="currentColor" stroke-width="3.45"/><path d="${d}" ${base} stroke="var(--cutout,#fff)" stroke-width="1.05"/></svg>`
+    if (mode === 'pen') return `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="${d}" ${base} stroke="currentColor" stroke-width="1.55"/></svg>`
+    if (mode === 'blueprint') return `<svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-opacity="0.35" stroke-width="0.6" stroke-dasharray="1.5 1.5"><line x1="0" y1="16" x2="32" y2="16"/><line x1="16" y1="1" x2="16" y2="31"/></g><path d="${d}" ${base} stroke="currentColor" stroke-width="1.08"/></svg>`
+    if (mode === 'riso') return `<svg viewBox="0 0 34 34" aria-hidden="true"><path d="${d}" ${base} stroke="currentColor" stroke-opacity="0.28" stroke-width="2.1" transform="translate(1.6 0.95)"/><path d="${d}" ${base} stroke="currentColor" stroke-width="2.1"/></svg>`
     return ''
   }
 
+  // 10 optically-locked, single-ink brand voices
   const VERSIONS = [
-    {id:'01', slug:'cobalt-classic', pal:'pal-01', name:'Cobalt Classic', font:'Cooper Bold Italic', fit:'Hero · Cobalt · Editorial',
-     render: acc => `<div class="b-lockup bl-01"><div class="b-mark">${helixSvg('classic',acc)}</div><div class="b-word-slot"><span class="b-word">Open Stationery</span></div></div>`},
-    {id:'02', slug:'swiss-grid', pal:'pal-02', name:'Swiss Grid', font:'Inter Bold', fit:'Minimal · Swiss · Planners',
-     render: acc => `<div class="b-lockup bl-02"><div class="b-mark">${helixSvg('swiss',acc)}</div><div class="b-word-slot"><span class="b-word">Open Stationery</span></div></div>`},
-    {id:'03', slug:'paper-terminal', pal:'pal-03', name:'Paper Terminal', font:'IBM Plex Mono', fit:'Console · Carriage · Fanfold',
-     render: acc => `<div class="b-lockup bl-03"><div class="b-mark">${helixSvg('terminal',acc)}</div><div class="b-word-slot"><span class="b-word">OPEN STATIONERY</span></div></div>`},
-    {id:'04', slug:'didone-folio', pal:'pal-04', name:'Didone Folio', font:'Bodoni Moda + Italic', fit:'Bookplate · Folio · Literary',
-     render: acc => `<div class="b-lockup bl-04"><div class="b-mark">${helixSvg('didone',acc)}</div><div class="b-word-slot"><span class="b-word"><span class="w1">OPEN</span><span class="w2">Stationery</span></span></div></div>`},
-    {id:'05', slug:'heavy-poster', pal:'pal-05', name:'Heavy Poster', font:'Archivo Black', fit:'Posters · Brutalist · Bauhaus',
-     render: acc => `<div class="b-lockup bl-05"><div class="b-mark">${helixSvg('heavy',acc)}</div><div class="b-word-slot"><span class="b-word">Open Stationery</span></div></div>`},
-    {id:'06', slug:'railway-timetable', pal:'pal-06', name:'Railway Timetable', font:'Barlow Condensed', fit:'Day-train · Schedules · Transit',
-     render: acc => `<div class="b-lockup bl-06"><div class="b-mark">${helixSvg('timetable',acc)}</div><div class="b-word-slot"><span class="b-word">OPEN STATIONERY</span></div></div>`},
-    {id:'07', slug:'sticker-press', pal:'pal-07', name:'Sticker Press', font:'Bagel Fat One', fit:'Off-duty · Playful · Weekend',
-     render: acc => `<div class="b-lockup bl-07"><div class="b-mark">${helixSvg('sticker',acc)}</div><div class="b-word-slot"><span class="b-word">Open <span class="b-acc">Stationery</span></span></div></div>`},
-    {id:'08', slug:'ballpoint-note', pal:'pal-08', name:'Ballpoint Note', font:'Kalam', fit:'A5 Notebooks · Sidenote · Write-in',
-     render: acc => `<div class="b-lockup bl-08"><div class="b-mark">${helixSvg('pen',acc)}</div><div class="b-word-slot"><span class="b-word">Open Stationery</span></div></div>`},
-    {id:'09', slug:'blueprint-plotter', pal:'pal-09', name:'Blueprint Plotter', font:'Inter Regular', fit:'Blueprint 21 · Plotter · Forms',
-     render: acc => `<div class="b-lockup bl-09"><div class="b-mark">${helixSvg('blueprint',acc)}</div><div class="b-word-slot"><span class="b-word">OPEN STATIONERY</span></div></div>`},
-    {id:'10', slug:'riso-letterpress', pal:'pal-10', name:'Riso Letterpress', font:'Cooper Bold', fit:'Material · Risograph · Specimens',
-     render: acc => `<div class="b-lockup bl-10"><div class="b-mark">${helixSvg('riso',acc)}</div><div class="b-word-slot"><span class="b-word">Open <span class="b-acc">Stationery</span></span></div></div>`},
+    {id:'01', pal:'pal-01', name:'Cobalt Classic', font:'Cooper Bold Italic', fit:'Hero · Cobalt · Editorial',
+     render: () => `<div class="b-lockup bl-01"><div class="b-mark">${helixSvg('classic')}</div><div class="b-word-slot"><span class="b-word">Open Stationery</span></div></div>`},
+    {id:'02', pal:'pal-02', name:'Swiss Grid', font:'Inter Bold', fit:'Minimal · Swiss · Planners',
+     render: () => `<div class="b-lockup bl-02"><div class="b-mark">${helixSvg('swiss')}</div><div class="b-word-slot"><span class="b-word">Open Stationery</span></div></div>`},
+    {id:'03', pal:'pal-03', name:'Paper Terminal', font:'IBM Plex Mono', fit:'Console · Carriage · Fanfold',
+     render: () => `<div class="b-lockup bl-03"><div class="b-mark">${helixSvg('terminal')}</div><div class="b-word-slot"><span class="b-word">OPEN STATIONERY</span></div></div>`},
+    {id:'04', pal:'pal-04', name:'Didone Folio', font:'Bodoni Moda + Italic', fit:'Bookplate · Folio · Literary',
+     render: () => `<div class="b-lockup bl-04"><div class="b-mark">${helixSvg('didone')}</div><div class="b-word-slot"><span class="b-word"><span class="w1">OPEN</span><span class="w2">Stationery</span></span></div></div>`},
+    {id:'05', pal:'pal-05', name:'Heavy Poster', font:'Archivo Black', fit:'Posters · Brutalist · Bauhaus',
+     render: () => `<div class="b-lockup bl-05"><div class="b-mark">${helixSvg('heavy')}</div><div class="b-word-slot"><span class="b-word">Open Stationery</span></div></div>`},
+    {id:'06', pal:'pal-06', name:'Railway Timetable', font:'Barlow Condensed', fit:'Day-train · Schedules · Transit',
+     render: () => `<div class="b-lockup bl-06"><div class="b-mark">${helixSvg('timetable')}</div><div class="b-word-slot"><span class="b-word">OPEN STATIONERY</span></div></div>`},
+    {id:'07', pal:'pal-07', name:'Sticker Press', font:'Bagel Fat One', fit:'Off-duty · Playful · Weekend',
+     render: () => `<div class="b-lockup bl-07"><div class="b-mark">${helixSvg('sticker')}</div><div class="b-word-slot"><span class="b-word">Open Stationery</span></div></div>`},
+    {id:'08', pal:'pal-08', name:'Ballpoint Note', font:'Kalam', fit:'A5 Notebooks · Sidenote · Write-in',
+     render: () => `<div class="b-lockup bl-08"><div class="b-mark">${helixSvg('pen')}</div><div class="b-word-slot"><span class="b-word">Open Stationery</span></div></div>`},
+    {id:'09', pal:'pal-09', name:'Blueprint Plotter', font:'Inter Regular', fit:'Blueprint 21 · Plotter · Forms',
+     render: () => `<div class="b-lockup bl-09"><div class="b-mark">${helixSvg('blueprint')}</div><div class="b-word-slot"><span class="b-word">OPEN STATIONERY</span></div></div>`},
+    {id:'10', pal:'pal-10', name:'Riso Letterpress', font:'Cooper Bold', fit:'Material · Risograph · Specimens',
+     render: () => `<div class="b-lockup bl-10"><div class="b-mark">${helixSvg('riso')}</div><div class="b-word-slot"><span class="b-word">Open Stationery</span></div></div>`},
+  ]
+
+  // Opinionated non-linear eased Amo rhythm: breathes on hero voices, accelerates & decelerates through bursts!
+  // [versionIndex, durationMs, ground ('pal' | 'paper' | 'cobalt')]
+  const CHOREO = [
+    [0, 1450, 'pal'],
+    [1,  320, 'paper'],
+    [2,  210, 'paper'],
+    [3,  140, 'paper'],
+    [6,  115, 'paper'],
+    [7,  125, 'paper'],
+    [8,  175, 'paper'],
+    [9,  270, 'paper'],
+    [4, 1300, 'pal'],
+    [5,  300, 'pal'],
+    [6,  200, 'pal'],
+    [7,  135, 'pal'],
+    [8,  115, 'pal'],
+    [9,  130, 'pal'],
+    [1,  185, 'pal'],
+    [2,  290, 'pal'],
+    [3, 1300, 'pal'],
+    [8, 1150, 'pal'],
+    [9,  280, 'cobalt'],
+    [7,  190, 'cobalt'],
+    [6,  135, 'cobalt'],
+    [5,  115, 'cobalt'],
+    [4,  115, 'cobalt'],
+    [3,  145, 'cobalt'],
+    [2,  205, 'cobalt'],
+    [1,  310, 'cobalt'],
   ]
 
   const stage = document.getElementById('brandStage')
   const mount = document.getElementById('brandMount')
+  const caption = document.getElementById('brandCaption')
   const grid = document.getElementById('brandGrid')
   const mono = document.getElementById('brandMono')
   if (!stage || !mount || !grid || !mono) return
 
-  const idxEl = document.getElementById('bIdx')
-  const nameEl = document.getElementById('bName')
-  const subEl = document.getElementById('bSub')
-  const playBtn = document.getElementById('bPlay')
-  const speedBtn = document.getElementById('bSpeed')
-  const modeBtn = document.getElementById('bMode')
-  const groundBtn = document.getElementById('bGround')
-  const guideBtn = document.getElementById('bGuides')
-
-  const SPEEDS = [{ms:380,label:'0.38s'},{ms:650,label:'0.65s'},{ms:1200,label:'1.2s'}]
-  const GROUNDS = [
-    {cls:'ground-paper',label:'Paper',acc:false},
-    {cls:'ground-cobalt',label:'Cobalt',acc:false},
-    {cls:'ground-ink',label:'Ink',acc:false},
-    {cls:'palette',label:'Palettes',acc:true},
-  ]
-
   const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  let current = 0, playing = !reduced, speedIdx = 0, morph = false, groundIdx = 0, guides = false, timer = null
+  let step = 0, hovered = false, timer = null
 
   VERSIONS.forEach((v, i) => {
-    const stem = `${v.id}-${v.slug}`
     const card = document.createElement('div')
     card.className = 'brand-card'
     card.innerHTML = `
-      <div class="brand-swatch ${v.pal}" title="Inspect ${v.name} on stage">${v.render(true)}</div>
+      <div class="brand-swatch ${v.pal}">${v.render()}</div>
       <div class="brand-card-foot">
-        <div><span class="brand-card-title"><em>${v.id}</em>${v.name}</span><span class="brand-card-meta">${v.font} · ${v.fit}</span></div>
-        <div class="brand-dl">
-          <a href="brand/logos/${stem}.svg" download="${stem}.svg">Color SVG ↓</a>
-          <a href="brand/logos/${stem}-mono.svg" download="${stem}-mono.svg">Mono SVG ↓</a>
-        </div>
+        <span class="brand-card-title"><em>${v.id}</em>${v.name}</span>
+        <span class="brand-card-meta">${v.font} · ${v.fit}</span>
       </div>`
-    card.querySelector('.brand-swatch').addEventListener('click', () => { setPlaying(false); show(i) })
+    card.addEventListener('click', () => {
+      clearTimeout(timer)
+      renderFrame(i, 'pal')
+      stage.scrollIntoView({behavior: 'smooth', block: 'center'})
+      if (!reduced) timer = setTimeout(tick, 2200)
+    })
     grid.appendChild(card)
 
     const cell = document.createElement('div')
     cell.className = 'brand-mono-cell'
-    cell.innerHTML = `<span class="num">${v.id}</span>${v.render(false)}`
-    cell.addEventListener('click', () => { setPlaying(false); show(i) })
+    cell.innerHTML = `<span class="num">${v.id}</span>${v.render()}`
     mono.appendChild(cell)
   })
 
@@ -101,7 +145,7 @@
     probe.style.cssText = 'position:fixed;left:-9999px;top:0;visibility:hidden;pointer-events:none;'
     document.body.appendChild(probe)
     const rules = VERSIONS.map(v => {
-      probe.innerHTML = v.render(false)
+      probe.innerHTML = v.render()
       const w = probe.querySelector('.b-word').getBoundingClientRect().width
       const s = w > 0 ? 388 / w : 1
       return `.bl-${v.id} .b-word-slot{transform:scale(${s.toFixed(4)});transform-origin:left center}`
@@ -112,44 +156,36 @@
     document.head.appendChild(st)
   }
 
-  function applyGround() {
-    const g = GROUNDS[groundIdx]
-    const v = VERSIONS[current]
-    stage.className = 'brand-stage ' + (g.cls === 'palette' ? v.pal : g.cls) + (morph ? ' is-morph' : '') + (guides ? ' show-guides' : '')
+  function renderFrame(vIdx, ground) {
+    const v = VERSIONS[vIdx]
+    const gCls = ground === 'paper' ? 'ground-paper' : ground === 'cobalt' ? 'ground-cobalt' : v.pal
+    stage.className = 'brand-hero-stage ' + gCls
+    mount.innerHTML = v.render()
+    if (caption) caption.textContent = `${v.id} / 10  ·  ${v.name}  —  ${v.font}`
+    grid.querySelectorAll('.brand-card').forEach((el, idx) => el.classList.toggle('is-live', idx === vIdx))
   }
 
-  function show(i) {
-    current = (i + VERSIONS.length) % VERSIONS.length
-    const v = VERSIONS[current]
-    const g = GROUNDS[groundIdx]
-    applyGround()
-    mount.innerHTML = v.render(g.acc)
-    idxEl.textContent = `${v.id} / 10`
-    nameEl.textContent = v.name
-    subEl.textContent = v.font
-    grid.querySelectorAll('.brand-card').forEach((el, idx) => el.classList.toggle('is-live', idx === current))
+  function tick() {
+    if (hovered || reduced) return
+    const [vIdx, ms, ground] = CHOREO[step]
+    renderFrame(vIdx, ground)
+    step = (step + 1) % CHOREO.length
+    timer = setTimeout(tick, ms)
   }
 
-  function schedule() {
-    clearInterval(timer)
-    if (playing) timer = setInterval(() => show(current + 1), SPEEDS[speedIdx].ms)
-  }
-
-  function setPlaying(next) {
-    playing = next
-    playBtn.textContent = playing ? 'Pause' : 'Play'
-    playBtn.classList.toggle('active', playing)
-    schedule()
-  }
-
-  stage.addEventListener('click', () => show(current + 1))
-  document.getElementById('bPrev').addEventListener('click', () => { setPlaying(false); show(current - 1) })
-  document.getElementById('bNext').addEventListener('click', () => { setPlaying(false); show(current + 1) })
-  playBtn.addEventListener('click', () => setPlaying(!playing))
-  speedBtn.addEventListener('click', () => { speedIdx = (speedIdx + 1) % SPEEDS.length; speedBtn.textContent = SPEEDS[speedIdx].label; schedule() })
-  modeBtn.addEventListener('click', () => { morph = !morph; modeBtn.textContent = morph ? 'Morph' : 'Cut'; modeBtn.classList.toggle('active', morph); applyGround() })
-  groundBtn.addEventListener('click', () => { groundIdx = (groundIdx + 1) % GROUNDS.length; groundBtn.textContent = GROUNDS[groundIdx].label; show(current) })
-  guideBtn.addEventListener('click', () => { guides = !guides; guideBtn.classList.toggle('active', guides); applyGround() })
+  // Hover gently lingers on the current voice; click triggers an immediate burst!
+  stage.addEventListener('pointerenter', () => { hovered = true; clearTimeout(timer) })
+  stage.addEventListener('pointerleave', () => {
+    hovered = false
+    if (!reduced) { clearTimeout(timer); timer = setTimeout(tick, 420) }
+  })
+  stage.addEventListener('click', () => {
+    hovered = false
+    clearTimeout(timer)
+    // Jump into the next burst step so clicking always feels responsive
+    if (CHOREO[step][1] > 600) step = (step + 1) % CHOREO.length
+    tick()
+  })
 
   // One-click copy for palette swatches & press boilerplate
   document.querySelectorAll('[data-copy]').forEach(btn => {
@@ -163,6 +199,8 @@
     })
   })
 
-  if (reduced) { playBtn.textContent = 'Play'; playBtn.classList.remove('active') }
-  calibrate().then(() => { show(0); schedule() })
+  calibrate().then(() => {
+    renderFrame(0, 'pal')
+    if (!reduced) timer = setTimeout(() => { step = 1; tick() }, 1450)
+  })
 })()

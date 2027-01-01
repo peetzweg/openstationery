@@ -64,19 +64,24 @@ try {
     const canvas=document.createElement('canvas'),c=canvas.getContext('2d',{alpha:false})
 
     function drawOpenHelix(ctx,x,y,scale,color){
-      const ellipses=[[6.4,7.4],[11.2,10.37],[16.0,11.6],[20.8,10.37],[25.6,7.4]]
+      const TAU=Math.PI*2,rot=20*Math.PI/180,cosR=Math.cos(rot),sinR=Math.sin(rot),N=360
       ctx.save()
       ctx.translate(x,y)
       ctx.scale(scale,scale)
       ctx.strokeStyle=color
-      ctx.lineWidth=1.85
+      ctx.lineWidth=1.9
+      ctx.lineCap='round'
+      ctx.lineJoin='round'
       ctx.fillStyle='none'
-      const rot=20*Math.PI/180
-      for(const [cx,ry] of ellipses){
-        ctx.beginPath()
-        ctx.ellipse(cx,16,3.7,ry,rot,0,Math.PI*2)
-        ctx.stroke()
+      ctx.beginPath()
+      for(let i=0;i<=N;i++){
+        const s=i/N,theta=s*4.62*TAU+Math.PI*0.72
+        const cx=6.6+18.6*s,ry=7.4+4.1*Math.sin(Math.PI*s),rx=3.55
+        const lx=rx*Math.cos(theta),ly=ry*Math.sin(theta)
+        const px=cx+lx*cosR-ly*sinR,py=16+lx*sinR+ly*cosR
+        if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py)
       }
+      ctx.stroke()
       ctx.restore()
     }
 

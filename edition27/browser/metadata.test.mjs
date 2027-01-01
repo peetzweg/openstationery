@@ -42,6 +42,8 @@ for(const url of urls){
   assert.equal(html.includes('Stationery or stationary?'),!slug)
   assert(!html.includes('peetzweg/stationery-studio'))
   assert(html.includes('src="metrics.js"'))
+  assert(html.includes('src="stars.js"'))
+  assert(html.includes('class="gh-stars"'))
   assert(!html.includes('src="https://analytics.466920160.xyz'))
   if(!slug){
     assert.equal(data.mainEntity.numberOfItems,templates.length)

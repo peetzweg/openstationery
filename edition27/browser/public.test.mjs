@@ -31,6 +31,10 @@ try{
         window.plausible("pageview")
       `})
     }
+    if(u.origin==='https://api.github.com'){
+      assert.equal(u.pathname,'/repos/peetzweg/openstationery')
+      return route.fulfill({status:200,contentType:'application/json',headers:{'Access-Control-Allow-Origin':'*'},body:'{"stargazers_count":1234}'})
+    }
     if(u.origin==='https://api.openstationery.com'){
       assert(u.pathname==='/scores'||u.pathname==='/events',u.pathname)
       if(u.pathname==='/events')assert(!req.postData().includes('PRIVATE'))
@@ -51,6 +55,8 @@ try{
     await p.goto(origin+path+'?hidden=PRIVATE#secret=PRIVATE')
     await wait(path)
     assert.equal(await p.locator('h1').count(),1)
+    await p.waitForFunction(()=>document.querySelector('.pubbar a.gh .gh-stars')?.textContent==='1,234')
+    assert.equal(await p.locator('.pubbar a.gh').getAttribute('aria-label'),'Open Stationery on GitHub, 1,234 stars')
     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
     assert(await p.locator('article').evaluateAll(nodes=>nodes.every(el=>getComputedStyle(el).position!=='absolute')))
   }

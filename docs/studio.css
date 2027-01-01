@@ -372,6 +372,10 @@ h3{margin:0;font:normal 23px/56px Inter;letter-spacing:-.045em}
 .topbar-links{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 .topbar a{text-decoration:none;min-height:32px;display:inline-flex;align-items:center;color:var(--muted)}
 .topbar a:hover{color:var(--blue)}
+a.gh{display:inline-flex;align-items:center;gap:5px}
+.gh-logo{width:15px;height:15px;flex:none;fill:currentColor;display:block}
+.gh-stars{font-variant-numeric:tabular-nums}
+.gh-stars:empty{display:none}
 @media(max-width:850px){
   header{padding:20px 0}
   .topbar{padding:4px 0}
@@ -384,6 +388,7 @@ h3{margin:0;font:normal 23px/56px Inter;letter-spacing:-.045em}
 @media(max-width:360px){
   .topbar{font-size:11.5px;gap:8px}
   .topbar-links{gap:10px}
+  .topbar .gh-logo{width:14px;height:14px}
 }
 
 /* Pinterest-style pill filter rail, active filter tray and pill picker */

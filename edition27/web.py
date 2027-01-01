@@ -3,6 +3,8 @@ import base64
 import calendar
 import pages
 import io
+import os
+import urllib.request
 from functools import lru_cache
 from fontTools.ttLib import TTFont
 import json
@@ -117,17 +119,36 @@ If you searched for “stationary templates”, try our <a href="calendars/siden
 or <a href="calendars/blueprint-21/">printable year planner</a>.</p></section>'''
 
 
-def write_pages(site,items,series):
+def github_stars():
+    """Fetch the repo's star count at build time so the first paint already has a number."""
+    if os.environ.get('OPENSTATIONERY_OFFLINE'):
+        return None
+    headers={'Accept':'application/vnd.github+json','User-Agent':'openstationery-build'}
+    token=os.environ.get('GITHUB_TOKEN')
+    if token:
+        headers['Authorization']=f'Bearer {token}'
+    req=urllib.request.Request('https://api.github.com/repos/peetzweg/openstationery',headers=headers)
+    try:
+        with urllib.request.urlopen(req,timeout=4) as res:
+            if res.status!=200:
+                return None
+            count=json.loads(res.read()).get('stargazers_count')
+            return count if isinstance(count,int) and count>=0 else None
+    except Exception:
+        return None
+
+
+def write_pages(site,items,series,stars=None):
     data = dict(languageNames=LANGUAGES,items=items,inkList=INKS,papers=papers(),series=series,months=list(calendar.month_name)[1:])
     source = CATALOG.replace('/*CATALOG*/',json.dumps(data,ensure_ascii=False).replace('<','\\u003c'))
     assert CATALOG in TEMPLATE
     metas,noscript=metadata(items)
     html = (TEMPLATE.replace('@@ROOT@@','./').replace('@@DESIGN@@','')
-            .replace('@@SPELLING@@',SPELLING)
+            .replace('@@SPELLING@@',SPELLING).replace('@@GITHUB@@',pages.github_link(stars))
             .replace('@@META@@',metas).replace('@@STATIC@@',noscript)
             .replace(CATALOG,source))
     (site/'index.html').write_text(html)
-    pages.publish(site,items,metadata)
+    pages.publish(site,items,metadata,stars)
 
 
 @lru_cache(maxsize=1)
@@ -153,7 +174,7 @@ def web(site):
     shutil.copyfile(ROOT/'LICENSE',licenses/'MIT.txt')
     shutil.copyfile(ROOT/'LICENSES/CC-BY-4.0.txt',licenses/'CC-BY-4.0.txt')
     publish_catalog(site,items,papers())
-    write_pages(site,items,FAMILIES)
+    write_pages(site,items,FAMILIES,github_stars())
     retired=generate(site)
     for old,new in retired.items():
         dest=site/'calendars'/old
@@ -167,7 +188,7 @@ const params=new URLSearchParams(location.hash.slice(1))
 params.set('design','{new}')
 location.replace(location.hash?'../../index.html#'+params:'../{new}/index.html')
 </script>""")
-    for name in ['favicon.svg','favicon.ico','apple-touch-icon.png','mark-light.svg','mark-dark.svg','brand.css','brand-fonts.css','brand.js','live.js','mockup.js','desk-letter.webp','desk-landscape.webp','desk-portrait.webp','viewer.js','preview.js','screens.js','photos.js','related.js','activity.js','studio.js','metrics.html','metrics.js','pages.css']:
+    for name in ['favicon.svg','favicon.ico','apple-touch-icon.png','mark-light.svg','mark-dark.svg','brand.css','brand-fonts.css','brand.js','live.js','mockup.js','desk-letter.webp','desk-landscape.webp','desk-portrait.webp','viewer.js','preview.js','screens.js','photos.js','related.js','activity.js','studio.js','metrics.html','metrics.js','stars.js','pages.css']:
         shutil.copyfile(HERE/'browser'/name,site/name)
     (site/'studio.css').write_text(stylesheet())
     urls = [HOST]+[HOST+k+'/' for k in pages.PAGES]+[HOST+'calendars/'+v['id']+'/' for v in items]

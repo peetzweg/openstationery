@@ -8,6 +8,13 @@ from protocol import VERSION, LICENSE_URL
 REPO='https://github.com/peetzweg/openstationery'
 DONATE='https://ko-fi.com/peetzweg'
 CONTRIBUTE=REPO+'/blob/main/CONTRIBUTING.md'
+GITHUB_LOGO='<svg class="gh-logo" viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>'
+
+
+def github_link(stars=None):
+    text=f'{stars:,}' if isinstance(stars,int) and stars>=0 else ''
+    label=f'Open Stationery on GitHub, {text} {"star" if stars==1 else "stars"}' if text else 'Open Stationery on GitHub'
+    return f'<a class="gh" href="{REPO}" target="_blank" rel="noopener" title="Star Open Stationery on GitHub" aria-label="{label}">{GITHUB_LOGO}<span class="gh-stars">{text}</span></a>'
 PAGES={
  'about':('About Open Stationery · Open-Source Print Library',
           'An open-source workshop for printable stationery, from 2027 wall planners to A5 notebook inserts and writing paper. Learn how to contribute a template, translation or print proof.','AboutPage'),
@@ -24,7 +31,7 @@ PAGES={
 }
 
 
-def frame(meta,body,slug=''):
+def frame(meta,body,slug='',stars=None):
     root='../../' if slug else '../'
     redirect='''<script>
 if(location.hash.startsWith('#design='))location.replace(new URL('index.html'+location.hash,document.baseURI))
@@ -40,12 +47,13 @@ if(location.hash.startsWith('#design='))location.replace(new URL('index.html'+lo
 {redirect}
 {meta}
 <link rel="alternate" type="application/json" title="Open Stationery templates" href="templates.json">
-<link rel="stylesheet" href="studio.css">
-<link rel="stylesheet" href="pages.css">
+<link rel="stylesheet" href="studio.css?live=3">
+<link rel="stylesheet" href="pages.css?live=2">
 <script defer src="metrics.js"></script>
+<script defer src="stars.js"></script>
 </head><body class="publication">
 <div class="pubbar"><a class="wordmark" href="index.html">Open Stationery</a>
-<div><a href="calendars/">Calendars</a><a href="live/">Live</a><a href="brand/">Brand</a><a href="about/">About</a><a href="protocol/">Protocol</a><a href="{REPO}" target="_blank" rel="noopener">GitHub ↗</a><a href="{DONATE}" target="_blank" rel="noopener noreferrer">Donate ↗</a></div></div>
+<div><a href="calendars/">Calendars</a><a href="live/">Live</a><a href="brand/">Brand</a><a href="about/">About</a><a href="protocol/">Protocol</a>{github_link(stars)}<a href="{DONATE}" target="_blank" rel="noopener noreferrer">Donate ↗</a></div></div>
 <main>{body}</main>
 <div class="pubfoot"><a href="index.html">Browse the collection ↗</a><a href="brand/">Brand &amp; press kit</a><a href="privacy/">Privacy</a>
 <a href="{CONTRIBUTE}">Contribute a template ↗</a><a href="{REPO}">GitHub ↗</a></div>
@@ -134,43 +142,25 @@ def article(key,templates):
         return f'''<link rel="stylesheet" href="brand-fonts.css">
 <link rel="stylesheet" href="brand.css">
 <div class="brand-page">
-<section class="brand-hero">
-<div class="eyebrow">Open Stationery / Brand &amp; Press Kit</div>
-<h1>One open shape, ten voices.</h1>
-<p class="brand-lead">Open Stationery is an open, playful print brand built to fit in anywhere—whether on a minimalist Swiss wall sheet, a risograph zine, a notebook margin, or a blog post. Everything below is ready to download and publish under <a href="{LICENSE_URL}">CC BY 4.0</a>.</p>
-<div class="brand-actions">
-<a class="primary" href="brand/openstationery-brand-kit.zip" download="openstationery-brand-kit.zip">Download full Brand Kit ZIP <span>↓</span></a>
-<a class="secondary" href="brand/brand-morph.mp4" download="openstationery-brand-morph-60fps.mp4">60 fps Brand Reel MP4 ↓</a>
-<a class="secondary" href="#videos">Vertical &amp; widescreen videos ↓</a>
-<a class="secondary" href="#press">Press facts &amp; copy ↓</a>
-</div>
+<section id="brandStage" class="brand-hero-stage pal-01" aria-label="Open Stationery adaptive identity showcase">
+  <div class="brand-slot"><div id="brandMount"></div></div>
+  <div id="brandCaption" class="brand-stage-caption">01 / 10  ·  Cobalt Classic  —  Cooper Bold Italic</div>
+  <div class="brand-stage-hint">Hover to linger · Click to shift</div>
 </section>
 
-<section class="brand-stage-wrap" aria-label="Interactive adaptive logo showcase">
-<div id="brandStage" class="brand-stage ground-paper" title="Click to advance through the ten logo voices">
-  <div class="brand-slot">
-    <div id="brandMount"></div>
-    <div class="brand-guides" aria-hidden="true">
-      <div class="g-box"></div><div class="g-mark"></div><div class="g-cap"></div><div class="g-base"></div>
+<section class="brand-intro">
+  <div>
+    <div class="eyebrow">Open Stationery / Brand &amp; Press Kit</div>
+    <h1>One open line, ten voices.</h1>
+  </div>
+  <div>
+    <p>Open Stationery is an open, playful print brand built to fit in anywhere—whether on a minimalist Swiss wall sheet, a risograph zine, a notebook margin, or a blog post. Everything here is open to publish and remix under <a href="{LICENSE_URL}">CC BY 4.0</a>.</p>
+    <div class="brand-actions">
+      <a class="primary" href="brand/openstationery-brand-kit.zip" download="openstationery-brand-kit.zip">Download Brand Kit ZIP <span>↓</span></a>
+      <a class="secondary" href="#videos">60 fps video reels ↓</a>
+      <a class="secondary" href="#press">Press boilerplate ↓</a>
     </div>
   </div>
-</div>
-<div class="brand-bar">
-  <div class="brand-bar-meta">
-    <span id="bIdx" class="brand-idx">01 / 10</span>
-    <span id="bName" class="brand-name">Cobalt Classic</span>
-    <span id="bSub" class="brand-sub">Cooper Bold Italic</span>
-  </div>
-  <div class="brand-ctrls">
-    <button id="bPrev" type="button" aria-label="Previous style">←</button>
-    <button id="bPlay" type="button" class="active">Pause</button>
-    <button id="bNext" type="button" aria-label="Next style">→</button>
-    <button id="bSpeed" type="button" title="Cycle playback speed">0.38s</button>
-    <button id="bMode" type="button" title="Switch Cut or Morph">Cut</button>
-    <button id="bGround" type="button" title="Switch background">Paper</button>
-    <button id="bGuides" type="button" title="Show optical alignment guides">Guides</button>
-  </div>
-</div>
 </section>
 
 <section class="brand-sec" id="philosophy">
@@ -180,55 +170,35 @@ def article(key,templates):
 </div>
 <div class="brand-pillars">
   <div class="brand-pillar">
-    <h3>Just the name and the shape</h3>
-    <p>Two things carry the identity: the 5-loop Open Helix (drawn like testing a fresh ballpoint pen on paper) and the name Open Stationery. Change the typeface, ink, or paper stock—it stays unmistakably ours.</p>
+    <h3>One hand-drawn line &amp; a name</h3>
+    <p>Two invariants carry the whole identity: our continuous single-stroke Open Helix (drawn with a clear start and end, like testing a ballpoint pen on paper) and the name Open Stationery.</p>
   </div>
   <div class="brand-pillar">
     <h3>Built to fit in with anything</h3>
-    <p>A railway timetable wants condensed type; a literary folio wants Bodoni; a pocket notebook wants ballpoint handwriting. Every lockup shares the same optical footprint so it drops onto any template, video, or article naturally.</p>
+    <p>A railway timetable wants condensed type; a literary folio wants Bodoni; a pocket notebook wants ballpoint handwriting. Every lockup shares one single-ink voice and the same optical footprint so it drops onto any template naturally.</p>
   </div>
   <div class="brand-pillar">
     <h3>Open, playful, and remixable</h3>
-    <p>All ten variations use SIL OFL fonts bundled with the project, outlined to pure vector paths so anyone can open, recolor, or stamp them in Figma, Illustrator, Inkscape, or print with zero font setup.</p>
+    <p>All ten variations use SIL OFL fonts bundled with the project, outlined to pure vector paths so anyone can drop them into Figma, Illustrator, Inkscape, or print with zero font setup.</p>
   </div>
 </div>
 </section>
 
 <section class="brand-sec" id="logos">
 <div class="brand-sec-head">
-  <h2>Ten optically-locked logos</h2>
-  <p>Click any swatch to inspect on stage. Download outlined Color or Single-Ink SVGs (no fonts required).</p>
+  <h2>Ten single-ink voices</h2>
+  <p>Same optical footprint, ten typographic personalities. Click any specimen to inspect it on the hero stage.</p>
 </div>
 <div id="brandGrid" class="brand-grid"></div>
-<div class="eyebrow" style="margin-top:28px">Single-ink colophon proof · 1-color stamp check</div>
+<div class="eyebrow" style="margin-top:26px">Single-ink colophon proof · 1-color stamp check</div>
 <div id="brandMono" class="brand-mono-strip"></div>
 
-<div class="eyebrow" style="margin-top:34px">Quick hero lockups &amp; standalone Open Helix marks (SVG + high-res transparent PNG)</div>
-<div class="brand-quick">
-  <div class="brand-quick-card">
-    <div class="brand-quick-preview is-paper"><img src="brand/marks/lockup-cobalt.svg" alt="Open Stationery cobalt lockup"></div>
-    <div class="brand-quick-foot"><strong>Cobalt Lockup</strong><div class="brand-dl"><a href="brand/marks/lockup-cobalt.svg" download>SVG ↓</a><a href="brand/png/openstationery-lockup-cobalt.png" download>PNG ↓</a></div></div>
+<div class="brand-kit-banner">
+  <div>
+    <h3>Complete Brand Kit (ZIP)</h3>
+    <p>One clean bundle with all 20 outlined vector SVGs (10 signature single-ink lockups + 10 monochrome black), standalone continuous-line Open Helix marks, 2000px transparent PNGs, 4 studio desk mockups, press README, and CC BY 4.0 license.</p>
   </div>
-  <div class="brand-quick-card">
-    <div class="brand-quick-preview is-dark"><img src="brand/marks/lockup-white.svg" alt="Open Stationery white lockup on cobalt"></div>
-    <div class="brand-quick-foot"><strong>White Lockup</strong><div class="brand-dl"><a href="brand/marks/lockup-white.svg" download>SVG ↓</a><a href="brand/png/openstationery-lockup-white.png" download>PNG ↓</a></div></div>
-  </div>
-  <div class="brand-quick-card">
-    <div class="brand-quick-preview"><img src="brand/marks/lockup-ink.svg" alt="Open Stationery carbon ink lockup"></div>
-    <div class="brand-quick-foot"><strong>Carbon Ink Lockup</strong><div class="brand-dl"><a href="brand/marks/lockup-ink.svg" download>SVG ↓</a><a href="brand/png/openstationery-lockup-ink.png" download>PNG ↓</a></div></div>
-  </div>
-  <div class="brand-quick-card">
-    <div class="brand-quick-preview is-paper"><img src="brand/marks/open-helix-cobalt.svg" alt="Open Helix mark in cobalt"></div>
-    <div class="brand-quick-foot"><strong>Open Helix · Cobalt</strong><div class="brand-dl"><a href="brand/marks/open-helix-cobalt.svg" download>SVG ↓</a><a href="brand/png/open-helix-cobalt.png" download>PNG ↓</a></div></div>
-  </div>
-  <div class="brand-quick-card">
-    <div class="brand-quick-preview is-dark"><img src="brand/marks/open-helix-white.svg" alt="Open Helix mark in white"></div>
-    <div class="brand-quick-foot"><strong>Open Helix · White</strong><div class="brand-dl"><a href="brand/marks/open-helix-white.svg" download>SVG ↓</a><a href="brand/png/open-helix-white.png" download>PNG ↓</a></div></div>
-  </div>
-  <div class="brand-quick-card">
-    <div class="brand-quick-preview"><img src="brand/marks/open-helix-ink.svg" alt="Open Helix mark in carbon ink"></div>
-    <div class="brand-quick-foot"><strong>Open Helix · Ink</strong><div class="brand-dl"><a href="brand/marks/open-helix-ink.svg" download>SVG ↓</a><a href="brand/png/open-helix-ink.png" download>PNG ↓</a></div></div>
-  </div>
+  <a class="brand-kit-btn" href="brand/openstationery-brand-kit.zip" download="openstationery-brand-kit.zip">Download Brand Kit ZIP ↓</a>
 </div>
 </section>
 
@@ -243,7 +213,7 @@ def article(key,templates):
   <button type="button" class="brand-chip" data-copy="#fffdf4"><div class="brand-chip-fill" style="background:#fffdf4"></div><div class="brand-chip-info"><strong>Cream Ink</strong><span class="copy-state">#fffdf4</span></div></button>
   <button type="button" class="brand-chip" data-copy="#111214"><div class="brand-chip-fill" style="background:#111214"></div><div class="brand-chip-info"><strong>Carbon Ink</strong><span class="copy-state">#111214</span></div></button>
   <button type="button" class="brand-chip" data-copy="#ffd24c"><div class="brand-chip-fill" style="background:#ffd24c"></div><div class="brand-chip-info"><strong>Signal Gold</strong><span class="copy-state">#ffd24c</span></div></button>
-  <button type="button" class="brand-chip" data-copy="#e03c28"><div class="brand-chip-fill" style="background:#e03c28"></div><div class="brand-chip-info"><strong>Riso Vermilion</strong><span class="copy-state">#e03c28</span></div></button>
+  <button type="button" class="brand-chip" data-copy="#e03c28"><div class="brand-chip-fill" style="background:#e03c28"></div><div class="brand-chip-info"><strong>Vermilion</strong><span class="copy-state">#e03c28</span></div></button>
 </div>
 </section>
 
@@ -430,7 +400,7 @@ const matches = catalog.templates.filter(t =&gt;
 <article class="reading">{copy}</article>'''
 
 
-def publish(site,items,metadata):
+def publish(site,items,metadata,stars=None):
     templates={v['id']:v for v in json.loads((site/'templates.json').read_text())['templates']}
     for index,item in enumerate(items,1):
         slug=item['id']
@@ -438,8 +408,8 @@ def publish(site,items,metadata):
         dest=site/t['href']
         dest.mkdir(exist_ok=True,parents=True)
         meta=metadata(items,item)
-        (dest/'index.html').write_text(frame(meta,detail(t,templates,index),slug))
+        (dest/'index.html').write_text(frame(meta,detail(t,templates,index),slug,stars))
     for key in PAGES:
         dest=site/key
         dest.mkdir(exist_ok=True)
-        (dest/'index.html').write_text(frame(metadata(items,None,key),article(key,templates)))
+        (dest/'index.html').write_text(frame(metadata(items,None,key),article(key,templates),'',stars))

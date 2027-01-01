@@ -24,6 +24,8 @@ try{
   for(const href of ['about/','protocol/','https://github.com/peetzweg/openstationery','https://ko-fi.com/peetzweg']){
     assert.equal(await dp.locator('.topbar a[href*="'+href+'"]').count(),1,'missing topbar link '+href)
   }
+  assert.equal(await dp.locator('.topbar a.gh .gh-logo').count(),1)
+  assert.equal(await dp.locator('.topbar a.gh .gh-stars').count(),1)
   assert.equal(await dp.locator('#saved svg.bm').count(),1)
   assert.equal((await dp.textContent('#saved')).trim(),'Saved')
   await dp.locator('#grid article .save').first().click()

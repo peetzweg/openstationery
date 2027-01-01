@@ -8,6 +8,8 @@
 .pubbar,.pubfoot{padding:24px 0;justify-content:space-between;font-size:15px}
 .pubbar{border-bottom:1px solid}
 .pubbar a,.pubfoot a,.specimen,.directory a{text-decoration:none}
+.pubbar a.gh{display:inline-flex;align-items:center;gap:6px}
+.pubbar .gh-logo{width:16px;height:16px}
 .pubbar .wordmark{font:clamp(26px,2.6vw,52px)/1 Cooper,serif;letter-spacing:-.055em;color:var(--blue)}
 .pubfoot{border-top:1px solid;margin:80px 0 35px}
 .pubfoot a:first-child{margin-right:auto}

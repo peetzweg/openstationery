@@ -28,6 +28,10 @@ try {
       assert.equal(url.pathname,'/js/script.file-downloads.outbound-links.js')
       return route.fulfill({contentType:'application/javascript',body:''})
     }
+    if(url.origin==='https://api.github.com'){
+      assert.equal(url.pathname,'/repos/peetzweg/openstationery')
+      return route.fulfill({status:200,contentType:'application/json',headers:{'Access-Control-Allow-Origin':'*'},body:'{"stargazers_count":42}'})
+    }
     if(url.pathname==='/scores'){
       assert.equal(url.origin,'https://api.openstationery.com')
       return route.fulfill({status:200,contentType:'application/json',headers:{'Access-Control-Allow-Origin':domain},body:JSON.stringify({weights:{click:1,download:6},scores,totalDownloads:128})})
@@ -77,6 +81,8 @@ try {
   await page.waitForFunction(()=>document.querySelector('#grid article .title')?.textContent==='Sidenote')
   assert.equal(await page.locator('#grid article .title').nth(1).textContent(),'Quicksilver')
   assert.equal(await page.textContent('#totalDownloads'),'128 downloads')
+  await page.waitForFunction(()=>document.querySelector('.topbar a.gh .gh-stars')?.textContent==='42')
+  assert.equal(await page.locator('.topbar a.gh').getAttribute('aria-label'),'Open Stationery on GitHub, 42 stars')
   await noOverflow()
   await proof('shelf')
   await click('watch')
