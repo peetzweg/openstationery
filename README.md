@@ -1,12 +1,10 @@
 <p>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/mark-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="docs/mark-light.svg">
-    <img alt="Open Stationery" src="docs/mark-light.svg" width="56">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/readme-hero-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/brand/readme-hero-light.svg">
+    <img alt="Open Stationery" src="docs/brand/readme-hero-light.svg" width="440">
   </picture>
 </p>
-
-# Open Stationery
 
 Open-source printable stationery, made in your browser. Pick a template, choose paper and ink, then download a PDF to print or an SVG to edit. No account or file upload is required.
 

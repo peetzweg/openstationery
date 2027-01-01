@@ -77,8 +77,8 @@ def metadata(items, selected=None, guide=None):
             brand_movie=HOST+'brand/brand-morph.mp4'
             entity['keywords']='Open Stationery brand kit, press kit, adaptive logo, vector SVG, open-source stationery, media assets, 60fps reels'
             entity['video']={'@type':'VideoObject','name':BRAND+' · Adaptive Brand Morph',
-                             'description':'Ten optically-locked Open Stationery logo styles morphing at 60 fps across open-source typefaces.',
-                             'thumbnailUrl':[image],'uploadDate':'2026-12-31T17:30:00+01:00','duration':'PT10S','contentUrl':brand_movie}
+                             'description':'Twenty optically-locked Open Stationery logo voices ramping smoothly through a 60 fps loop on crisp white.',
+                             'thumbnailUrl':[image],'uploadDate':'2027-01-01T13:30:00+01:00','duration':'PT7S','contentUrl':brand_movie}
             entity['hasPart']=[{'@type':'DataDownload','name':'Open Stationery Brand & Press Kit ZIP',
                                 'contentUrl':HOST+'brand/openstationery-brand-kit.zip','encodingFormat':'application/zip'}]
     elif selected:

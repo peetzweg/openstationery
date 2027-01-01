@@ -27,7 +27,7 @@ PAGES={
  'live':('Print Room · Live Downloads & Saves',
          'Watch the latest 100 downloads and saves across Open Stationery, plus all-time most downloaded designs, saved templates and shared editions.','WebPage'),
  'brand':('Brand & Press Kit · Adaptive Logos, Vectors & 60 fps Reels',
-          'Download Open Stationery’s open brand kit: 10 optically-locked logo styles in outlined SVG and PNG, studio press mockups, and 60 fps vertical & widescreen video reels (CC BY 4.0).','WebPage')
+          'Download Open Stationery’s open brand kit: 20 optically-locked logo voices on transparent vector SVGs and PNGs, studio press mockups, and 60 fps vertical & widescreen reels (CC BY 4.0).','WebPage')
 }
 
 
@@ -144,19 +144,18 @@ def article(key,templates):
         pitch_one='Open Stationery is an open-source library of printable 2027 calendars, planners, notebook inserts, and writing paper—customised locally in the browser and exported as vector PDF or SVG under CC BY 4.0.'
         pitch_short='Open Stationery is an open-source print workshop running entirely in your browser, with no account or file upload. Choose any design, switch between 10 print languages, Monday or Sunday starts, custom inks, and A5–A0 or US paper sizes, then export vector PDF or SVG ready to print or remix under CC BY 4.0.'
         credit_line='Open Stationery (https://openstationery.com), CC BY 4.0.'
-        return f'''<link rel="stylesheet" href="brand-fonts.css">
-<link rel="stylesheet" href="brand.css">
+        return f'''<link rel="stylesheet" href="brand.css">
 <div class="brand-page">
-<section id="brandStage" class="brand-hero-stage pal-01" aria-label="Open Stationery adaptive identity showcase">
-  <div class="brand-slot"><div id="brandMount"></div></div>
-  <div id="brandCaption" class="brand-stage-caption">01 / 10  ·  Cobalt Classic  —  Cooper Bold Italic</div>
+<section id="brandStage" class="brand-hero-stage" aria-label="Open Stationery adaptive identity showcase">
+  <div id="brandMount" class="brand-slot"></div>
+  <div id="brandCaption" class="brand-stage-caption">01 / 20  ·  Cobalt Classic  —  Cooper Bold Italic</div>
   <div class="brand-stage-hint">Hover to linger · Click to shift</div>
 </section>
 
 <section class="brand-intro">
   <div>
     <div class="eyebrow">Open Stationery / Brand &amp; Press Kit</div>
-    <h1>One open line, ten voices.</h1>
+    <h1>One open line, twenty voices.</h1>
   </div>
   <div>
     <p>Open Stationery is an open, playful print brand built to fit in anywhere—whether on a minimalist Swiss wall sheet, a risograph zine, a notebook margin, or a blog post. Everything here is open to publish and remix under <a href="{LICENSE_URL}">CC BY 4.0</a>.</p>
@@ -180,28 +179,28 @@ def article(key,templates):
   </div>
   <div class="brand-pillar">
     <h3>Built to fit in with anything</h3>
-    <p>A railway timetable wants condensed type; a literary folio wants Bodoni; a pocket notebook wants ballpoint handwriting. Every lockup shares one single-ink voice and the same optical footprint so it drops onto any template naturally.</p>
+    <p>A railway timetable wants condensed type; a literary folio wants Bodoni; a pocket notebook wants ballpoint handwriting. Every lockup stays single-ink on transparent ground with the same optical footprint so it drops onto any template naturally.</p>
   </div>
   <div class="brand-pillar">
     <h3>Open, playful, and remixable</h3>
-    <p>All ten variations use SIL OFL fonts bundled with the project, outlined to pure vector paths so anyone can drop them into Figma, Illustrator, Inkscape, or print with zero font setup.</p>
+    <p>All twenty variations use SIL OFL fonts bundled with the project, outlined to pure vector paths so anyone can drop them into Figma, Illustrator, Inkscape, or print with zero font setup.</p>
   </div>
 </div>
 </section>
 
 <section class="brand-sec" id="logos">
 <div class="brand-sec-head">
-  <h2>Ten single-ink voices</h2>
-  <p>Same optical footprint, ten typographic personalities. Click any specimen to inspect it on the hero stage.</p>
+  <h2>Twenty single-ink voices</h2>
+  <p>Transparent vector lockups with one optical footprint. Click any specimen to inspect it on the hero stage.</p>
 </div>
 <div id="brandGrid" class="brand-grid"></div>
-<div class="eyebrow" style="margin-top:26px">Single-ink colophon proof · 1-color stamp check</div>
+<div class="eyebrow" style="margin-top:26px">Carbon ink proof · 1-color stamp check for printed sheets</div>
 <div id="brandMono" class="brand-mono-strip"></div>
 
 <div class="brand-kit-banner">
   <div>
     <h3>Complete Brand Kit (ZIP)</h3>
-    <p>One clean bundle with all 20 outlined vector SVGs (10 signature single-ink lockups + 10 monochrome black), standalone continuous-line Open Helix marks, 2000px transparent PNGs, 4 studio desk mockups, press README, and CC BY 4.0 license.</p>
+    <p>One clean bundle with all 40 transparent outlined vector SVGs (20 Cobalt + 20 Carbon ink), animated transparent README hero SVGs (light &amp; dark), standalone continuous-line Open Helix marks, 2000px transparent PNGs, 4 studio desk mockups, press README, and CC BY 4.0 license.</p>
   </div>
   <a class="brand-kit-btn" href="brand/openstationery-brand-kit.zip" download="openstationery-brand-kit.zip">Download Brand Kit ZIP ↓</a>
 </div>
@@ -231,7 +230,7 @@ def article(key,templates):
 <div class="brand-videos-wide">
   <div class="brand-vid-card wide">
     <video muted playsinline loop controls preload="none" poster="cards/page-brand.jpg" src="brand/brand-morph.mp4"></video>
-    <div class="brand-vid-foot"><div><strong>Adaptive Brand Morph</strong><small>1440×756 · 60 fps · 10s loop · All 10 logos</small></div><a href="brand/brand-morph.mp4" download="openstationery-brand-morph-60fps.mp4">Download MP4 ↓</a></div>
+    <div class="brand-vid-foot"><div><strong>Adaptive Brand Morph</strong><small>1440×756 · 60 fps · 6.85s loop · All 20 voices</small></div><a href="brand/brand-morph.mp4" download="openstationery-brand-morph-60fps.mp4">Download MP4 ↓</a></div>
   </div>
   <div class="brand-vid-card wide">
     <video muted playsinline loop controls preload="none" poster="stationery-2027.png" src="brand/launch-widescreen.mp4"></video>
@@ -251,7 +250,7 @@ def article(key,templates):
 <div class="brand-videos-vert">
   <div class="brand-vid-card vert">
     <video muted playsinline loop controls preload="none" poster="brand/posters/morph-vertical.jpg" src="brand/brand-morph-vertical.mp4"></video>
-    <div class="brand-vid-foot"><div><strong>Vertical Brand Morph</strong><small>1080×1920 · 60 fps · 10s loop</small></div><a href="brand/brand-morph-vertical.mp4" download="openstationery-brand-morph-9x16-60fps.mp4">MP4 ↓</a></div>
+    <div class="brand-vid-foot"><div><strong>Vertical Brand Morph</strong><small>1080×1920 · 60 fps · 6.85s loop · 20 voices</small></div><a href="brand/brand-morph-vertical.mp4" download="openstationery-brand-morph-9x16-60fps.mp4">MP4 ↓</a></div>
   </div>
   <div class="brand-vid-card vert">
     <video muted playsinline loop controls preload="none" poster="brand/posters/launch-vertical.jpg" src="brand/launch-vertical.mp4"></video>
