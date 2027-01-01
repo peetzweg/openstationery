@@ -466,3 +466,44 @@ a.gh{display:inline-flex;align-items:center;gap:5px}
   .pill-row.scroll-mobile,#languageFilter,#colour{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;padding-bottom:2px}
   .pill-row.scroll-mobile.expanded{flex-wrap:wrap;overflow-x:visible;mask-image:none;-webkit-mask-image:none}
 }
+
+/* Search and ordering stay within reach when the full filter panel is closed. */
+.discovery,.sorts,.sorts button{display:flex;align-items:center}
+.discovery{justify-content:space-between;gap:14px;padding-top:12px}
+.discovery .search-wrap{min-width:0;max-width:510px}
+.discovery #search{border-radius:5px;height:40px;padding-left:40px}
+.search-wrap kbd{position:absolute;right:11px;pointer-events:none;color:var(--muted);font:13px Plex;border:1px solid var(--line);border-radius:3px;padding:1px 5px}
+.search-wrap:focus-within kbd,.search-wrap:has(#search:not(:placeholder-shown)) kbd{display:none}
+.sorts{gap:20px;white-space:nowrap}
+.sorts button{gap:6px;min-height:40px;color:var(--muted)}
+.sorts button:hover,.sorts button[aria-pressed=true]{color:var(--blue)}
+.sorts button[aria-pressed=true]{text-decoration:underline;text-underline-offset:5px}
+nav button:disabled{color:var(--muted);opacity:.55;cursor:default}
+#none button{display:inline-block;margin:10px 12px;color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+#none button[hidden]{display:none}
+@media(min-width:851px){
+ #options{max-height:calc(100dvh - 175px)}
+ .sticky:has(#options:not([hidden])){max-height:94dvh;overflow-y:auto}
+}
+@media(max-width:850px){
+ .discovery .search-wrap{flex:1}
+ .sorts{gap:14px;font-size:13px}
+ .search-wrap kbd{display:none}
+}
+@media(max-width:680px){
+ .discovery{display:block}
+ .discovery .search-wrap{max-width:none}
+ .sorts{justify-content:space-between;padding-top:3px}
+ .sorts button{min-height:42px}
+ #pillStrip{padding-top:2px}
+}
+.discovery #matches{color:var(--blue)}
+.discovery .sorts{margin-left:auto}
+@media(max-width:680px){
+ .discovery{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0}
+ .discovery .search-wrap{grid-column:1/-1}
+ .discovery .sorts{grid-column:1/-1;margin-left:0}
+ .discovery #matches{grid-row:1;grid-column:2;padding:0 12px 0 6px;z-index:1;pointer-events:none;background:white;margin-right:34px}
+ .discovery:has(#matches:not([hidden])) #search{padding-right:122px}
+ .discovery .search-wrap{grid-row:1}
+}

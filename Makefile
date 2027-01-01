@@ -40,7 +40,7 @@ site: $(OUT)/e27env/.ready edition27/browser/node_modules/.ready
 	cp -R build/openstationery/. docs/
 	node edition27/browser/cards.mjs
 
-.PHONY: web social test-worker pages
+.PHONY: web social test-worker check-sharing pages
 web: $(OUT)/e27env/.ready edition27/browser/node_modules/.ready
 	$(E27_PYTHON) edition27/web.py
 	node edition27/browser/cards.mjs
@@ -57,7 +57,10 @@ test-worker: worker/node_modules/.ready edition27/browser/node_modules/.ready
 	npm --prefix worker test
 	cd worker && node --test browser.test.mjs
 
-pages: worker/node_modules/.ready
+check-sharing:
+	node edition27/browser/metadata.test.mjs
+
+pages: check-sharing worker/node_modules/.ready
 	worker/node_modules/.bin/wrangler pages deploy docs --project-name=openstationery --branch=main
 
 .PHONY: preflight proof

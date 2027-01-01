@@ -173,7 +173,9 @@ def github_stars():
 
 
 def write_pages(site,items,series,stars=None):
-    gallery_items = [dict(item,pageTitle=template_title(item)) for item in items]
+    releases=json.loads((HERE/'releases.json').read_text())
+    published={slug:stamp for stamp,group in releases.items() for slug in group}
+    gallery_items = [dict(item,pageTitle=template_title(item),published=published[item['id']]) for item in items]
     data = dict(languageNames=LANGUAGES,items=gallery_items,inkList=INKS,papers=papers(),series=series,months=list(calendar.month_name)[1:])
     source = CATALOG.replace('/*CATALOG*/',json.dumps(data,ensure_ascii=False).replace('<','\\u003c'))
     assert CATALOG in TEMPLATE
@@ -223,7 +225,7 @@ const params=new URLSearchParams(location.hash.slice(1))
 params.set('design','{new}')
 location.replace(location.hash?'../../index.html#'+params:'../{new}/index.html')
 </script>""")
-    for name in ['favicon.svg','favicon.ico','apple-touch-icon.png','mark-light.svg','mark-dark.svg','brand.css','brand-fonts.css','brand.js','live.js','share.js','mockup.js','desk-letter.webp','desk-landscape.webp','desk-portrait.webp','viewer.js','preview.js','screens.js','photos.js','related.js','activity.js','studio.js','metrics.html','metrics.js','stars.js','pages.css']:
+    for name in ['favicon.svg','favicon.ico','apple-touch-icon.png','mark-light.svg','mark-dark.svg','brand.css','brand-fonts.css','brand.js','live.js','share.js','mockup.js','desk-letter.webp','desk-landscape.webp','desk-portrait.webp','viewer.js','discover.js','preview.js','screens.js','photos.js','related.js','activity.js','studio.js','metrics.html','metrics.js','stars.js','pages.css']:
         shutil.copyfile(HERE/'browser'/name,site/name)
     (site/'studio.css').write_text(stylesheet())
     urls = [f'<url><loc>{HOST}{path}</loc></url>' for path in ['',*(k+'/' for k in pages.PAGES)]]

@@ -17,6 +17,7 @@ Describe the layout, intended paper size and the main design decision.
 - [ ] I ran preflight and checked the supported week starts and ink editions.
 - [ ] I checked date alignment, long month names, weekends and handwriting space where applicable.
 - [ ] I attached a print proof and a phone preview, or explained outstanding checks.
+- [ ] Every new design has a release entry, a permanent page and a distinct 1200 × 630 preview. I reviewed it at thumbnail size and ran `make check-sharing`.
 - [ ] The sample files contain no personal photos or private notes.
 
 ## Remaining questions

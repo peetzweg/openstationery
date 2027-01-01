@@ -54,8 +54,22 @@ function artworkCover(v,ink,lang){
  const tag=lang&&lang!=='en'&&v.languages?.includes(lang)?'-'+lang:'';
  return v.id+'/'+ink+'/cover'+tag+'.webp'
 }
-for(const v of items){
- v._haystack=[v.title,v.no,v.info,v.series,v.id,v.author?.name,v.kind==='year'?'annual yearly':v.kind==='month'?'monthly':v.kind==='sheet'?'paper stationery grid lined dot':'weekly',...(v.styles||[]),...(v.keywords||[]),...window.designKeywords(v),...(v.languages||[]).map(l=>languageNames[l]),v.landscape?'landscape':'portrait'].join(' ').toLowerCase();
+const findDesigns=catalogSearch(items,languageNames,window.designKeywords);
+let sort='popular',shuffleOrder=new Map();
+for(const button of document.querySelectorAll('[data-sort]'))button.onclick=()=>{
+ sort=button.dataset.sort;
+ if(sort==='shuffle')shuffleOrder=shuffleDesigns(items);
+ grid()
+};
+function orderResults(scores){
+ if(sort==='newest')subset.sort((a,b)=>b.published.localeCompare(a.published)||a._base-b._base);
+ else if(sort==='az')subset.sort((a,b)=>a.title.localeCompare(b.title,'en',{numeric:true}));
+ else if(sort==='shuffle')subset.sort((a,b)=>shuffleOrder.get(a.id)-shuffleOrder.get(b.id));
+ else if(scores)subset.sort((a,b)=>scores.get(b)-scores.get(a));
+ for(const b of document.querySelectorAll('[data-sort]')){
+  b.setAttribute('aria-pressed',String(b.dataset.sort===sort));
+  if(b.dataset.sort==='popular')b.textContent=scores?'Best match':'Popular';
+ }
 }
 const allStyles=[...new Set(items.flatMap(v=>v.styles||[]))].sort();
 const styleCounts=Object.fromEntries(allStyles.map(s=>[s,items.filter(v=>v.styles?.includes(s)).length]));
@@ -114,17 +128,20 @@ function buildPills(){
   $('origin').replaceChildren(...allAuthors.map(name=>makePill('origin',name,name,{count:true})));
  }
  const quick=[];
- quick.push(makePill('orientation','Portrait','Portrait'),makePill('orientation','Landscape','Landscape'));
- quick.push(makePill('flex','yes','Mon / Sun'));
+ const addStyle=s=>quick.push(makePill('style',s,s[0].toUpperCase()+s.slice(1),{count:true}));
+ const featured=['planner','notes'];
+ for(const s of featured)if(allStyles.includes(s))addStyle(s);
+ for(const v of ['Portrait','Landscape'])quick.push(makePill('orientation',v,v,{count:true}));
+ quick.push(makePill('flex','yes','Mon / Sun',{count:true}));
  quick.push(makePill('colour','carbon',inkShort.carbon,{dot:'carbon'}),makePill('colour','iris',inkShort.iris,{dot:'iris'}));
  for(const s of [...allStyles].sort((a,b)=>styleCounts[b]-styleCounts[a]||a.localeCompare(b)))
-  quick.push(makePill('style',s,s[0].toUpperCase()+s.slice(1)));
- for(const [k,label] of Object.entries(languageNames))if(k!=='en')quick.push(makePill('language',k,label));
+  if(!featured.includes(s))addStyle(s);
+ for(const [k,label] of Object.entries(languageNames))if(k!=='en')quick.push(makePill('language',k,label,{count:true}));
  for(const k of ['a5','a4','letter'])if(allPapers.includes(k))quick.push(makePill('paper',k,paperName(k)));
  const more=document.createElement('button');
  more.type='button';more.className='pill pill-more';
  more.textContent='+ All filters';
- more.onclick=()=>{setOptionsOpen(true);if(innerWidth>850)$('search').focus()};
+ more.onclick=()=>setOptionsOpen(true);
  quick.push(more);
  $('pillStrip').replaceChildren(...quick);
 }
@@ -419,6 +436,10 @@ function appendBatch(minimum=20){
   article.querySelector('.code').textContent=v.no;
   article.querySelector('.title').textContent=v.title;
   article.querySelector('.tags').textContent=(v.kind==='year'?'Annual':v.kind==='week'?'53 weeks':v.kind==='sheet'?(v.sheetSpec?.unit==='in'?'Imperial':'Metric'):'12 months')+'  ·  '+v.series+(v.write?'  ·  Fillable':'');
+  if(sort==='newest'&&!edition){
+   const date=new Date(v.published).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+   article.querySelector('.tags').prepend(date+'  ·  ');
+  }
   article.querySelector('.sheet').href=edition?designURL(v).split('#')[0]+edition:designURL(v,lang);
   if(edition){
    const attrs=new URLSearchParams(edition.slice(1));
@@ -447,11 +468,7 @@ new ResizeObserver(([entry])=>{
  cancelAnimationFrame(layoutFrame);
  layoutFrame=requestAnimationFrame(arrange);
 }).observe(document.body);
-function searchWords(){
- const clean=filters.search.toLowerCase().replace(/\b(open\s*station[ae]ry|station[ae]ry|templates?|calendars?|2027|printable)\b/g,' ').trim();
- return clean?clean.split(/\s+/):[]
-}
-function matchesItem(v,words,skip=null,viewMode=view){
+function matchesItem(v,scores,skip=null,viewMode=view){
  if(!(viewMode==='all'||(viewMode==='photo'&&v.frames)||v.kind===viewMode||(viewMode==='write'&&v.write)||(viewMode==='saved'&&selected.has(v.id))))return false;
  if(skip!=='series'&&filters.series.size&&!filters.series.has(v.group))return false;
  if(skip!=='origin'&&filters.origins.size&&!filters.origins.has(v.author?.name))return false;
@@ -460,19 +477,30 @@ function matchesItem(v,words,skip=null,viewMode=view){
  if(skip!=='flex'&&filters.flex&&!v.flex)return false;
  if(skip!=='paper'&&filters.paper==='panorama'&&v.id!=='relay')return false;
  if(skip!=='orientation'&&filters.orientation&&filters.orientation!==(v.landscape?'Landscape':'Portrait'))return false;
- return !words.length||words.every(q=>v._haystack.includes(q))
+ return !scores||scores.has(v)
 }
-function pillCount(kind,value,words,viewMode){
- let n=0;
- for(const v of items){
-  if(kind==='orientation'){if(matchesItem(v,words,'orientation',viewMode)&&(v.landscape?'Landscape':'Portrait')===value)n++}
-  else if(kind==='flex'){if(matchesItem(v,words,'flex',viewMode)&&v.flex)n++}
-  else if(kind==='language'){if(matchesItem(v,words,'language',viewMode)&&v.languages?.includes(value))n++}
-  else if(kind==='style'){if(matchesItem(v,words,null,viewMode)&&v.styles?.includes(value))n++}
-  else if(kind==='series'){if(matchesItem(v,words,'series',viewMode)&&v.group===value)n++}
-  else if(kind==='origin'){if(matchesItem(v,words,'origin',viewMode)&&v.author?.name===value)n++}
+// Count each facet with its own selection relaxed. Style tags are
+// conjunctive, so an extra style must occur in the current result set.
+function facetCounts(scores){
+ const counts=new Map();
+ function add(kind,value){
+  const key=kind+':'+value;
+  counts.set(key,(counts.get(key)||0)+1);
  }
- return n
+ for(const v of items){
+  if(scores&&!scores.has(v))continue;
+  if(matchesItem(v,scores,'orientation'))add('orientation',v.landscape?'Landscape':'Portrait');
+  if(matchesItem(v,scores,'flex')&&v.flex)add('flex','yes');
+  if(matchesItem(v,scores,'language'))for(const lang of v.languages)add('language',lang);
+  if(matchesItem(v,scores,'paper')){
+   add('paper','standard');
+   if(v.id==='relay')add('paper','panorama');
+  }
+  if(matchesItem(v,scores,'series'))add('series',v.group);
+  if(matchesItem(v,scores,'origin'))add('origin',v.author.name);
+ }
+ for(const v of subset)for(const value of v.styles)add('style',value);
+ return counts
 }
 const scrollables=()=>[$('pillStrip'),...document.querySelectorAll('#options .pill-row')];
 function updateScrollFade(el){
@@ -487,20 +515,23 @@ function updateScrollFade(el){
 function updateAllFades(){for(const el of scrollables())updateScrollFade(el)}
 for(const el of scrollables())el.addEventListener('scroll',()=>updateScrollFade(el),{passive:true});
 window.addEventListener('resize',updateAllFades,{passive:true});
-function syncFilters(words){
+function syncFilters(scores){
+ const counts=facetCounts(scores);
  for(const b of document.querySelectorAll('[data-filter]')){
   const kind=b.dataset.filter,val=b.dataset.value,on=isFilterActive(kind,val);
   b.setAttribute('aria-pressed',String(on));
+  const key=kind==='paper'&&val!=='panorama'?'paper:standard':kind+':'+val;
+  const count=kind==='colour'?subset.length:counts.get(key)||0;
   const badge=b.querySelector('.n');
-  if(badge){
-   const n=pillCount(kind,val,words,view);
-   badge.textContent=String(n);
-   b.dataset.empty=n===0?'true':'false';
-  }
+  const canSwitch=kind==='language'&&filters.language||kind==='orientation'&&filters.orientation;
+  const redundant=b.parentElement===$('pillStrip')&&badge&&count===subset.length&&!canSwitch;
+  b.hidden=!on&&(!count||redundant);
+  if(badge)badge.textContent=String(count);
+ }
+ for(const group of document.querySelectorAll('.filter-group')){
+  group.hidden=!group.querySelector('.pill:not([hidden])');
  }
  const active=[];
- const q=filters.search.trim();
- if(q)active.push({cat:'Search',label:'“'+q+'”',remove:()=>{filters.search='';$('search').value='';grid()}});
  if(filters.orientation)active.push({label:filters.orientation,remove:()=>{filters.orientation='';grid()}});
  if(filters.flex)active.push({label:'Mon / Sun',remove:()=>{filters.flex=false;grid()}});
  if(filters.colour!=='original')active.push({cat:'Ink',label:inkShort[filters.colour],remove:()=>{filters.colour='original';grid()}});
@@ -532,15 +563,17 @@ function syncFilters(words){
  const n=active.length;
  $('filters').textContent='Filters'+(n?' ('+n+')':'')+($('options').hidden?' +':' −');
  $('filterCount').textContent=subset.length+' of '+items.length+' designs';
- $('reset').hidden=!n;
+ $('matches').textContent=subset.length+(subset.length===1?' match':' matches');
+ $('reset').hidden=!n&&!filters.search;
  $('clearSearch').hidden=!filters.search;
- $('pillStrip').hidden=!$('options').hidden;
+ $('matches').hidden=!filters.search;
+ $('pillStrip').hidden=!$('options').hidden||!subset.length;
  requestAnimationFrame(updateAllFades);
 }
 function setOptionsOpen(open){
  $('options').hidden=!open;
  $('filters').setAttribute('aria-expanded',String(open));
- $('pillStrip').hidden=open;
+ $('pillStrip').hidden=open||!subset.length;
  const meta=$('activeFilters').querySelector('.active-meta');
  if(meta)meta.hidden=open;
  const n=$('activeFilters').querySelectorAll('.active-pill').length;
@@ -548,20 +581,43 @@ function setOptionsOpen(open){
  requestAnimationFrame(updateAllFades);
 }
 function grid(keep=false){
- const words=searchWords();
+ const scores=findDesigns(filters.search);
  $('pick-list').hidden=view!=='write'&&view!=='saved';
  $('shortlist').hidden=view!=='saved';$('sampleGroup').hidden=$('sampleInfo').hidden=view!=='write';
  sampleButtons('sampleGroup',overview,k=>{overview=k;grid(true)});
- subset=items.filter(v=>matchesItem(v,words));
- document.querySelectorAll('[data-view]').forEach(n=>{n.classList.toggle('on',n.dataset.view===view);n.setAttribute('aria-pressed',n.dataset.view===view)});
+ subset=items.filter(v=>matchesItem(v,scores));
+ orderResults(scores);
+ document.querySelectorAll('[data-view]').forEach(n=>{
+  const target=n.dataset.view;
+  n.disabled=target!==view&&target!=='all'&&target!=='saved'&&!items.some(v=>matchesItem(v,scores,null,target));
+  n.classList.toggle('on',n.dataset.view===view);n.setAttribute('aria-pressed',n.dataset.view===view)});
  $('total').textContent=nn(subset.length)+' / '+items.length;$('none').hidden=!!subset.length;
- $('grid').replaceChildren();const n=shown;shown=0;appendBatch(keep?Math.max(n,20):20);updateStars();syncFilters(words);
+ if(!subset.length){
+  const count=scores?.size||0;
+  $('emptyMessage').textContent=view==='saved'&&!selected.size?'Bookmark a design to see it here.':count?'No matches in this selection.':'No matches. Try a name, style or format.';
+  $('broaden').hidden=!count;
+  $('broaden').textContent='Show '+count+' '+(count===1?'match':'matches')+' across the collection';
+ }
+ $('grid').replaceChildren();const n=shown;shown=0;appendBatch(keep?Math.max(n,20):20);updateStars();syncFilters(scores);
  if(!keep&&scrollY>$('grid').offsetTop)window.scrollTo(0,Math.max(0,$('grid').offsetTop-$('options').parentElement.offsetHeight));
 }
 $('filters').onclick=()=>setOptionsOpen($('options').hidden);
 $('doneFilters').onclick=()=>setOptionsOpen(false);
 $('options').onkeydown=e=>{if(e.key==='Escape'){setOptionsOpen(false);$('filters').focus()}};
 $('search').oninput=()=>{filters.search=$('search').value;grid()};
+$('broaden').onclick=()=>{
+ const q=filters.search;clearFilters(false);view='all';$('search').value=filters.search=q;grid();
+};
+document.addEventListener('keydown',e=>{
+ if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!document.querySelector('dialog[open]')&&
+    !e.target.matches('input,textarea,select,[contenteditable]')){
+  e.preventDefault();$('search').focus();$('search').select()
+ }
+});
+$('search').onkeydown=e=>{
+ if(e.key==='Escape'){e.preventDefault();if(filters.search)$('clearSearch').click();else $('search').blur()}
+ if(e.key==='Enter'&&!e.isComposing){setOptionsOpen(false);$('search').blur()}
+};
 $('clearSearch').onclick=()=>{filters.search='';$('search').value='';grid();$('search').focus()};
 for(const b of document.querySelectorAll('.expand-row'))b.onclick=()=>{
  const row=$(b.dataset.expand);

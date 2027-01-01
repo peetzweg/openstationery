@@ -9,6 +9,19 @@ const urls=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1])
 const catalog=JSON.parse(await readFile('docs/templates.json','utf8'))
 assert.equal(catalog.version,'1.2')
 const templates=catalog.templates
+// Compare with the source manifests, not just the previously published catalog.
+// A newly declared template must also ship its page and its own social card.
+const declared=[]
+for(const name of await readdir('edition27/templates')){
+  if(!name.endsWith('.json'))continue
+  const series=JSON.parse(await readFile('edition27/templates/'+name,'utf8'))
+  declared.push(...Object.keys(series.designs))
+}
+const ids=templates.map(t=>t.id).sort()
+assert.deepEqual(declared.sort(),ids,'Publish every template and its sharing card before merging')
+const releases=JSON.parse(await readFile('edition27/releases.json','utf8'))
+assert.deepEqual(Object.values(releases).flat().sort(),ids,'Record each original release exactly once')
+for(const date of Object.keys(releases))assert(Number.isFinite(Date.parse(date))&&date.endsWith('Z'),date)
 assert.deepEqual(await readFile('LICENSE'),await readFile('docs/licenses/MIT.txt'))
 assert.deepEqual(await readFile('LICENSES/CC-BY-4.0.txt'),await readFile('docs/licenses/CC-BY-4.0.txt'))
 for(const icon of ['favicon.svg','favicon.ico','apple-touch-icon.png'])assert((await stat('docs/'+icon)).size>200)
@@ -65,6 +78,9 @@ for(const url of urls){
     assert(t&&data.identifier===t.id)
     descriptions.add(social.description)
     assert.equal(social.author,t.author.name)
+    assert.equal(social['twitter:url'],url)
+    assert.equal(social['og:image:secure_url'],social['og:image'])
+    assert(social['og:title'].includes(t.title.replaceAll('&','&amp;').replaceAll("'",'&#x27;').replaceAll('"','&quot;')),url)
     assert.equal(social['twitter:title'],social['og:title'])
     assert.equal(social['twitter:description'],social.description)
     assert.equal(social['og:description'],social.description)

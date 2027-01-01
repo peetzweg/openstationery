@@ -3,11 +3,23 @@ on:
   pull_request:
     paths:
       - 'edition27/**'
+      - 'docs/**'
+      - 'Makefile'
       - 'assets/fonts/**'
       - '.github/workflows/template-review.yml'
 permissions:
   contents: read
 jobs:
+  sharing-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: make check-sharing
   design-checks:
     runs-on: ubuntu-latest
     timeout-minutes: 12

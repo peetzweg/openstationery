@@ -11,7 +11,7 @@
 <link rel="alternate" type="application/json" title="Open Stationery templates" href="templates.json">
 <script defer src="metrics.js"></script>
 <script defer src="stars.js"></script>
-<link rel="stylesheet" href="studio.css?live=3">
+<link rel="stylesheet" href="studio.css?live=4">
 </head>
 <body data-design="@@DESIGN@@">
 <noscript>@@STATIC@@</noscript>
@@ -39,11 +39,20 @@
 <button id="filters" aria-expanded="false" aria-controls="options">Filters +</button>
 <button id="saved" data-view="saved"></button>
 </nav>
+<div class="discovery">
+<div class="search-wrap"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="7" r="4.8"/><path d="m10.7 10.7 3.3 3.3"/></svg><input type="search" aria-label="Search templates" autocomplete="off" maxlength="100" aria-keyshortcuts="/" id="search" placeholder="Search planners, styles…"><kbd aria-hidden="true">/</kbd><button type="button" id="clearSearch" aria-label="Clear search" hidden>×</button></div>
+<span id="matches" aria-live="polite" class="mono"></span>
+<div class="sorts" role="group" aria-label="Sort templates">
+<button data-sort="popular">Popular</button>
+<button data-sort="newest">Newest</button>
+<button data-sort="az" aria-label="Alphabetical">A–Z</button>
+<button data-sort="shuffle" title="Shuffle designs again"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h2c5 0 6 10 11 10h3m-3-3 3 3-3 3M2 15h2q2 0 4-2.7M12 7.7Q14 5 16 5h2m-3-3 3 3-3 3"/></svg>Shuffle</button>
+</div>
+</div>
 <div id="pillStrip" aria-label="Quick filters"></div>
 <div id="activeFilters" hidden aria-label="Active filters"></div>
 <div id="options" hidden role="region" aria-label="Filter options">
 <div class="filter-head">
-<div class="search-wrap"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="7" r="4.8"/><path d="m10.7 10.7 3.3 3.3"/></svg><input type="search" aria-label="Search calendars" id="search" placeholder="Search designs, styles, keywords…"><button type="button" id="clearSearch" aria-label="Clear search" hidden>×</button></div>
 <div class="filter-meta"><span class="mono" id="filterCount"></span><button type="button" id="reset" hidden>Clear all</button><button type="button" id="doneFilters">Done</button></div>
 </div>
 <div class="filter-groups">
@@ -53,7 +62,7 @@
 <div class="filter-group" id="colourGroup"><span class="group-label">Ink</span><div class="pill-row" id="colour"></div></div>
 <div class="filter-group" id="languageGroup"><span class="group-label">Print language</span><div class="pill-row" id="languageFilter"></div></div>
 </div>
-<div class="filter-group" id="styleGroup"><div class="group-head"><span class="group-label">Style <small class="group-hint">combine any</small></span><button type="button" class="expand-row" data-expand="style" aria-expanded="false">Show all</button></div><div class="pill-row scroll-mobile" id="style"></div></div>
+<div class="filter-group" id="styleGroup"><div class="group-head"><span class="group-label">Style <small class="group-hint">match all</small></span><button type="button" class="expand-row" data-expand="style" aria-expanded="false">Show all</button></div><div class="pill-row scroll-mobile" id="style"></div></div>
 <div class="filter-group" id="paperGroup"><div class="group-head"><span class="group-label" id="paperLabel">Paper <small class="group-hint">download default</small></span><button type="button" class="expand-row" data-expand="paper" aria-expanded="false">Show all</button></div><div class="pill-row scroll-mobile" id="paper"></div></div>
 <div class="filter-group" id="seriesGroup"><div class="group-head"><span class="group-label">Series <small class="group-hint">pick any</small></span><button type="button" class="expand-row" data-expand="series" aria-expanded="false">Show all</button></div><div class="pill-row scroll-mobile" id="series"></div></div>
 <div class="filter-group" id="originGroup" hidden><span class="group-label">Author</span><div class="pill-row" id="origin"></div></div>
@@ -61,7 +70,7 @@
 </div></div>
 <div id="pick-list" hidden><div id="shortlist" hidden><span class="help">Saved here with print settings. Photos stay in their tab.</span> <button id="exportList">Export list ↓</button> <button id="importList">Import list ↑</button><input id="fileList" type="file" accept=".txt" hidden><span id="feedback" role="status" class="help"></span></div><div class="modes" id="sampleGroup" hidden></div><p class="help" id="sampleInfo" hidden><button id="notebooks">A5 notebooks</button> · Downloads start blank. Test your pen at actual size on <a href="writing-a4.pdf" target="_blank">A4</a> or <a href="writing-letter.pdf" target="_blank">Letter</a>.</p></div>
 <main id="grid"></main>
-<p id="none" hidden>No matches. <button id="clear">Show the full collection</button></p>
+<div id="none" hidden><p id="emptyMessage" role="status"></p><button id="broaden" hidden></button><button id="clear">Show the full collection</button></div>
 @@SPELLING@@
 <dialog id="books" aria-labelledby="bookTitle">
 <div class="row"><h2 id="bookTitle">Specimen books</h2><button id="closeBooks">Close ×</button></div>
@@ -144,7 +153,8 @@
 const {items,inkList,papers,series,months,languageNames}=/*CATALOG*/;
 </script>
 <script src="screens.js"></script><script src="photos.js"></script>
-<script src="viewer.js?live=3"></script>
+<script src="discover.js"></script>
+<script src="viewer.js?live=4"></script>
 <script src="preview.js"></script>
 <script src="studio.js?live=3"></script>
 <script src="activity.js?live=4"></script>
@@ -153,6 +163,7 @@ grid()
 if(location.hash==='#live'&&!$('activity').hidden)location.replace('live/')
 else if(location.hash==='#notebooks')$('notebooks').click()
 else if(location.hash==='#saved')$('saved').click()
+else if(location.hash==='#newest'||location.hash==='#shuffle')document.querySelector('[data-sort="'+location.hash.slice(1)+'"]').click()
 else restore()
 </script>
 </body></html>
